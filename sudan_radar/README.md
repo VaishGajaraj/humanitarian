@@ -75,6 +75,7 @@ src/sudan_radar/
   search.py               ASF SearchAPI client (stdlib only), per-track stack planning
   loaders.py              GeoTIFF, NISAR GCOV and GSLC-pair readers onto one grid per footprint
   coherence.py            windowed coherence from two co-registered complex images
+docs/preregistration.md   hypotheses and settings fixed before any real data
 scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
@@ -156,7 +157,7 @@ locally. Nothing in these steps puts a location in the repository; run
 9. **Write a manifest** at `sudan_radar/local/manifest_<run>.json` listing, per event
    id, the scene files before and after its window (one track per event, from step 7's
    plans).
-10. **Score the run.** Pick the threshold before looking at results.
+10. **Score the run.** Use the thresholds fixed in `docs/preregistration.md`.
    ```
    python sudan_radar/scripts/score_run.py \
        --events sudan_radar/data/events_yale_hrl_2024.csv sudan_radar/data/<controls>.csv \
