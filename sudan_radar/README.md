@@ -73,9 +73,11 @@ src/sudan_radar/
   change.py               backscatter t-test, coherence drop, footprint scores
   validate.py             AUC and rates, split by season; public summary
   search.py               ASF SearchAPI client (stdlib only), per-track stack planning
+  loaders.py              GeoTIFF and NISAR GCOV readers onto one grid per footprint
 scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
+scripts/score_run.py      scores downloaded scenes; prints only the public summary
 scripts/demo_synthetic.py end-to-end plumbing check on simulated scenes
 tests/                    synthetic-data tests for every module
 local/                    (git-ignored) footprints, downloads, per-site results
@@ -85,7 +87,7 @@ local/                    (git-ignored) footprints, downloads, per-site results
 
 ```
 cd sudan_radar
-python -m pip install -e ".[test]"
+python -m pip install -e ".[test,raster]"
 python -m pytest
 ```
 
@@ -98,7 +100,8 @@ python -m pytest
 - [ ] Footprints for those communities in `local/aois.geojson` (from the report's appendix; never committed)
 - [ ] Control settlements: nearby villages with no reported damage over the same dates
 - [ ] Coverage probe and run plan on a machine that can reach ASF
-- [ ] Raster loading (Sentinel-1 RTC via ASF HyP3, NISAR GCOV) and first scores
+- [x] Raster loading (GeoTIFF for Sentinel-1 RTC and coherence, NISAR GCOV) and an end-to-end scoring script
+- [ ] First real scores
 - [ ] Events after June 2026 for a NISAR run
 
 ### First real run, on your own machine
@@ -112,7 +115,7 @@ locally. Nothing in these steps puts a location in the repository; run
    git clone https://github.com/VaishGajaraj/humanitarian && cd humanitarian
    git checkout sudan-radar-novelty-check
    python -m venv .venv && source .venv/bin/activate
-   python -m pip install -e "./sudan_radar[test]"
+   python -m pip install -e "./sudan_radar[test,raster]"
    python -m pytest sudan_radar
    python sudan_radar/scripts/demo_synthetic.py
    ```
@@ -148,8 +151,23 @@ locally. Nothing in these steps puts a location in the repository; run
 8. **Download the scenes it names** into `sudan_radar/local/` (git-ignored):
    Sentinel-1 terrain-corrected backscatter through ASF HyP3, and NISAR with
    `earthaccess` using the short names `NISAR_L2_GCOV_V1` (backscatter) and
-   `NISAR_L2_GSLC_V1` (for coherence). The raster loaders that turn these into the
-   arrays `change.py` expects are the next piece of code to write.
+   `NISAR_L2_GSLC_V1` (for coherence).
+9. **Write a manifest** at `sudan_radar/local/manifest_<run>.json` listing, per event
+   id, the scene files before and after its window (one track per event, from step 7's
+   plans).
+10. **Score the run.** Pick the threshold before looking at results.
+   ```
+   python sudan_radar/scripts/score_run.py \
+       --events sudan_radar/data/events_yale_hrl_2024.csv sudan_radar/data/<controls>.csv \
+       --aois sudan_radar/local/aois.geojson \
+       --manifest sudan_radar/local/manifest_s1.json \
+       --signal backscatter --reader geotiff --sensor "Sentinel-1 RTC (C-band)" \
+       --threshold 3.0 --out sudan_radar/local/results/scores_s1.json
+   ```
+   Per-event scores stay in `local/`. What it prints (AUC, detection and false alarm
+   rates by season, small groups withheld) is the only part meant to be shared.
+   For NISAR use `--reader nisar_gcov`; its internal dataset path is unverified until a
+   real Sudan granule is opened.
 
 Notes:
 - `demo_synthetic.py` separates burned and control sites perfectly because the simulated
