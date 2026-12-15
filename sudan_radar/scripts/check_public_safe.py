@@ -27,6 +27,8 @@ ALLOWED = {
     "sudan_radar/tests/test_events_and_validate.py",
     "sudan_radar/tests/test_search.py",
     "sudan_radar/tests/test_plan_run.py",
+    "sudan_radar/tests/test_loaders.py",  # synthetic squares in open ocean
+    "sudan_radar/tests/test_score_run.py",  # synthetic squares in open ocean
     "sudan_radar/scripts/check_public_safe.py",
 }
 TEXT_SUFFIXES = {".py", ".md", ".csv", ".json", ".geojson", ".toml", ".txt", ".yaml", ".yml", ".cfg", ""}
