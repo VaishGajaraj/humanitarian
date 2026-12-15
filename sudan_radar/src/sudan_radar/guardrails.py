@@ -1,0 +1,157 @@
+"""Guardrails that keep this project's public outputs safe.
+
+Two rules are enforced in code rather than left to memory:
+
+1. No precise locations in anything public. Public records may name a state or a
+   locality, never coordinates, bounding boxes or geometries. Precise areas of
+   interest live only in the git-ignored ``local/`` folder.
+2. Every claim carries a label: confirmed, likely or unverified.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from enum import Enum
+
+
+class ClaimLabel(str, Enum):
+    """How sure we are about a statement, and why."""
+
+    CONFIRMED = "confirmed"  # read in a primary source, or measured directly
+    LIKELY = "likely"  # strong inference from several sources
+    UNVERIFIED = "unverified"  # not checked at the source
+
+    @classmethod
+    def parse(cls, value: str) -> "ClaimLabel":
+        try:
+            return cls(value.strip().lower())
+        except ValueError as exc:
+            allowed = ", ".join(label.value for label in cls)
+            raise ValueError(f"claim label must be one of: {allowed}; got {value!r}") from exc
+
+
+# Field names that hold location detail finer than a locality.
+FORBIDDEN_KEYS = frozenset(
+    {
+        "lat",
+        "latitude",
+        "lon",
+        "lng",
+        "long",
+        "longitude",
+        "coords",
+        "coordinates",
+        "geometry",
+        "geom",
+        "wkt",
+        "bbox",
+        "bounds",
+        "centroid",
+        "point",
+        "polygon",
+        "mgrs",
+        "plus_code",
+    }
+)
+
+# A pair of decimal degrees with two or more decimals, e.g. "13.63, 25.35".
+# Two decimals is roughly 1 km, which is enough to find a village.
+_COORD_PAIR = re.compile(
+    r"(?<![\w.])([-+]?\d{1,3}\.\d{2,})\s*[,;/ ]\s*([-+]?\d{1,3}\.\d{2,})(?![\w.])"
+)
+
+
+def _is_plausible_pair(match: re.Match[str]) -> bool:
+    """Keep only pairs that could be a place on land.
+
+    Pairs where both numbers are below 1 (model parameters, probabilities) sit in the
+    open ocean off West Africa, so they are ignored rather than flagged.
+    """
+
+    a, b = (abs(float(group)) for group in match.groups())
+    if max(a, b) < 1.0:
+        return False
+    return min(a, b) <= 90.0 and max(a, b) <= 180.0
+# Degrees-minutes-seconds such as 13°37'12"N.
+_DMS = re.compile(r"\d{1,3}\s*°\s*\d{1,2}\s*['′]\s*(\d{1,2}(\.\d+)?\s*[\"″])?\s*[NSEW]")
+# WKT and GeoJSON geometry markers.
+_GEOMETRY = re.compile(r"\b(POINT|POLYGON|MULTIPOLYGON|LINESTRING)\s*\(|\"coordinates\"\s*:", re.I)
+# Google Maps style links carry coordinates in the URL.
+_MAP_LINK = re.compile(r"@[-+]?\d{1,3}\.\d{3,},[-+]?\d{1,3}\.\d{3,}")
+
+
+@dataclass(frozen=True)
+class Finding:
+    """One place where text looks like it carries a precise location."""
+
+    line: int
+    kind: str
+    excerpt: str
+
+
+class UnsafeOutputError(ValueError):
+    """Raised when a record meant for a public output carries location detail."""
+
+
+def scan_text(text: str) -> list[Finding]:
+    """Return every line that looks like it holds coordinates or a geometry.
+
+    The excerpt is masked, so a report of the finding does not itself leak the
+    location it found.
+    """
+
+    findings: list[Finding] = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        if any(_is_plausible_pair(match) for match in _COORD_PAIR.finditer(line)):
+            findings.append(Finding(number, "coordinate pair", _mask(line)))
+        for kind, pattern in (
+            ("degrees-minutes-seconds", _DMS),
+            ("geometry", _GEOMETRY),
+            ("map link", _MAP_LINK),
+        ):
+            if pattern.search(line):
+                findings.append(Finding(number, kind, _mask(line)))
+    return findings
+
+
+def _mask(line: str) -> str:
+    masked = re.sub(r"\d", "#", line.strip())
+    return masked[:80]
+
+
+def assert_public_safe(record: Mapping[str, object], *, path: str = "record") -> None:
+    """Raise UnsafeOutputError if a record would leak a precise location.
+
+    Checks key names recursively and scans every string value.
+    """
+
+    for key, value in record.items():
+        where = f"{path}.{key}"
+        if str(key).strip().lower() in FORBIDDEN_KEYS:
+            raise UnsafeOutputError(f"{where}: field name suggests a precise location")
+        _check_value(value, where)
+
+
+def _check_value(value: object, where: str) -> None:
+    if isinstance(value, Mapping):
+        assert_public_safe(value, path=where)
+    elif isinstance(value, str):
+        if scan_text(value):
+            raise UnsafeOutputError(f"{where}: text looks like it holds coordinates")
+    elif isinstance(value, Iterable) and not isinstance(value, (bytes, bytearray)):
+        for index, item in enumerate(value):
+            _check_value(item, f"{where}[{index}]")
+
+
+def public_wording(detected: bool, label: ClaimLabel) -> str:
+    """Standard wording for a radar result.
+
+    Radar sees surface change. It cannot say who caused it or why, so public text
+    never says more than that.
+    """
+
+    if not detected:
+        return f"no radar change detected ({label.value})"
+    return f"radar change consistent with destruction detected ({label.value}); cause not determined"
