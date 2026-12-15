@@ -5,10 +5,13 @@ scenes line up pixel for pixel whatever grid they were delivered on. Two readers
 
 * ``read_geotiff``: Sentinel-1 RTC backscatter from ASF HyP3 (power scale, UTM), and
   HyP3 InSAR coherence GeoTIFFs. Anything rasterio can open works.
-* ``read_nisar_gcov``: NISAR L2 GCOV HDF5 backscatter. The internal dataset path
-  follows the published GCOV product layout as we read it (label: unverified until a
-  real Sudan granule has been opened). It is a parameter so it can be corrected
-  without a code change.
+* ``read_nisar_gcov``: NISAR L2 GCOV HDF5 backscatter.
+* ``read_nisar_gslc_pair``: coherence from a pair of NISAR L2 GSLC granules on the same
+  track, estimated at native resolution (see coherence.py) and then resampled.
+
+The HDF5 dataset paths follow the published NISAR product layouts as we read them
+(label: unverified until a real Sudan granule has been opened). They are parameters
+so they can be corrected without a code change.
 
 rasterio and h5py are optional: ``pip install -e "./sudan_radar[raster]"``.
 Footprints arrive in lon/lat (EPSG:4326) and are never written anywhere by this module.
@@ -24,6 +27,7 @@ from typing import Callable, Sequence
 import numpy as np
 
 DEFAULT_GCOV_DATASET = "/science/LSAR/GCOV/grids/frequencyA/HHHH"  # unverified on real data
+DEFAULT_GSLC_DATASET = "/science/LSAR/GSLC/grids/frequencyA/HH"  # unverified on real data
 
 
 @dataclass(frozen=True)
@@ -39,7 +43,8 @@ class Grid:
         return self.transform[0]
 
 
-Reader = Callable[[Path, Grid], np.ndarray]
+Reader = Callable[[object, Grid], np.ndarray]
+"""A reader takes one manifest item (a path, or a pair of paths) and returns (rows, cols)."""
 
 
 def utm_epsg(lon: float, lat: float) -> int:
@@ -106,53 +111,69 @@ def read_nisar_gcov(
     """Read one polarisation of a NISAR GCOV granule and resample it onto ``grid``.
 
     Reads only the block that covers the grid, since a GCOV frame is far larger than
-    a village. Coordinates are taken as pixel centres from the sibling
-    ``xCoordinates``/``yCoordinates`` datasets and the EPSG code from the sibling
-    ``projection`` dataset.
+    a village.
     """
 
-    import h5py
-    from affine import Affine
-    from rasterio.crs import CRS
-    from rasterio.warp import transform_bounds
-
-    with h5py.File(path, "r") as handle:
-        if dataset not in handle:
-            raise KeyError(f"{dataset} not found in {Path(path).name}; pass dataset= to match the product")
-        group = handle[dataset].parent
-        x = np.asarray(group["xCoordinates"][()], dtype="float64")
-        y = np.asarray(group["yCoordinates"][()], dtype="float64")
-        epsg = int(group["projection"].attrs["epsg_code"])
-        src_crs = CRS.from_epsg(epsg)
-
-        left, bottom, right, top = transform_bounds(grid.crs, src_crs, *_grid_bounds(grid))
-        dx, dy = float(x[1] - x[0]), float(y[1] - y[0])
-        cols = _index_range(x, left, right, abs(dx))
-        rows = _index_range(y, bottom, top, abs(dy))
-        if cols is None or rows is None:
-            return np.full(grid.shape, np.nan, dtype="float32")
-        block = np.asarray(handle[dataset][rows[0] : rows[1], cols[0] : cols[1]], dtype="float32")
-
+    block, transform, crs = _read_h5_block(Path(path), grid, dataset)
+    if block is None:
+        return np.full(grid.shape, np.nan, dtype="float32")
+    block = block.astype("float32")
     block[~np.isfinite(block)] = np.nan
-    transform = Affine(dx, 0.0, x[cols[0]] - dx / 2.0, 0.0, dy, y[rows[0]] - dy / 2.0)
-    return _reproject(block, transform, src_crs, grid, resampling)
+    return _reproject(block, transform, crs, grid, resampling)
 
 
-def build_stack(paths: Sequence[Path], grid: Grid, reader: Reader) -> np.ndarray:
-    """Read each scene onto ``grid`` and stack them in the given order: (time, rows, cols)."""
+def read_nisar_gslc_pair(
+    pair: Sequence[Path],
+    grid: Grid,
+    *,
+    dataset: str = DEFAULT_GSLC_DATASET,
+    window: int = 5,
+    resampling: str = "average",
+) -> np.ndarray:
+    """Coherence between two GSLC granules of one track, resampled onto ``grid``.
 
-    if not paths:
+    Coherence is estimated on the GSLC's own pixels, before any resampling, so the
+    window means the same thing for every pair.
+    """
+
+    from .coherence import coherence_from_slc
+
+    if len(pair) != 2:
+        raise ValueError("a GSLC coherence item must name exactly two granules")
+    (first, transform, crs), (second, transform_b, crs_b) = (
+        _read_h5_block(Path(path), grid, dataset) for path in pair
+    )
+    if first is None or second is None:
+        return np.full(grid.shape, np.nan, dtype="float32")
+    if first.shape != second.shape or tuple(transform) != tuple(transform_b) or crs != crs_b:
+        raise ValueError("the two GSLC granules are not on the same grid; use scenes from one track")
+    gamma = coherence_from_slc(first, second, window=window)
+    return _reproject(gamma, transform, crs, grid, resampling)
+
+
+def build_stack(items: Sequence, grid: Grid, reader: Reader) -> np.ndarray:
+    """Read each manifest item onto ``grid`` and stack them in order: (time, rows, cols).
+
+    An item is a path, or for pair readers a list of two paths.
+    """
+
+    if not items:
         raise ValueError("a stack needs at least one scene")
     layers = []
-    for path in paths:
-        layer = np.asarray(reader(Path(path), grid), dtype="float32")
+    for item in items:
+        source = tuple(Path(path) for path in item) if isinstance(item, (list, tuple)) else Path(item)
+        layer = np.asarray(reader(source, grid), dtype="float32")
         if layer.shape != grid.shape:
-            raise ValueError(f"{Path(path).name} came back as {layer.shape}, expected {grid.shape}")
+            raise ValueError(f"{_describe(source)} came back as {layer.shape}, expected {grid.shape}")
         layers.append(layer)
     return np.stack(layers)
 
 
-READERS: dict[str, Reader] = {"geotiff": read_geotiff, "nisar_gcov": read_nisar_gcov}
+READERS: dict[str, Reader] = {
+    "geotiff": read_geotiff,
+    "nisar_gcov": read_nisar_gcov,
+    "nisar_gslc_pair": read_nisar_gslc_pair,
+}
 
 
 def _reproject(source: np.ndarray, src_transform, src_crs, grid: Grid, resampling: str) -> np.ndarray:
@@ -172,6 +193,45 @@ def _reproject(source: np.ndarray, src_transform, src_crs, grid: Grid, resamplin
         resampling=Resampling[resampling],
     )
     return destination
+
+
+def _read_h5_block(path: Path, grid: Grid, dataset: str):
+    """The part of an HDF5 grid that covers ``grid``, with its transform and CRS.
+
+    Coordinates are taken as pixel centres from the sibling ``xCoordinates`` and
+    ``yCoordinates`` datasets and the EPSG code from the sibling ``projection``
+    dataset. Returns (None, None, crs) when the granule does not reach the grid.
+    """
+
+    import h5py
+    from affine import Affine
+    from rasterio.crs import CRS
+    from rasterio.warp import transform_bounds
+
+    with h5py.File(path, "r") as handle:
+        if dataset not in handle:
+            raise KeyError(f"{dataset} not found in {path.name}; pass dataset= to match the product")
+        group = handle[dataset].parent
+        x = np.asarray(group["xCoordinates"][()], dtype="float64")
+        y = np.asarray(group["yCoordinates"][()], dtype="float64")
+        crs = CRS.from_epsg(int(group["projection"].attrs["epsg_code"]))
+
+        left, bottom, right, top = transform_bounds(grid.crs, crs, *_grid_bounds(grid))
+        dx, dy = float(x[1] - x[0]), float(y[1] - y[0])
+        cols = _index_range(x, left, right, abs(dx))
+        rows = _index_range(y, bottom, top, abs(dy))
+        if cols is None or rows is None:
+            return None, None, crs
+        block = np.asarray(handle[dataset][rows[0] : rows[1], cols[0] : cols[1]])
+
+    transform = Affine(dx, 0.0, x[cols[0]] - dx / 2.0, 0.0, dy, y[rows[0]] - dy / 2.0)
+    return block, transform, crs
+
+
+def _describe(source) -> str:
+    if isinstance(source, tuple):
+        return " + ".join(path.name for path in source)
+    return source.name
 
 
 def _grid_bounds(grid: Grid) -> tuple[float, float, float, float]:

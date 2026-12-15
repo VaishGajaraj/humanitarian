@@ -107,3 +107,67 @@ def test_score_run_refuses_output_outside_local(tmp_path):
             "--manifest", str(local / "manifest.json"), "--signal", "backscatter", "--reader", "geotiff",
             "--sensor", "synthetic", "--threshold", "3.0", "--out", str(tmp_path / "scores.json"),
         ])
+
+
+def _write_gslc(path, grid, data, pixel=5.0):
+    h5py = pytest.importorskip("h5py")
+    a, _, left, _, e, top = grid.transform
+    x = left - 200.0 + pixel / 2 + pixel * np.arange(data.shape[1])
+    y = top + 200.0 - pixel / 2 - pixel * np.arange(data.shape[0])
+    with h5py.File(path, "w") as handle:
+        freq = handle.create_group("science/LSAR/GSLC/grids/frequencyA")
+        freq["HH"] = data.astype("complex64")
+        freq["xCoordinates"] = x
+        freq["yCoordinates"] = y
+        freq["projection"] = np.int32(0)
+        freq["projection"].attrs["epsg_code"] = int(grid.crs.split(":")[1])
+
+
+def test_score_run_coherence_from_gslc_pairs(tmp_path, capsys):
+    rng = np.random.default_rng(11)
+    local = tmp_path / "local"
+    scenes = local / "scenes"
+    scenes.mkdir(parents=True)
+    rows, features, manifest = [], [], {}
+    for index in range(10):
+        burned = index % 2 == 0
+        event_id = f"g{index:02d}"
+        rows.append(
+            f"{event_id},{'burned' if burned else 'control'},Example Monitor,https://example.org/r,"
+            "Example State,Example Locality,2026-07-05,2026-07-20,confirmed\n"
+        )
+        geometry = _square(-33.0 + 0.01 * index, -1.0)
+        features.append({"properties": {"event_id": event_id}, "geometry": geometry})
+        grid = grid_for(geometry, pixel_size=10.0)
+        shape = (int(grid.shape[0] * 2 + 80), int(grid.shape[1] * 2 + 80))
+
+        def speckle():
+            return rng.normal(size=shape) + 1j * rng.normal(size=shape)
+
+        ground = speckle()
+        granules = []
+        for step in range(5):
+            data = speckle() if (burned and step >= 3) else ground + 0.1 * speckle()
+            path = scenes / f"{event_id}_{step}.h5"
+            _write_gslc(path, grid, data)
+            granules.append(str(path))
+        g = granules
+        manifest[event_id] = {"pre": [[g[0], g[1]], [g[1], g[2]]], "post": [[g[2], g[3]], [g[3], g[4]]]}
+
+    events = tmp_path / "events.csv"
+    events.write_text(HEADER + "".join(rows), encoding="utf-8")
+    (local / "aois.geojson").write_text(json.dumps({"features": features}), encoding="utf-8")
+    (local / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    module = _load_script()
+    code = module.main([
+        "--events", str(events), "--aois", str(local / "aois.geojson"),
+        "--manifest", str(local / "manifest.json"), "--signal", "coherence", "--reader", "nisar_gslc_pair",
+        "--sensor", "synthetic L-band", "--threshold", "0.5", "--out", str(local / "results" / "coh.json"),
+    ])
+    assert code == 0
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["events_scored"] == 10
+    assert summary["groups"]["rainy_season"]["auc"] == 1.0
+    assert summary["groups"]["rainy_season"]["detection_rate"] == 1.0
+    assert summary["groups"]["rainy_season"]["false_alarm_rate"] == 0.0

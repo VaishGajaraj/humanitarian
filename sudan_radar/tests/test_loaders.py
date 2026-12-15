@@ -35,6 +35,13 @@ def test_build_stack_orders_and_checks_shape():
         build_stack([], grid, lambda path, g: np.zeros(g.shape))
 
 
+def test_build_stack_passes_pairs_as_tuples():
+    grid = Grid(crs="EPSG:32625", transform=(10.0, 0.0, 0.0, 0.0, -10.0, 0.0), shape=(2, 2))
+    seen = []
+    build_stack([["a.h5", "b.h5"]], grid, lambda item, g: seen.append(item) or np.zeros(g.shape))
+    assert seen == [(Path("a.h5"), Path("b.h5"))]
+
+
 rasterio = pytest.importorskip("rasterio")
 
 
@@ -93,13 +100,14 @@ def test_read_geotiff_resamples_and_masks_nodata(tmp_path):
 h5py = pytest.importorskip("h5py")
 
 
-def _write_gcov(path, grid, value, pixel=20.0, offset=0.0):
+def _write_gcov(path, grid, value, pixel=20.0, offset=0.0, product="GCOV", name="HHHH"):
     a, _, left, _, e, top = grid.transform
     x = np.arange(left - 200.0, left + a * grid.shape[1] + 200.0, pixel) + offset
     y = np.arange(top + 200.0, top + e * grid.shape[0] - 200.0, -pixel)
+    data = value(y.size, x.size) if callable(value) else np.full((y.size, x.size), value, dtype="float32")
     with h5py.File(path, "w") as handle:
-        freq = handle.create_group("science/LSAR/GCOV/grids/frequencyA")
-        freq["HHHH"] = np.full((y.size, x.size), value, dtype="float32")
+        freq = handle.create_group(f"science/LSAR/{product}/grids/frequencyA")
+        freq[name] = data
         freq["xCoordinates"] = x
         freq["yCoordinates"] = y
         freq["projection"] = np.int32(0)
@@ -129,3 +137,36 @@ def test_read_nisar_gcov_errors_and_gaps(tmp_path):
     far = tmp_path / "far.h5"
     _write_gcov(far, grid, 0.2, offset=1_000_000.0)
     assert np.isnan(read_nisar_gcov(far, grid)).all()
+
+
+def test_read_nisar_gslc_pair_estimates_coherence_on_native_pixels(tmp_path):
+    from sudan_radar.loaders import grid_for, read_nisar_gslc_pair
+
+    grid = grid_for(SQUARE, pixel_size=10.0, buffer_m=100.0)
+    rng = np.random.default_rng(3)
+    speckle = {}
+
+    def image(key):
+        def make(rows, cols):
+            if key not in speckle:
+                speckle[key] = (rng.normal(size=(rows, cols)) + 1j * rng.normal(size=(rows, cols))).astype("complex64")
+            return speckle[key]
+        return make
+
+    paths = {}
+    for name, key in (("a", "same"), ("b", "same"), ("c", "other")):
+        paths[name] = tmp_path / f"{name}.h5"
+        _write_gcov(paths[name], grid, image(key), pixel=5.0, product="GSLC", name="HH")
+
+    stable = read_nisar_gslc_pair((paths["a"], paths["b"]), grid)
+    changed = read_nisar_gslc_pair((paths["a"], paths["c"]), grid)
+    assert stable.shape == grid.shape
+    assert np.nanmean(stable) > 0.99
+    assert np.nanmean(changed) < 0.3
+
+    shifted = tmp_path / "shifted.h5"
+    _write_gcov(shifted, grid, image("same"), pixel=5.0, offset=2.5, product="GSLC", name="HH")
+    with pytest.raises(ValueError):
+        read_nisar_gslc_pair((paths["a"], shifted), grid)
+    with pytest.raises(ValueError):
+        read_nisar_gslc_pair((paths["a"],), grid)

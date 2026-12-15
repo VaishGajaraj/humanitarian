@@ -73,7 +73,8 @@ src/sudan_radar/
   change.py               backscatter t-test, coherence drop, footprint scores
   validate.py             AUC and rates, split by season; public summary
   search.py               ASF SearchAPI client (stdlib only), per-track stack planning
-  loaders.py              GeoTIFF and NISAR GCOV readers onto one grid per footprint
+  loaders.py              GeoTIFF, NISAR GCOV and GSLC-pair readers onto one grid per footprint
+  coherence.py            windowed coherence from two co-registered complex images
 scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
@@ -166,8 +167,9 @@ locally. Nothing in these steps puts a location in the repository; run
    ```
    Per-event scores stay in `local/`. What it prints (AUC, detection and false alarm
    rates by season, small groups withheld) is the only part meant to be shared.
-   For NISAR use `--reader nisar_gcov`; its internal dataset path is unverified until a
-   real Sudan granule is opened.
+   For NISAR backscatter use `--reader nisar_gcov`; for L-band coherence use
+   `--signal coherence --reader nisar_gslc_pair`. Their internal dataset paths are
+   unverified until a real Sudan granule is opened.
 
 Notes:
 - `demo_synthetic.py` separates burned and control sites perfectly because the simulated
@@ -177,7 +179,12 @@ Notes:
   smaller, so GUNW coherence alone is not expected to resolve villages. GCOV
   backscatter comes at 10 m to 20 m. For L-band coherence at village scale, the plan is
   to form interferograms from NISAR GSLC ourselves (pixel sizes per ASF's NISAR products
-  overview). If that is too heavy, the L-band test falls back to backscatter only.
+  overview): `--reader nisar_gslc_pair` with manifest items that are pairs of granules,
+  e.g. `"pre": [["a.h5", "b.h5"], ["b.h5", "c.h5"]]`. Coherence is estimated on GSLC's
+  own pixels with a 5 by 5 window, then averaged onto the 10 m grid. This assumes the
+  GSLCs of one track share a grid with topographic phase already removed (label:
+  likely; to be confirmed on a real pair). If that is too heavy, the L-band test falls
+  back to backscatter only.
 - **NISAR over Sudan is not yet confirmed.** The mission's reference plan shows global
   ascending and descending passes, but I could not confirm acquisitions over Sudan
   from pages readable here. Step 4 answers it.
