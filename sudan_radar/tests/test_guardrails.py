@@ -60,3 +60,7 @@ def test_public_wording_never_attributes_cause():
     text = public_wording(True, ClaimLabel.LIKELY)
     assert "cause not determined" in text
     assert "likely" in text
+
+
+def test_scan_text_ignores_code_named_polygon():
+    assert scan_text('return "POLYGON" + polygon(coords)') == []

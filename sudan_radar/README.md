@@ -65,12 +65,17 @@ These are enforced in code, not just written down.
 
 ```
 data/sources.csv          published reports used as ground truth (no coordinates)
+data/events_yale_hrl_2024.csv
+                          41 burned communities from Yale HRL's Mar 2026 report, by id only
 src/sudan_radar/
   guardrails.py           location scanner, claim labels, safe wording
   events.py               ground-truth event schema; private footprint loader
   change.py               backscatter t-test, coherence drop, footprint scores
   validate.py             AUC and rates, split by season; public summary
+  search.py               ASF SearchAPI client (stdlib only), per-track stack planning
 scripts/check_public_safe.py
+scripts/coverage_probe.py scenes per region and month, from private outlines
+scripts/plan_run.py       which events have usable before/after stacks
 tests/                    synthetic-data tests for every module
 local/                    (git-ignored) footprints, downloads, per-site results
 ```
@@ -87,9 +92,25 @@ python -m pytest
 
 - [x] Novelty check
 - [x] Guardrails, event schema, change detection, scoring, with tests
-- [ ] Scene search for Sentinel-1 and NISAR per event window
-- [ ] Event table built from the published reports (state and locality only)
-- [ ] First real run on Sentinel-1 over published 2024 North Darfur events
-- [ ] First NISAR run on events after June 2026
+- [x] Scene search for Sentinel-1 and NISAR per event window
+- [x] Event table for the 41 communities in Yale HRL's razing report (ids only)
+- [ ] Footprints for those communities in `local/aois.geojson` (from the report's appendix; never committed)
+- [ ] Control settlements: nearby villages with no reported damage over the same dates
+- [ ] Coverage probe and run plan on a machine that can reach ASF
+- [ ] Raster loading (Sentinel-1 RTC via ASF HyP3, NISAR GCOV) and first scores
+- [ ] Events after June 2026 for a NISAR run
 
-Blocked on: a NASA Earthdata account for NISAR downloads.
+### Next run, on your own machine
+
+```
+python sudan_radar/scripts/coverage_probe.py --regions sudan_radar/local/regions.json \
+    --start 2023-04-01 --end 2026-12-31 --out sudan_radar/results/coverage.csv
+python sudan_radar/scripts/plan_run.py --events sudan_radar/data/events_yale_hrl_2024.csv \
+    --aois sudan_radar/local/aois.geojson --out sudan_radar/local/results/plans.json
+```
+
+Notes:
+- The 2024 Yale events predate NISAR's public data (from 17 June 2026), so they can only
+  test Sentinel-1. Most windows are the report's overall 31 March to 12 June 2024.
+- Blocked on: a NASA Earthdata account for NISAR downloads. The cloud machine this was
+  built on cannot reach ASF, so searches run locally.

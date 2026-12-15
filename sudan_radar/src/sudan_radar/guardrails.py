@@ -77,7 +77,9 @@ def _is_plausible_pair(match: re.Match[str]) -> bool:
 # Degrees-minutes-seconds such as 13°37'12"N.
 _DMS = re.compile(r"\d{1,3}\s*°\s*\d{1,2}\s*['′]\s*(\d{1,2}(\.\d+)?\s*[\"″])?\s*[NSEW]")
 # WKT and GeoJSON geometry markers.
-_GEOMETRY = re.compile(r"\b(POINT|POLYGON|MULTIPOLYGON|LINESTRING)\s*\(|\"coordinates\"\s*:", re.I)
+_GEOMETRY = re.compile(
+    r"\b(POINT|POLYGON|MULTIPOLYGON|LINESTRING)\s*\(\s*\(*\s*[-+]?\d|\"coordinates\"\s*:", re.I
+)
 # Google Maps style links carry coordinates in the URL.
 _MAP_LINK = re.compile(r"@[-+]?\d{1,3}\.\d{3,},[-+]?\d{1,3}\.\d{3,}")
 

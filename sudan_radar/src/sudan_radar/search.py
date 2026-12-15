@@ -149,3 +149,25 @@ def plan_stacks(
             post.append(scene)
     plans = [StackPlan(track, tuple(pre), tuple(post)) for track, (pre, post) in by_track.items()]
     return sorted(plans, key=lambda plan: (not plan.usable, -(len(plan.pre) + len(plan.post))))
+
+
+def geometry_to_wkt(geometry: dict) -> str:
+    """Turn a GeoJSON Polygon or MultiPolygon into WKT for the search API.
+
+    Used only on private footprints read from ``local/``; the result is passed straight
+    to the search and never stored.
+    """
+
+    def ring(points: list) -> str:
+        return "(" + ", ".join(f"{x} {y}" for x, y, *_ in points) + ")"
+
+    def polygon(rings: list) -> str:
+        return "(" + ", ".join(ring(r) for r in rings) + ")"
+
+    kind = geometry.get("type")
+    coords = geometry.get("coordinates")
+    if kind == "Polygon":
+        return "POLYGON" + polygon(coords)
+    if kind == "MultiPolygon":
+        return "MULTIPOLYGON(" + ", ".join(polygon(p) for p in coords) + ")"
+    raise ValueError(f"unsupported geometry type {kind!r}; use Polygon or MultiPolygon")

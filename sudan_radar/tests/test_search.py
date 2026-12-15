@@ -74,3 +74,13 @@ def test_plan_stacks_splits_by_window_and_track():
     assert [s.scene_id for s in best.pre] == ["p1", "p2"]
     assert [s.scene_id for s in best.post] == ["q1", "q2"]
     assert not plans[1].usable
+
+
+def test_geometry_to_wkt():
+    from sudan_radar.search import geometry_to_wkt
+
+    square = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]
+    assert geometry_to_wkt({"type": "Polygon", "coordinates": [square]}) == "POLYGON((0 0, 1 0, 1 1, 0 1, 0 0))"
+    assert geometry_to_wkt({"type": "MultiPolygon", "coordinates": [[square]]}).startswith("MULTIPOLYGON(((")
+    with pytest.raises(ValueError):
+        geometry_to_wkt({"type": "Point", "coordinates": [0, 0]})
