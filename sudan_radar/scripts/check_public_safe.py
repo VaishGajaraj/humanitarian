@@ -25,6 +25,7 @@ ALLOWED = {
     "sudan_radar/src/sudan_radar/guardrails.py",
     "sudan_radar/tests/test_guardrails.py",
     "sudan_radar/tests/test_events_and_validate.py",
+    "sudan_radar/tests/test_search.py",
     "sudan_radar/scripts/check_public_safe.py",
 }
 TEXT_SUFFIXES = {".py", ".md", ".csv", ".json", ".geojson", ".toml", ".txt", ".yaml", ".yml", ".cfg", ""}
