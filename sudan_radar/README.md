@@ -1,0 +1,169 @@
+# Can free radar see a burned village in rural Sudan?
+
+Groups such as Yale's Humanitarian Research Lab and the Centre for Information
+Resilience already document burned villages in Sudan, using optical imagery and
+satellite heat detections. Both kinds of sensor go blind under cloud and smoke, and
+Sudan's rainy season runs from June to September. Radar sees through both.
+
+Nobody has published a test of whether free radar (Sentinel-1 C-band, NISAR L-band)
+can detect burned mud and thatch villages in rural Sudan. Existing open radar damage
+tools were validated on cities in Ukraine, Gaza, Syria and Iraq. This project runs
+that test. See [the novelty check](../research/2026-12-15-sudan-radar-novelty-check.md)
+for who does what today.
+
+This is a **validation study, not a tracker.** It scores radar against burnings that
+established monitors have already confirmed and published. It does not hunt for new
+sites.
+
+## The question, precisely
+
+For settlements a monitor reported as burned, and nearby settlements with no reported
+damage over the same dates:
+
+1. Does a radar change score separate the two groups? (AUC, detection rate, false
+   alarm rate)
+2. Does it still work in the rainy season, when optical and thermal coverage is worst?
+3. Is L-band (NISAR) better or worse than C-band (Sentinel-1) on this ground?
+
+A clear "no" is a useful result too. It tells the monitors not to spend effort here.
+
+## Signals tested
+
+| Signal | Sensor | Why it might work |
+|---|---|---|
+| Backscatter change (pixel-wise Welch t-test, after the open PWTT method) | Sentinel-1 GRD, NISAR GCOV | Burned roofs and collapsed walls change how radar scatters |
+| Coherence drop between pairs spanning the event | Sentinel-1 InSAR, NISAR GUNW | Arid ground is coherent and stable; disturbance breaks coherence |
+
+Both live in `src/sudan_radar/change.py` and take plain `(time, rows, cols)` arrays.
+
+## Data sources
+
+| Data | Access | Notes |
+|---|---|---|
+| Sentinel-1 | Free (Copernicus Data Space, ASF) | Coverage of Sudan was patchy 2022 to 2025 after Sentinel-1B failed; check per event |
+| NISAR L-band | Free via ASF, needs a NASA Earthdata login | Public data start with acquisitions from 17 June 2026, so only events after that can be tested |
+| Ground truth | Published reports, listed in `data/sources.csv` | Report-level only; no coordinates in this repo |
+
+## Guardrails
+
+These are enforced in code, not just written down.
+
+- **No precise locations in the repository.** Public tables name a state or locality
+  only. Footprints for the validation live in `local/aois.geojson`, which is
+  git-ignored, and `load_local_aois` refuses to read footprints from anywhere else.
+- **Check before every commit:** `python sudan_radar/scripts/check_public_safe.py`
+  scans tracked files for coordinate pairs, geometries and map links.
+- **Every claim is labelled** confirmed, likely or unverified (`ClaimLabel`).
+- **Radar shows change, not cause.** Public wording is "radar change consistent with
+  destruction detected; cause not determined". Seasonal and farm fires look similar.
+- **Only aggregate results are shared.** `public_summary` gives counts and rates, drops
+  event ids, and withholds any group with fewer than five sites per class.
+- **No new detections are published.** If a run flags a site no monitor has reported,
+  it goes privately to an established monitor first, never to a public post.
+
+## Layout
+
+```
+data/sources.csv          published reports used as ground truth (no coordinates)
+data/events_yale_hrl_2024.csv
+                          41 burned communities from Yale HRL's Mar 2026 report, by id only
+src/sudan_radar/
+  guardrails.py           location scanner, claim labels, safe wording
+  events.py               ground-truth event schema; private footprint loader
+  change.py               backscatter t-test, coherence drop, footprint scores
+  validate.py             AUC and rates, split by season; public summary
+  search.py               ASF SearchAPI client (stdlib only), per-track stack planning
+scripts/check_public_safe.py
+scripts/coverage_probe.py scenes per region and month, from private outlines
+scripts/plan_run.py       which events have usable before/after stacks
+scripts/demo_synthetic.py end-to-end plumbing check on simulated scenes
+tests/                    synthetic-data tests for every module
+local/                    (git-ignored) footprints, downloads, per-site results
+```
+
+## Running the tests
+
+```
+cd sudan_radar
+python -m pip install -e ".[test]"
+python -m pytest
+```
+
+## Status
+
+- [x] Novelty check
+- [x] Guardrails, event schema, change detection, scoring, with tests
+- [x] Scene search for Sentinel-1 and NISAR per event window
+- [x] Event table for the 41 communities in Yale HRL's razing report (ids only)
+- [ ] Footprints for those communities in `local/aois.geojson` (from the report's appendix; never committed)
+- [ ] Control settlements: nearby villages with no reported damage over the same dates
+- [ ] Coverage probe and run plan on a machine that can reach ASF
+- [ ] Raster loading (Sentinel-1 RTC via ASF HyP3, NISAR GCOV) and first scores
+- [ ] Events after June 2026 for a NISAR run
+
+### First real run, on your own machine
+
+This cloud build could not reach ASF's search service, so the first real search runs
+locally. Nothing in these steps puts a location in the repository; run
+`python sudan_radar/scripts/check_public_safe.py` before every commit anyway.
+
+1. **Set up and test.**
+   ```
+   git clone https://github.com/VaishGajaraj/humanitarian && cd humanitarian
+   git checkout sudan-radar-novelty-check
+   python -m venv .venv && source .venv/bin/activate
+   python -m pip install -e "./sudan_radar[test]"
+   python -m pytest sudan_radar
+   python sudan_radar/scripts/demo_synthetic.py
+   ```
+2. **Get a NASA Earthdata Login** and store it in `~/.netrc` (never in the repo).
+   Searching is open; downloading NISAR and ordering Sentinel-1 terrain-corrected
+   products through ASF both need it.
+3. **Write coarse region outlines** to `sudan_radar/local/regions.json`, as
+   `{"North Darfur": "<WKT polygon>", ...}`. State-level boxes are enough; this step
+   only counts scenes.
+4. **Check coverage first.** This answers the biggest open question: does radar see
+   these areas often enough?
+   ```
+   python sudan_radar/scripts/coverage_probe.py --regions sudan_radar/local/regions.json \
+       --start 2023-04-01 --end 2026-12-31 --out sudan_radar/results/coverage.csv
+   ```
+   The output holds region names and monthly counts only, so it is safe to commit.
+   Watch for months with zero Sentinel-1 scenes (the 2022 to 2025 gap) and for when
+   NISAR scenes start.
+5. **Build private footprints** in `sudan_radar/local/aois.geojson`: one polygon per
+   community, with `properties.event_id` set to the matching `yhrl24-NN` id. The Yale
+   report's appendix lists the communities in the same order as the event table.
+6. **Pick control settlements**: nearby villages with no reported damage over the
+   same dates. Give them ids such as `ctrl24-NN` in a new table under `data/` with
+   `kind` set to `control` and no names, and add their footprints to `aois.geojson`.
+7. **Plan the stacks.**
+   ```
+   python sudan_radar/scripts/plan_run.py \
+       --events sudan_radar/data/events_yale_hrl_2024.csv sudan_radar/data/<controls>.csv \
+       --aois sudan_radar/local/aois.geojson --out sudan_radar/local/results/plans.json
+   ```
+   It prints how many events have at least two scenes before and two after on one
+   track, per sensor and season.
+8. **Download the scenes it names** into `sudan_radar/local/` (git-ignored):
+   Sentinel-1 terrain-corrected backscatter through ASF HyP3, and NISAR with
+   `earthaccess` using the short names `NISAR_L2_GCOV_V1` (backscatter) and
+   `NISAR_L2_GSLC_V1` (for coherence). The raster loaders that turn these into the
+   arrays `change.py` expects are the next piece of code to write.
+
+Notes:
+- `demo_synthetic.py` separates burned and control sites perfectly because the simulated
+  damage is clear. That only shows the code path works; it says nothing about Sudan.
+- **The 80 m limit.** NISAR's ready-made coherence (in the GUNW product) is 80 m per
+  pixel. A rural village can be only a few such pixels, and single huts are far
+  smaller, so GUNW coherence alone is not expected to resolve villages. GCOV
+  backscatter comes at 10 m to 20 m. For L-band coherence at village scale, the plan is
+  to form interferograms from NISAR GSLC ourselves (pixel sizes per ASF's NISAR products
+  overview). If that is too heavy, the L-band test falls back to backscatter only.
+- **NISAR over Sudan is not yet confirmed.** The mission's reference plan shows global
+  ascending and descending passes, but I could not confirm acquisitions over Sudan
+  from pages readable here. Step 4 answers it.
+- The 2024 Yale events predate NISAR's public data (from 17 June 2026), so they can only
+  test Sentinel-1. Most windows are the report's overall 31 March to 12 June 2024.
+- Blocked on: a NASA Earthdata account for NISAR downloads. The cloud machine this was
+  built on cannot reach ASF, so searches run locally.
