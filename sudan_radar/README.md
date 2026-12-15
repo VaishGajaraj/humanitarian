@@ -76,6 +76,7 @@ src/sudan_radar/
 scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
+scripts/demo_synthetic.py end-to-end plumbing check on simulated scenes
 tests/                    synthetic-data tests for every module
 local/                    (git-ignored) footprints, downloads, per-site results
 ```
@@ -110,6 +111,11 @@ python sudan_radar/scripts/plan_run.py --events sudan_radar/data/events_yale_hrl
 ```
 
 Notes:
+- `demo_synthetic.py` separates burned and control sites perfectly because the simulated
+  damage is clear. That only shows the code path works; it says nothing about Sudan.
+- NISAR's GUNW coherence layer is 80 m per pixel, too coarse for most villages. GCOV
+  backscatter comes at 10 m to 20 m. For L-band coherence at village scale, plan to form
+  interferograms from NISAR GSLC instead (per ASF's NISAR products overview).
 - The 2024 Yale events predate NISAR's public data (from 17 June 2026), so they can only
   test Sentinel-1. Most windows are the report's overall 31 March to 12 June 2024.
 - Blocked on: a NASA Earthdata account for NISAR downloads. The cloud machine this was
