@@ -91,18 +91,18 @@ published work doing it; that is a claim about my search, so it is labelled like
   aggregates by locality and season.
 - **Reuses.** The change detection, coherence, safeguards and pre-registration
   pattern from `sudan_radar/`.
-- **Status (16 December 2026).** Signals and evaluation built in `planted_area/`
-  and tested on simulated seasons only. In simulation, NISAR's season-variation
-  signal ranks pixels well but tracked the change in planted area in only 55% to 65%
-  of areas, because grass greening moves the estimate; adding the sowing coherence
-  dip raised that to 85% inside a field mask. The dip depends on fields being
-  ploughed. Checked 16 Dec: Darfur's farmland is almost all traditional, sown by
-  hand with a planting stick (World Bank 1979; FAO's 2023 assessment lists no
-  semi-mechanized area in North, South or East Darfur), while South and North
-  Kordofan have large tractor-farmed schemes [likely]. So the sowing dip is for
-  Kordofan and the east; Darfur needs another signal. Next: a pre-registration split
-  by farming system, then pre-war seasons against FAO's estimates. Critique:
-  `planted_area/docs/critique.md` (entry 5).
+- **Status (16 December 2026).** First real test done (`planted_area/results/h2/`).
+  On Sentinel-1 over the five Darfur states, 2019 to 2021, NISAR's season-variation
+  signal matched the direction of FAO's harvest change in 7 of 10 state-years, the
+  registered pass mark, but a rule that knows only the year gets 9 of 10, and unsown
+  land in the same squares moved the same way in all 10. Correcting for unsown land
+  leaves differences the size of the noise. So this signal measures Darfur's season,
+  not its sowing. Also found: FAO's 2019 and 2020 mission reports disagree on Darfur's
+  2019/20 area by up to a third. The sowing coherence dip (for Kordofan's tractor-farmed
+  schemes) is still untested and needs complex radar pairs. Next, if this avenue
+  continues: a signal a hand-sown field has and grass lacks, for example late-season
+  canopy height or a structure change at harvest, tested first in Kordofan where FAO
+  splits farming systems. Critique: `planted_area/docs/critique.md` (entries 5 to 8).
 
 ### 2. Where can free radar see at all? A coverage audit (first version done)
 

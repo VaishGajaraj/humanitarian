@@ -198,6 +198,11 @@ def main() -> int:
         with ThreadPoolExecutor(args.workers) as pool:
             results = list(pool.map(lambda sq: _safe(square_cv, sq, token, log), squares))
         kept = [r for r in results if r]
+        # Per-square values, for resampling squares to get an error bar. Local only.
+        np.savez_compressed(
+            LOCAL / f"per_square_{state.replace(' ', '_')}.npz",
+            **{f"{kind}_{i}_{year}": (r[year] if kind == "crop" else r[("control", year)])
+               for i, r in enumerate(kept) for year in realdata.H2_YEARS for kind in ("crop", "control")})
         pooled = {year: np.concatenate([r[year] for r in kept]) if kept else np.array([]) for year in realdata.H2_YEARS}
         for year, values in pooled.items():
             np.save(LOCAL / f"cv_{state.replace(' ', '_')}_{year}.npy", values)

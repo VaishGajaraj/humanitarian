@@ -54,8 +54,27 @@ One hint is left: cropland fell further than unsown land in 2021 in four of five
 states, and the cropland-minus-unsown difference points the way FAO's harvest moved in
 8 of 10 pairs, including Central Darfur's 2020 fall, the one pair against the year
 [unverified: exploratory, chosen after seeing the data, differences of 0.01 to 0.05
-with no uncertainty estimate]. Amendment 2 sets this difference up as a fresh test on
-seasons this run has not touched.
+with no uncertainty estimate].
+
+**Then measured, and it mostly does not survive.** Resampling the squares 2,000 times
+(`scripts/did_noise.py`) gives a 90% interval for each difference. Only 3 of the 10
+exclude zero, and all three are 2021 falls (West, South and East Darfur), the year when
+everything fell. Every 2020 difference sits inside its noise. So the hint is one more
+year effect, not a field signal that tracks each state [confirmed: resampled
+intervals; one rerun reproduced the scored numbers exactly].
+
+| State | Into 2020 (FAO) | Difference, 90% interval | Into 2021 (FAO) | Difference, 90% interval |
+|---|---|---|---|---|
+| North Darfur | up | +0.025 (-0.015 to +0.066) | down | -0.038 (-0.083 to +0.007) |
+| West Darfur | up | +0.013 (-0.009 to +0.036) | down | -0.043 (-0.072 to -0.013) |
+| South Darfur | up | +0.017 (-0.004 to +0.038) | down | -0.053 (-0.078 to -0.027) |
+| Central Darfur | down | -0.020 (-0.052 to +0.009) | down | +0.027 (-0.005 to +0.066) |
+| East Darfur | up | -0.012 (-0.029 to +0.003) | down | -0.035 (-0.057 to -0.012) |
+
+**Decision.** Season variation in VH is not a planted-area signal for Darfur's hand-sown
+fields, with or without the unsown-land correction. It is not worth a further
+pre-registration on older seasons: the effect is the size of the noise. A different
+signal is needed (see the project roadmap).
 
 ## FAO's own reports disagree about Darfur in 2019
 
