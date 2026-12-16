@@ -210,6 +210,26 @@ Next for 2b, in order:
   2026; the "Europe first" words are a forum user's, not ESA's). The ledger answers that question for
   the crisis list.
 
+### 2d. How much of the fighting happened in the dark? (tool built; waiting on data)
+
+- **Question.** Of the conflict events recorded from 2022 to early 2025, and of the
+  deaths in them, what share happened in a place and quarter that free radar did not
+  look at? Counting land says how big the hole was; counting events says how much it
+  mattered.
+- **Built (16 Dec 2026).** `gapwatch exposure`: reads a local file of dated, located
+  events, puts each on the ledger's grid and checks the radar looks its own cell got
+  in its own quarter. Writes counts per country and year only. Events with a vague
+  location (UCDP `where_prec` above 3, ACLED `geo_precision` above 2) are counted and
+  left out. The events file must sit in `local/`.
+- **Data.** The open choice is UCDP's Georeferenced Event Dataset (free, no account).
+  Its host is not reachable from this machine; it needs Vaish to allow it. ACLED needs
+  an account and its terms limit redistribution, so it comes second.
+- **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
+  centre can sit in the wrong cell. The share is a share of recorded events, and
+  recording itself may have dropped where nobody could see; that bias runs toward
+  undercounting the dark.
+- **Safety.** No event, place or coordinate leaves `local/`; country-year counts only.
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,

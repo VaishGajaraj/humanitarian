@@ -35,6 +35,28 @@ def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
     return date(year, first, 1), date.fromordinal(end.toordinal() - 1)
 
 
+def year_items(geometry, year: int, *, archive: str = "planetary", source=catalogue.RADAR,
+               transport) -> tuple[list[dict], list[dict]]:
+    """Every scene of one calendar year over the geometry, each counted once, and the
+    search records behind them."""
+
+    items, seen, records = [], set(), []
+    for box_ in boundaries.search_boxes(geometry):
+        if archive == "asf":
+            found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport)
+        else:
+            found, record = catalogue.search_split(source, box_, date(year, 1, 1), date(year, 12, 31),
+                                                   transport=transport)
+        records.append(record)
+        for item in found:
+            # Neighbouring boxes return the same scene; count it once.
+            key = (item["pass"], json.dumps(item["geometry"], sort_keys=True))
+            if key not in seen:
+                seen.add(key)
+                items.append(item)
+    return items, records
+
+
 def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str = "planetary",
                   source=catalogue.RADAR) -> tuple[list[dict], list[dict]]:
     """One row per finished quarter. A quarter that has not ended yet is left out,
@@ -45,20 +67,8 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
     for year in years:
         if date(year, 1, 1) > today:
             continue
-        items, seen = [], set()
-        for box_ in boundaries.search_boxes(geometry):
-            if archive == "asf":
-                found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport)
-            else:
-                found, record = catalogue.search_split(source, box_, date(year, 1, 1), date(year, 12, 31),
-                                                 transport=transport)
-            provenance.append({"iso3": area.iso3, "year": year, **record})
-            for item in found:
-                # Neighbouring boxes return the same scene; count it once.
-                key = (item["pass"], json.dumps(item["geometry"], sort_keys=True))
-                if key not in seen:
-                    seen.add(key)
-                    items.append(item)
+        items, records = year_items(geometry, year, archive=archive, source=source, transport=transport)
+        provenance += [{"iso3": area.iso3, "year": year, **record} for record in records]
         for quarter in QUARTER_MONTHS:
             start, end = quarter_bounds(year, quarter)
             if end >= today:

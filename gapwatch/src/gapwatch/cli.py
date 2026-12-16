@@ -15,7 +15,7 @@ import urllib.error
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import assess, boundaries, catalogue, coverage, ledger, report
+from . import assess, boundaries, catalogue, coverage, exposure, ledger, report
 from .watchlist import load_watchlist
 
 
@@ -105,6 +105,14 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     bl.add_argument("--cell", type=float, default=0.25)
     bl.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
     bl.add_argument("--out", type=Path, required=True)
+    ex = sub.add_parser("exposure", help="how many dated, located events (e.g. conflict events) fell where free radar was dark")
+    ex.add_argument("--events", type=Path, required=True, help="CSV of events; must sit in the local folder")
+    ex.add_argument("--from-year", type=int, default=2019)
+    ex.add_argument("--to-year", type=int, default=None)
+    ex.add_argument("--cell", type=float, default=0.25)
+    ex.add_argument("--archive", choices=["planetary", "asf"], default="planetary")
+    ex.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
+    ex.add_argument("--out", type=Path, required=True)
     cmp_ = sub.add_parser("compare", help="list quarters where two ledgers (two archives) disagree")
     cmp_.add_argument("first", type=Path, help="ledger.csv from one archive")
     cmp_.add_argument("second", type=Path, help="ledger.csv from the other")
@@ -119,6 +127,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
         return 0
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
+    if args.command == "exposure":
+        return run_exposure(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today(),
+                            asf_transport=asf_transport)
     if args.command == "blind":
         return run_blind(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today())
     if args.command == "ledger":
@@ -223,6 +234,34 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
             "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "skipped_no_outline": skipped, "search_failed": failed}
     print(str(ledger.write(rows, spells, meta, provenance, args.out)))
+    return 0
+
+
+def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None) -> int:
+    if "local" not in args.events.resolve().parts:
+        raise SystemExit("--events must sit in a folder named local: event locations never go into git")
+    events, note = exposure.read_events(args.events)
+    outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
+    grouped, outside = exposure.place_in_countries(events, outlines)
+    years = range(args.from_year, (args.to_year or today.year) + 1)
+    search = (asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport
+    rows, failed = [], []
+    for iso3 in sorted(grouped):
+        try:
+            country_rows, _ = exposure.rows_for_country(iso3, grouped[iso3], years, cell=args.cell, transport=search,
+                                                        archive=args.archive, today=today)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            failed.append(iso3)
+            print(f"{iso3}: search failed after retries ({type(error).__name__}); left out", file=sys.stderr)
+            continue
+        rows += country_rows
+        print(f"{iso3}: {sum(r['events'] for r in country_rows)} events", file=sys.stderr)
+    meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "archive": args.archive,
+            "cell_degrees": args.cell, "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
+            "events_file": args.events.name, "read": note["read"], "left_out_vague_location": note["vague_location"],
+            "left_out_unreadable": note["unreadable"], "outside_every_outline": outside,
+            "weight_column": note["weight_column"], "search_failed": failed}
+    print(str(exposure.write(rows, meta, args.out)))
     return 0
 
 
