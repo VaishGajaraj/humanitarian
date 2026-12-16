@@ -171,8 +171,9 @@ America, Kazakhstan, Mongolia and North Korea, inland Australia. Luanda and Asta
 no free radar data at all for three years, in both archives; Windhoek, also covered
 only by the dead satellite in 2021, was picked up again. Source:
 `gapwatch/ledger/world/`. Status: the global share is confirmed in two archives for
-138 countries (NASA's ASF reads 0.6 to 2 points darker, from the polar radar mode;
-Russia's rerun pending); the capitals and Novosibirsk are confirmed in two. The United States kept
+139 countries (NASA's ASF reads 3 to 4 points darker, from the polar radar mode; in the
+land-imaging mode about four fifths of Russia went without, against 60 to 64% counting
+the sea-ice mode); the capitals and Novosibirsk are confirmed in two. The United States kept
 coverage. Strongest as the wide shot that opens or closes post 2 ("Sudan was not the
 only place; it was the place with the war"), or as a standalone data note with the
 quarterly table. Country and city level only.

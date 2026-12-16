@@ -220,6 +220,13 @@ counted got fewer than three passes a quarter. Critique:
     fails even one day at a time with a server error, which no client change can fix.
     One lesson for the tool: the job's results lived only in artifacts that the
     analysis machine cannot download, so the logs now print the counts too.
+32. *Russia's number depends on what counts as seen.* With Russia in both archives,
+    Russia reads 60 to 64% dark counting every mode and 76 to 79% counting only the
+    land-imaging (IW) mode. Scene counts confirm why: during the gap, Arctic Siberia got
+    only sea-ice-mode (EW) passes and central Siberia none. The ledger's headline uses
+    every mode, which flatters coverage for damage mapping; the land-mode figure is the
+    one that matches the question the tool asks. A `--mode iw` option for the Planetary
+    Computer search would let one archive answer it.
 
 ## Earthquake country (16 December 2026)
 
