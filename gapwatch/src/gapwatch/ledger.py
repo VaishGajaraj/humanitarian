@@ -14,6 +14,7 @@ names; never shapes or coordinates.
 from __future__ import annotations
 
 import csv
+import json
 from datetime import date
 from pathlib import Path
 
@@ -43,13 +44,20 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
     for year in years:
         if date(year, 1, 1) > today:
             continue
-        if archive == "asf":
-            items, record = catalogue.search_asf(geometry.bounds, date(year, 1, 1), date(year, 12, 31),
+        items, seen = [], set()
+        for box_ in boundaries.search_boxes(geometry):
+            if archive == "asf":
+                found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport)
+            else:
+                found, record = catalogue.search(catalogue.RADAR, box_, date(year, 1, 1), date(year, 12, 31),
                                                  transport=transport)
-        else:
-            items, record = catalogue.search(catalogue.RADAR, geometry.bounds, date(year, 1, 1), date(year, 12, 31),
-                                             transport=transport)
-        provenance.append({"iso3": area.iso3, "year": year, **record})
+            provenance.append({"iso3": area.iso3, "year": year, **record})
+            for item in found:
+                # Neighbouring boxes return the same scene; count it once.
+                key = (item["pass"], json.dumps(item["geometry"], sort_keys=True))
+                if key not in seen:
+                    seen.add(key)
+                    items.append(item)
         for quarter in QUARTER_MONTHS:
             start, end = quarter_bounds(year, quarter)
             if end >= today:
