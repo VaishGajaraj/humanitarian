@@ -239,7 +239,8 @@ big disasters of those years (Turkey and Syria, Pakistan, Morocco, Afghanistan, 
 all fell where radar kept looking. Source: `gapwatch/ledger/people/`. Status:
 [confirmed in two archives] for the country shares (all 175 countries; NASA's copy reads
 6.6% for 2022 against 7.3%, and about 9 million of the 2022 figure is Chicago, whose
-grid square's centre is in Lake Michigan; recount at each city's position under way), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
+grid square's centre is in Lake Michigan; judged at each city's own position, Microsoft's
+copy reads 6.9% for 2022 and 6.2% for 2023, NASA's recount running), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
 at least 230 million people a quarter in 2023 and 270 million in 2022, a floor because
 the map leaves out Sudan, Russia, China and other conflict countries, where only
 city-dwellers are counted. The angle for a post: the
