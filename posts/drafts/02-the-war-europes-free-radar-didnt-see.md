@@ -1,7 +1,9 @@
 <!--
 Draft only, not published. Corrected 16 December 2026 after the retrospective
-(RETRO.md). Before publishing: re-check the CEOBS and MERIP quotes word for word,
-and source or drop the line about newsrooms and Gaza. Every claim carries a label (confirmed, likely,
+(RETRO.md). Quotes re-checked word for word against CEOBS and MERIP on 16 December
+2026; the newsroom line was cut to what can be said without a source. Before
+publishing: read the forum thread in footnote 10 directly (it was read through a
+summary). Every claim carries a label (confirmed, likely,
 unverified) and a footnote. Archive counts were taken on 16 December 2026 and can be
 rerun with sudan_radar/scripts/archive_gap.py and the ASF search API. City-level
 counts only; no village, camp or person is located anywhere in this post.
@@ -34,8 +36,8 @@ Most of what we see of wars from space is optical: photographs, taken by satelli
 that need daylight and clear skies. Radar is different. It sends its own signal and
 reads the echo, so it works at night and through cloud and smoke. Europe's two
 Sentinel-1 satellites did this for most of the world's land, every six to twelve days, and
-gave the data away. For researchers and small newsrooms that cannot buy commercial
-imagery, they were the all-weather record of what changed on the ground. Researchers
+gave the data away. For anyone who could not buy commercial imagery, they were the
+free all-weather record of what changed on the ground. Researchers
 used them to estimate building damage across Gaza week by week [confirmed].[^8]
 
 ## What happened
@@ -53,9 +55,13 @@ The western and eastern edges kept their passes, around El Geneina, Nyala and Po
 Sudan. The middle, where the war began, went dark.
 
 It was not the Sahel in general. Over the same years Mali, Burkina Faso and Niger
-kept 25 to 30 passes a year. So did Tigray and eastern Congo. Chad and South Sudan
-lost about a third of their area, on the side nearest Sudan [confirmed].[^1] The dark
-band sat over Sudan's middle.
+kept 25 to 30 passes a year. So did Tigray and eastern Congo. The dark band sat over
+Sudan's middle and spilled into its neighbours: from 2022 to early 2025, nearly half of
+Chad got fewer than three radar passes a quarter, about a third of South Sudan, and
+most of southern Libya, where the city of Sabha got no data at all for three years
+[confirmed for Sabha in two archives; the shares in one].[^12] The same thing happened
+an ocean away, in eastern Colombia, until August 2024 [confirmed].[^12] Wherever the
+dead satellite had been the only one looking, nobody looked.
 
 I don't think anyone chose this. Nobody took Sudan off a plan; it went dark when the
 one satellite that covered it died, more than a year before the war [likely]. But
@@ -68,8 +74,12 @@ wrote in May 2025 that its radar assessment of Sudan was held back because "a fa
 of the ESA's Sentinel-1 satellite meant that the data required for Sudan was
 unavailable" [confirmed].[^3] A geographer who maps conflict damage told an interviewer
 there were "very clear gaps over a stretch of Africa, which included Sudan"
-[confirmed].[^4] Those are the only public mentions I found. Nobody, as far as I can
-tell, had counted it [likely].
+[confirmed].[^4] A graduate poster on wartime Khartoum this autumn says its radar
+"was limited by a gap of more than two years in image coverage" [confirmed].[^10] And
+on Europe's own data forum, users asked in February 2026 why the free monthly radar
+mosaics had holes from 2022 to 2025; the answer was Sentinel-1B and a plan that puts
+Europe first [likely].[^11] So the gap was noticed, place by place. Nobody, as far as
+I can tell, had counted it across countries or named where it fell [likely].
 
 What filled the hole was money. The UN's assessment of damage to Sudan's museums and
 heritage sites, published in December 2025, names only commercial optical
@@ -126,5 +136,15 @@ V.
     scenes under 30% cloud reached at least 3 clear days in 98% of Sudan's 0.25 degree
     grid cells in each window; Sentinel-1 radar in 17 to 18%. Method:
     `gapwatch/README.md`.
+[^10]: Jiashu Hu, "Beyond the Visible Spectrum: Radar, Optical and Night-Light
+    Satellite Monitoring of Wartime Khartoum", Purdue Polytechnic Graduate Student
+    Poster Symposium, fall 2026 (abstract page; full poster not read).
+[^11]: Copernicus Data Space Ecosystem forum, "Missing Sentinel-1 IW Monthly Mosaic
+    coverage (2022–2025)", February 2026 (read through a summary; check before
+    quoting).
+[^12]: `gapwatch` coverage ledger, every quarter from 2019 to 2026 for 36 crisis
+    countries, `gapwatch/ledger/`. Sabha and Puerto Carreño checked in NASA's ASF
+    archive, every product type: no data from 2022 to 2024 and from 2022 to 15 August
+    2024 respectively.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
