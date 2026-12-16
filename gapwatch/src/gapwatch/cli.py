@@ -232,7 +232,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
             except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
                 # An archive outage loses this one area, named in the ledger, not the whole run.
                 failed.append(area.iso3)
-                print(f"{area.iso3}: search failed after retries ({type(error).__name__}); left out", file=sys.stderr)
+                print(f"{area.iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
                 continue
             ledger.save_area(args.out, area.iso3, area_rows, area_provenance, archive=saved_as, years=years,
                              cell=args.cell, today=today)
@@ -266,7 +266,7 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
                                                         archive=args.archive, today=today)
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             failed.append(iso3)
-            print(f"{iso3}: search failed after retries ({type(error).__name__}); left out", file=sys.stderr)
+            print(f"{iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
             continue
         rows += country_rows
         print(f"{iso3}: {sum(r['events'] for r in country_rows)} events", file=sys.stderr)

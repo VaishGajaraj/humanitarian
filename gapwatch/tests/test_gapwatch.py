@@ -401,7 +401,7 @@ def test_an_archive_outage_drops_one_area_not_the_run(tmp_path, capsys):
     def down_once(url):  # the first search fails (as after all retries), the rest answer
         calls.append(url)
         if len(calls) == 1:
-            raise urllib.error.HTTPError(url, 502, "Bad Gateway", {}, None)
+            raise urllib.error.URLError("connection reset")
         return working(url)
     out = run_ledger(tmp_path, "asf", asf_transport=down_once)
     provenance = json.loads((out / "provenance.json").read_text())
@@ -484,3 +484,25 @@ def test_exposure_reads_a_plain_weight_column(tmp_path):
     events.write_text("date,latitude,longitude,weight\n2022-02-15,1,1,2500\n")
     read, note = exposure.read_events(events)
     assert note["weight_column"] == "weight" and read[0].weight == 2500
+
+
+def test_asf_halves_a_window_the_gateway_keeps_failing():
+    import urllib.error
+    from urllib.parse import parse_qs, urlparse
+    from gapwatch import catalogue
+    asked = []
+    def flaky(url):
+        q = parse_qs(urlparse(url).query)
+        start, end = q["start"][0][:10], q["end"][0][:10]
+        asked.append((start, end))
+        if (start, end) == ("2022-02-01", "2022-03-03"):
+            raise urllib.error.HTTPError(url, 502, "Bad Gateway", {}, None)
+        return b'{"features": []}'
+    items, record = catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 4, 30), transport=flaky)
+    assert ("2022-02-01", "2022-02-16") in asked and ("2022-02-17", "2022-03-03") in asked
+    assert record["pages"] == 5
+
+    def refused(url):
+        raise urllib.error.HTTPError(url, 400, "Bad Request", {}, None)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 1, 31), transport=refused)
