@@ -118,7 +118,7 @@ imaged Khartoum's airport for its customers from April 2023 [confirmed].[^6] Tha
 good work. It is also work that depends on who can pay, or who can persuade a company
 to point a satellite. Free optical imagery never stopped: Europe's Sentinel-2
 saw almost all of Sudan through 2023, even in the rainy season [confirmed].[^9] But
-at 10 metres a pixel, by daylight and only when the sky was clear, it shows burn scars
+at 10 metres a pixel at best [confirmed],[^16] by daylight and only when the sky was clear, it shows burn scars
 and fields, not what happened under smoke or at night. For two years, the free
 all-weather record stopped at Sudan's edges.
 
@@ -186,5 +186,9 @@ V.
     Meta and CIESIN's High Resolution Settlement Layer, plus city-dwellers in the
     countries that map leaves out: `gapwatch/ledger/people/gridded_global.csv`
     (2022: 188.7 million plus 80.6 million; 2023: 150.0 million plus 80.4 million).
+[^16]: ESA, "Sentinel-2: Facts and figures": 10 m for four visible and near-infrared
+    bands, 20 m and 60 m for the others.
+    https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures
+    Accessed 16 December 2026.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
