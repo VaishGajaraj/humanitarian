@@ -86,6 +86,12 @@ shares and satellite names only.
 scene instead of radar passes. Big countries can return more scenes than one search
 allows; long searches are split in halves until they fit.
 
+`--shard 2/6` runs every sixth country starting with the second, so a long list can
+be split across parallel jobs. The workflow's `world` job does this for
+[`data/world_watchlist.csv`](data/world_watchlist.csv) (the 140 countries off the
+crisis list) in both archives, then joins the parts and lists the quarters where the
+archives disagree.
+
 ### Blind spots: where nothing free saw
 
 ```bash

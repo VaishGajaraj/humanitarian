@@ -164,7 +164,9 @@ Copernicus country at 0%), and ASF as a second archive in the quarterly job.
 Next for 2b, in order:
 1. Done: the 36-country two-archive comparison agrees in 1,115 of 1,116 quarters.
 2. Run the ASF ledger on the world list in GitHub's runners, in parallel jobs (one
-   job per batch of countries), so the global share is in two archives.
+   job per batch of countries), so the global share is in two archives. Built:
+   the workflow's `world` job runs `data/world_watchlist.csv` in six jobs and
+   compares the archives; first run started 16 Dec.
 3. An equal-area grid, so the global share does not lean on country areas.
 4. The same ledger for Sentinel-2's cloud-free optical, to answer whether the
    optical record filled the radar hole in the same places.

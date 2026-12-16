@@ -1,0 +1,144 @@
+# Every Natural Earth (1:110m) country not on the crisis watchlist, for the world ledger.
+# Antarctica left out; Palestine, Western Sahara and South Sudan appear once, on the crisis list or here.
+# Stake is 0: these are counted for coverage, not ranked.
+iso3,name,stake,stake_label,stake_source
+AGO,Angola,0,none,none
+ALB,Albania,0,none,none
+ARE,United Arab Emirates,0,none,none
+ARG,Argentina,0,none,none
+ARM,Armenia,0,none,none
+ATF,French Southern and Antarctic Lands,0,none,none
+AUS,Australia,0,none,none
+AUT,Austria,0,none,none
+AZE,Azerbaijan,0,none,none
+BDI,Burundi,0,none,none
+BEL,Belgium,0,none,none
+BEN,Benin,0,none,none
+BGR,Bulgaria,0,none,none
+BHS,The Bahamas,0,none,none
+BIH,Bosnia and Herzegovina,0,none,none
+BLR,Belarus,0,none,none
+BLZ,Belize,0,none,none
+BOL,Bolivia,0,none,none
+BRA,Brazil,0,none,none
+BRN,Brunei,0,none,none
+BTN,Bhutan,0,none,none
+BWA,Botswana,0,none,none
+CAN,Canada,0,none,none
+CHE,Switzerland,0,none,none
+CHL,Chile,0,none,none
+CHN,People's Republic of China,0,none,none
+CIV,Ivory Coast,0,none,none
+COG,Republic of the Congo,0,none,none
+CRI,Costa Rica,0,none,none
+CYN,Turkish Republic of Northern Cyprus,0,none,none
+CYP,Cyprus,0,none,none
+CZE,Czech Republic,0,none,none
+DEU,Germany,0,none,none
+DNK,Denmark,0,none,none
+DOM,Dominican Republic,0,none,none
+DZA,Algeria,0,none,none
+EGY,Egypt,0,none,none
+ESH,Western Sahara,0,none,none
+ESP,Spain,0,none,none
+EST,Estonia,0,none,none
+FIN,Finland,0,none,none
+FJI,Fiji,0,none,none
+FLK,Falkland Islands,0,none,none
+FRA,France,0,none,none
+GAB,Gabon,0,none,none
+GBR,United Kingdom,0,none,none
+GEO,Georgia,0,none,none
+GHA,Ghana,0,none,none
+GIN,Guinea,0,none,none
+GMB,The Gambia,0,none,none
+GNB,Guinea-Bissau,0,none,none
+GNQ,Equatorial Guinea,0,none,none
+GRC,Greece,0,none,none
+GRL,Greenland,0,none,none
+GUY,Guyana,0,none,none
+HRV,Croatia,0,none,none
+HUN,Hungary,0,none,none
+IDN,Indonesia,0,none,none
+IND,India,0,none,none
+IRL,Ireland,0,none,none
+ISL,Iceland,0,none,none
+ISR,Israel,0,none,none
+ITA,Italy,0,none,none
+JAM,Jamaica,0,none,none
+JOR,Jordan,0,none,none
+JPN,Japan,0,none,none
+KAZ,Kazakhstan,0,none,none
+KGZ,Kyrgyzstan,0,none,none
+KHM,Cambodia,0,none,none
+KOR,South Korea,0,none,none
+KOS,Kosovo,0,none,none
+KWT,Kuwait,0,none,none
+LAO,Laos,0,none,none
+LBR,Liberia,0,none,none
+LKA,Sri Lanka,0,none,none
+LSO,Lesotho,0,none,none
+LTU,Lithuania,0,none,none
+LUX,Luxembourg,0,none,none
+LVA,Latvia,0,none,none
+MAR,Morocco,0,none,none
+MDA,Moldova,0,none,none
+MEX,Mexico,0,none,none
+MKD,North Macedonia,0,none,none
+MNE,Montenegro,0,none,none
+MNG,Mongolia,0,none,none
+MRT,Mauritania,0,none,none
+MYS,Malaysia,0,none,none
+NAM,Namibia,0,none,none
+NCL,New Caledonia,0,none,none
+NIC,Nicaragua,0,none,none
+NLD,Netherlands,0,none,none
+NOR,Norway,0,none,none
+NPL,Nepal,0,none,none
+NZL,New Zealand,0,none,none
+OMN,Oman,0,none,none
+PAN,Panama,0,none,none
+PER,Peru,0,none,none
+PNG,Papua New Guinea,0,none,none
+POL,Poland,0,none,none
+PRI,Puerto Rico,0,none,none
+PRK,North Korea,0,none,none
+PRT,Portugal,0,none,none
+PRY,Paraguay,0,none,none
+QAT,Qatar,0,none,none
+ROU,Romania,0,none,none
+RUS,Russia,0,none,none
+RWA,Rwanda,0,none,none
+SAU,Saudi Arabia,0,none,none
+SEN,Senegal,0,none,none
+SLB,Solomon Islands,0,none,none
+SLE,Sierra Leone,0,none,none
+SLV,El Salvador,0,none,none
+SOL,Somaliland,0,none,none
+SRB,Serbia,0,none,none
+SUR,Suriname,0,none,none
+SVK,Slovakia,0,none,none
+SVN,Slovenia,0,none,none
+SWE,Sweden,0,none,none
+SWZ,Eswatini,0,none,none
+TGO,Togo,0,none,none
+THA,Thailand,0,none,none
+TJK,Tajikistan,0,none,none
+TKM,Turkmenistan,0,none,none
+TLS,East Timor,0,none,none
+TTO,Trinidad and Tobago,0,none,none
+TUN,Tunisia,0,none,none
+TWN,Taiwan,0,none,none
+TZA,Tanzania,0,none,none
+UGA,Uganda,0,none,none
+UKR,Ukraine,0,none,none
+URY,Uruguay,0,none,none
+USA,United States of America,0,none,none
+UZB,Uzbekistan,0,none,none
+VEN,Venezuela,0,none,none
+VNM,Vietnam,0,none,none
+VUT,Vanuatu,0,none,none
+YEM,Yemen,0,none,none
+ZAF,South Africa,0,none,none
+ZMB,Zambia,0,none,none
+ZWE,Zimbabwe,0,none,none

@@ -371,3 +371,25 @@ def test_blind_counts_cells_neither_radar_nor_clear_optical_saw(tmp_path):
     assert float(rows[("AAA", "2")]["blind"]) == 0.0
     assert float(rows[("BBB", "1")]["blind"]) == 0.0
     assert "neither" in (out / "BLIND.md").read_text()
+
+
+def test_pick_shard_splits_the_list_without_overlap():
+    from gapwatch.cli import pick_shard
+
+    codes = [f"C{i:02d}" for i in range(14)]
+    shards = [pick_shard(codes, f"{k}/4") for k in range(1, 5)]
+    assert sorted(sum(shards, [])) == codes
+    assert pick_shard(codes, "") == codes
+    with pytest.raises(SystemExit):
+        pick_shard(codes, "5/4")
+
+
+def test_world_watchlist_loads_and_leaves_out_the_crisis_list():
+    from pathlib import Path
+    from gapwatch.watchlist import load_watchlist
+
+    here = Path(__file__).resolve().parents[1] / "data"
+    world = {a.iso3 for a in load_watchlist(here / "world_watchlist.csv")}
+    crisis = {a.iso3 for a in load_watchlist(here / "watchlist.csv")}
+    assert len(world) == 140 and not world & crisis
+    assert {"RUS", "USA"} <= world and "ATA" not in world
