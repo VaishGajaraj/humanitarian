@@ -138,3 +138,11 @@ counted got fewer than three passes a quarter. Critique:
     `world_merge` counted South Sudan twice.
 17. *Small islands read as 100% dark.* The Falklands and the Solomon Islands top the
     spell list on a handful of cells. They are kept, but they are not findings.
+18. *Two archives, all 36 crisis countries (16 Dec).* One quarter in 1,116 disagrees
+    by more than 10 points (Eritrea 2023 Q4). The single-archive worry behind entry 12
+    is settled for the crisis list. The world list is still one archive; running it in
+    ASF needs the workflow to take a watchlist as input.
+19. *Radar dark is not the same as unseen.* Over deserts, cloud-free optical kept
+    looking: in 2023 Sudan, Chad and Namibia had almost no optical gaps. Over the wet
+    tropics it did not. `gapwatch blind` counts cells that neither saw; its first runs
+    cover the radar-dark countries for 2022 to 2024.
