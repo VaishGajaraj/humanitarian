@@ -182,7 +182,9 @@ Participating States to the Copernicus programme" [confirmed]. A user on Coperni
 own forum (Feb 2026) put it as "First priority has always been for European cover ...
 the rest is more or less on a best effort basis, with extra focus on 'seismically
 active' regions" [a user's words, not ESA's]. The dark regions in the ledger are
-mostly stable interiors far from Europe, which fits that rule [likely]. An Earth
+mostly stable interiors far from Europe, which fits that rule [likely]. The ledger confirms the first half: every EU country, Norway,
+Iceland, Britain and Switzerland had 0% dark in all 13 quarters (390 country-quarters),
+and so did Ukraine, Turkey and the Caucasus [confirmed for one archive]. An Earth
 Blox article calls Russia's blank "a political gap, not operational" [unverified;
 their reading].
 

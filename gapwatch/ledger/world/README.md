@@ -48,6 +48,17 @@ The gap was a set of regions, not a country:
 Spells for the 140 countries are in `spells.csv` and `LEDGER.md`; the crisis countries'
 are in `../spells.csv`.
 
+## Europe first, as stated
+
+ESA said in November 2022 that it adjusted Sentinel-1A's plan "to some extent only",
+"giving priority to Copernicus Services and Participating States to the Copernicus
+programme". The ledger shows that rule held: across all 27 EU countries plus Norway,
+Iceland, Britain and Switzerland (Malta is too small for the outline file), not one
+grid cell went dark in any of the 13 quarters from 2022 Q1 to 2025 Q1. That is 390
+country-quarters at 0%. Europe's neighbours stayed covered too: Ukraine, Belarus,
+Turkey, the Balkans, the Caucasus, Israel and Tunisia at 0%, Morocco at most 3.5%.
+[confirmed for this archive]
+
 ## Capitals that went dark, checked in two archives
 
 Planetary Computer counts standard (GRD) images; NASA's ASF counts every product type,
