@@ -244,3 +244,17 @@ counted got fewer than three passes a quarter. Critique:
     parts by column, so every part asked the archive about every country: six times the
     searches for the same answer. `exposure --part N/M` now splits the countries
     themselves, balanced by event count, and the workflow's `faults` job uses it.
+
+## Everyone, not just cities (16 December 2026)
+
+33. *Entry 26 was half right.* Counting every person with Meta's settlement map more
+    than doubles the people under the hole in the countries it covers, as entry 26
+    expected, but the share falls (2.8 to 3.5% against 4.1 to 5.3% for cities in the
+    same countries): the dark squares held the listed cities more than the villages
+    around them. The bigger problem is the map's own gaps. It leaves out Sudan, Russia,
+    China, Iran, North Korea, Ukraine and other conflict countries, exactly the places
+    this work cares most about, so the headline is a floor built from two sources: the
+    gridded count where it exists and the city count elsewhere. Countries are dropped
+    from the gridded file when the map holds under 60% of their population, a cut-off
+    chosen by eye from a list with a clean break (every dropped country is under 60%,
+    nearly all under 10%).

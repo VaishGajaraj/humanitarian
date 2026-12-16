@@ -50,6 +50,42 @@ So the gap mostly missed the places that made the news. Whether that was luck or
 emergency ordering (the Copernicus emergency service can ask for extra acquisitions
 over a disaster) is not something the archive says. [unverified]
 
+## Counting everyone, not just cities (16 December 2026)
+
+The same count run on Meta and CIESIN's High Resolution Settlement Layer (HRSL, about
+30 m, CC BY 4.0), summed into 0.25 degree squares: about 117,000 populated squares,
+5.7 billion people. The map leaves out about two dozen countries, many of them the ones
+this work is about: Sudan, Russia, China, Iran, North Korea, Ukraine, Myanmar,
+Venezuela, Afghanistan, Syria, Yemen and Somalia, plus Australia, Canada, Cuba and
+Morocco. Countries where the map holds less than 60% of Natural Earth's population
+estimate are left out of `gridded_countries.csv`; 142 countries and 5.4 billion people
+remain.
+
+**In the 142 countries the map covers, 189 million people in an average quarter of
+2022 and 150 million in 2023 lived where free radar went dark (3.5% and 2.8%), against
+2 million in 2021.** [confirmed for this archive] That is about 2.2 times the number of
+listed city-dwellers under the hole in the same countries (86 and 67 million), as
+expected once villages are counted, but a smaller share, because the listed cities were
+hit harder than the countryside around them.
+
+Adding the city-dwellers under the hole in the countries the map leaves out (about 80
+million in each year, half of them in Russia and a quarter in China) gives **at least
+230 million people a quarter in 2023, and 270 million in 2022**. It is a floor: in
+Sudan, Russia and the rest, only city-dwellers are counted.
+
+The two counts differ most where people live outside the listed towns: Namibia 71% of
+people dark against 37% of city-dwellers, Saudi Arabia 14% against 3%, Paraguay 16%
+against 8%; and the other way in South Sudan, 20% against 44%, where the dark squares
+held the towns but not most villages.
+
+Files: `gridded_countries.csv` (per country and year: squares, people per quarter,
+people dark per quarter, share) and `gridded_global.csv` (the totals, the city share
+in the same countries, and the city-dwellers dark in the countries left out). Made with
+`scripts/population_cells.py local/pop 2021,2022,2023`, then `gapwatch exposure --part
+N/6` on `local/pop/quarters.csv`. HRSL's people are placed by settlement footprints
+from 2015 to 2020 imagery and census totals of different years; treat the totals as an
+order of magnitude.
+
 ## How it was made
 
 1. `python scripts/city_quarters.py local/cities/ne_places.geojson local/cities/part0.csv 2021,2022,2023 0 6`
@@ -64,8 +100,9 @@ over a disaster) is not something the archive says. [unverified]
 
 - **Cities only.** Natural Earth lists cities and towns, about 2.4 billion people. The
   rural people of Darfur, Kordofan, Chad and the Sahel, where the radar hole was widest,
-  are not counted, so the real number of people under the hole is higher. A gridded
-  population layer would fix this; none was reachable from here.
+  are not counted, so the real number of people under the hole is higher. The gridded
+  count above fixes this for 142 countries but not for Sudan, Russia and the others the
+  map leaves out.
 - **Populations are Natural Earth's `pop_max`,** a metropolitan figure of uneven date.
   Neighbouring places in one metro area can overlap, so treat the totals as an order of
   magnitude, not a census.

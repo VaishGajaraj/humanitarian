@@ -68,9 +68,10 @@ Sabha in two archives; the shares in one].[^12]
 ![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
 
 Counted by people instead of land, the hole was smaller and sharper. In 2022 and
-2023 about 7% of the world's listed city-dwellers, 150 to 170 million people in an
-average quarter, lived where free radar went dark, against under 1% in 2021
-[confirmed for one archive].[^15] Most of the hole lay over desert and steppe, but
+2023 at least 230 to 270 million people in an average quarter lived where free radar
+went dark, against a few million in 2021 [confirmed for one archive; a floor, because
+the best open population map leaves out Sudan, Russia and China, where only
+city-dwellers could be counted].[^15] Most of the hole lay over desert and steppe, but
 where it reached cities it took whole ones: the centre of Rio de Janeiro got no pass
 in any quarter of 2023, and neither did Pyongyang or Harare. The big disasters of those
 years, the Turkey and Syria earthquakes and the flood in Derna among them, all fell

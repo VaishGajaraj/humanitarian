@@ -1,0 +1,4 @@
+year,countries,people_per_quarter,people_dark_per_quarter,share_people_dark,city_share_same_countries,city_dark_in_countries_not_covered
+2021,142,5428161869,2124149,0.0004,0.0004,4493165
+2022,142,5428161869,188740220,0.0348,0.0528,80581433
+2023,142,5428161869,150015746,0.0276,0.041,80406265
