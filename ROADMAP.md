@@ -243,6 +243,14 @@ Next for 2b, in order:
   layer for rural people, if one becomes reachable. Earthquakes (USGS) would test the
   same tool on disasters; that host is blocked here too.
 
+### 2f. Earthquake country (first run done)
+
+- **What.** The same exposure count on the GEM Global Active Faults map, weighted by
+  kilometres of fault (`gapwatch/ledger/faults/`). Faults were dark 7 to 8% in 2022 and
+  2023, against about a quarter of land, but no less often than cities: the ledger
+  cannot separate a seismic priority from a population priority.
+- **Next.** The same run in the NASA archive; a `--part` option that splits by country.
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,

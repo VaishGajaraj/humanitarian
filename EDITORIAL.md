@@ -187,7 +187,13 @@ mostly stable interiors far from Europe, which fits that rule [likely]. The ledg
 Iceland, Britain and Switzerland had 0% dark in all 13 quarters (390 country-quarters),
 and so did Ukraine, Turkey and the Caucasus [confirmed for one archive]. An Earth
 Blox article calls Russia's blank "a political gap, not operational" [unverified;
-their reading].
+their reading]. Tested on the second half (`gapwatch/ledger/faults/`): mapped active
+faults were dark 7 to 8% of the time in 2022 and 2023, against about a quarter of land,
+and Turkey, Iran, Pakistan, Japan, Nepal and Myanmar had none dark [confirmed for one
+archive]. But faults were dark as often as each country's cities, so this shows the
+satellite kept populated, mountainous ground near plate edges, not that earthquakes
+were a priority of their own [likely; intent unverified]. Good for one line in post 2,
+not a post.
 
 ### I. Where the radar cut left ground truly unwatched: northern South America
 
