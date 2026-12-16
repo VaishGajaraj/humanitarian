@@ -7,6 +7,8 @@ downloaded.
 from __future__ import annotations
 
 import json
+import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -173,7 +175,12 @@ def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_res
             # The gateway's 5xx answers come back for the same big pieces again and again
             # (North Korea, Russia, Brazil, 16 Dec 2026), so after the transport's own
             # retries a failing piece is halved and asked again, down to one day.
-            if error.code < 500 or piece_start == piece_end:
+            if error.code < 500:
+                # Say what the archive objected to, with every number blanked, so a public
+                # log never carries a place (16 Dec 2026: Kazakhstan's cities got a bare 400).
+                print(f"ASF refused a search with {error.code}: {_reason(error)}", file=sys.stderr)
+                raise
+            if piece_start == piece_end:
                 raise
             middle = piece_start + (piece_end - piece_start) // 2
             pieces[:0] = [(piece_start, middle), (middle + timedelta(days=1), piece_end)]
@@ -183,6 +190,16 @@ def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_res
     record = {**record, "query": {**record["query"], "start": f"{start.isoformat()}T00:00:00Z",
                                   "end": f"{end.isoformat()}T23:59:59Z"}, "items": len(items), "pages": calls}
     return items, record
+
+
+def _reason(error) -> str:
+    """The archive's own words for a refused search, numbers blanked, at most 300 characters."""
+
+    try:
+        text = error.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001 (a missing body is not worth a second failure)
+        text = ""
+    return re.sub(r"\d+(?:\.\d+)?", "#", " ".join(text.split()))[:300] or "(no reason given)"
 
 
 def split_at_date_line(geometry: dict) -> dict:

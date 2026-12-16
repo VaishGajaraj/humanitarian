@@ -28,6 +28,10 @@ on:
         description: "People job only: redo one earlier part (0-5), split by country into six"
         required: false
         default: ""
+      people_subs:
+        description: "People job with people_part: which of the six country groups to redo, as a JSON list"
+        required: false
+        default: "[1, 2, 3, 4, 5, 6]"
       parts_from_run:
         description: "World job only: earlier run ids (comma-separated, oldest first) whose finished parts to join with this run's"
         required: false
@@ -219,7 +223,7 @@ jobs:
       matrix:
         # With people_part, one earlier part is redone, its countries split six ways.
         part: ${{ fromJSON(github.event.inputs.people_part != '' && format('[{0}]', github.event.inputs.people_part) || '[0, 1, 2, 3, 4, 5]') }}
-        sub: ${{ fromJSON(github.event.inputs.people_part != '' && '[1, 2, 3, 4, 5, 6]' || '[0]') }}
+        sub: ${{ fromJSON(github.event.inputs.people_part != '' && (github.event.inputs.people_subs || '[1, 2, 3, 4, 5, 6]') || '[0]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

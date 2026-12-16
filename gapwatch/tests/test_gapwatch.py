@@ -554,3 +554,18 @@ def test_land_mode_source_asks_the_catalogue_for_iw_scenes_only():
     assert sent[0]["query"] == {"sar:instrument_mode": {"eq": "IW"}}
     assert "query" not in sent[1]
     assert catalogue.SOURCES["sentinel-1-iw"] is catalogue.RADAR_IW
+
+
+def test_asf_refusal_says_why_without_numbers(capsys):
+    import io
+    import urllib.error
+    from gapwatch import catalogue
+
+    def refused(url):
+        body = io.BytesIO(b'{"error": {"report": "Polygon POLYGON((51.2 43.6, 52 43.6)) is not valid"}}')
+        raise urllib.error.HTTPError(url, 400, "Bad Request", {}, body)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogue.search_asf((50, 43, 51, 44), date(2022, 1, 1), date(2022, 1, 31), transport=refused)
+    said = capsys.readouterr().err
+    assert "ASF refused a search with 400" in said and "not valid" in said
+    assert not any(ch.isdigit() for ch in said.split("400", 1)[1])
