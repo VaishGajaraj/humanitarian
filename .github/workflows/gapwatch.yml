@@ -123,10 +123,13 @@ jobs:
       - name: Ledger, both archives
         env:
           SHARD: ${{ matrix.shard }}
+          AREAS: ${{ github.event.inputs.areas }}
         run: |
+          # With areas, only those countries are run (then split by shard), to redo ones
+          # an archive error left out; parts_from_run joins them with the earlier parts.
           for archive in planetary asf; do
             gapwatch ledger --archive "$archive" --watchlist gapwatch/data/world_watchlist.csv --from-year 2019 \
-              --shard "$SHARD" --local gapwatch/local --out "gapwatch/local/world/$archive"
+              ${AREAS:+--areas "$AREAS"} --shard "$SHARD" --local gapwatch/local --out "gapwatch/local/world/$archive"
           done
       - name: Name the artifact
         if: always()
