@@ -22,12 +22,16 @@ class Source:
     collection: str
     kind: str  # "radar" or "optical"
     max_cloud: float | None = None  # optical only: scene cloud cover allowed, percent
+    mode: str | None = None  # radar only: one instrument mode, e.g. "IW" (the land mode)
 
 
 RADAR = Source("sentinel-1", "sentinel-1-grd", "radar")
+# The land-imaging mode only, without the wide sea-ice (EW) swaths. NASA's archive
+# is searched in this mode, so this is the like-for-like comparison.
+RADAR_IW = Source("sentinel-1-iw", "sentinel-1-grd", "radar", mode="IW")
 OPTICAL = Source("sentinel-2", "sentinel-2-l2a", "optical", max_cloud=30.0)
 LANDSAT = Source("landsat", "landsat-c2-l2", "optical", max_cloud=30.0)
-SOURCES = {source.key: source for source in (RADAR, OPTICAL, LANDSAT)}
+SOURCES = {source.key: source for source in (RADAR, RADAR_IW, OPTICAL, LANDSAT)}
 
 
 def default_transport(url: str, body: bytes, retries: int = 3) -> bytes:
@@ -53,8 +57,13 @@ def search(source: Source, bbox, start: date, end: date, *, transport=default_tr
         "datetime": f"{start.isoformat()}T00:00:00Z/{end.isoformat()}T23:59:59Z",
         "limit": 1000,
     }
+    query: dict = {}
     if source.max_cloud is not None:
-        body["query"] = {"eo:cloud_cover": {"lte": source.max_cloud}}
+        query["eo:cloud_cover"] = {"lte": source.max_cloud}
+    if source.mode is not None:
+        query["sar:instrument_mode"] = {"eq": source.mode}
+    if query:
+        body["query"] = query
     query_for_record = {k: v for k, v in body.items() if k not in ("bbox", "limit")}
     items: list[dict] = []
     pages = 0
