@@ -19,7 +19,7 @@ on:
         required: false
         default: "run"
         type: choice
-        options: ["run", "ledger", "world", "people"]
+        options: ["run", "ledger", "world", "people", "people-print"]
       shards:
         description: "World job only: which of the six parts to run, as a JSON list"
         required: false
@@ -232,6 +232,12 @@ jobs:
         run: |
           gapwatch exposure --events gapwatch/local/cities/part.csv --from-year 2021 --to-year 2023 \
             --archive asf --local gapwatch/local --out gapwatch/local/people/asf
+      - name: Print the counts
+        if: always()
+        run: |
+          # Country-year counts only (no places), printed so they can be read without the artifact.
+          echo "=== people asf exposure.csv ==="; cat gapwatch/local/people/asf/exposure.csv || true; echo "=== end ==="
+          cat gapwatch/local/people/asf/meta.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -240,3 +246,22 @@ jobs:
             gapwatch/local/people/asf/exposure.csv
             gapwatch/local/people/asf/meta.json
           retention-days: 90
+
+  people-print:
+    # By hand: print the country-year counts from an earlier people run's artifacts.
+    if: github.event.inputs.job == 'people-print'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Print earlier people parts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ github.event.inputs.parts_from_run }}
+        run: |
+          for id in ${RUNS//,/ }; do
+            case "$id" in (*[!0-9]*|'') echo "not a run id: $id"; exit 1;; esac
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'gapwatch-people-[0-9]' --dir "earlier/$id"
+          done
+          for f in earlier/*/*/exposure.csv; do
+            echo "=== $f ==="; cat "$f"; echo "=== end ==="
+          done
