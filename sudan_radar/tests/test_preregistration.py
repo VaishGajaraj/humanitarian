@@ -4,7 +4,7 @@ import importlib.util
 import inspect
 from pathlib import Path
 
-from sudan_radar import change, coherence, loaders
+from sudan_radar import change, loaders
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,7 +18,6 @@ def test_defaults_match_the_preregistration():
     assert _default(change.footprint_score, "percentile") == 75.0
     assert _default(loaders.grid_for, "pixel_size") == 10.0
     assert _default(loaders.grid_for, "buffer_m") == 500.0
-    assert _default(coherence.coherence_from_slc, "window") == 5
     assert _default(loaders.read_nisar_gslc_pair, "window") == 5
 
     spec = importlib.util.spec_from_file_location("plan_run", ROOT / "scripts" / "plan_run.py")

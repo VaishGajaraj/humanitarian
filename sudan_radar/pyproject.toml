@@ -12,6 +12,11 @@ dependencies = ["numpy>=1.24"]
 [project.optional-dependencies]
 search = ["asf_search>=7"]
 raster = ["rasterio>=1.3", "h5py>=3.8"]
+# NISAR HDF5 reading lives in the Understory repo, which owns NISAR code.
+nisar = [
+    "rasterio>=1.3",
+    "understory-core @ git+https://github.com/VaishGajaraj/Understory-AI.git#subdirectory=packages/understory-core",
+]
 test = ["pytest>=7"]
 
 [tool.setuptools.packages.find]
