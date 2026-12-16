@@ -1,0 +1,183 @@
+# Retrospective, 16 December 2026
+
+Everything in this repository was built in about two days. This is a blunt look back:
+each headline claim re-checked from scratch against primary sources, what was wrong
+or overstated, what holds, and what changed as a result.
+
+Labels as elsewhere: **confirmed** (seen in a primary source or archive today),
+**likely**, **unverified**.
+
+## The short version
+
+- The core finding holds, and got stronger. Free Sentinel-1 produced no usable image
+  of Khartoum, Wad Madani or El Obeid in 2023 or 2024, in either archive, in any
+  product type, raw data included (confirmed).
+- The cause is sharper than I wrote, and less dramatic. Every 2021 image of those four
+  cities came from Sentinel-1B (confirmed). Central Sudan was never on Sentinel-1A's
+  plan. When 1B failed, its coverage went with it, and ESA's single-satellite plan
+  added tectonic and volcanic areas in Africa but not central Sudan (confirmed from
+  ESA's own slides). "Dropped out of the plan" was the wrong phrase: it was never in
+  1A's plan.
+- Two claims in the draft post are wrong and must change before it could be published:
+  the UNOSAT product I cited is a **cultural heritage** damage assessment, not "the UN's
+  comprehensive damage assessment of Sudan"; and "coverage came back with more passes
+  than before the war" is false for El Fasher.
+- The exploratory radar "hint" (razed villages go darker in VH) is weaker than I
+  presented it. The land around the villages darkened too; relative to it, the
+  villages lost about 0.3 dB, not 0.4.
+- The negative results (AUC 0.21, the failed step test) hold. The process around them
+  has a forking-paths problem: five amendments were written on the same day as the
+  data was first seen.
+
+## 1. The zero-image counts
+
+Re-run today, city-centre points, both archives, every product type.
+
+| City | Planetary Computer GRD, 2021 / 2022 / 2023 / 2024 / 2025 | ASF, all product types incl. raw, 2023 to 2024 |
+|---|---|---|
+| Khartoum | 28 / 1 / 0 / 0 / 33 | 0 |
+| Wad Madani | 37 / 1 / 0 / 0 / 66 | 0 |
+| El Obeid | 28 / 0 / 0 / 0 / 30 | 0 |
+| El Fasher | 24 / 0 / 0 / 0 / 15 | 129 entries, see below |
+| Kyiv | 219 / 113 / 116 / 106 / 322 | 243 GRD |
+| Gaza | 170 / 86 / 86 / 78 / 250 | 182 GRD |
+
+What I checked and what it showed:
+
+- **Product types (confirmed).** The question was whether raw (Level-0) or SLC data
+  existed where processed GRD and RTC did not. For Khartoum, Wad Madani and El Obeid,
+  ASF lists nothing at all in 2023 to 2024, not even raw downlinks. The satellite did
+  not record there.
+- **El Fasher is an edge case (confirmed).** ASF lists 62 raw granules a year from
+  Sentinel-1A's descending track 138, every 12 days. The processed images from the
+  same passes (which exist, and are in both archives) stop short of the city: raw
+  footprints in ASF are coarse outlines of the whole data take, and the city sits at
+  their eastern edge. So the radar passed close by, and the usable swath did not reach
+  El Fasher. The one usable image in 2023 to 2024 is from track 65 on 5 October 2024
+  (in ASF; Planetary Computer does not have it). Whether the raw data could be
+  reprocessed to reach the city is **unverified** and probably not: a swath is a
+  swath.
+- **Counting unit (fix).** The archives count products (frames), not passes. Two
+  adjacent frames from one pass can both touch a point, so Kyiv's 243 is "243 image
+  products", not 243 separate passes. The post must say "image products" or count
+  distinct dates. Planetary Computer gives 222 for Kyiv over the same two years, ASF
+  243; both are right for their own archive.
+- **The gap began in early 2022, more than a year before the war (confirmed).** The
+  draft says this. It is the most important caveat and must stay prominent.
+- **2025 return (fix).** Khartoum and Wad Madani got more images in 2025 than in 2021.
+  El Fasher got fewer (15 against 24). "More passes than before the war" is wrong as a
+  blanket statement.
+
+## 2. The cause
+
+- **Confirmed:** Sentinel-1B became unavailable on 23 December 2021 (ESA, Living Planet
+  Symposium 2022, Potin slides).
+- **Confirmed:** ESA's single-satellite plan says Sentinel-1A was already "close to its
+  max. capacity"; it added "tectonic areas and priority volcanoes, in South America,
+  Africa and New Zealand" and Antarctic ice; in Europe "all potential Sentinel-1A
+  passes are already part of the standard plan". Sudan is not mentioned. The slides do
+  not list what was reduced.
+- **Confirmed (new today):** every 2021 image of Khartoum, Wad Madani, El Obeid and El
+  Fasher in Planetary Computer is from Sentinel-1B. Central Sudan was a 1B-only area.
+- **Likely:** the blind spot is a side effect of 1B's failure plus a full 1A plan, not a
+  decision about Sudan. **Unverified:** whether anyone asked ESA to add Sudan after
+  April 2023. I have not asked ESA.
+- **What I got wrong:** the draft and the blind-spot doc say central Sudan "dropped out
+  of the plan". It was never in 1A's plan. That is a better story, not a worse one:
+  nobody removed Sudan; nobody added it.
+
+## 3. The Sahel comparison
+
+- Holds as a single-archive result (Planetary Computer only, confirmed). Not checked
+  in ASF. Spot check today: N'Djamena kept 53 images in 2023 against 58 in 2021; Bamako
+  30 against 30. Consistent with "Chad lost the side nearest Sudan".
+- Weakness: the comparison boxes were drawn by me, and a box's share of dark cells
+  depends on where its edges are. The gap monitor (`gapwatch/`) replaces hand-drawn
+  boxes with country outlines.
+
+## 4. "The UN used only paid imagery"
+
+- **Wrong as written.** UNOSAT product CE20231504SDN (10 December 2025) is a damage
+  assessment of **cultural heritage sites** in Sudan (museums, archaeological sites,
+  mosques, churches), not a comprehensive damage assessment of the country.
+- What holds (confirmed): it names only commercial optical sensors (GeoEye-1,
+  WorldView-1/2/3, Pléiades, Pléiades Neo) and mentions no radar or Sentinel data. It
+  also says UNOSAT uses "open-source imagery and procured imagery when possible", so
+  "only paid imagery" is too strong even for this product.
+- Fix: cite it as one example, correctly named, and say what it shows: a UN damage
+  assessment of Sudan's heritage sites in 2023 to 2025 relied on commercial optical
+  imagery.
+
+## 5. Other claims in the draft post
+
+| Claim | Status | Fix |
+|---|---|---|
+| "243 images of Kyiv and 182 of Gaza" | Confirmed in ASF (GRD products) | Say "image products", name ASF |
+| "Of Khartoum, none" | Confirmed, both archives, all product types | Keep. Strongest line in the piece |
+| El Fasher "imaged once, on 5 October" | Confirmed in ASF only | Say "once in NASA's copy of the archive" |
+| First Khartoum image 18 April 2025 by a satellite < 5 months in orbit | Confirmed (Sentinel-1C launched 5 Dec 2024) | Keep |
+| "for the whole planet, every six to twelve days" | Overstated | "most of the world's land, every 6 to 12 days" |
+| Gaza damage estimates "newsrooms relied on" built on Sentinel-1 | The paper is confirmed; newsroom reliance is not sourced | Cite a newsroom that used it, or drop "newsrooms relied on" |
+| ESA "adjusted the rest of the world around priorities such as earthquake zones and volcanoes" | Confirmed, but it also implies cuts the slides don't list | "added earthquake zones and volcanoes; Sudan was not among them" |
+| "dropped from a plan" | Wrong | "covered only by the satellite that failed" |
+| UN assessment used only commercial imagery | Wrong product, overstated | See section 4 |
+| "Coverage came back with more passes than before" | False for El Fasher | "came back in 2025; around Khartoum, more often than before" |
+| "has no free radar before and after, and never will" | Overstated: 2021 "before" images exist | "no free radar from the time it happened" |
+| Title "The war nobody could see on radar" | Overstated: commercial radar saw parts of it | "The war Europe's free radar didn't see" |
+| CEOBS and MERIP quotes | Checked 16 Dec in an earlier pass | Re-check word for word before publishing |
+
+## 6. The village study and its negative results
+
+- **AUC 0.21 (first run) holds.** It is a clean negative: in the rainy season, burned
+  sites changed less than the same places did in 2021. The simulation that predicted
+  0.86 was far too kind, and the critique already says so.
+- **The failed step test (amendment 5) holds.**
+- **Forking paths (new, serious).** Amendments 1 to 5 were written on 16 December, the
+  same day the data was first seen, and each followed a look at results. Each one is
+  honest and documented, but together they are a search for a test that works. The VH
+  "shift" score (AUC about 0.80) was found after trying VV and VH, step and shift, and
+  both signs. Its true out-of-sample value is unknown.
+- **The VH hint is partly regional (new).** In 2024 the rings around the villages
+  darkened in 92% of cases, more often than the villages themselves (86%). The VH
+  `shift` score already measures village relative to ring, so the regional part is
+  subtracted: what is left is about -0.29 dB in 2024 against about +0.2 dB in the
+  control years. That residual is real in this data but small, and the season it
+  happened in (onset of the rains) changes villages and fields differently whether or
+  not anything was razed. Amendment 6 already lists that weakness. Earlier notes that
+  said "about 0.4 dB" quoted the raw village change, not the contrast; the contrast is
+  about 0.3 dB.
+- **Satellite confound, re-checked.** Each year's series comes from one satellite
+  (2024 all 1A, controls all 1B), so the within-year change is not a 1A/1B offset. If
+  the event-year and control-year series came from different relative tracks, the
+  viewing angle differs between them, which the study could not remove with these
+  years. Whether they did is **unverified**; the track numbers are in the local
+  results and need checking.
+- **Small n.** 37 event sites from one source (Yale HRL). Every number carries wide
+  uncertainty that the critique tables do not show. Bootstrap intervals are owed.
+
+## 7. Process
+
+What went well: pre-registration before the first real run; negative results written
+up the same day; locations kept out of the repository; every claim labelled.
+
+What went badly:
+
+- Speed over checking. The UNOSAT mislabel would have been caught by reading the
+  product title. I cited from search results and an image-credit skim.
+- Stories ran ahead of evidence. The EDITORIAL list called the VH result "the first
+  faint signal" before the ring decomposition showed most of it was regional.
+- One archive per claim, in places. The Sahel comparison and the 2025 return rest on
+  Planetary Computer alone.
+- The working rule from here: no claim goes into a draft until it has been read in
+  the primary source itself, not a search snippet; every count names its archive and
+  its unit.
+
+## 8. What changed today because of this
+
+- The draft post's errors are listed above; the draft has been corrected and marked
+  "not ready".
+- I considered a new amendment to score village minus ring, then found amendment 6
+  already does; no change to the pre-registration.
+- EDITORIAL entry D re-labelled.
+- `gapwatch/` (the coverage monitor) counts a cell as seen only when a swath covers
+  its centre, which avoids the El Fasher edge problem by construction.

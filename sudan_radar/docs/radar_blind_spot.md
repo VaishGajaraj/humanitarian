@@ -106,13 +106,18 @@ the same. I found no statement from ESA about Sudan (unverified either way).
   potential Sentinel-1A passes are already part of the standard plan") and adjusted
   elsewhere for tectonic zones, volcanoes and the polar regions. Sudan and the Sahel
   are not mentioned in the material I read.
-- **Likely:** central Sudan fell outside the reduced plan. The archive shows passes
+- **Confirmed (16 Dec retro):** every 2021 image of Khartoum, Wad Madani, El Obeid
+  and El Fasher in Planetary Computer came from Sentinel-1B. Central Sudan was a
+  1B-only area, so it was never on 1A's plan; nothing was "dropped". ESA's slides say
+  1A was "close to its max. capacity" and list only additions.
+- **Likely:** central Sudan was simply not added to 1A's plan. The archive shows passes
   continuing at the western and eastern edges (El Geneina, Nyala, Port Sudan), which
   fits tracks being kept or dropped as whole strips rather than any decision about
   Sudan in particular. I found no statement by ESA about Sudan.
 - **Confirmed:** Sentinel-1C began delivering data in spring 2025 (user access
-  opened 26 March 2025) and coverage over Sudan returned immediately, at a higher rate
-  than before the gap.
+  opened 26 March 2025) and coverage over Sudan returned; around Khartoum and Wad
+  Madani at a higher rate than in 2021, around El Fasher at a lower one (15 against 24
+  in Planetary Computer).
 
 ## Who else noticed (confirmed, each from its own text)
 
@@ -157,10 +162,12 @@ siege was imaged once.
 
 ## Who filled the gap, and with what (confirmed from each source's own text)
 
-- **Commercial optical imagery did most of the work.** UNOSAT's comprehensive damage
-  assessment of Sudan (product CE20231504SDN, December 2025) lists only
-  very-high-resolution commercial optical images (WorldView, GeoEye, Pléiades) and
-  does not mention radar. Yale's Humanitarian Research Lab reports on Khartoum and
+- **Commercial optical imagery did most of the work (likely).** UNOSAT's damage
+  assessment of Sudan's cultural heritage sites (product CE20231504SDN, 10 December
+  2025; corrected in the 16 Dec retrospective, which found I had mislabelled it as a
+  comprehensive assessment) names only commercial optical sensors (WorldView,
+  GeoEye, Pléiades) and does not mention radar; it says UNOSAT uses open imagery
+  "when possible". Yale's Humanitarian Research Lab reports on Khartoum and
   Darfur also rest on commercial optical imagery and fire detections.
 - **Commercial radar was there for some places, for paying users.** Capella Space
   published a case study of Khartoum International Airport using its own radar images
