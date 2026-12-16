@@ -217,3 +217,7 @@ What went badly:
   sentence "wherever the dead satellite had been the only one looking, nobody looked"
   was replaced in the draft. It was still there on main. It is replaced now. Lesson:
   check the file, not my note about the file, before saying a fix is in.
+- **The headline grew once Russia was counted.** The first world ledger left out
+  Russia, the United States and Fiji and said "about a fifth". With them counted the
+  answer is nearly a quarter of the world's land outside Antarctica; Russia alone is
+  about a third of the dark area.

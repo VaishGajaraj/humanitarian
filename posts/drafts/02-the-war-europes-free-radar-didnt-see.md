@@ -1,9 +1,8 @@
 <!--
 Draft only, not published. Corrected 16 December 2026 after the retrospective
 (RETRO.md). Quotes re-checked word for word against CEOBS and MERIP on 16 December
-2026; the newsroom line was cut to what can be said without a source. Before
-publishing: read the forum thread in footnote 10 directly (it was read through a
-summary). Every claim carries a label (confirmed, likely,
+2026; the newsroom line was cut to what can be said without a source. The
+forum thread (footnote 11) was read directly on 16 December 2026. Every claim carries a label (confirmed, likely,
 unverified) and a footnote. Archive counts were taken on 16 December 2026 and can be
 rerun with sudan_radar/scripts/archive_gap.py and the ASF search API. City-level
 counts only; no village, camp or person is located anywhere in this post.
@@ -56,11 +55,11 @@ Sudan. The middle, where the war began, went dark.
 
 It was not the Sahel in general. Over the same years Mali, Burkina Faso and Niger
 kept 25 to 30 passes a year. So did Tigray and eastern Congo. But Sudan was not alone
-either. When I counted every country I could, the hole turned out to be enormous: from
-2022 to early 2025, about a fifth of the land in 173 countries got fewer than three
-radar passes a quarter, against under 2% before the satellite failed [confirmed for
+either. When I counted every country, the hole turned out to be enormous: from
+2022 to early 2025, nearly a quarter of the world's land outside Antarctica got fewer
+than three radar passes a quarter, against 1 to 3% before the satellite failed [confirmed for
 one archive].[^13] It covered the interior of southern Africa, the eastern Sahara,
-central South America, Kazakhstan and Mongolia. Luanda, a capital of millions, got no
+central South America, Kazakhstan, Mongolia and most of Russia. Luanda, a capital of millions, got no
 free radar data at all for three years [confirmed in two archives].[^13] Next door to
 Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of
 southern Libya, where the city of Sabha got no data for three years [confirmed for
@@ -87,8 +86,13 @@ there were "very clear gaps over a stretch of Africa, which included Sudan"
 [confirmed].[^4] A graduate poster on wartime Khartoum this autumn says its radar
 "was limited by a gap of more than two years in image coverage" [confirmed].[^10] And
 on Europe's own data forum, users asked in February 2026 why the free monthly radar
-mosaics had holes from 2022 to 2025; the answer was Sentinel-1B and a plan that puts
-Europe first [likely].[^11] So the gap was noticed, place by place. Nobody, as far as
+mosaics had holes from 2022 to 2025, and noticed that the holes followed national borders.
+The answer came from another user: "First priority has always been for European cover
+(hey, we're paying for this stuff!) and the rest is more or less on a best effort
+basis, with extra focus on 'seismically active' regions" [confirmed that it was
+said].[^11] ESA's own slides from November 2022 put it more formally: Sentinel-1A's
+plan was adjusted "to some extent only", "giving priority to Copernicus Services and
+Participating States to the Copernicus programme" [confirmed].[^14] So the gap was noticed, place by place. Nobody, as far as
 I can tell, had counted it across countries or named where it fell [likely].
 
 What filled the hole was money. The UN's assessment of damage to Sudan's museums and
@@ -150,14 +154,15 @@ V.
     Satellite Monitoring of Wartime Khartoum", Purdue Polytechnic Graduate Student
     Poster Symposium, fall 2026 (abstract page; full poster not read).
 [^11]: Copernicus Data Space Ecosystem forum, "Missing Sentinel-1 IW Monthly Mosaic
-    coverage (2022–2025)", February 2026 (read through a summary; check before
-    quoting).
+    coverage (2022–2025)", 13 to 19 February 2026, read directly on 16 December 2026. The
+    answer quoted is a forum user's, not an official ESA statement.
 [^12]: `gapwatch` coverage ledger, every quarter from 2019 to 2026 for 36 crisis
     countries, `gapwatch/ledger/`. Sabha and Puerto Carreño checked in NASA's ASF
     archive, every product type: no data from 2022 to 2024 and from 2022 to 15 August
     2024 respectively.
-[^13]: `gapwatch` world ledger, 173 countries (Russia, the United States, Fiji
-    and Antarctica not counted), `gapwatch/ledger/world/`. Luanda and Astana: no
+[^13]: `gapwatch` world ledger, 176 countries (Antarctica not counted), `gapwatch/ledger/world/`. Luanda and Astana: no
     products 2022 to 2024 in Planetary Computer or NASA's ASF.
+[^14]: ESA, "Sentinel-1 mission status and evolution", Living Planet
+    Fellowship / Land Training Course 2022, November 2022, slide 5.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.

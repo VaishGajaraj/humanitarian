@@ -160,19 +160,31 @@ as the data drop that goes with post 2, or a short standalone ("The map of where
 Europe's free radar stopped looking, 2022 to 2025") with the table and no map of
 anything smaller than a country.
 
-### H. Europe's free radar stopped looking at a fifth of the world's land
+### H. Europe's free radar stopped looking at nearly a quarter of the world's land
 
-From 2022 to early 2025, about a fifth of the land in 173 countries got fewer than three
-Sentinel-1 passes a quarter, against under 2% before Sentinel-1B failed. The dark
+From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (176
+countries) got fewer than three Sentinel-1 passes a quarter, against 1 to 3% before
+Sentinel-1B failed. Russia is about a third of the dark area (60 to 64% of it dark;
+Moscow kept coverage, Novosibirsk had none); without Russia it is about 18%. The dark
 pieces: southern Africa's interior, the eastern Sahara and the Nile, central South
 America, Kazakhstan, Mongolia and North Korea, inland Australia. Luanda and Astana got
 no free radar data at all for three years, in both archives; Windhoek, also covered
 only by the dead satellite in 2021, was picked up again. Source:
 `gapwatch/ledger/world/`. Status: the global share is one archive [confirmed for that
-archive]; the four capitals are confirmed in two. Russia and the United States are not
-counted. Strongest as the wide shot that opens or closes post 2 ("Sudan was not the
+archive]; the capitals and Novosibirsk are confirmed in two. The United States kept
+coverage. Strongest as the wide shot that opens or closes post 2 ("Sudan was not the
 only place; it was the place with the war"), or as a standalone data note with the
 quarterly table. Country and city level only.
+
+**Who chose (16 Dec).** ESA's November 2022 mission-status slides say Sentinel-1A's
+plan was adjusted "to some extent only", "giving priority to Copernicus Services and
+Participating States to the Copernicus programme" [confirmed]. A user on Copernicus's
+own forum (Feb 2026) put it as "First priority has always been for European cover ...
+the rest is more or less on a best effort basis, with extra focus on 'seismically
+active' regions" [a user's words, not ESA's]. The dark regions in the ledger are
+mostly stable interiors far from Europe, which fits that rule [likely]. An Earth
+Blox article calls Russia's blank "a political gap, not operational" [unverified;
+their reading].
 
 ## Post ideas, soonest first
 

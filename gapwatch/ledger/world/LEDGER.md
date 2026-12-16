@@ -1,6 +1,6 @@
 # Free radar coverage ledger
 
-Sentinel-1 GRD footprints from Microsoft Planetary Computer STAC (sentinel-1-grd), read 2026-12-16T06:54:26Z. Grid 0.25 degrees. A cell is dark in a quarter if it got fewer than 3 distinct passes over its centre. A spell is a run of quarters in which at least 25% of a country's cells were dark.
+Sentinel-1 GRD footprints from Microsoft Planetary Computer STAC (sentinel-1-grd), read 2026-12-16T07:33:01Z. Grid 0.25 degrees. A cell is dark in a quarter if it got fewer than 3 distinct passes over its centre. A spell is a run of quarters in which at least 25% of a country's cells were dark.
 
 Counts are of catalogued products in one archive. A country with no spell can still have dark strips smaller than the threshold.
 
@@ -16,6 +16,7 @@ Counts are of catalogued products in one archive. A country with no spell can st
 | Namibia (NAM) | 2022 Q1 | 2025 Q1 | 13 | 84% |
 | Zimbabwe (ZWE) | 2022 Q1 | 2025 Q1 | 13 | 83% |
 | Botswana (BWA) | 2022 Q1 | 2025 Q1 | 13 | 81% |
+| Russia (RUS) | 2022 Q1 | 2025 Q1 | 13 | 64% |
 | Bolivia (BOL) | 2022 Q1 | 2025 Q1 | 13 | 61% |
 | Kazakhstan (KAZ) | 2022 Q1 | 2025 Q1 | 13 | 60% |
 | Venezuela (VEN) | 2022 Q1 | 2025 Q1 | 13 | 60% |
