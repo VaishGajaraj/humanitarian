@@ -233,8 +233,8 @@ of them from a narrow special-order mode (stripmap), and 7 or 8 a quarter in the
 land mode, the same in both archives. And the
 big disasters of those years (Turkey and Syria, Pakistan, Morocco, Afghanistan, Derna)
 all fell where radar kept looking. Source: `gapwatch/ledger/people/`. Status:
-[confirmed in two archives] for the country shares (173 countries; NASA's copy reads
-7.0% for 2022 against 7.5%), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
+[confirmed in two archives] for the country shares (174 countries; NASA's copy reads
+7.2% for 2022 against 7.7%), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
 at least 230 million people a quarter in 2023 and 270 million in 2022, a floor because
 the map leaves out Sudan, Russia, China and other conflict countries, where only
 city-dwellers are counted. The angle for a post: the

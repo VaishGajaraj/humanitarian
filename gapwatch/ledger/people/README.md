@@ -4,7 +4,7 @@ Built on 16 December 2026 with `gapwatch exposure`, run on Natural Earth's publi
 of 7,342 populated places, each weighted by its population and counted once a quarter.
 A city counts as dark in a quarter when the 0.25 degree square around its centre got
 fewer than three Sentinel-1 passes. Counted in Microsoft Planetary Computer, and
-checked in NASA's archive (ASF) for 173 of 175 countries (see "The second archive"
+checked in NASA's archive (ASF) for 174 of 175 countries (see "The second archive"
 below). Country and year totals only: no city's position is published.
 
 ## What it shows
@@ -53,18 +53,19 @@ over a disaster) is not something the archive says. [unverified]
 ## The second archive (NASA's ASF), 16 December 2026
 
 The same cities, the same squares and the same three-pass rule, searched in NASA's
-copy of the Sentinel-1 archive. For the 173 countries where every city-quarter was
-counted in both (2 billion listed people a quarter):
+copy of the Sentinel-1 archive. For the 174 countries where every city-quarter was
+counted in both (2.0 billion listed people a quarter):
 
 | Year | Planetary Computer | NASA ASF |
 |---|---|---|
-| 2021 | 0.24% (4.8 million) | 0.05% (1.1 million) |
-| 2022 | 7.5% (153 million) | 7.0% (143 million) |
-| 2023 | 6.8% (137 million) | 6.5% (131 million) |
+| 2021 | 0.24% (4.9 million) | 0.06% (1.1 million) |
+| 2022 | 7.7% (157 million) | 7.2% (147 million) |
+| 2023 | 6.9% (141 million) | 6.6% (135 million) |
 
 **The two archives agree that about 7% of listed city-dwellers lost free radar in 2022
-and 2023, against almost none in 2021.** [confirmed in two archives] In 165 of the 173
-countries the two shares are within one point, in each of the two years. The worst-hit countries
+and 2023, against almost none in 2021.** [confirmed in two archives] In 165 of the 174
+countries the two shares are within one point, in each of the two years. Kazakhstan
+reads 55% and 51% in 2022, 50% and 48% in 2023. The worst-hit countries
 read the same in both: Zimbabwe 98% in 2023 in each, Angola 97%, Mongolia 96% and 95%,
 Sudan 89% and 87%, North Korea 67% and 66%, Russia 42% and 43%, Brazil 25% and 24%.
 [confirmed in two archives]
@@ -91,12 +92,12 @@ square on four dates per city settles which is right, and the answer differs by 
 
 So a square within about 15 km of a swath's edge can be counted either way, and neither
 archive's outlines are right everywhere. This moves single cities, not the headline: the
-two archives still agree within a point for 165 of 173 countries. Whether South Sudan's
+two archives still agree within a point for 165 of 174 countries. Whether South Sudan's
 gap has the same cause has not been checked. [unverified]
 
-Not yet in the second archive: the United States, whose last group is still running,
-and Kazakhstan, whose search NASA's archive refused (HTTP 400; the tool now logs the
-archive's reason and the group is being redone). The single-city checks above now hold in NASA's
+Not yet in the second archive: the United States, whose last group is still running.
+Kazakhstan's search, refused once with an HTTP 400, went through when redone; the
+refusal did not recur, so its cause is not known. [unverified cause] The single-city checks above now hold in NASA's
 archive too: no passes at all over Pyongyang, Harare, Luanda and Novosibirsk in 2022 or
 2023, and none over Rio de Janeiro in 2023 (two in each of its first two quarters of
 2022). [confirmed in two archives] Table: `second_archive.csv`
