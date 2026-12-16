@@ -1,0 +1,146 @@
+# Sudan's radar blind spot, 2022 to 2024
+
+Written 16 December 2026. Every number here comes from public archive catalogues and
+can be rerun with `scripts/archive_gap.py` (Planetary Computer) or the ASF search API
+(see "How to check it yourself"). No image of any place was downloaded for this note.
+
+## The finding in one paragraph
+
+From early 2022 until April 2025, Europe's free Sentinel-1 radar satellites took
+almost no images of central Sudan. Khartoum, Wad Madani, El Obeid and El Fasher got
+**zero** standard images in 2023 and in 2024 in Microsoft's Planetary Computer copy of
+the archive, and NASA's independent copy (ASF) agrees: zero for Khartoum and Wad
+Madani in 2023 to 2024 across every product type, and a single standard image of El
+Fasher during its siege. Over the same two years ASF holds 243 standard images of
+Kyiv and 182 of Gaza. The war began on 15 April 2023, inside the gap. Sentinel-1
+returned to Khartoum on 18 April 2025, with the new Sentinel-1C, three days after the
+war's second anniversary. **Confirmed** for both archives; the reason Sudan was left
+out is **likely** (see "Why").
+
+## Counts
+
+### Distinct passes per year, Planetary Computer (Sentinel-1 GRD)
+
+A pass is one satellite overflight on one day; several frames of the same overflight
+count once.
+
+| Place | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to 16 Dec) |
+|---|---|---|---|---|---|---|
+| Khartoum | 28 | 1 | 0 | 0 | 22 | 30 |
+| Wad Madani | 37 | 1 | 0 | 0 | 43 | 63 |
+| El Obeid | 28 | 0 | 0 | 0 | 21 | 31 |
+| El Fasher | 24 | 0 | 0 | 0 | 13 | 23 |
+| Nyala | 52 | 21 | 30 | 25 | 53 | 55 |
+| El Geneina | 27 | 21 | 28 | 27 | 41 | 27 |
+| Port Sudan | 57 | 25 | 21 | 24 | 45 | 52 |
+
+### Share of the country with no image at all, Planetary Computer
+
+A grid of 0.25 degree cells (about 27 km) over a box around Sudan, and over the five
+Darfur states. "None" means not one pass touched the cell all year.
+
+| Year | Satellites in orbit over Sudan | Frames | Median passes per cell | Cells with none (Sudan box) | Cells with none (Darfur) |
+|---|---|---|---|---|---|
+| 2019 | 1A, 1B | 3,011 | 31 | 0% | 0% |
+| 2020 | 1A, 1B | 3,141 | 31 | 0% | 0% |
+| 2021 | 1A, 1B | 3,078 | 30 | 0% | 0% |
+| 2022 | 1A | 889 | 1 | 50% | 75% |
+| 2023 | 1A | 909 | 0 | 67% | 74% |
+| 2024 | 1A | 871 | 0 | 62% | 68% |
+| 2025 | 1A, 1C | 4,611 | 39 | 0% | 0% |
+| 2026 | 1A, 1C, 1D | 3,617 | 45 | 0% | 0% |
+
+The box includes some of Chad, South Sudan, Egypt and the Red Sea at its edges, so
+the Sudan figures are approximate; the Darfur box is almost all Sudan.
+
+### Cross-check against NASA's copy of the archive (ASF), standard GRD images
+
+| Place | 2021 | 2022 | 2023 to 2024 | First image after the gap |
+|---|---|---|---|---|
+| Khartoum | 29 | 1 | 0 (0 of any product type) | 18 April 2025, Sentinel-1C |
+| Wad Madani | 39 | | 0 (0 of any product type) | 2025 |
+| El Fasher | 27 | | 1 (5 October 2024, Sentinel-1A) | 2025 |
+| Kyiv, for comparison | | | 243 | |
+| Gaza, for comparison | | | 182 | |
+
+ASF also lists some non-standard products over El Fasher in 2022 to 2024 (one SLC
+scene and a number of derived or burst products); none adds an independent pass.
+Counts were taken on 16 December 2026.
+
+## Why (likely)
+
+- **Confirmed:** Sentinel-1B failed on 23 December 2021 and the mission was ended
+  (ESA, Living Planet Symposium 2022). From then until 2025 only Sentinel-1A flew.
+- **Confirmed:** ESA's plan for a single satellite kept Europe's coverage whole ("all
+  potential Sentinel-1A passes are already part of the standard plan") and adjusted
+  elsewhere for tectonic zones, volcanoes and the polar regions. Sudan and the Sahel
+  are not mentioned in the material I read.
+- **Likely:** central Sudan fell outside the reduced plan. The archive shows passes
+  continuing at the western and eastern edges (El Geneina, Nyala, Port Sudan), which
+  fits tracks being kept or dropped as whole strips rather than any decision about
+  Sudan in particular. I found no statement by ESA about Sudan.
+- **Confirmed:** Sentinel-1C began delivering data in spring 2025 (user access
+  opened 26 March 2025) and coverage over Sudan returned immediately, at a higher rate
+  than before the gap.
+
+## Who else noticed (confirmed, each from its own text)
+
+- CEOBS, *The environmental costs of the war in Sudan*, 21 May 2025, on its own
+  radar-based assessment: "a failure of the ESA's Sentinel-1
+  satellite meant that the data required for Sudan was unavailable".
+- Jamon Van Den Hoek, interviewed by MERIP, February 2026: "very clear gaps over a
+  stretch of Africa, which included Sudan", and "the gap was there before the war".
+- A 2026 Purdue student poster on Khartoum damage mapping notes "a gap of more than
+  two years in image coverage".
+- A user thread on ESA's STEP forum asks about missing Sentinel-1 data over Sudan.
+
+What this note adds, as far as I found (likely): the counts from two independent
+archives, the comparison with Kyiv and Gaza, the share of the country and of Darfur
+with no image at all, the exact date coverage came back, and the fact that El Fasher's
+siege was imaged once.
+
+## What it meant for people who rely on these images
+
+- **Damage mapping by radar was not possible for the war's first two years** in
+  Khartoum, Wad Madani, El Obeid and El Fasher. The free method used in Ukraine and
+  Gaza (comparing radar coherence or backscatter before and after) had no "after"
+  images. CEOBS names the satellite failure as the reason data for Sudan was
+  missing (confirmed). Investigators had
+  to rely on optical imagery, which is blocked by cloud in the rainy season and by
+  smoke, and much of which is commercial (likely).
+- **Flood monitoring.** The Copernicus Global Flood Monitoring service is built on
+  Sentinel-1 (confirmed). During the 2024 floods, including the Arbaat dam collapse on
+  25 August 2024, the International Charter was activated twice for Sudan (activation
+  906 on 28 August, requested by UNOSAT for WHO, and 917 on 24 September for Darfur);
+  the free radar archive could not serve most of the affected area, except where the
+  swaths kept passing, as around El Geneina and Nyala (likely; I did not check which
+  sensors each Charter product used).
+- **Accountability.** Investigators building cases from imagery have a two-year hole
+  in the one free all-weather record for the places where the war began. Anything
+  burned, flooded or levelled in central Sudan in 2023 and 2024 has no free radar
+  "before and after". This study's own village test ran into the same hole (see
+  `critique.md`).
+- **The gap was not total.** Western Darfur's edge (El Geneina, Nyala) kept roughly
+  its pre-war rate, so radar did exist for the 2023 killings around El Geneina. It was
+  central Sudan that went dark.
+
+## Limits
+
+- Counts are of catalogue entries, not of usable images; some images may be partly
+  over the place or degraded. That would make the gap worse, not better.
+- The Planetary Computer archive could in principle be missing scenes that ESA holds;
+  the ASF cross-check for single places makes that unlikely for the four central
+  cities (likely). I could not reach ESA's own catalogue from this machine.
+- Other radar satellites (commercial, and national missions such as RADARSAT,
+  ALOS-2 and COSMO-SkyMed) may have imaged Sudan; this note is about free, open data.
+  Whether commercial radar filled the gap, and for whom, is unverified.
+
+## How to check it yourself
+
+Planetary Computer, whole country: `scripts/archive_gap.py fetch` then `count`, with a
+box of your choosing; footprints are saved under `local/`.
+
+ASF, one place (no account needed): a request to
+`https://api.daac.asf.alaska.edu/services/search/param` with `platform=SENTINEL-1`,
+`processingLevel=GRD_HD`, `start`, `end`, `intersectsWith=POINT(lon lat)` for a city
+centre you look up yourself, and `output=count`.

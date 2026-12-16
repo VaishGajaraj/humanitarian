@@ -255,3 +255,32 @@ so they count against the method. A village whose surrounding fields burned too 
 show little contrast change. Points from a report, drawn as 200 m discs, may sit off
 the houses. Forty-one sites in a cluster share one weather history. With 4 to 5
 dates on each side, a single noisy date can carry the maximum.
+
+## Amendment 6 (16 December 2026): cross-polarised darkening, direction fixed in advance
+
+Written after amendment 5's results and before any new event set has been chosen or
+any new image looked at.
+
+**Why.** Amendment 5's pre-registered test failed, but its exploratory `shift` score
+on the VH channel pointed one way: razed villages got darker relative to their ring
+(see `critique.md`). That was found by looking, so it proves nothing on the same
+data. This amendment fixes the direction now, so a new event set can test it.
+
+**Score.** VH `shift` exactly as amendment 5 defines it (mean contrast of the last 2
+dates minus the mean of the 4 dates before the window), with the sign flipped so that
+darkening scores high.
+
+**Data.** Any future table of razings with published locations and a dated window,
+not the 41 sites of the 2024 table, with at least 2 Sentinel-1 or NISAR dates on each
+side on one track. Controls are the same sites in two earlier years on the same
+calendar dates, chosen before scoring.
+
+**What would count.** Pass if the flipped VH `shift` AUC is at least 0.70 against
+both control years, and the year-to-year AUC is within 0.10 of 0.5. Fail otherwise.
+VV is reported but has no pass mark.
+
+**Known weaknesses.** At C-band the cross-polarised return comes mostly from
+volume scattering (vegetation, thatch, fences); a village whose surroundings were
+cleared or burned too may show no contrast change. A dry-season event set would have
+little vegetation to lose. The 2024 hint may come from the season (razings at the
+start of the rains) rather than the razing.
