@@ -42,3 +42,13 @@ def test_the_drafts_in_the_repo_pass():
     drafts = sorted((Path(__file__).parents[1] / "drafts").glob("*.md"))
     assert drafts
     assert [str(p) for d in drafts for p in cc.check(d)] == []
+
+
+def test_findings_mode_wants_a_label_on_bold_figures_only(tmp_path):
+    readme = tmp_path / "README.md"
+    readme.write_text("**About 7% of people lost radar.**\n\n"
+                      "**Planted:** 40 fields in the method.\n\n"
+                      "- **Item 18.** Count the scenes.\n\n"
+                      "**Nine in ten cities kept it, 90%.** [confirmed in two archives]\n", encoding="utf-8")
+    problems = cc.check_findings(readme)
+    assert [p.rule for p in problems] == ["finding"] and problems[0].line == 1

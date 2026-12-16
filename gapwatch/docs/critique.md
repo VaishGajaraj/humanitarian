@@ -327,3 +327,9 @@ counted got fewer than three passes a quarter. Critique:
     ledger in Microsoft's archive counts every mode, NASA's counts the land mode only,
     so special orders are one more reason the two can differ city by city.
 
+41. *The labels stopped at the drafts.* The claim checker covered the two draft posts,
+    but the ledgers' READMEs are where the findings first appear and where a reader is
+    sent. Run over every README and result file, it found one bold headline with a
+    figure and no label: the 230 to 270 million people under the hole, which rests on
+    one archive. It is labelled now, and CI checks every bold finding in those files.
+

@@ -15,6 +15,12 @@ Rules, each one a line in the report:
 - source:    a paragraph labelled confirmed must cite a footnote.
 - footnote:  a footnote cited but never defined, or defined but never cited.
 
+With `--findings`, for the ledgers' and results' READMEs, only one rule runs:
+
+- finding:   a paragraph whose bold sentence states a figure must carry a label. A
+             bold name that ends in a colon, or that opens a list item, is a name, not a
+             finding.
+
 Headings, images, footnote definitions, block quotes, tables, the HTML comment at the
 top and any paragraph marked `<!-- not a claim -->` (a method or a prediction, not a
 finding) are not checked for labels. The exit code is the number of problems (capped at 100),
@@ -135,9 +141,30 @@ def check(path: Path) -> list[Problem]:
     return problems
 
 
+BOLD = re.compile(r"\*\*(.+?)\*\*", re.S)
+
+
+def check_findings(path: Path) -> list[Problem]:
+    """The headline rule for READMEs: bold findings with figures carry a label."""
+    text = _blank_comments(path.read_text(encoding="utf-8"))
+    problems = []
+    for line, paragraph in paragraphs(text):
+        if skip(paragraph):
+            continue
+        prose = re.sub(r"^\s*(?:[-*]|\d+\.)\s+\*\*.+?\*\*", " ", paragraph, flags=re.M)  # list-item names
+        bold = [b for b in BOLD.findall(prose) if figures(b) and not b.rstrip().endswith(":")]
+        labels = [m.group(1).strip() for m in LABEL.finditer(paragraph)]
+        if bold and not any(l.split()[0].strip(",;:").lower() in LABELS for l in labels):
+            problems.append(Problem(str(path), line, "finding",
+                                    f"bold figure with no label: {' '.join(bold[0].split())[:70]!r}"))
+    return problems
+
+
 def main(argv: list[str]) -> int:
+    findings = "--findings" in argv
+    argv = [a for a in argv if a != "--findings"]
     paths = [Path(a) for a in argv] or sorted(Path(__file__).parent.glob("drafts/*.md"))
-    problems = [p for path in paths for p in check(path)]
+    problems = [p for path in paths for p in (check_findings(path) if findings else check(path))]
     for problem in problems:
         print(problem)
     print(f"{len(problems)} problem(s) in {len(paths)} draft(s)")
