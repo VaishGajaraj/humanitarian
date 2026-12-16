@@ -326,6 +326,11 @@ Next for 2b, in order:
   range; then, for squares inside that band, read the image at the square's centre in
   Microsoft's terrain-corrected copy. Report the range first, the image check second.
 - **Safety.** Country-level and city-level counts only, as now.
+- **Water at square centres (16 Dec 2026).** The city count now judges each city at its
+  own position (critique 42). The settlement-map count still judges each 0.25 degree
+  square at its centre, which can fall on water. Fix: `population_cells.py
+  --weighted` writes each square's population-weighted centre, to be counted with
+  `--at point`; the rerun is under way.
 - **Image checks so far (16 Dec 2026).** Five towns near a swath edge read at the
   square's centre: NASA's outline was right at Valencia and Maracay, Microsoft's at
   Córdoba, Rosario and Gogrial (South Sudan). No pattern by archive yet.

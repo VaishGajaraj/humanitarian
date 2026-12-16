@@ -195,6 +195,14 @@ million in each year, half of them in Russia and a quarter in China) gives **at 
 It is a floor: in
 Sudan, Russia and the rest, only city-dwellers are counted.
 
+Judging those left-out city-dwellers at each city's own position (`at_point.csv`)
+instead of by grid square changes little: 78.4 million in 2022 and 78.5 million in
+2023 instead of 80.6 and 80.4, giving about 267 and 229 million. [confirmed for one
+archive] The settlement squares themselves are still judged at their centres, and a
+coastal square's centre can sit on water as Chicago's did, so some of the gridded dark
+count may be the same artefact; how much has not been measured yet; a recount at each square's population-weighted
+centre is under way. [unverified]
+
 The two counts differ most where people live outside the listed towns: Namibia 71% of
 people dark against 37% of city-dwellers, Saudi Arabia 14% against 3%, Paraguay 16%
 against 8%; and the other way in South Sudan, 20% against 44%, where the dark squares
