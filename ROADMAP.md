@@ -30,12 +30,13 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 |---|---|
 | Novelty check | done: optical documentation is extensive; radar on rural Sudan was not found |
 | Change detection, scoring, safeguards, CI | merged |
-| Pre-registration of hypotheses and thresholds | merged, amendment 1 added 16 Dec |
+| Pre-registration of hypotheses and thresholds | merged, amendments 1 to 3 added 16 Dec |
 | Simulated end-to-end run and first critique | merged (`sudan_radar/docs/critique.md`) |
 | NISAR readers | moved to the Understory repo (PR #8, merged); this study will call them from there |
-| Footprints and control villages | to do, on a local machine, never committed |
-| Coverage probe: how many scenes exist per state and month | to do; this machine cannot reach the radar archives |
-| First real scores (Sentinel-1, dry season 2024) | blocked on the two rows above |
+| Footprints and controls | done: 200 m discs kept private; controls are the same sites in 2021 and 2020 |
+| Coverage probe | partly done: Planetary Computer covers the 2024 sites on track 138 in every year tested |
+| First real scores (Sentinel-1, March to June 2024 razings) | done 16 Dec: no detection (AUC 0.21, nothing above threshold); see the critique |
+| Dry-season event table and coherence | next: a test the first run could not make |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 
 **Blocks only Vaish can lift:** a NASA Earthdata login, and either running the

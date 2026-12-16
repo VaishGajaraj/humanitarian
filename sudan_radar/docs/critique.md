@@ -3,6 +3,82 @@
 An honest running account of what is weak in this study, written as the work goes.
 Newest first. Each entry says what was found, how much it matters, and what was done.
 
+## 16 December 2026: the first real run, and it does not detect the burnings
+
+**What was run.** Sentinel-1 RTC backscatter from Planetary Computer, descending
+track 138, for Yale HRL's 41 North Darfur communities razed between 31 March and
+12 June 2024, against the same 41 sites over the same dates in 2021 (primary
+controls) and 2020 (secondary), as fixed in amendment 3 before any scene was scored.
+39 sites in each class were scored; 3 of the 123 site-years had no usable stack and
+1 more per class had no valid pixels in its footprint. Median stacks: 12 scenes before and 5
+after for 2024, 15 and 4 or 5 for the earlier years. Every window touches June, so
+every site is in the rainy-season group and the dry-season group is empty.
+
+**The pre-registered test** (label: confirmed, measured directly for this setup):
+
+| Polarisation | Controls | Score | AUC | Detection at 3.0 | False alarms at 3.0 |
+|---|---|---|---|---|---|
+| VV (primary) | 2021 | pre-registered | 0.21 | 0.00 | 0.00 |
+| VV | 2021 | ring-corrected | 0.27 | 0.00 | 0.00 |
+| VV | 2020 | pre-registered | 0.28 | 0.00 | 0.00 |
+| VV | 2020 | ring-corrected | 0.74 | 0.00 | 0.00 |
+| VH | 2021 | pre-registered | 0.30 | 0.00 | 0.00 |
+| VH | 2021 | ring-corrected | 0.26 | 0.00 | 0.00 |
+| VH | 2020 | pre-registered | 0.34 | 0.00 | 0.00 |
+| VH | 2020 | ring-corrected | 0.71 | 0.00 | 0.00 |
+
+No site in either class reaches the threshold of 3.0. On the primary comparison the
+burned sites changed *less* than the same places did in 2021, which puts the AUC
+well below 0.5.
+
+**The paired check** (exploratory, amendment 3): the share of sites whose 2024 score
+beats their own earlier score.
+
+| Comparison | VV | VH | VV ring | VH ring |
+|---|---|---|---|---|
+| 2024 against 2021 | 0.21 | 0.31 | 0.26 | 0.18 |
+| 2024 against 2020 | 0.23 | 0.28 | 0.77 | 0.74 |
+| 2021 against 2020, no burning in either | 0.69 | 0.64 | 0.85 | 0.87 |
+
+The last row is the one that matters. Two pre-war years, with no reported damage in
+either, differ from each other about as strongly as 2024 differs from them. So the
+"burned sites changed less" pattern cannot be put down to the burning (label: likely).
+The change between the dry-season scenes and the early-rains scenes moves a lot from
+one year to the next, and a razing does not stand out against that.
+
+**What this says about the hypotheses.**
+
+- Hypothesis 1 (dry season): not tested. This table has no dry-season events.
+- Hypothesis 2 (rainy-season penalty): cannot be judged without a dry-season result,
+  but in the rainy-season group C-band backscatter at 10 m fails outright here.
+- Hypothesis 3 (L-band): not tested; it needs events after June 2026.
+
+**What went wrong, and why the simulation missed it.**
+
+1. *The simulation was far too kind.* It predicted a rainy-season AUC of 0.86 for
+   backscatter; the real figure is 0.21 to 0.34. It modelled a burn as a large
+   brightness change and the rains as one uniform shift. Neither holds here
+   (label: likely). Burned thatch and mud compounds are small next to 10 m pixels,
+   and the after-scenes, from late June to mid August, sit right on the start of the
+   rains, which changes everything around and inside the village.
+2. *The ring correction is not a fix.* It flips the 2020 comparison above 0.5
+   (0.74 and 0.71) only because the land around the sites changed much more in 2020
+   than in 2024 (median ring change 1.11 against 0.72 in VV). Its "pass" there is the
+   year, not the burning (label: likely). This is the failure that critique item 2 of
+   the simulation entry predicted.
+3. *Placebo years carry their own signal.* Using the same sites in earlier years
+   removes differences in building type and soil, but adds a year effect as large as
+   anything else in the data. Neither control design available here (nearby
+   unreported villages, or earlier years) is clean.
+
+**What follows.** C-band backscatter, scored this way, is not a usable detector of
+razed villages in North Darfur when the after-scenes fall in the early rains
+(label: confirmed for this setup; not tested for other windows, tracks or regions).
+The next useful tests are, in order: a burned-village table with a dry-season window,
+so the after-scenes are dry too; coherence, which a razing should break even where
+brightness barely moves; and NISAR's L-band once there are events after June 2026.
+Nothing here is a new detection, and no per-site score or location is published.
+
 ## 16 December 2026: the harder simulation
 
 **What changed.** `simulate_village_run.py` now writes simulated scenes to disk and runs

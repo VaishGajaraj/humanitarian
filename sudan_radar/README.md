@@ -103,17 +103,19 @@ python -m pytest
 - [x] Guardrails, event schema, change detection, scoring, with tests
 - [x] Scene search for Sentinel-1 and NISAR per event window
 - [x] Event table for the 41 communities in Yale HRL's razing report (ids only)
-- [ ] Footprints for those communities in `local/aois.geojson` (from the report's appendix; never committed)
-- [ ] Control settlements: nearby villages with no reported damage over the same dates
+- [x] Footprints for those communities in `local/aois.geojson` (200 m discs from the report's appendix; never committed)
+- [x] Controls: the same sites in 2021 and 2020 over the same dates (amendment 3)
 - [ ] Coverage probe and run plan on a machine that can reach ASF
 - [x] Raster loading (GeoTIFF for Sentinel-1 RTC and coherence, NISAR GCOV) and an end-to-end scoring script
-- [ ] First real scores
+- [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 razings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
+- [ ] A dry-season burned-village table, and coherence
 - [ ] Events after June 2026 for a NISAR run
 
 ### First real run, on your own machine
 
-The cloud machine this was built on cannot reach any radar archive, so real runs
-happen on your own machine. Nothing in these steps puts a location in the repository;
+Planetary Computer, which serves Sentinel-1 backscatter, is reachable from the cloud
+machine this was built on. ASF, which NISAR and Sentinel-1 coherence need, is not, so
+those runs happen on your own machine. Nothing in these steps puts a location in the repository;
 run `python sudan_radar/scripts/check_public_safe.py` before every commit anyway.
 
 **The shortest path needs no account at all.** For the Sentinel-1 half of the study
@@ -131,10 +133,9 @@ python sudan_radar/scripts/fetch_pc_rtc.py \
 
 It sends the catalogue a box about a kilometre around each settlement, never the
 footprint, reads only that box from each scene, and prints only how many events have
-two scenes before and two after. Then run step 10 with that manifest. (Label: the
-Planetary Computer endpoints are written from its documentation and tested here only
-against fakes, because this machine cannot reach them. If the first real run errors,
-the error message is the thing to send back.)
+two scenes before and two after. Then run step 10 with that manifest. (The first
+real run used this path on 16 December 2026 and it worked end to end. Add
+`--relative-orbit 138` to match amendment 3.)
 
 The full path, including NISAR, needs an Earthdata login:
 
