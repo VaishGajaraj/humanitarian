@@ -226,7 +226,11 @@ counted got fewer than three passes a quarter. Critique:
     only sea-ice-mode (EW) passes and central Siberia none. The ledger's headline uses
     every mode, which flatters coverage for damage mapping; the land-mode figure is the
     one that matches the question the tool asks. A `--mode iw` option for the Planetary
-    Computer search would let one archive answer it.
+    Computer search would let one archive answer it. *Done:* `--source sentinel-1-iw`. In the land
+    mode the two archives agree within about a point for Russia, Canada and Greenland
+    and within half a point for all 139 countries (28.7% against 28.3%). The headline
+    "nearly a quarter" counts every mode; the land-mode figure, more than a quarter, is
+    now the one quoted beside it.
 
 ## Earthquake country (16 December 2026)
 
@@ -258,3 +262,11 @@ counted got fewer than three passes a quarter. Critique:
     from the gridded file when the map holds under 60% of their population, a cut-off
     chosen by eye from a list with a clean break (every dropped country is under 60%,
     nearly all under 10%).
+
+34. *A disagreement I had blamed on one cause was two.* I put all of the gap between
+    the archives down to the polar sea-ice mode. Counting the land mode in both took
+    almost all of it away, but not all: the French Southern and Antarctic Lands still
+    differ by up to 100 points (a few thousand km², ASF listing far fewer passes) and four
+    countries by 5 to 16 points in a quarter. These are small, but they show that when
+    two archives disagree the first explanation that fits most of the gap should be
+    tested country by country before it is written down as the cause.

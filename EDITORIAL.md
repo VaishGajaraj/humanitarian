@@ -164,7 +164,8 @@ anything smaller than a country.
 
 From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (176
 countries) got fewer than three Sentinel-1 passes a quarter, against 1 to 3% before
-Sentinel-1B failed. Russia is about a third of the dark area (60 to 64% of it dark;
+Sentinel-1B failed; in the land-imaging mode, about 28%, the same in two archives.
+Russia is about a third of the dark area (60 to 64% of it dark;
 Moscow kept coverage, Novosibirsk had none); without Russia it is about 18%. The dark
 pieces: southern Africa's interior, the eastern Sahara and the Nile, central South
 America, Kazakhstan, Mongolia and North Korea, inland Australia. Luanda and Astana got

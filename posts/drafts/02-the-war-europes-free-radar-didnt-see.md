@@ -57,8 +57,9 @@ It was not the Sahel in general. Over the same years Mali, Burkina Faso and Nige
 kept 25 to 30 passes a year. So did Tigray and eastern Congo. But Sudan was not alone
 either. When I counted every country, the hole turned out to be enormous: from
 2022 to early 2025, nearly a quarter of the world's land outside Antarctica got fewer
-than three radar passes a quarter, against 1 to 3% before the satellite failed [confirmed for
-one archive].[^13] It covered the interior of southern Africa, the eastern Sahara,
+than three radar passes a quarter, against 1 to 3% before the satellite failed. Counting
+only the mode used to map damage on land, it was more than a quarter [confirmed in two
+archives].[^13] It covered the interior of southern Africa, the eastern Sahara,
 central South America, Kazakhstan, Mongolia and most of Russia. Luanda, a capital of millions, got no
 free radar data at all for three years [confirmed in two archives].[^13] Next door to
 Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of
