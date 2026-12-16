@@ -249,8 +249,8 @@ Next for 2b, in order:
   kilometres of fault (`gapwatch/ledger/faults/`). Faults were dark 7 to 8% in 2022 and
   2023, against about a quarter of land, but no less often than cities: the ledger
   cannot separate a seismic priority from a population priority.
-- **Next.** The same run in the NASA archive (the workflow's `faults` job, using the new
-  `exposure --part`).
+- **Done.** The NASA archive agrees (7.5% and 7.2%), run with the workflow's `faults`
+  job and `exposure --part`.
 
 ### 3. A claims ledger: confirmed, likely, unverified
 
