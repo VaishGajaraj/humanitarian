@@ -106,10 +106,35 @@ merged). Findings are in `../ledger/README.md`. Critique:
     darker in 2022 Q1 than in the quarters after, which turns the Central African
     Republic's 2022 Q1 into a one-quarter "spell". Left as is, with a reading note,
     rather than tuning the threshold until it goes away.
-11. *The edges stop at the watchlist.* The eastern Colombia gap likely continues into
+11. *The edges stop at the watchlist (addressed: `../ledger/world/`).* The eastern Colombia gap likely continues into
     countries that are not on the crisis list. A ledger of every country would show
     the true shape of the 2022 to 2025 gap; about six hours of catalogue reads, fine
     for the quarterly Actions job if the list is widened.
 12. *Still one archive (addressed: `--archive asf` and `gapwatch compare`, run in the quarterly job).* The ledger counts Planetary Computer products. Spot checks
     against ASF agree for every place checked so far (Sabha, Puerto Carreño, the four
     Sudanese cities), but ASF as a second source in code would make that routine.
+
+## The world ledger, 16 December 2026
+
+137 more countries, six parallel batches, about four hours. Findings are in
+`../ledger/world/README.md`: from 2022 Q1 to 2025 Q1, about a fifth of the land
+counted got fewer than three passes a quarter. Critique:
+
+13. *It overturned a claim I had written in four places.* Sudan's notes said the blind
+    spot was specific to Sudan, because the comparison set was the Sahel, Tigray and
+    eastern Congo, which all kept coverage. A comparison set I picked could not show
+    that the gap was global. The claim is corrected in `EDITORIAL.md`, `RETRO.md`,
+    `sudan_radar/docs/radar_blind_spot.md`, `ROADMAP.md` and draft post 2. Lesson: run
+    the whole population before saying "only".
+14. *Country shares are not land shares.* A share of 0.25-degree cells is a share of
+    grid squares, which shrink toward the poles. The global figure is weighted by each
+    country's approximate area, which fixes the mix of countries but not the shape
+    inside one. Acceptable for a headline; an equal-area grid would be better.
+15. *Two countries that matter most for the total are missing.* Russia and the United
+    States are left out because one search box cannot hold them. Splitting an outline
+    into pieces would fix it.
+16. *Duplicate codes.* Natural Earth gives South Sudan, Palestine and Western Sahara two
+    codes each. The world files drop the second code; the first build of
+    `world_merge` counted South Sudan twice.
+17. *Small islands read as 100% dark.* The Falklands and the Solomon Islands top the
+    spell list on a handful of cells. They are kept, but they are not findings.

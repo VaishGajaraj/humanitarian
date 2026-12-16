@@ -44,7 +44,9 @@ Sentinel-1A's plan in spring 2022 (likely; not checked against ESA's plans).
 
 - Product counts in one archive; the spot checks above are the only second-archive
   checks.
-- The list is 36 crisis countries, so the edges of a gap stop at the list. Eastern
-  Colombia's gap may run into Venezuela and Brazil, which are not on it; not checked.
+- The list is 36 crisis countries, so the edges of a gap stop at the list. The rest of
+  the world is now in `world/`: the gap ran across about 20 countries and a fifth of
+  the land counted, and eastern Colombia's piece continues into Venezuela, Guyana,
+  Bolivia and Paraguay.
 - A country share hides where inside the country the gap was. City spot checks are
   the only finer view here.

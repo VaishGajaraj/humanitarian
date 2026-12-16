@@ -71,6 +71,9 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
   Sudan in wartime; the war simply started inside a hole that already existed. Others
   have mentioned the gap in passing (CEOBS, Van Den Hoek in MERIP); nobody I found has
   measured it or set it against Ukraine and Gaza.
+- **Corrected 16 December 2026: not Sudan alone.** See H. The gap ran across about 20
+  countries. The story is that the war happened in one of the darkest pieces of a
+  much larger hole, and nobody patched that piece.
 - **The sharper version (one archive only, Planetary Computer).** It was not the Sahel in general. Mali, Burkina Faso,
   Niger, Tigray and eastern Congo kept 25 to 30 passes a year through 2023 and 2024.
   The dark band sat over Sudan's middle. Of the region's wars, the one that went
@@ -156,6 +159,20 @@ plus a Europe-first plan; nobody there named the places. This names them. Strong
 as the data drop that goes with post 2, or a short standalone ("The map of where
 Europe's free radar stopped looking, 2022 to 2025") with the table and no map of
 anything smaller than a country.
+
+### H. Europe's free radar stopped looking at a fifth of the world's land
+
+From 2022 to early 2025, about a fifth of the land in 173 countries got fewer than three
+Sentinel-1 passes a quarter, against under 2% before Sentinel-1B failed. The dark
+pieces: southern Africa's interior, the eastern Sahara and the Nile, central South
+America, Kazakhstan, Mongolia and North Korea, inland Australia. Luanda and Astana got
+no free radar data at all for three years, in both archives; Windhoek, also covered
+only by the dead satellite in 2021, was picked up again. Source:
+`gapwatch/ledger/world/`. Status: the global share is one archive [confirmed for that
+archive]; the four capitals are confirmed in two. Russia and the United States are not
+counted. Strongest as the wide shot that opens or closes post 2 ("Sudan was not the
+only place; it was the place with the war"), or as a standalone data note with the
+quarterly table. Country and city level only.
 
 ## Post ideas, soonest first
 

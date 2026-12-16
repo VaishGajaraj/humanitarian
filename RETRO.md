@@ -202,3 +202,18 @@ What went badly:
   "wherever the dead satellite had been the only one looking, nobody looked". Bogotá
   and Cúcuta were Sentinel-1B only in 2021 and Sentinel-1A covered them in 2023, so
   the sentence was false. The draft says the narrower true thing.
+
+## Second follow-up, 16 December 2026 (after the world ledger)
+
+- **"The blind spot is Sudan-specific" was wrong.** I wrote it after comparing Sudan
+  with the Sahel, Tigray and eastern Congo, places I picked. A ledger of 173 countries
+  (`gapwatch/ledger/world/`) shows about a fifth of the land counted went dark from
+  2022 Q1 to 2025 Q1, across about 20 countries on four continents. Luanda and Astana
+  had no data for three years in both archives. Corrected in EDITORIAL (A and new H),
+  ROADMAP, `sudan_radar/docs/radar_blind_spot.md` and the draft. What survives: the
+  Sahel's other wars kept coverage, Sudan was one of the darkest pieces, and nobody
+  patched it after April 2023.
+- **A correction recorded here was never made.** The follow-up above says the false
+  sentence "wherever the dead satellite had been the only one looking, nobody looked"
+  was replaced in the draft. It was still there on main. It is replaced now. Lesson:
+  check the file, not my note about the file, before saying a fix is in.
