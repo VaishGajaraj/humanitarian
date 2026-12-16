@@ -56,7 +56,7 @@ Read from Khthon's site and its Suakin piece (December 2026).
 
 Kept current as the work turns things up. Each entry: the hook, the evidence, and
 what is still unconfirmed. Strongest first. A, B and C are drafted together as
-`posts/drafts/02-the-war-nobody-could-see.md`; nothing is published.
+`posts/drafts/02-the-war-europes-free-radar-didnt-see.md`; nothing is published.
 
 ### A. Two years without radar: Sudan's war happened in a satellite blind spot
 
@@ -71,15 +71,16 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
   Sudan in wartime; the war simply started inside a hole that already existed. Others
   have mentioned the gap in passing (CEOBS, Van Den Hoek in MERIP); nobody I found has
   measured it or set it against Ukraine and Gaza.
-- **The sharper version.** It was not the Sahel in general. Mali, Burkina Faso,
+- **The sharper version (one archive only, Planetary Computer).** It was not the Sahel in general. Mali, Burkina Faso,
   Niger, Tigray and eastern Congo kept 25 to 30 passes a year through 2023 and 2024.
   The dark band sat over Sudan's middle. Of the region's wars, the one that went
   unwatched was the largest.
-- **The turn in the story.** The UN's own comprehensive damage assessment of Sudan
-  lists only commercial optical imagery; a commercial radar firm imaged Khartoum's
+- **The turn in the story.** The UN's damage assessment of Sudan's heritage sites
+  (Dec 2025) names only commercial optical satellites; a commercial radar firm imaged Khartoum's
   airport for its customers. Seeing Sudan's war from space depended on who could pay.
-- **Unconfirmed.** Why central Sudan was dropped from the single-satellite plan
-  (likely: whole tracks left out, not a decision about Sudan); how much of Sudan any
+- **Cause (confirmed, 16 Dec retro).** Every 2021 image of central Sudan's cities came
+  from Sentinel-1B; central Sudan was never on 1A's plan, and was not added.
+- **Unconfirmed.** Whether anyone asked ESA to add Sudan after April 2023; how much of Sudan any
   commercial radar covered.
 - **Safety.** City-level counts only.
 
@@ -98,7 +99,8 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
 - **Hook.** During the siege of El Fasher, from May 2024, free radar imaged the city
   once, on 5 October 2024.
 - **Evidence (confirmed).** ASF standard-image count for 2022 to 2024 is one;
-  Planetary Computer shows none.
+  Planetary Computer shows none. ASF also lists raw data from a track whose processed
+  swath stops just short of the city (RETRO.md section 1).
 - **Unconfirmed.** Whether that single image is usable over the city.
 - **Safety.** City level only; no imagery of the city in the post.
 
@@ -113,6 +115,9 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
   direction (amendment 6) before testing it on new data.
 - **Unconfirmed.** Everything about whether it is real. Could be season, satellite
   noise floor, or shared weather. Must not be framed as a detection method.
+- **Retrospective (16 Dec).** The surrounding land darkened in 92% of cases too; the
+  village-relative change is about 0.3 dB. Five amendments were written on the day
+  the data was first seen, so this is the product of a search. See `RETRO.md`.
 
 ### E. When a pre-registered test fails twice
 

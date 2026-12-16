@@ -1,6 +1,6 @@
 # Roadmap
 
-Kept current as the work moves. Last revised 16 December 2026.
+Kept current as the work moves. Last revised 16 December 2026 (after the retrospective, `RETRO.md`).
 
 ## Goal
 
@@ -41,7 +41,9 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | Dry-season test on 2025 or later events | blocked: Yale's 2025 North Darfur reports give no locations |
 | Dry-months step test on the first table (amendment 5) | done 16 Dec: fails (VV AUC 0.46 and 0.38); exploratory hint that VH darkens, now pre-registered as amendment 6 |
 | Radar blind spot, 2022 to 2025 | written up in `sudan_radar/docs/radar_blind_spot.md`, checked against two archives; `scripts/archive_gap.py` reruns it |
-| Satellite check on the VH hint (1A against 1B, same sites, 2021) | next |
+| Retrospective of all claims (`RETRO.md`) | done 16 Dec: zero counts hold in both archives; cause sharpened (central Sudan was 1B-only); two draft claims corrected; VH hint is about 0.3 dB relative to its ring and came out of a forking-paths search |
+| Check whether the event and control series share a track | next (RETRO section 6) |
+| Bootstrap intervals on every AUC in the critique | next |
 | Coherence | needs an Earthdata login (NISAR) or a reachable Sentinel-1 SLC archive |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 
@@ -117,6 +119,32 @@ published work doing it; that is a claim about my search, so it is labelled like
 - **Data.** ASF search results only; no downloads. `scripts/coverage_probe.py` already
   does most of it.
 - **Safety.** State-level counts carry no risk.
+
+### 2b. A public coverage ledger, and the monitor that writes it (in progress)
+
+Inspired by how WireScreen and The Wire China pair a dataset with a publication
+(`research/2026-12-16-wirescreen-teardown.md`).
+
+- **What.** `gapwatch/`: for every country rated High or Very High in the INFORM
+  Severity Index, count how much of it free radar (Sentinel-1) and cloud-free optical
+  (Sentinel-2) saw in the last 90 days, against the same weeks in earlier years. Flag
+  areas that went dark, rank them by severity, say what can still be used, and record
+  provenance for every number. Runs on a schedule and keeps a monthly public ledger.
+- **Why.** It would have shown Sudan's radar blind spot in 2022, a year before the
+  war. Nobody publishes this (likely).
+- **Publication loop.** Each month, one chart from the ledger (the equivalent of The
+  Wire China's "Big Picture" page) and, when the ledger shows something, a Field Test
+  post built on it.
+- **Users.** Open-source investigators and newsrooms planning stories, humanitarian
+  mapping teams deciding where to request commercial tasking, ESA and Copernicus as an
+  outside check, researchers separating absence from blindness.
+- **Critique.** It shows where satellites did not look, not what happened there. One
+  catalogue (Planetary Computer) is a single point of failure; add ASF for radar. A
+  full run of 36 countries takes about two hours. Sentinel-1's plans are published in
+  advance, so a forecast of the next gap from those plans could beat counting after
+  the fact; worth checking next.
+- **Not taken from WireScreen.** Sales to defence or intelligence buyers, per-person
+  dossiers, and paywalled data.
 
 ### 3. A claims ledger: confirmed, likely, unverified
 
