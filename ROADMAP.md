@@ -11,6 +11,29 @@ what. The particular angle here is testing: does a free data source actually sho
 what people assume it shows, measured against harm that others have already
 confirmed, with the code public and failures reported as plainly as successes.
 
+## Frame (16 December 2026)
+
+The repository's purpose and standard of evidence are now stated in `MANIFESTO.md`:
+count what the open instruments could have seen, and find out who decided when they
+went dark. Ranked next directions, with prior art and a reachability log:
+`research/2026-12-16-next-directions.md`.
+
+- **Access ledger (started).** `access_ledger/`: 29 documented restrictions, delays
+  and reprioritisations of Earth observation, sourced and labelled. First measured
+  counterfactual done (Iran and the Gulf, March to April 2026). Next rows: Gaza from
+  22 October 2023, and Ukraine 7 to 12 March 2025, each against a control area and the
+  same weeks a year earlier.
+- **Open flight-tracking coverage (top pick, blocked).** Per-country, per-quarter
+  coverage of crowdsourced ADS-B, the missing denominator under public GPS-jamming
+  maps. Blocked: every ADS-B host returned 403 from this machine. Needs Vaish to allow
+  api.adsb.lol, or GitHub read access to adsb.lol's history repositories, or his own
+  OpenSky account. Safety: grid cells and countries only; no aircraft tracks, no
+  receiver locations, no emitter localisation.
+- **Did the fire satellites see the fire? (reachable).** VIIRS active-fire detection
+  and clear-view rates against the 41 confirmed North Darfur razings; NOAA's VIIRS
+  granules on AWS are reachable and cover 2024. Pre-register the radius and
+  confidence threshold first.
+
 ## Rules that apply to everything below
 
 - No precise location of a person, village, camp or facility in this repository.
