@@ -235,5 +235,5 @@ counted got fewer than three passes a quarter. Critique:
     one. The fault ledger reports both baselines.
 31. *Parts split by square, not by country.* The first run split the fault squares into
     parts by column, so every part asked the archive about every country: six times the
-    searches for the same answer. The parts are now split by country. A `--part`
-    option in `exposure` that splits by country would make this the default.
+    searches for the same answer. `exposure --part N/M` now splits the countries
+    themselves, balanced by event count, and the workflow's `faults` job uses it.

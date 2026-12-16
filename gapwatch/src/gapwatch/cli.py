@@ -113,6 +113,7 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     ex.add_argument("--archive", choices=["planetary", "asf"], default="planetary")
     ex.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
     ex.add_argument("--out", type=Path, required=True)
+    ex.add_argument("--part", default="1/1", help="N/M: search only the Nth of M country groups, balanced by events")
     ch = sub.add_parser("chart", help="draw the one-page chart of the dark share by quarter from global.csv")
     ch.add_argument("global_csv", type=Path)
     ch.add_argument("--out", type=Path, required=True, help="the SVG to write")
@@ -257,6 +258,11 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
     events, note = exposure.read_events(args.events)
     outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
     grouped, outside = exposure.place_in_countries(events, outlines)
+    number, _, count = getattr(args, "part", "1/1").partition("/")
+    part, parts = int(number) - 1, int(count)
+    if parts > 1:
+        keep = set(exposure.countries_for_part(grouped, part, parts))
+        grouped = {iso3: rows for iso3, rows in grouped.items() if iso3 in keep}
     years = range(args.from_year, (args.to_year or today.year) + 1)
     search = (asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport
     rows, failed = [], []
@@ -274,7 +280,8 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
             "cell_degrees": args.cell, "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "events_file": args.events.name, "read": note["read"], "left_out_vague_location": note["vague_location"],
             "left_out_unreadable": note["unreadable"], "outside_every_outline": outside,
-            "weight_column": note["weight_column"], "search_failed": failed}
+            "weight_column": note["weight_column"], "search_failed": failed,
+            "part": f"{part + 1}/{parts}", "countries": sorted(grouped)}
     print(str(exposure.write(rows, meta, args.out)))
     return 0
 
