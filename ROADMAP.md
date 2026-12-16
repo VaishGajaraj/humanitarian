@@ -20,9 +20,10 @@ went dark. Ranked next directions, with prior art and a reachability log:
 
 - **Access ledger (started).** `access_ledger/`: 29 documented restrictions, delays
   and reprioritisations of Earth observation, sourced and labelled. First measured
-  counterfactual done (Iran and the Gulf, March to April 2026). Next rows: Gaza from
-  22 October 2023, and Ukraine 7 to 12 March 2025, each against a control area and the
-  same weeks a year earlier.
+  counterfactual done (Iran and the Gulf, March to April 2026). Gaza from 22 October
+  2023 and Ukraine 7 to 12 March 2025 done the same way (16 Dec): the free archives'
+  coverage did not move in either. Next: the same check for Planet's own catalogue,
+  which needs an account.
 - **Open flight-tracking coverage (started).** `adsb_ledger/`: per-country,
   per-quarter share of flown land that adsb.lol's open archive hears well enough to judge
   GPS interference, 35 sample days 2024 to 2026 (findings K to M). Next: tie it to the

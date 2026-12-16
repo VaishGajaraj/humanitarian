@@ -1,0 +1,20 @@
+{"collection": "landsat-c2-l2", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 24, "distinct_days": 13, "pages": 1, "max_cloud": 20.0}
+{"collection": "landsat-c2-l2", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 35, "distinct_days": 17, "pages": 1}
+{"collection": "landsat-c2-l2", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 24, "distinct_days": 15, "pages": 1, "max_cloud": 20.0}
+{"collection": "landsat-c2-l2", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 46, "distinct_days": 22, "pages": 1}
+{"collection": "landsat-c2-l2", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 20, "distinct_days": 13, "pages": 1, "max_cloud": 20.0}
+{"collection": "landsat-c2-l2", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 26, "distinct_days": 17, "pages": 1}
+{"collection": "landsat-c2-l2", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 19, "distinct_days": 13, "pages": 1, "max_cloud": 20.0}
+{"collection": "landsat-c2-l2", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 33, "distinct_days": 22, "pages": 1}
+{"collection": "sentinel-1-rtc", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 24, "distinct_days": 18, "pages": 1}
+{"collection": "sentinel-1-rtc", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 20, "distinct_days": 16, "pages": 1}
+{"collection": "sentinel-1-rtc", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 24, "distinct_days": 24, "pages": 1}
+{"collection": "sentinel-1-rtc", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 24, "distinct_days": 24, "pages": 1}
+{"collection": "sentinel-2-l2a", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 16, "distinct_days": 7, "pages": 1, "max_cloud": 20.0}
+{"collection": "sentinel-2-l2a", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 29, "distinct_days": 12, "pages": 1}
+{"collection": "sentinel-2-l2a", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 17, "distinct_days": 7, "pages": 1, "max_cloud": 20.0}
+{"collection": "sentinel-2-l2a", "bbox": [29.7, 31.0, 30.1, 31.4], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 41, "distinct_days": 14, "pages": 1}
+{"collection": "sentinel-2-l2a", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 14, "distinct_days": 8, "pages": 1, "max_cloud": 20.0}
+{"collection": "sentinel-2-l2a", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2022-10-22T00:00:00Z", "end": "2022-12-31T23:59:59Z", "items": 31, "distinct_days": 14, "pages": 1}
+{"collection": "sentinel-2-l2a", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 27, "distinct_days": 9, "pages": 1, "max_cloud": 20.0}
+{"collection": "sentinel-2-l2a", "bbox": [34.2, 31.2, 34.6, 31.6], "start": "2023-10-22T00:00:00Z", "end": "2023-12-31T23:59:59Z", "items": 43, "distinct_days": 14, "pages": 1}

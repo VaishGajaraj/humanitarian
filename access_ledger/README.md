@@ -2,6 +2,13 @@
 
 The restrictions below are the record. `results/` holds the first measured counterfactual: what Europe's free archives still saw over a box around Iran and the Gulf (44 to 63.5 E, 25 to 39.8 N) while Planet withheld the region, March to April 2026, against the same months of 2025. Microsoft Planetary Computer item counts: Sentinel-1 RTC 1,176 (2025) and 1,439 (2026), Sentinel-2 L2A 10,014 and 10,117, with images on all 61 days both years [confirmed for this archive and box; item counts, not area covered]. Rerun with `python3 scripts/stac_count.py sentinel-1-rtc 44 25 63.5 39.8 2026-03-01T00:00:00Z 2026-04-30T23:59:59Z`.
 
+Two more rows measured the same way (16 December 2026), each against the same weeks a year earlier and a control box. Counts are Planetary Computer items and distinct image days, read that day; "clear" means the item's own cloud cover was under 20%.
+
+- **Gaza, 22 October to 31 December (row 5).** Box 34.2 to 34.6 E, 31.2 to 31.6 N; control a box of the same size on Egypt's coast near Alexandria (29.7 to 30.1 E, 31.0 to 31.4 N). Sentinel-1 had images on 24 days in 2022 and 24 in 2023 (control 18 and 16). Sentinel-2 had images on 14 days both years, and clear images on 8 and 9 days (control 7 and 7). Landsat had clear images on 13 days both years (control 13 and 15). The free record of Gaza did not change while Planet held back its own [confirmed for this archive and box].
+- **Ukraine, 7 to 12 March 2025 (row 9).** Box 22.1 to 40.2 E, 44.4 to 52.4 N, which also takes in parts of its neighbours; control a box over Poland (14.1 to 24.2 E, 49.0 to 54.9 N). Sentinel-1 had images on all 6 days, 65 items, against 65 in the week before and 64 in the same days of 2024 (Poland 34, 35 and 38). Sentinel-2 and Landsat show the same flat pattern (414, 529 and 420 Sentinel-2 items) [confirmed for this archive and box].
+
+What this shows and does not show. Free coverage did not drop when commercial access was cut, in either case, so the cuts took away resolution and speed, not the whole view [likely]. A 10 m pixel cannot show what a 0.5 m one does, so these counts say nothing about whether the free images were enough for any particular use. Results: `results/gaza_box_oct_dec_2022_2023.jsonl` and `results/ukraine_box_mar_2024_2025.jsonl`; `scripts/stac_count.py` now takes an optional cloud ceiling as an eighth argument.
+
 Compiled 2026-12-16. Every row below comes from a page fetched on that day (some were served from the fetch tool's stored copy, as noted in Sources). Quotes are copied from the fetched text and are under 25 words. Where a page could not be read, it is listed under Unreachable and nothing from it is used.
 
 Labels:
