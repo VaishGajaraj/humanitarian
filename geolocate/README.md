@@ -1,0 +1,100 @@
+# geolocate: where in this city could this footage have been shot?
+
+A verification aid for public footage of events and places: shelling damage, fires,
+floods, demolitions. An analyst names what they can see in a photo or video (a
+tram line, a river, a bridge, a petrol station, a place of worship), picks an area,
+and the tool returns every place in that area where those things occur together,
+using open [Overture Maps](https://overturemaps.org/) data. It also says how many
+candidate sites there are, which tells the analyst whether the clues are enough.
+
+This is the manual method Bellingcat, the Centre for Information Resilience and others
+already use, made offline, scriptable and measurable. Prior art and where this differs:
+[`../research/2026-12-16-photo-geolocation-survey.md`](../research/2026-12-16-photo-geolocation-survey.md).
+
+## Plainly, what it can be used for
+
+Placing a photo is dual use. The same search that confirms where a strike on a school
+was filmed can place any outdoor photo, including one a private person posted, and
+locating footage is routine military and police intelligence work too. This repository
+builds it for verifying public footage of events, publishes it openly, and does not add
+the parts that make misuse easy:
+
+- no face, person or vehicle matching, and nothing that reads people's social media;
+- no bulk mode that runs over collections of other people's photos;
+- tests and examples use public footage that reputable groups have already geolocated.
+
+If you use it, check the result against imagery yourself; a candidate list is a lead,
+not a location.
+
+## Use
+
+```bash
+pip install -e geolocate            # needs network access to Overture's S3 bucket
+geolocate kinds                     # list clue kinds
+geolocate search --bbox WEST,SOUTH,EAST,NORTH --clue tram --clue place_of_worship \
+    --radius 100 --out sites.csv
+```
+
+`--radius` is how far from the scene each clue may be (default 100 m). The area is cut
+into 50 m cells; touching candidate cells count as one site. Map data is cached under
+`.cache/overture/`.
+
+Clue kinds come in two groups (`src/geolocate/features.py`): **physical** ones that look
+the same whatever the signs say (railway, tram, major road, secondary road, water body,
+bridge, power line, substation, communication tower, cemetery, sports pitch,
+playground, garage rows, industrial land) and **signed** ones a viewer usually knows from
+a sign or building type (petrol station, place of worship, school, hospital, pharmacy,
+supermarket, bank, hotel, shopping mall, station, monument). Places with Overture
+confidence below 0.5 are left out.
+
+## Evaluation, as planned (written before the first run)
+
+Question: if an analyst correctly names k clues visible in a piece of footage, how many
+places in the city would they still have to check?
+
+- **Ground truth.** The Bellingcat / Centre for Information Resilience event table
+  behind their Ukraine map (archived copy `events.csv` in
+  [mauforonda/ukraine](https://github.com/mauforonda/ukraine), to 8 December 2022). Each
+  row is public footage their volunteers geolocated. Kept: Ukraine; groups "Civilian
+  Infrastructure Damage", "Bombing or Explosion", "Civilian Casualty"; town Kharkiv,
+  Kyiv or Mykolaiv and inside that city's box; coordinates with 5 or more decimals; a
+  coordinate pair used only once in the table (repeats may stand for an area).
+- **Clues.** For each event, the clue kinds with a feature within 100 m of its point.
+  This is what a perfect analyst could name, so the result is an upper bound: real
+  analysts name fewer clues, sometimes wrong ones, and see only part of 100 m.
+- **Search.** Whole city box, 50 m cells, clue radius 135.4 m (100 m plus half a cell
+  diagonal, so the true cell always qualifies; any miss is a bug and is counted).
+- **k.** 1 to 4; up to 10 random subsets of k per event (seed 2026); the event's
+  score is the median candidate-site count over its subsets.
+- **Two vocabularies.** Physical only, and physical plus signed.
+- **Reported.** Per city, vocabulary and k: events, events with no clue within 100 m,
+  median sites, share narrowed to 1 site, to 10 or fewer, to 100 or fewer.
+- **Cities without events.** The same count from 300 cells drawn at random among
+  cells with at least one clue near (seed fixed per city), in the Ukrainian cities (to
+  compare with the events) and in Khartoum, El Fasher, Nyala and Gaza City. Also the
+  share of each city with any clue within 100 m and the density of signed places.
+- **Known limits, stated now.** The map is Overture's December 2026 release and the
+  footage is from 2022; destroyed or rebuilt features will be wrong in both
+  directions. Overture's coverage differs a lot between countries, which is part of
+  what this measures.
+
+## Results (16 Dec 2026)
+
+Full tables and limits: [`results/README.md`](results/README.md).
+
+- With every clue a perfect analyst could name within 100 m (median two), the search
+  left one candidate site for 7% of 374 verified Kharkiv events, 3% of 108 in Kyiv and
+  9% of 45 in Mykolaiv; ten or fewer for 31%, 21% and 50%. It produces a short list to
+  check on imagery, not coordinates.
+- One addition after the plan: `scripts/all_clues.py` (every clue at once), because
+  the planned k = 1 to 4 rows drop events with fewer clues.
+- Open map data is thin in Sudan: 8% of El Fasher, 22% of Nyala and 26% of Khartoum has
+  any clue kind mapped within 100 m, against 49% of Kharkiv and Kyiv.
+
+## Not built yet
+
+- Choosing the search area from the photo with an open image model (GeoCLIP, MIT; or
+  StreetCLIP, non-commercial). Both need CLIP weights from Hugging Face, which this
+  machine cannot reach.
+- A test where the clues are read from the footage itself, not taken from the map.
+- Sun and shadow checks (is the shadow direction right for the claimed place and time?).

@@ -37,6 +37,8 @@ ALLOWED = {
     "sudan_radar/scripts/check_public_safe.py",
     "gapwatch/tests/conftest.py",  # synthetic squares in open ocean
     "gapwatch/tests/test_gapwatch.py",  # synthetic squares in open ocean
+    "geolocate/tests/test_search.py",  # hand-placed shapes in the open Atlantic
+    "geolocate/scripts/evaluate.py",  # whole-city boxes (tens of km), no sites
 }
 TEXT_SUFFIXES = {".py", ".md", ".csv", ".json", ".geojson", ".toml", ".txt", ".yaml", ".yml", ".cfg", ""}
 

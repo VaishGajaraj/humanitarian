@@ -1,0 +1,86 @@
+# Results: how far a clue search narrows a city (first run, 16 Dec 2026)
+
+Map: Overture Maps release 2026-12-16.0. Ground truth: 527 pieces of public footage
+from Kharkiv (374), Kyiv (108) and Mykolaiv (45) that Bellingcat and the Centre for
+Information Resilience geolocated in 2022. Settings were fixed before the run
+([`../README.md`](../README.md), "Evaluation, as planned"). Files: `narrowing.csv`
+(planned measure, k = 1 to 4 clues), `all_clues.csv` (added after the run: every clue
+at once), `coverage.csv` (how much of each city has any clue mapped near it),
+`per_event.csv` (event ids, no coordinates).
+
+Every figure here is an upper bound: the clues are the map features within 100 m of
+the true point, as if a perfect analyst had named all of them and only them.
+
+## 1. With every clue a perfect analyst could name
+
+| City | Events | No mapped clue within 100 m | Median clues | Median sites left | One site | 10 or fewer | 100 or fewer |
+|---|---|---|---|---|---|---|---|
+| Kharkiv (555 km2) | 374 | 36 (10%) | 2 | 25.5 | 7% | 31% | 78% |
+| Kyiv (1,343 km2) | 108 | 5 (5%) | 2 | 60 | 3% | 21% | 62% |
+| Mykolaiv (252 km2) | 45 | 1 (2%) | 2 | 11 | 9% | 50% | 100% |
+
+Physical and signed clues together; shares are of events with at least one clue.
+With physical clues only (what looks the same whatever the signs say), Kharkiv falls
+to 21% within 10 sites and Kyiv to 10%.
+
+**Confirmed, for these three cities:** a clue search over open map data rarely places
+footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of
+verified events and ten or fewer for a fifth to a half. It is a way to turn a city
+into a short list to check on imagery, which is how Bellingcat's guide presents its
+own tool, not a way to get coordinates.
+
+The true location was inside a candidate site in every search (0 misses), as the
+search radius guarantees; a miss would have been a bug.
+
+## 2. More clues help, but few places have many
+
+Planned measure (`narrowing.csv`), Kharkiv events, physical and signed clues:
+
+| Clues named | Events with that many | Median sites | 10 or fewer |
+|---|---|---|---|
+| 1 | 338 | 79 | 10% |
+| 2 | 263 | 57 | 3% |
+| 3 | 163 | 23 | 13% |
+| 4 | 106 | 10 | 56% |
+
+Only 106 of 374 events (28%) had four different clue kinds mapped within 100 m.
+Events with many clues are in dense central areas, so the rows are not the same
+events and should not be read as a curve for one photo.
+
+Footage locations behaved like the city at large: random cells in Kharkiv gave a
+median of 47 sites with every clue (events: 25.5).
+
+## 3. Where the map is thin, the search has little to work with
+
+Share of the city (50 m cells) with any clue kind mapped within 100 m, and named
+places per km2 (Overture confidence 0.5 or more):
+
+| City | Share with a clue | Named places per km2 |
+|---|---|---|
+| Mykolaiv | 62% | 1.7 |
+| Kyiv | 49% | 5.1 |
+| Kharkiv | 49% | 3.0 |
+| Gaza City | 47% | 4.8 |
+| Khartoum | 26% | 0.9 |
+| Nyala | 22% | 0.1 |
+| El Fasher | 8% | 0.2 |
+
+In El Fasher, 92% of the city has no railway, road of note, water, bridge, power line,
+cemetery, pitch or named place mapped within 100 m. Where a clue is mapped there,
+the search leaves few sites (median 4), but that is because almost nothing else is
+mapped, not because the clue is distinctive. **Likely:** for footage from El Fasher or
+Nyala, an analyst who correctly sees a clue that the map lacks will be sent to the
+wrong places, and a clue search over open map data is close to useless there. This
+was not tested against verified Sudanese footage; no geolocated event table for Sudan
+was at hand.
+
+Box sizes differ (El Fasher 108 km2, Kyiv 1,343 km2), and site counts grow with area,
+so compare the coverage column across cities, not the site counts.
+
+## Limits
+
+- Upper bound: real analysts see part of 100 m, name fewer clues and sometimes wrong
+  ones. A test with clues read from the footage itself is the next step.
+- The map is from December 2026 and the footage from 2022. Destroyed, rebuilt and
+  newly mapped features are wrong in both directions.
+- Three Ukrainian cities, one archive of events, one map provider.

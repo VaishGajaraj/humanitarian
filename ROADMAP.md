@@ -34,6 +34,11 @@ went dark. Ranked next directions, with prior art and a reachability log:
   granules on AWS are reachable and cover 2024. Pre-register the radius and
   confidence threshold first.
 
+- **Photo geolocation (started 16 Dec).** `geolocate/`: clue search over open Overture
+  Maps data, tested on 527 pieces of footage Bellingcat and CIR geolocated in Ukraine.
+  Next: choose the search area with an open image model (needs Hugging Face allowed),
+  a test with clues read from the footage itself, and sun and shadow checks.
+
 ## Rules that apply to everything below
 
 - No precise location of a person, village, camp or facility in this repository.

@@ -1,0 +1,15 @@
+city,vocab,area_km2,share_cells_with_clue,mean_kinds_per_cell,signed_features_per_km2
+Kharkiv,physical,555,0.474,0.76,3.01
+Kharkiv,all,555,0.486,0.84,3.01
+Kyiv,physical,1343,0.48,0.77,5.06
+Kyiv,all,1343,0.492,0.9,5.06
+Mykolaiv,physical,252,0.613,0.84,1.71
+Mykolaiv,all,252,0.621,0.88,1.71
+Khartoum,physical,1069,0.25,0.3,0.87
+Khartoum,all,1069,0.26,0.33,0.87
+El Fasher,physical,108,0.076,0.08,0.18
+El Fasher,all,108,0.08,0.09,0.18
+Nyala,physical,76,0.218,0.25,0.11
+Nyala,all,76,0.219,0.25,0.11
+Gaza City,physical,76,0.428,0.47,4.76
+Gaza City,all,76,0.468,0.59,4.76
