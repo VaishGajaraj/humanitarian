@@ -24,7 +24,8 @@ seasons.
    The perfect case is circular: the simulation sets the ploughed pair's coherence
    to 0.12, which is exactly what the signal looks for. How Darfur's smallholders
    prepare fields, and whether it disturbs the soil enough for radar to notice, is
-   the open question that decides this signal (unverified; no source found yet).
+   the open question that decides this signal (answered in entry 5: mostly not
+   ploughed).
 3. *Together they do better on direction* (85% of areas inside a field mask) *but
    understate the size of a change.* The mean error of the estimated change was 0.15
    to 0.17 of an area's pixels, larger than for either signal alone, because a
@@ -34,7 +35,30 @@ seasons.
    edges, rain that starts on one date per area, crops that all grow the same curve,
    and a field mask that is perfectly right. Real numbers will be worse.
 
-**What to do next.** Find agronomy sources on field preparation in western Sudan
-before trusting the sowing dip. Write a pre-registration before real data, as in
+5. *Darfur's fields are mostly not ploughed (16 Dec).* The World Bank's 1979 Sudan
+   Agricultural Sector Survey (Annex 5, the traditional sector) says traditional
+   cultivation "is done by hand tools" and "sowing is done by a 'seluka', which is a
+   wooden stick with a slightly curved, flattened and pointed end" [confirmed for
+   1979]. A 1973 photo archive from South Darfur (University of Bergen, *Darfur
+   Before*) shows sorghum sown the same way, "making holes in the ground with the
+   stick". The recent split is in FAO's November 2023 rapid assessment of the summer
+   season: North, South and East Darfur list millions of hectares of traditional
+   rain-fed farming and no semi-mechanized area, while South Kordofan lists more
+   semi-mechanized (tractor) area than traditional, and North Kordofan about 640,000
+   hectares of it [confirmed for that table]. That nearly all of Darfur's farmland is
+   still hand-sown is likely, not confirmed: the 1979 description is old, and ox
+   ploughs and tractors have spread in places. In the simulation, nine fields in ten
+   hand-sown already pulls the sowing dip down to 0.62. So the sowing dip is a signal
+   for Kordofan's and the east's semi-mechanized schemes, not for Darfur. For Darfur
+   the season-variation signal has to stand alone, with its grassland weakness, or
+   another signal is needed (for example the growth of the crop canopy late in the
+   season, which a hand-sown field still has). Sources: World Bank report 1836a-SU
+   (quoted from an OCR copy), https://documents1.worldbank.org/curated/en/135651468121770261/pdf/multi0page.pdf;
+   https://ubdarfur.w.uib.no/tag/gidad/; FAO, *The Sudan: Rapid assessment on the
+   summer season agricultural performance*, November 2023, Table 4,
+   https://www.fao.org/3/cc8960en/cc8960en.pdf.
+
+**What to do next.** Split the test by farming system: the sowing dip only where
+FAO lists semi-mechanized area, the season-variation signal everywhere. Write a pre-registration before real data, as in
 `sudan_radar/`. First real test: pre-war seasons (2017 to 2022) against FAO's
 estimates, where the answer is known, before any war season.
