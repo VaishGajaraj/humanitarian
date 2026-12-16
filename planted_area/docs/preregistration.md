@@ -82,4 +82,72 @@ outlines; these stay in git-ignored `local/` folders.
 
 ## Amendments
 
-None yet.
+### Amendment 1, 16 December 2026, before any real radar was read for scoring
+
+**Ground truth written down.** `planted_area/data/cfsam_harvested_area.csv` holds
+rain-fed sorghum and millet harvested area by state for seasons 2019/20, 2020/21 and
+2021/22, copied from FAO's 2020 and 2022 mission reports. Every season-sector column
+sums to its printed total except semi-mechanized 2019/20, which is marked and not
+used. One oddity is kept as printed: in 2020/21 the traditional millet figures for
+Sennar and White Nile equal the semi-mechanized ones (71 and 58). Neither state is in
+hypothesis 2.
+
+**States for hypothesis 2.** The five Darfur states (North, West, South, Central and
+East Darfur). They have no semi-mechanized rows in any table, each has over 100,000
+hectares of traditional sorghum and millet, and FAO's 2023 assessment found no
+semi-mechanized farming there. Aj Jazirah is left out although its traditional area is
+large: the irrigated Gezira scheme fills most of its cropland mask, and the mask cannot
+separate irrigated from rain-fed fields. Outlines come from Natural Earth's admin-1
+layer (10 m, matched by name, because two Darfur states share one code there).
+
+**Pairs.** Seasons 2019, 2020 and 2021; changes 2019 to 2020 and 2020 to 2021; five
+states, so ten pairs. The pass mark stays 70%, so 7 of 10. 2022 onward is not used:
+Sudan had almost no free radar from 2022 Q1 to 2025 Q1.
+
+**Truth per pair.** The sign of the change in traditional sorghum plus millet harvested
+area. The FAO directions are written here so they cannot be chosen later:
+
+| State | 2019 to 2020 | 2020 to 2021 |
+|---|---|---|
+| North Darfur | up (511 to 836) | down (836 to 394) |
+| West Darfur | up (823 to 1,036) | down (1,036 to 219) |
+| South Darfur | up (1,277 to 1,471) | down (1,471 to 1,422) |
+| Central Darfur | down (746 to 383) | down (383 to 308) |
+| East Darfur | up (546 to 958) | down (958 to 806) |
+
+**A weakness stated before scoring.** Nine of the ten pairs move with the year: up into
+2020, down into 2021. A signal that only knew the year, for example one driven by rain,
+would score 9 of 10 and pass. Sudan had its worst Nile floods in decades in 2020, a sign of a wet season, and wetter soil alone
+can raise how much backscatter varies over a season. So a pass would show the signal
+moves with the season's harvest, not that it sees fields. The test that would show
+more is within each year: across the five states, does the state whose harvested area
+rose most also show the largest rise in estimated share? With five states that is too
+few for a pass mark, so the rank correlation for each change is reported beside the
+headline, with no threshold, and the Central Darfur 2019 to 2020 pair (the one that
+went against the year) is reported on its own.
+
+**Cropland mask.** ESA WorldCover 2020 (v100), class 40 (cropland). WorldCereal is
+not used: its 2021 product covers one year only, which is the year being scored.
+
+**Sampling.** In each state, points are drawn uniformly at random inside the outline
+with seed 2026 until 40 one-kilometre squares (100 by 100 pixels of 10 m) have been
+found that are at least 30% cropland, or 3,000 draws have been tried. Only cropland
+pixels inside each square are scored. Square locations stay in `local/`.
+
+**Scenes.** Sentinel-1 radiometrically terrain-corrected VH from Planetary Computer,
+1 May to 15 October each year. Per square, one relative orbit is used for all three
+years: the one with the most scenes summed over 2019 to 2021. A square needs at least
+6 scenes in every year, or it is dropped. So that scene count does not differ between
+years, each year keeps the same number of scenes (the smallest of the three years),
+picked evenly spaced in date.
+
+**Reference share and threshold.** FAO gives area, not the share of cropland planted,
+and the mask's cropland area is not measured, so the reference share is fixed at 0.5:
+the 2019 threshold is the median 2019 `season_cv` over all scored pixels in the state.
+The estimated share in 2020 and 2021 is the share of that state's pixels above it, so
+only the direction and size of change carry meaning, not the share itself.
+
+**Running.** The mask host is refused from the cloud machine this work runs on, so the
+run happens in the repository's GitHub Actions. Actions logs and artifacts in a public
+repository are public, so the run prints and uploads only state-season aggregates:
+squares used, scenes per year, pixels scored, estimated share and direction of change.

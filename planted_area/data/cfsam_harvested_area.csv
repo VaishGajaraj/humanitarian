@@ -1,0 +1,81 @@
+# Rain-fed cereal area harvested, thousand hectares, by season, sector and state.
+# Source: FAO Crop and Food Supply Assessment Mission (CFSAM) special reports on Sudan:
+#   2020 mission (2 April 2021, Table 12): seasons 2019/20 and 2020/21, https://doi.org/10.4060/cb4159en
+#   2022 mission (20 March 2023, Table 9): season 2021/22, https://www.fao.org/3/cc5009en/cc5009en.pdf
+# Licence CC BY-NC-SA 3.0 IGO. Read through a text extraction of the PDFs; each
+# season-sector column was checked against the printed sector total (sums_to_total).
+# A dash in the report is written as 0. Semi-mechanized 2019/20 does not sum to its
+# printed total (3,289), so those rows are marked unverified and are not used.
+season,sector,state,sorghum_kha,millet_kha,sums_to_total
+2019/20,traditional,River Nile,50,0,yes
+2019/20,traditional,Khartoum,21,0,yes
+2019/20,traditional,Aj Jazirah,382,27,yes
+2019/20,traditional,Sennar,220,75,yes
+2019/20,traditional,White Nile,189,17,yes
+2019/20,traditional,Blue Nile,88,48,yes
+2019/20,traditional,Kassala,224,6,yes
+2019/20,traditional,Red Sea,24,3,yes
+2019/20,traditional,North Kordofan,289,42,yes
+2019/20,traditional,West Kordofan,351,570,yes
+2019/20,traditional,South Kordofan,158,34,yes
+2019/20,traditional,North Darfur,235,276,yes
+2019/20,traditional,West Darfur,260,563,yes
+2019/20,traditional,South Darfur,483,794,yes
+2019/20,traditional,Central Darfur,185,561,yes
+2019/20,traditional,East Darfur,252,294,yes
+2019/20,semi-mechanized,Sennar,499,0,no
+2019/20,semi-mechanized,White Nile,305,16,no
+2019/20,semi-mechanized,Blue Nile,480,0,no
+2019/20,semi-mechanized,Gedaref,1255,101,no
+2019/20,semi-mechanized,Kassala,490,0,no
+2019/20,semi-mechanized,North Kordofan,16,0,no
+2019/20,semi-mechanized,West Kordofan,646,0,no
+2019/20,semi-mechanized,South Kordofan,346,15,no
+2020/21,traditional,River Nile,30,0,yes
+2020/21,traditional,Khartoum,79,0,yes
+2020/21,traditional,Aj Jazirah,392,29,yes
+2020/21,traditional,Sennar,150,71,yes
+2020/21,traditional,White Nile,186,58,yes
+2020/21,traditional,Blue Nile,116,5,yes
+2020/21,traditional,Kassala,74,8,yes
+2020/21,traditional,Red Sea,7,5,yes
+2020/21,traditional,North Kordofan,504,617,yes
+2020/21,traditional,West Kordofan,519,544,yes
+2020/21,traditional,South Kordofan,132,50,yes
+2020/21,traditional,North Darfur,161,675,yes
+2020/21,traditional,West Darfur,495,541,yes
+2020/21,traditional,South Darfur,710,761,yes
+2020/21,traditional,Central Darfur,181,202,yes
+2020/21,traditional,East Darfur,588,370,yes
+2020/21,semi-mechanized,Sennar,783,71,yes
+2020/21,semi-mechanized,White Nile,384,58,yes
+2020/21,semi-mechanized,Blue Nile,473,0,yes
+2020/21,semi-mechanized,Gedaref,1517,270,yes
+2020/21,semi-mechanized,Kassala,573,0,yes
+2020/21,semi-mechanized,North Kordofan,17,0,yes
+2020/21,semi-mechanized,West Kordofan,0,0,yes
+2020/21,semi-mechanized,South Kordofan,415,6,yes
+2021/22,traditional,River Nile,52.9,0,yes
+2021/22,traditional,Khartoum,33.6,0,yes
+2021/22,traditional,Aj Jazirah,273.4,29.8,yes
+2021/22,traditional,Sennar,126.8,8.8,yes
+2021/22,traditional,White Nile,58.4,67.6,yes
+2021/22,traditional,Blue Nile,85.7,10.1,yes
+2021/22,traditional,Kassala,58.8,6.3,yes
+2021/22,traditional,Red Sea,2.1,0,yes
+2021/22,traditional,North Kordofan,135.2,257.5,yes
+2021/22,traditional,West Kordofan,227.2,373.0,yes
+2021/22,traditional,South Kordofan,208.3,20.6,yes
+2021/22,traditional,North Darfur,51.7,341.9,yes
+2021/22,traditional,West Darfur,102.5,116.8,yes
+2021/22,traditional,South Darfur,677.5,744.2,yes
+2021/22,traditional,Central Darfur,150.4,157.9,yes
+2021/22,traditional,East Darfur,416.2,390.2,yes
+2021/22,semi-mechanized,Sennar,483.0,42.0,yes
+2021/22,semi-mechanized,White Nile,412.0,21.0,yes
+2021/22,semi-mechanized,Blue Nile,472.9,18.0,yes
+2021/22,semi-mechanized,Gedaref,1837.9,154.0,yes
+2021/22,semi-mechanized,Kassala,126.0,0,yes
+2021/22,semi-mechanized,North Kordofan,7.1,0,yes
+2021/22,semi-mechanized,West Kordofan,168.0,0,yes
+2021/22,semi-mechanized,South Kordofan,488.0,47.0,yes
