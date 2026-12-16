@@ -1,11 +1,13 @@
-"""End-to-end run on synthetic scenes, to check the pipeline before real data.
+"""MADE-UP DATA FOR TESTING THE CODE ONLY. Never a source for any result, ledger or post.
+
+End-to-end run on synthetic scenes, to check the pipeline before real data.
 
 Simulates settlements on arid ground. Burned ones lose backscatter and coherence after
 their event; controls do not. Some events fall in the rainy season, where ground
 moisture adds noise. The script scores every settlement with both signals and prints
 the same aggregate summary a real run would publish.
 
-    python sudan_radar/scripts/demo_synthetic.py
+    python sudan_radar/tests/fixtures/fake_plumbing_check.py
 
 Numbers here say nothing about Sudan. They only show the code path works and give a
 sense of how the summary reads.
@@ -20,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from sudan_radar.change import amplitude_change, coherence_drop, footprint_score  # noqa: E402
 from sudan_radar.events import EventKind, GroundTruthEvent  # noqa: E402

@@ -9,7 +9,9 @@ Rules, each one a line in the report:
              the month) must carry a label in square brackets that starts with
              confirmed, likely or unverified.
 - unknown:   a square-bracketed note in lower case (not a link) that starts with
-             another word, such as [simulated]. Say [confirmed, in simulation].
+             another word, such as [simulated].
+- made-up:   any mention of a simulation or of synthetic, fake or made-up data. Posts
+             report only what real public data shows; made-up data lives in tests.
 - source:    a paragraph labelled confirmed must cite a footnote.
 - footnote:  a footnote cited but never defined, or defined but never cited.
 
@@ -27,6 +29,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LABELS = ("confirmed", "likely", "unverified")
+MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
 MONTHS = ("January|February|March|April|May|June|July|August|September|October|"
           "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec")
 
@@ -104,6 +107,10 @@ def check(path: Path) -> list[Problem]:
     text = _blank_comments(raw)
     problems: list[Problem] = []
     body_text = DEFINE.split(text)[0] if DEFINE.search(text) else text
+    for number, row in enumerate(raw.splitlines(), 1):
+        hit = MADE_UP.search(row)
+        if hit:
+            problems.append(Problem(str(path), number, "made-up", f"{hit.group(0)!r}: {row.strip()[:70]!r}"))
     for line, paragraph in paragraphs(text):
         if skip(paragraph):
             continue

@@ -82,13 +82,11 @@ scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
 scripts/fetch_pc_rtc.py   fetch Sentinel-1 RTC clips and write a manifest, no account
 scripts/score_run.py      scores downloaded scenes; prints only the public summary
-scripts/demo_synthetic.py end-to-end plumbing check on simulated arrays
-scripts/simulate_village_run.py  simulated files on disk, through score_run, with rain
 scripts/fetch_series.py   dated per-site series for the step test (amendment 5)
 scripts/score_series.py   step and shift scores; prints only the public summary
 scripts/archive_gap.py    how much of a region Sentinel-1 imaged each year
 docs/critique.md          running critique of this study, newest first
-tests/                    synthetic-data tests for every module
+tests/                    tests for every module; made-up inputs only in tests/fixtures/
 local/                    (git-ignored) footprints, downloads, per-site results
 ```
 
@@ -152,7 +150,6 @@ The full path, including NISAR, needs an Earthdata login:
    python -m venv .venv && source .venv/bin/activate
    python -m pip install -e "./sudan_radar[test,raster,nisar]"
    python -m pytest sudan_radar
-   python sudan_radar/scripts/demo_synthetic.py
    ```
 2. **Get a NASA Earthdata Login** and store it in `~/.netrc` (never in the repo).
    Searching is open; downloading NISAR and ordering Sentinel-1 terrain-corrected
@@ -206,12 +203,8 @@ The full path, including NISAR, needs an Earthdata login:
    unverified until a real Sudan granule is opened.
 
 Notes:
-- `demo_synthetic.py` separates burned and control sites perfectly because the simulated
-  damage is clear. That only shows the code path works; it says nothing about Sudan.
-- `simulate_village_run.py` is harder: thatched villages that barely stand out, partial
-  burns, controls that change for ordinary reasons, and rain. It writes real files and
-  runs `score_run.py` on them, with and without the ring correction. What it shows, and
-  what it cannot show, is in `docs/critique.md`.
+- Made-up inputs (`tests/fixtures/`) only check that the code runs end to end. No
+  result in this study comes from them; every reported score is from real Sentinel-1.
 - **NISAR coherence resolution.** NISAR's ready-made interferogram product (GUNW)
   carries coherence at 20 m in its wrapped-interferogram layer and 80 m in its
   unwrapped layer (label: likely, from the product layout the Understory repo

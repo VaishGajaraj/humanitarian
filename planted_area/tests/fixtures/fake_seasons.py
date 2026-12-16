@@ -1,4 +1,6 @@
-"""Simulated rain-fed seasons, to exercise the signals before any real data.
+"""MADE-UP DATA FOR TESTING THE CODE ONLY. Never a source for any result, ledger or post.
+
+Simulated rain-fed seasons, to exercise the signals before any real data.
 
 Every number here is an assumption, chosen to be plausible for Sahelian rain-fed
 farming, not measured in Sudan. The simulation is for checking the code and seeing

@@ -1,6 +1,8 @@
-"""A full run on simulated radar files, through the same path a real run takes.
+"""MADE-UP DATA FOR TESTING THE CODE ONLY. Never a source for any result, ledger or post.
 
-demo_synthetic.py feeds arrays straight into the scoring code. This script goes
+A full run on simulated radar files, through the same path a real run takes.
+
+fake_plumbing_check.py feeds arrays straight into the scoring code. This script goes
 further: it writes simulated scenes to disk as GeoTIFF (Sentinel-1-like backscatter)
 and HDF5 (NISAR-GSLC-like complex images), writes a private footprint file and a
 manifest, and then calls score_run.py exactly as a real run would. So it exercises
@@ -32,7 +34,7 @@ to a private truth.json in the workdir, so misses can be traced to their cause.
 Footprints are made-up squares in open ocean. The numbers this prints say nothing
 about Sudan; they show the path works and roughly how the confound bites.
 
-    python sudan_radar/scripts/simulate_village_run.py --workdir sudan_radar/local/sim
+    python sudan_radar/tests/fixtures/fake_village_run.py --workdir sudan_radar/local/sim
 """
 
 from __future__ import annotations
@@ -47,7 +49,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from sudan_radar.loaders import Grid, footprint_mask, grid_for  # noqa: E402
 
@@ -189,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _load_score_run():
-    spec = importlib.util.spec_from_file_location("score_run", HERE / "score_run.py")
+    spec = importlib.util.spec_from_file_location("score_run", HERE.parents[1] / "scripts" / "score_run.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

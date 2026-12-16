@@ -182,7 +182,9 @@ V.
     Fellowship / Land Training Course 2022, November 2022, slide 5.
 [^15]: `gapwatch` people ledger, `gapwatch/ledger/people/`: Natural Earth's populated
     places weighted by population, each checked in the 0.25 degree square around its
-    centre, Planetary Computer archive. Cities only, so rural people under the hole are
-    not counted.
+    centre, Planetary Computer archive. The 230 to 270 million is the same count on
+    Meta and CIESIN's High Resolution Settlement Layer, plus city-dwellers in the
+    countries that map leaves out: `gapwatch/ledger/people/gridded_global.csv`
+    (2022: 188.7 million plus 80.6 million; 2023: 150.0 million plus 80.4 million).
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.

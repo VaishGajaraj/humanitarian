@@ -47,7 +47,8 @@ Read from Khthon's site and its Suakin piece (December 2026).
 - No coordinates, no maps of villages, camps or people, and no new detections.
   Aggregates and methods only.
 - Every factual claim carries its label and a footnote.
-- Simulated results are called simulated in the same sentence as the number.
+- No made-up numbers in any post. Every number comes from real public data; made-up
+  data stays in the code's tests, where it only checks that the code runs.
 - Written in Vaish's voice: first person, plain words, real paragraphs of varied
   length, no em dashes, signed "V.".
 - Nothing about his other professional work.
@@ -245,9 +246,10 @@ only.
 - **Draft:** `posts/drafts/01-before-i-look.md`.
 - **Question.** Can free radar confirm the village burnings that optical monitors
   have documented in Darfur, including in the rainy season when clouds block them?
-- **Evidence.** The novelty check, the pre-registration, and the simulated run.
-- **Honest to claim now.** That the test exists, what it will measure, what would
-  count as success or failure, and what a simulation suggests (labelled as such).
+- **Evidence.** The novelty check and the pre-registration. The first real test has
+  since run on Sentinel-1 and found nothing (AUC 0.21; `sudan_radar/docs/critique.md`).
+- **Honest to claim now.** That the test exists, what it measures, what would count
+  as success or failure, and that the first real run failed.
 - **Not yet.** Anything about how radar performs on real Sudanese villages.
 - **Safety.** No locations. Names only the published Yale report used as ground
   truth.
@@ -257,10 +259,10 @@ only.
 - **Question.** Why are rural Darfur villages hard for C-band radar, and why might
   L-band do better?
 - **Evidence.** Radar physics (double bounce from walls, little return from grass
-  roofs), and the simulation's finding that missed villages were the dim, thatched
-  ones. A figure from simulated data, never from real imagery of a real village.
-- **Honest to claim now.** The physical argument and the simulated pattern.
-- **Not yet.** That real thatched villages behave this way.
+  roofs), and the real Sentinel-1 test that missed all 41 razed villages (AUC 0.21).
+- **Honest to claim now.** The physical argument, and that C-band failed on real
+  villages. Why it failed is unverified.
+- **Not yet.** That thatch is the reason; that needs NISAR's L-band on real villages.
 - **Safety.** No real imagery of named places.
 
 ### 3. Does NISAR even look at Sudan? (answered 16 December 2026: yes)

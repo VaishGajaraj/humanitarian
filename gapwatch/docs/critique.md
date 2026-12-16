@@ -290,3 +290,14 @@ counted got fewer than three passes a quarter. Critique:
     conclusion, but each was a place where the drafts broke their own promise. The
     check now runs in CI on every change. It cannot tell whether a label is right, only
     whether it is there.
+
+37. *Made-up numbers were still sitting next to real ones.* Vaish set a rule: every
+    result comes from real public data. Post 1 still quoted three numbers from a run on
+    made-up villages, the editorial plan leaned on that run for two post ideas, the
+    planted-fields README still printed a made-up results table, and the top README
+    called that project "simulated so far" after its first real test. All are gone.
+    The made-up inputs now live only in `tests/fixtures/` folders, and
+    `tools/check_real_data.py` fails CI if any results or ledger file mentions made-up
+    data, if code outside the tests runs a fixture, or if a post or post idea mentions
+    one. The dated critique entries and pre-registration amendments that describe the
+    old runs stay as written, as a record.

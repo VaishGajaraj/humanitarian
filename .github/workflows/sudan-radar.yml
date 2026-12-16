@@ -23,13 +23,13 @@ jobs:
       - name: Tests
         run: python -m pytest -q
         working-directory: sudan_radar
-      - name: Synthetic demo
-        run: python sudan_radar/scripts/demo_synthetic.py
       - name: Install planted_area
         run: python -m pip install -e "./planted_area[test]"
       - name: planted_area tests
         run: python -m pytest -q
         working-directory: planted_area
+      - name: No made-up data in results, ledgers or posts
+        run: python tools/check_real_data.py
       - name: Every figure in the drafts carries a label
         run: python posts/check_claims.py
       - name: Claim checker tests

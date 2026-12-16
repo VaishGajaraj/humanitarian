@@ -1,6 +1,6 @@
 <!--
 Draft only, not published. Every claim below carries a label (confirmed, likely,
-unverified) and a footnote. Numbers from the simulation are labelled simulated.
+unverified) and a footnote. Every number comes from a real public source.
 Footnotes 2 to 4 were read on 16 December 2026; footnote 1 on 15 December.
 -->
 
@@ -79,32 +79,15 @@ file in the repository, and a test fails if the code drifts from it. If I change
 anything, the change goes in as a dated amendment with the reason, and the original
 stays.
 
-## What a simulation says, and why it does not count
+## A correction for rain
 
-Before any real image, I ran the whole pipeline on simulated villages [confirmed, in simulation].[^7]
-Some had brick-like buildings that echo strongly; others were thatch, barely
-brighter than the ground around them. Burns covered anywhere from a tenth of a
-village to all of it. A few control villages changed for ordinary reasons, like new
-building. And in half the events, I simulated rain.
-
-Three things came out of it.
-
-First, rain broke the coherence threshold I had pre-registered. In simulated rainy
-seasons, 60% of untouched control villages crossed it, because rain changes
-everything, not only burned places [confirmed, in simulation]. A reporter working from that
-threshold would have flagged most of the healthy villages too. I added a second,
-clearly labelled score that subtracts the change in the land around each village,
-and in the simulation it cut false alarms to 5% [confirmed, in simulation]. That correction is
-exploratory and does not replace the rules above.[^7]
-
-Second, the villages C-band missed were the dim ones. Burned villages with thatch-like
-buildings scored much lower than those with bright ones [confirmed, in simulation].[^7] If real Darfur
-villages behave like that, it is an argument for L-band.
-
-Third, and most important: simulations are kind. Mine has no hills casting radar
-shadows, no images slightly misaligned, no grazing herds, no seasonal grass fires.
-The rain in it falls evenly, which is exactly what my correction assumes. Real
-results will be worse, and I will publish them anyway.
+Rain changes everything a radar sees, not only burned places. Wet soil and green
+grass shift the signal across a whole landscape, so a threshold set in the dry months
+could flag healthy villages in the wet ones. So I added a second, clearly labelled
+score that subtracts the change in the land around each village. It is a method
+choice made before looking, it does not replace the rules above, and only real images
+can show whether it helps.[^7]
+<!-- not a claim -->
 
 ## What I will publish, and what I will not
 
@@ -150,6 +133,5 @@ V.
     https://docs.lib.purdue.edu/purduepolygradsymposium/2026fall/presentations/1
 [^6]: Pre-registration, written 15 December 2026:
     `sudan_radar/docs/preregistration.md`.
-[^7]: Amendment 1, 16 December 2026, in the same file. The simulation and its numbers:
-    `sudan_radar/scripts/simulate_village_run.py` and `sudan_radar/docs/critique.md`.
+[^7]: Amendment 1, 16 December 2026, in the same file.
 [^8]: https://github.com/VaishGajaraj/humanitarian

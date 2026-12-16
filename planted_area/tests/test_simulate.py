@@ -4,9 +4,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from planted_area.simulate import FIELD_SHARE, simulate_area
+import sys
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "simulate_seasons.py"
+sys.path.insert(0, str(Path(__file__).resolve().parent / "fixtures"))
+
+from fake_seasons import FIELD_SHARE, simulate_area  # noqa: E402
+
+SCRIPT = Path(__file__).resolve().parent / "fixtures" / "fake_season_run.py"
 
 
 def test_simulated_area_has_the_requested_mix():
