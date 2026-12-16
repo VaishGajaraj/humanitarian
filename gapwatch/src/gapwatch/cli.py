@@ -162,12 +162,19 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
         if geometry is None:
             skipped.append(area.iso3)
             continue
-        area_rows, area_provenance = ledger.rows_for_area(
-            area, geometry, years, cell=args.cell, today=today, archive=args.archive,
-            transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
+        saved = ledger.load_area(args.out, area.iso3, archive=args.archive, years=years, cell=args.cell, today=today)
+        if saved is not None:
+            area_rows, area_provenance = saved
+            print(f"{area.iso3}: {len(area_rows)} quarters (saved earlier)", file=sys.stderr)
+        else:
+            area_rows, area_provenance = ledger.rows_for_area(
+                area, geometry, years, cell=args.cell, today=today, archive=args.archive,
+                transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
+            ledger.save_area(args.out, area.iso3, area_rows, area_provenance, archive=args.archive, years=years,
+                             cell=args.cell, today=today)
+            print(f"{area.iso3}: {len(area_rows)} quarters", file=sys.stderr)
         rows += area_rows
         provenance += area_provenance
-        print(f"{area.iso3}: {len(area_rows)} quarters", file=sys.stderr)
     spells = ledger.dark_spells(rows)
     meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "catalogue": ("NASA Alaska Satellite Facility search API (GRD_HD, IW)" if args.archive == "asf"
