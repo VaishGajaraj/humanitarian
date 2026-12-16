@@ -56,8 +56,9 @@ intent unverified]
 
 The workflow's `faults` job repeated the count in ASF (land-imaging mode only), six
 parts split by country. Over the same 98 countries the share of fault length dark was
-0.2% in 2021, 7.5% in 2022 and 7.2% in 2023, against 0.3%, 7.9% and 7.4% here. No
-country differs by more than six points. [confirmed in two archives]
+0.2% in 2021, 7.5% in 2022 and 7.2% in 2023, against 0.3%, 7.9% and 7.4% here. Only
+Venezuela and Botswana (about 90 km of fault) differ by more than five points in any
+year. [confirmed in two archives]
 
 ## Limits
 
