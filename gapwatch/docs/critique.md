@@ -144,5 +144,14 @@ counted got fewer than three passes a quarter. Critique:
     ASF needs the workflow to take a watchlist as input.
 19. *Radar dark is not the same as unseen.* Over deserts, cloud-free optical kept
     looking: in 2023 Sudan, Chad and Namibia had almost no optical gaps. Over the wet
-    tropics it did not. `gapwatch blind` counts cells that neither saw; its first runs
-    cover the radar-dark countries for 2022 to 2024.
+    tropics it did not. `gapwatch blind` counts cells that neither saw. Published in
+    `ledger/blind/` (16 Dec): deserts under 1% blind in most quarters; Guyana up to
+    56%, Venezuela 42%, Colombia 28%, Angola 33%. Gabon, cloudier still but never cut
+    from radar, was 0% blind: the radar cut, not the cloud alone, made the hole.
+20. *Cells are not equal in area (16 Dec).* The ledger counts 0.25 degree cells, and
+    a cell in northern Russia covers about half the ground of one at the equator. I
+    reran 2023 Q1 and Q3 for Kazakhstan, Mongolia and Russia, weighting each cell by
+    the true area of its part inside the country. The shares moved by 3 points at most
+    (Russia 61.5% by cell, 64.5% by area in Q1; Kazakhstan 59.6% and 58.5%). Russia's
+    dark part is bigger by area, not smaller, so the "nearly a quarter" headline is,
+    if anything, slightly low. Weighting stays a one-off check, not a schema change.

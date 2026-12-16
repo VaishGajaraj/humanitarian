@@ -167,9 +167,13 @@ Next for 2b, in order:
    job per batch of countries), so the global share is in two archives. Built:
    the workflow's `world` job runs `data/world_watchlist.csv` in six jobs and
    compares the archives; first run started 16 Dec.
-3. An equal-area grid, so the global share does not lean on country areas.
+3. An equal-area grid, so the global share does not lean on country areas. Checked
+   instead with true cell areas for three big northern countries: shares move by 3
+   points at most (critique entry 20). Not worth a schema change.
 4. The same ledger for Sentinel-2's cloud-free optical, to answer whether the
-   optical record filled the radar hole in the same places.
+   optical record filled the radar hole in the same places. Done as `gapwatch
+   blind` (`gapwatch/ledger/blind/`): it filled the deserts, not the cloudy north
+   of South America or Angola's rainy season.
 
 ### 2c. Forecast the next gap from ESA's published plans (on hold: prior art)
 

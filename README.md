@@ -8,6 +8,7 @@ Open-data work on humanitarian problems.
 - [`gapwatch/`](gapwatch/) — which crisis countries have free satellites stopped looking at? Monthly coverage counts for 36 countries, with flags, a severity ranking and what can still be used.
 - [`gapwatch/ledger/`](gapwatch/ledger/) — the coverage ledger: free radar passes per country and quarter since 2019. Sudan, Chad, Libya and South Sudan went dark from 2022 to 2025; so did eastern Colombia.
 - [`gapwatch/ledger/world/`](gapwatch/ledger/world/) — the same ledger for the rest of the world: nearly a quarter of the world's land outside Antarctica went dark from 2022 to early 2025, from Angola to Russia to Paraguay.
+- [`gapwatch/ledger/blind/`](gapwatch/ledger/blind/) — where neither free radar nor clear optical looked, 2022 to 2024: the deserts stayed seen; up to 56% of Guyana and 42% of Venezuela did not.
 - [`RETRO.md`](RETRO.md) — every headline claim re-checked, and what was wrong.
 - [`ROADMAP.md`](ROADMAP.md) and [`EDITORIAL.md`](EDITORIAL.md) — what comes next, and how it becomes posts.
 
