@@ -333,3 +333,16 @@ counted got fewer than three passes a quarter. Critique:
     figure and no label: the 230 to 270 million people under the hole, which rests on
     one archive. It is labelled now, and CI checks every bold finding in those files.
 
+
+42. *I judged cities by the centre of a grid square, not by the city.* The people
+    ledger asks whether the centre of the 0.25 degree square around a city was imaged.
+    For Chicago that centre is in Lake Michigan, which radar does not image, so the
+    city counted as dark all of 2022 while 29 passes covered it. That one artefact is
+    about 9 million of the 10 million "dark" people in the United States in Microsoft's
+    count, and the cause of the largest gap between the two archives. Any coastal or
+    lakeside city can do the same. A second, smaller error sits underneath: in 306 of
+    Natural Earth's 7,342 places, the position in the file's properties (which the
+    ledger uses) differs from the point in its geometry by more than 1 km, up to about
+    10 km. `gapwatch exposure --at point` now judges each city at its own position, and
+    `--edge-km` reports how far the count moves when outlines are grown or shrunk; the
+    ledger is being recounted that way in both archives.
