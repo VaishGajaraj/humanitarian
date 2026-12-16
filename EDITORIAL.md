@@ -263,7 +263,7 @@ only.
 - **Not yet.** That real thatched villages behave this way.
 - **Safety.** No real imagery of named places.
 
-### 3. Does NISAR even look at Sudan? (after one script runs on his machine)
+### 3. Does NISAR even look at Sudan? (answered 16 December 2026: yes)
 
 - **Question.** How often do Sentinel-1 and NASA's new NISAR satellite pass over
   Darfur and Kordofan, month by month, and where are the gaps?
@@ -271,6 +271,11 @@ only.
 - **Honest to claim once run.** Counts of what the archive holds, confirmed from the
   archive's own search.
 - **Safety.** State-level only.
+- **Answer.** Yes, at country level: from July to September 2026 NISAR looked at
+  every crisis country almost everywhere, Sudan with 143 passes
+  (`gapwatch/ledger/nisar/`). Expected by NISAR's design, so on its own it is a line
+  in post 2 or a later post, not a post; it becomes one once the L-band village test
+  runs, which needs an Earthdata login.
 
 ### 4. The first real score (after footprints, controls and the Sentinel-1 run)
 

@@ -270,3 +270,13 @@ counted got fewer than three passes a quarter. Critique:
     countries by 5 to 16 points in a quarter. These are small, but they show that when
     two archives disagree the first explanation that fits most of the gap should be
     tested country by country before it is written down as the cause.
+
+## NISAR (16 December 2026)
+
+35. *A result that was expected by design is still worth checking, but not worth
+    selling.* NISAR's plan is to image land globally on a fixed schedule, so finding it
+    over every crisis country is confirmation, not discovery. The first run also took
+    hours because NISAR searches are slow and the job printed nothing until the end; it
+    now runs in parts and prints each country as it finishes. What the run does change
+    is the next step for the village study: the L-band test is now blocked only on a
+    login, not on coverage.
