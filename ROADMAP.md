@@ -214,8 +214,9 @@ Next for 2b, in order:
 - **Why it may matter.** Sudan's gap was visible in ESA's plans from January 2022 on,
   if anyone had looked at them against a list of crises (likely; the plans archive I
   could see starts in 2025, and yearly zips are said to exist).
-- **Practical.** The plans host is not reachable from this cloud machine; GitHub's
-  runners can reach it, so the parser would run in the scheduled workflow. The field
+- **Practical.** The plans host is not reachable from this cloud machine, and the
+  work does not route around a blocked host through GitHub's runners; it waits until
+  the host is allowed here. The field
   names inside each data take need checking against a real file before the parser is
   trusted.
 - **Safety.** Plans are public and global; output stays country level.
@@ -234,6 +235,15 @@ Next for 2b, in order:
   basis; none named which countries were affected (read directly on 16 December
   2026; the "Europe first" words are a forum user's, not ESA's). The ledger answers that question for
   the crisis list.
+- **Was the gap planned? (parked, 16 Dec 2026).** A narrower, backward-looking test:
+  overlay ESA's archived plans for 2022 to 2024 on the dark countries and ask whether
+  the dark quarters were planned that way or were planned and then not delivered. That
+  would turn "likely cause: Sentinel-1B failure plus Europe first" into a confirmed or
+  refuted claim. The archive page (read through a page reader on 16 Dec 2026) lists
+  Sentinel-1A plans only from January 2025, and says yearly zips exist for Sentinel-1B
+  and 1C without saying which years (unverified whether 2022 to 2024 Sentinel-1A plans
+  are kept at all). The host, sentinels.copernicus.eu, is blocked here; parked until
+  it is allowed.
 
 ### 2d. How much of the fighting happened in the dark? (tool built; waiting on data)
 
@@ -309,6 +319,9 @@ Next for 2b, in order:
   range; then, for squares inside that band, read the image at the square's centre in
   Microsoft's terrain-corrected copy. Report the range first, the image check second.
 - **Safety.** Country-level and city-level counts only, as now.
+- **Image checks so far (16 Dec 2026).** Five towns near a swath edge read at the
+  square's centre: NASA's outline was right at Valencia and Maracay, Microsoft's at
+  Córdoba, Rosario and Gogrial (South Sudan). No pattern by archive yet.
 
 ### 3. A claims ledger: confirmed, likely, unverified
 
