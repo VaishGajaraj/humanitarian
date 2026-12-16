@@ -298,6 +298,18 @@ Next for 2b, in order:
   in the gap quarters). Left open: the French Southern and Antarctic Lands and four
   countries that still differ (critique 34).
 
+### 2j. Swath edges: outline or image? (open)
+
+- **Question.** How much do the ledgers move if a square near a swath's edge is judged
+  by the image instead of the archive's outline?
+- **Why it matters.** The two archives draw a scene's edge up to about 15 km apart, and
+  the image itself showed each archive wrong at different cities (critique 39). Every
+  ledger here counts outlines.
+- **Plan.** Rerun the people count with outlines grown and shrunk by 15 km to give a
+  range; then, for squares inside that band, read the image at the square's centre in
+  Microsoft's terrain-corrected copy. Report the range first, the image check second.
+- **Safety.** Country-level and city-level counts only, as now.
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,

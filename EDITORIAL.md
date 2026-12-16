@@ -228,11 +228,13 @@ population, 97% of Angola's, 96% of Mongolia's, 89% of Sudan's and 67% of North
 Korea's lived in squares that got fewer than three passes a quarter. Russia had the
 most people under it (about 34 million), then Brazil (about 31 million). The square
 around central Rio de Janeiro got no Sentinel-1 pass in any quarter of 2023, nor did
-Pyongyang, Luanda, Harare or Novosibirsk; São Paulo got about 20 a quarter. And the
+Pyongyang, Luanda, Harare or Novosibirsk; São Paulo got about 20 a quarter, two thirds
+of them from a narrow special-order mode (stripmap), and 7 or 8 a quarter in the standard
+land mode, the same in both archives. And the
 big disasters of those years (Turkey and Syria, Pakistan, Morocco, Afghanistan, Derna)
 all fell where radar kept looking. Source: `gapwatch/ledger/people/`. Status:
 [confirmed in two archives] for the country shares (173 countries; NASA's copy reads
-7.0% for 2022 against 7.5%), [confirmed for one archive] for the single-city checks. Counting everyone with Meta's settlement map (16 Dec):
+7.0% for 2022 against 7.5%), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
 at least 230 million people a quarter in 2023 and 270 million in 2022, a floor because
 the map leaves out Sudan, Russia, China and other conflict countries, where only
 city-dwellers are counted. The angle for a post: the
