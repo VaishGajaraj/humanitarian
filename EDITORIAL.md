@@ -188,6 +188,24 @@ and so did Ukraine, Turkey and the Caucasus [confirmed for one archive]. An Eart
 Blox article calls Russia's blank "a political gap, not operational" [unverified;
 their reading].
 
+### I. Where the radar cut left ground truly unwatched: northern South America
+
+Radar dark is not the same as unseen. In the radar-dark deserts (Sudan, Chad, Libya,
+Egypt, Algeria, Namibia, Botswana, Paraguay), free optical pictures kept coming and
+almost no land went without a look. In the cloudy north of South America they did
+not: at the worst quarter from 2022 to 2024, 56% of Guyana, 42% of Venezuela and 28%
+of Colombia had neither three radar passes nor three mostly clear optical days, and
+Colombia and Venezuela had blind ground in all 12 quarters. Angola's rainy first
+quarter of 2023 was 33% blind. The control makes the point: Gabon's sky was even
+cloudier (84 to 97% optically dark through 2023) but its radar was never cut, so
+none of it was blind; Malaysia, Indonesia, Peru and Papua New Guinea likewise kept
+radar. Source: `gapwatch/ledger/blind/`. Status: [confirmed for one archive and these
+thresholds]; scene cloud is approximate. This also sharpens post 2: Sudan's war was
+seen by free optical; what Sudan lost was the night-and-cloud record and the radar
+methods. A standalone data note could lead with Guyana and Gabon side by side. Country
+level only; Guyana and Venezuela have their own border dispute, so no map of the blind
+ground.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)
