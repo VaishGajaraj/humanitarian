@@ -130,7 +130,7 @@ counted got fewer than three passes a quarter. Critique:
     grid squares, which shrink toward the poles. The global figure is weighted by each
     country's approximate area, which fixes the mix of countries but not the shape
     inside one. Acceptable for a headline; an equal-area grid would be better.
-15. *Two countries that matter most for the total are missing.* Russia and the United
+15. *Two countries that matter most for the total are missing (fixed in code: wide outlines are now searched and gridded in pieces).* Russia and the United
     States are left out because one search box cannot hold them. Splitting an outline
     into pieces would fix it.
 16. *Duplicate codes.* Natural Earth gives South Sudan, Palestine and Western Sahara two

@@ -275,3 +275,34 @@ def test_saved_country_is_not_reused_after_a_new_quarter_ends(tmp_path):
                             today=date(2023, 4, 2)) is None
     assert ledger.load_area(tmp_path, "AAA", archive="asf", years=range(2021, 2023), cell=0.25,
                             today=date(2023, 2, 1)) is None
+
+
+def test_wide_outlines_are_searched_in_pieces():
+    from shapely.geometry import MultiPolygon, box
+    from gapwatch.boundaries import grid_cells, search_boxes
+    # A made-up country split by the date line, like Russia's far east, plus a wide band.
+    far_east = box(170, 60, 180, 62)
+    far_west = box(-180, 60, -175, 62)
+    wide = box(20, 50, 120, 51)
+    boxes = search_boxes(MultiPolygon([far_east, far_west, wide]), max_width=60)
+    assert all(east - west <= 60 for west, _, east, _ in boxes)
+    assert (170, 60, 180, 62) in boxes and (-180, 60, -175, 62) in boxes
+    assert len([b for b in boxes if b[1] == 50]) == 2
+    # Cells come from each piece, not from a box spanning the whole globe.
+    cells = grid_cells(MultiPolygon([far_east, far_west]), 1.0)
+    assert len(cells) == (10 + 5) * 2
+
+
+def test_ledger_counts_a_scene_once_when_two_search_pieces_return_it(tmp_path):
+    from shapely.geometry import box
+    from gapwatch import ledger
+    from gapwatch.watchlist import Area
+    geometry = box(0, 0, 100, 1)  # wider than one search piece
+    scene = (0, 0, 100, 1)
+    t = {("sentinel-1-grd", 2021): [(f"2021-0{m}-05", scene) for m in range(1, 4)]}
+    fake = FakeCatalogue(t)
+    rows, provenance = ledger.rows_for_area(Area("WWW", "Wide", 0, "", ""), geometry, [2021], cell=1.0,
+                                            transport=fake, today=date(2021, 4, 2))
+    assert len({tuple(call["bbox"]) for call in fake.calls}) >= 2
+    assert rows[0]["passes"] == 3
+    assert rows[0]["share_below_minimum"] == 0.0
