@@ -506,3 +506,16 @@ def test_asf_halves_a_window_the_gateway_keeps_failing():
         raise urllib.error.HTTPError(url, 400, "Bad Request", {}, None)
     with pytest.raises(urllib.error.HTTPError):
         catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 1, 31), transport=refused)
+
+
+def test_exposure_parts_split_whole_countries_and_cover_each_once():
+    from gapwatch import exposure
+
+    grouped = {"AAA": [1] * 10, "BBB": [1] * 6, "CCC": [1] * 5, "DDD": [1] * 1}
+    parts = [exposure.countries_for_part(grouped, n, 2) for n in range(2)]
+    assert sorted(parts[0] + parts[1]) == sorted(grouped)
+    assert not set(parts[0]) & set(parts[1])
+    assert parts == [["AAA", "DDD"], ["BBB", "CCC"]]
+    import pytest
+    with pytest.raises(ValueError):
+        exposure.countries_for_part(grouped, 2, 2)

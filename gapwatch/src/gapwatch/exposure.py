@@ -104,6 +104,23 @@ def place_in_countries(events: list[Event], outlines: dict) -> tuple[dict, int]:
     return grouped, outside
 
 
+def countries_for_part(grouped: dict, part: int, parts: int) -> list[str]:
+    """The countries that part `part` of `parts` should search, balanced by event count.
+
+    Each country goes whole to one part, so no two parts ask the archive about the same
+    country. Largest first, each to the part with the fewest events so far."""
+
+    if not 0 <= part < parts:
+        raise ValueError(f"part {part} is not in 0..{parts - 1}")
+    load, chosen = [0] * parts, []
+    for iso3 in sorted(grouped, key=lambda code: (-len(grouped[code]), code)):
+        target = load.index(min(load))
+        load[target] += len(grouped[iso3])
+        if target == part:
+            chosen.append(iso3)
+    return sorted(chosen)
+
+
 def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, transport, archive: str = "planetary",
                      today: date) -> tuple[list[dict], list[dict]]:
     """Per year: how many of the country's events, and how much of their weight, fell
