@@ -19,7 +19,7 @@ on:
         required: false
         default: "run"
         type: choice
-        options: ["run", "ledger", "world", "people", "people-print", "faults"]
+        options: ["run", "ledger", "world", "people", "people-print", "faults", "nisar"]
       shards:
         description: "World job only: which of the six parts to run, as a JSON list"
         required: false
@@ -281,6 +281,36 @@ jobs:
         run: |
           echo "=== faults asf exposure.csv ==="; cat gapwatch/local/faults/asf/exposure.csv || true; echo "=== end ==="
           python -c "import json;m=json.load(open('gapwatch/local/faults/asf/meta.json'));print({k:m[k] for k in ('part','search_failed','outside_every_outline')})" || true
+
+  nisar:
+    # Does the new free L-band satellite (NISAR) see the crisis countries? Counts NISAR
+    # GCOV products at ASF per country per quarter for 2026, beside Sentinel-1 in the
+    # same archive. Searching needs no login; nothing is downloaded. Country-quarter
+    # rows only, printed to the log.
+    if: github.event.inputs.job == 'nisar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./gapwatch"
+      - name: Ledgers (NISAR and Sentinel-1 at ASF, 2026)
+        env:
+          AREAS: ${{ github.event.inputs.areas }}
+        run: |
+          for archive in asf-nisar asf; do
+            gapwatch ledger --archive "$archive" --watchlist gapwatch/data/watchlist.csv --from-year 2026 --to-year 2026 \
+              ${AREAS:+--areas "$AREAS"} --local gapwatch/local --out "gapwatch/local/nisar/$archive" || true
+          done
+      - name: Print the counts
+        if: always()
+        run: |
+          for archive in asf-nisar asf; do
+            echo "=== $archive ledger.csv ==="; cat "gapwatch/local/nisar/$archive/ledger.csv" || true; echo "=== end ==="
+          done
 
   people-print:
     # By hand: print the country-year counts from an earlier people run's artifacts.

@@ -519,3 +519,23 @@ def test_exposure_parts_split_whole_countries_and_cover_each_once():
     import pytest
     with pytest.raises(ValueError):
         exposure.countries_for_part(grouped, 2, 2)
+
+
+def test_asf_nisar_search_asks_for_nisar_products_not_sentinel_1():
+    from datetime import date
+    from urllib.parse import parse_qs, urlparse
+
+    from gapwatch import catalogue
+
+    asked = []
+
+    def transport(url):
+        asked.append(parse_qs(urlparse(url).query))
+        return b'{"features": [{"properties": {"startTime": "2026-08-01T00:00:00Z", "platform": "NISAR", "pathNumber": 7}, "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]}}]}'
+
+    items, _ = catalogue.search_asf((0, 0, 1, 1), date(2026, 8, 1), date(2026, 8, 10), transport=transport, mission="nisar")
+    assert asked[0]["dataset"] == ["NISAR"] and asked[0]["processingLevel"] == ["GCOV"]
+    assert "platform" not in asked[0] and "beamMode" not in asked[0]
+    assert items[0]["platform"] == "nisar"
+    catalogue.search_asf((0, 0, 1, 1), date(2026, 8, 1), date(2026, 8, 10), transport=transport)
+    assert asked[1]["platform"] == ["SENTINEL-1"] and asked[1]["beamMode"] == ["IW"]

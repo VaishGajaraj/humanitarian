@@ -112,6 +112,14 @@ def search_split(source: Source, bbox, start: date, end: date, *, transport=defa
 
 ASF_SEARCH_URL = "https://api.daac.asf.alaska.edu/services/search/param"
 ASF_RADAR = Source("asf-sentinel-1", "GRD_HD", "radar")
+# NISAR (NASA-ISRO, L-band) products at ASF. The search is open; downloading needs an
+# Earthdata login, which this coverage count never does. GCOV is the geocoded
+# backscatter product, the one an investigator would load first.
+ASF_NISAR = Source("asf-nisar", "GCOV", "radar")
+ASF_MISSIONS = {
+    "sentinel-1": {"platform": "SENTINEL-1", "processingLevel": ASF_RADAR.collection, "beamMode": "IW"},
+    "nisar": {"dataset": "NISAR", "processingLevel": ASF_NISAR.collection},
+}
 
 
 def asf_transport(url: str, retries: int = 5) -> bytes:
@@ -128,7 +136,7 @@ def asf_transport(url: str, retries: int = 5) -> bytes:
 
 
 def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_results: int = 5000,
-               chunk_days: int = 31) -> tuple[list[dict], dict]:
+               chunk_days: int = 31, mission: str = "sentinel-1") -> tuple[list[dict], dict]:
     """Sentinel-1 GRD_HD footprints from ASF, in the same shape as `search`.
 
     ASF's param API has no paging, and a country-sized year in one call came back as
@@ -151,7 +159,7 @@ def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_res
         piece_start, piece_end = pieces.pop(0)
         try:
             piece, record = _search_asf_once(bbox, piece_start, piece_end, transport=transport,
-                                             max_results=max_results)
+                                             max_results=max_results, mission=mission)
         except urllib.error.HTTPError as error:
             # The gateway's 5xx answers come back for the same big pieces again and again
             # (North Korea, Russia, Brazil, 16 Dec 2026), so after the transport's own
@@ -190,14 +198,15 @@ def split_at_date_line(geometry: dict) -> dict:
     return mapping(unary_union([east, translate(west, xoff=-360)]))
 
 
-def _search_asf_once(bbox, start: date, end: date, *, transport, max_results: int) -> tuple[list[dict], dict]:
+def _search_asf_once(bbox, start: date, end: date, *, transport, max_results: int,
+                     mission: str = "sentinel-1") -> tuple[list[dict], dict]:
 
     from urllib.parse import urlencode
 
     west, south, east, north = (round(v, 4) for v in bbox)
     polygon = f"POLYGON(({west} {south},{east} {south},{east} {north},{west} {north},{west} {south}))"
     params = {
-        "platform": "SENTINEL-1", "processingLevel": ASF_RADAR.collection, "beamMode": "IW",
+        **ASF_MISSIONS[mission],
         "start": f"{start.isoformat()}T00:00:00Z", "end": f"{end.isoformat()}T23:59:59Z",
         "output": "geojson", "maxResults": max_results,
     }
