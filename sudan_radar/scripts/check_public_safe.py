@@ -31,6 +31,7 @@ ALLOWED = {
     "sudan_radar/tests/test_score_run.py",  # synthetic squares in open ocean
     "sudan_radar/tests/test_pc_rtc.py",  # synthetic squares in open ocean
     "sudan_radar/tests/test_pc_site_coverage.py",  # synthetic square in open ocean
+    "sudan_radar/tests/test_series.py",  # synthetic square in open ocean
     "sudan_radar/scripts/simulate_village_run.py",  # synthetic squares in open ocean
     "sudan_radar/scripts/check_public_safe.py",
 }

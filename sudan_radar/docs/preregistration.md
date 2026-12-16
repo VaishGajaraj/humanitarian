@@ -199,3 +199,59 @@ other, so one bad year in that area moves them all together.
 **What would count.** Hypothesis 1 passes if the VV AUC against 2022 is at least
 0.70. It fails otherwise, including if the year-to-year check shows the 2022 against
 2021 difference to be as large as the 2024 against 2022 one.
+
+### Amendment 5, 16 December 2026: a dry-months step test on the first table
+
+Written after the dry-season table of amendment 4 could not run (Sentinel-1 barely
+imaged those sites in 2022 to 2024; see `docs/critique.md`), and before any scene
+dated inside the January to May window below has been scored. Checked beforehand:
+only how many track-138 dates the catalogue holds for the 41 sites from January to
+May of 2024, 2021 and 2020, by platform. Medians: 4, 8 and 7 dates before 31 March,
+and 5 in each year from 31 March to 31 May. 2024 is Sentinel-1A; 2021 and 2020 are
+Sentinel-1B.
+
+**Why.** No burning reported since 2022 with published locations has Sentinel-1
+coverage that this study can use. Yale HRL's 2025 reports on North Darfur list
+communities by name only, with no coordinates. The first table can still answer a
+cleaner question than the first run asked. Its after-stack fell in the rains; this
+test uses only dates from January to the end of May, which the study's own season
+rule (`events.RAINY_MONTHS`, unchanged) counts as dry. And instead of comparing a
+site in 2024 with itself in another year, it compares each site with the land
+around it on the same date, so whatever the year does to the whole area cancels.
+
+**Signal.** For each date, the median backscatter in dB inside the 200 m footprint
+minus the median in the ring 100 to 400 m outside it (`series.local_contrast_db`).
+VV primary, VH secondary.
+
+**Series.** Track 138 only, frames of one day merged. The last 4 dates before the
+event's window start (31 March), then every date from 31 March to 31 May of the same
+year (`series.select_series`). A site needs at least 2 dates on each side. A fixed 4
+dates before the window keeps the classes comparable, since 2024 had about half the
+passes of 2020 and 2021.
+
+**Score, pre-registered.** `step`: the largest |Welch t| over every cut of the series
+into before and after, with the first after-date on or after 31 March and at least 2
+dates on each side (`series.max_split_t`). Nobody needs to know the day each village
+burned. The maximum inflates every series alike, so it means something only against
+controls cut the same way.
+
+**Score, exploratory.** `shift`: the mean contrast of the last 2 dates minus the mean
+of the dates before the window, signed. Its AUC is reported in either direction, with
+no pass mark, because whether burned thatch makes a village darker or brighter at
+C-band is not known in advance.
+
+**Controls.** As in amendment 3: the same 41 sites in 2021 (primary) and 2020
+(secondary), same calendar dates. Year-to-year check: 2021 against 2020.
+
+**Threshold.** 3.0 on `step`, which only sets the detection and false-alarm rates.
+
+**What would count.** The method passes if the VV `step` AUC is at least 0.70
+against 2021 and at least 0.70 against 2020. It fails otherwise. It is inconclusive
+if the 2021 against 2020 AUC is as far from 0.5 as the weaker of the two.
+
+**Known weaknesses, written down now.** Communities razed after 31 May (the window
+runs to 12 June; Yale's own images date two of them to early June) can show no step,
+so they count against the method. A village whose surrounding fields burned too will
+show little contrast change. Points from a report, drawn as 200 m discs, may sit off
+the houses. Forty-one sites in a cluster share one weather history. With 4 to 5
+dates on each side, a single noisy date can carry the maximum.
