@@ -195,7 +195,11 @@ faults were dark 7 to 8% of the time in 2022 and 2023, against about a quarter o
 and Turkey, Iran, Pakistan, Japan, Nepal and Myanmar had none dark [confirmed in two
 archives]. But faults were dark as often as each country's cities, so this shows the
 satellite kept populated, mountainous ground near plate edges, not that earthquakes
-were a priority of their own [likely; intent unverified]. Good for one line in post 2,
+were a priority of their own [likely]. ESA itself had said the seismic part in May 2022:
+the only additions to 1A's plan outside Europe were "Tectonic areas and priority
+volcanoes", Antarctic ice and small targets, with about 9% of its tectonic mask still
+uncovered [confirmed; Living Planet Symposium slides, `access_ledger/` row 18b]. No
+humanitarian or conflict category is named. Good for one line in post 2,
 not a post.
 
 ### I. Where the radar cut left ground truly unwatched: northern South America

@@ -106,7 +106,11 @@ The answer came from another user: "First priority has always been for European 
 basis, with extra focus on 'seismically active' regions" [confirmed that it was
 said].[^11] ESA's own slides from November 2022 put it more formally: Sentinel-1A's
 plan was adjusted "to some extent only", "giving priority to Copernicus Services and
-Participating States to the Copernicus programme" [confirmed].[^14] The archive shows
+Participating States to the Copernicus programme" [confirmed].[^14] Six months earlier,
+ESA's mission manager had listed what the single satellite would add outside Europe:
+"Tectonic areas and priority volcanoes", Antarctic ice sheets and some small targets
+[confirmed].[^17] Earthquakes and ice made the list. No war, conflict or humanitarian
+crisis is named anywhere in the talk. The archive shows
 that rule kept. In the 13 quarters of the gap, not one grid cell of any EU country,
 Norway, Iceland, Britain or Switzerland went without radar, and neither did Ukraine
 [confirmed for one archive].[^13] So the gap was noticed, place by place. Nobody, as far as
@@ -191,5 +195,8 @@ V.
     bands, 20 m and 60 m for the others.
     https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures
     Accessed 16 December 2026.
+[^17]: ESA, Sentinel-1 mission status talk (Potin), Living Planet Symposium, 25 May
+    2022, slides 7 and 8. https://earth.esa.int/living-planet-symposium-2022-presentations/25.05.Wednesday/Bangkok/1330-1510/01_Potin.pdf
+    Read on 16 December 2026.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
