@@ -252,7 +252,7 @@ Next for 2b, in order:
 - **Done.** The NASA archive agrees (7.5% and 7.2%), run with the workflow's `faults`
   job and `exposure --part`.
 
-### 2g. Does NISAR fill the gap? (search built; first run going)
+### 2g. Does NISAR fill the gap? (done, 16 December 2026)
 
 - **Question.** NISAR, NASA and ISRO's L-band radar, is free for passes from 17 June
   2026. Does it look at the places Sentinel-1 left dark, Sudan first?
@@ -263,6 +263,10 @@ Next for 2b, in order:
 - **Why it matters.** L-band sees through more vegetation and decorrelates less, so if
   it reaches Darfur it is the next test for the village study; if it does not, that is
   a second gap worth reporting.
+- **Result.** July to September 2026: every one of the 36 crisis countries had at most
+  0.2% of its land below three NISAR looks (Sudan 143 passes). So NISAR reaches Darfur.
+  `gapwatch/ledger/nisar/`. Next: the village test in L-band, which needs Vaish's free
+  NASA Earthdata login to download images.
 
 ### 2h. Same mode in both archives (done, 16 December 2026)
 
