@@ -67,6 +67,15 @@ Sabha in two archives; the shares in one].[^12]
 
 ![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
 
+Counted by people instead of land, the hole was smaller and sharper. In 2022 and
+2023 about 7% of the world's listed city-dwellers, 150 to 170 million people in an
+average quarter, lived where free radar went dark, against under 1% in 2021
+[confirmed for one archive].[^15] Most of the hole lay over desert and steppe, but
+where it reached cities it took whole ones: the centre of Rio de Janeiro got no pass
+in any quarter of 2023, and neither did Pyongyang or Harare. The big disasters of those
+years, the Turkey and Syria earthquakes and the flood in Derna among them, all fell
+where radar kept looking [confirmed for one archive].[^15]
+
 Sudan was one of the darkest pieces of that hole, and the only one with a war of
 its size. Being covered only by the dead satellite made a place likely to go dark,
 not certain: Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, and
@@ -169,5 +178,9 @@ V.
     products 2022 to 2024 in Planetary Computer or NASA's ASF.
 [^14]: ESA, "Sentinel-1 mission status and evolution", Living Planet
     Fellowship / Land Training Course 2022, November 2022, slide 5.
+[^15]: `gapwatch` people ledger, `gapwatch/ledger/people/`: Natural Earth's populated
+    places weighted by population, each checked in the 0.25 degree square around its
+    centre, Planetary Computer archive. Cities only, so rural people under the hole are
+    not counted.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
