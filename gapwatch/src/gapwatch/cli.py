@@ -15,7 +15,7 @@ import urllib.error
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import assess, boundaries, catalogue, coverage, exposure, ledger, report
+from . import assess, boundaries, catalogue, chart, coverage, exposure, ledger, report
 from .watchlist import load_watchlist
 
 
@@ -113,12 +113,26 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     ex.add_argument("--archive", choices=["planetary", "asf"], default="planetary")
     ex.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
     ex.add_argument("--out", type=Path, required=True)
+    ch = sub.add_parser("chart", help="draw the one-page chart of the dark share by quarter from global.csv")
+    ch.add_argument("global_csv", type=Path)
+    ch.add_argument("--out", type=Path, required=True, help="the SVG to write")
+    ch.add_argument("--title", default="Share of the world's land without free radar")
+    ch.add_argument("--subtitle", default="Land outside Antarctica with fewer than 3 Sentinel-1 passes in a quarter")
+    ch.add_argument("--source", default="Source: gapwatch ledger, Microsoft Planetary Computer catalogue")
+    ch.add_argument("--band-note", default="")
     cmp_ = sub.add_parser("compare", help="list quarters where two ledgers (two archives) disagree")
     cmp_.add_argument("first", type=Path, help="ledger.csv from one archive")
     cmp_.add_argument("second", type=Path, help="ledger.csv from the other")
     cmp_.add_argument("--threshold", type=float, default=0.10)
     args = parser.parse_args(argv)
 
+    if args.command == "chart":
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(chart.share_svg(chart.read_global(args.global_csv), title=args.title,
+                                            subtitle=args.subtitle, source=args.source, band_note=args.band_note),
+                            encoding="utf-8")
+        print(str(args.out))
+        return 0
     if args.command == "compare":
         disagreements = ledger.compare(ledger.read_csv(args.first), ledger.read_csv(args.second), threshold=args.threshold)
         for row in disagreements:

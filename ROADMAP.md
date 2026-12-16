@@ -139,7 +139,9 @@ Inspired by how WireScreen and The Wire China pair a dataset with a publication
   war. Nobody publishes this (likely).
 - **Publication loop.** Each month, one chart from the ledger (the equivalent of The
   Wire China's "Big Picture" page) and, when the ledger shows something, a Field Test
-  post built on it.
+  post built on it. First chart built (16 Dec): `gapwatch chart` draws the share of land
+  without free radar by quarter from `global.csv` as a static SVG, no map
+  (`gapwatch/ledger/world/chart.svg`).
 - **Users.** Open-source investigators and newsrooms planning stories, humanitarian
   mapping teams deciding where to request commercial tasking, ESA and Copernicus as an
   outside check, researchers separating absence from blindness.

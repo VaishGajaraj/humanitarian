@@ -9,6 +9,10 @@ only.
 
 ## What it shows
 
+![Share of the world's land without free radar, by quarter, 2019 to 2026: under 3% before 2022, about a quarter from 2022 Q1 to 2025 Q1, then back under 3%](chart.svg)
+
+Redraw it with `gapwatch chart gapwatch/ledger/world/global.csv --out gapwatch/ledger/world/chart.svg`.
+
 **From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica got
 fewer than three free radar passes a quarter.** In 2019 to 2021 it was 1 to 3%.
 [confirmed for this archive]

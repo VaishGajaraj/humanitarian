@@ -450,3 +450,13 @@ def test_exposure_refuses_an_events_file_outside_local(tmp_path):
     with pytest.raises(SystemExit):
         main(["exposure", "--events", str(events), "--local", str(tmp_path / "local"), "--out", str(tmp_path / "o")],
              transport=FakeCatalogue({}))
+
+
+def test_chart_shades_the_dark_run_and_labels_its_edges(tmp_path):
+    from gapwatch import chart
+    points = [("2021 Q3", 0.01), ("2021 Q4", 0.006), ("2022 Q1", 0.25), ("2022 Q2", 0.24), ("2022 Q3", 0.03)]
+    assert chart.dark_run(points, 0.10) == (2, 3)
+    svg = chart.share_svg(points, title="T", subtitle="S", source="Src", band_note="One; Two")
+    assert svg.startswith("<svg") and svg.count("<path") == 1
+    assert "2021 Q4: under 1%" in svg and "2022 Q1: 25%" in svg and "2022 Q3: 3%" in svg
+    assert ">One<" in svg and ">Two<" in svg
