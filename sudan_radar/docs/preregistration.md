@@ -88,3 +88,64 @@ line for line, and the window is still 5 by 5 GSLC pixels, fixed in
 `loaders.read_nisar_gslc_pair`. No setting, hypothesis or publication rule changes;
 only the "where it lives" entry for the coherence window in the table above is out of
 date.
+
+### Amendment 3, 16 December 2026: placebo-year controls, fixed footprints and track
+
+Still before any real radar scene has been scored. Written after checking only which
+Sentinel-1 scenes the catalogue holds over the area (counts by year, platform and
+track), and nothing about what the scenes show.
+
+**Controls change.** The plan above asked for unburned villages in the same
+localities, picked from optical imagery. That cannot be done well here. Yale's table
+lists only razed communities, and in an active conflict a nearby village with no
+report may simply be a burning nobody reported, which would put burned sites in the
+control class. So the controls are the same 41 sites in years before the war, over
+the same calendar dates:
+
+- **Primary:** 31 March to 12 June 2021 (`data/controls_placebo_2021.csv`, ids `pl21-NN`).
+- **Secondary:** 31 March to 12 June 2020 (`data/controls_placebo_2020.csv`, ids `pl20-NN`),
+  scored separately, to show whether the answer depends on which earlier year is used.
+
+Each site is compared with itself, so building materials, layout, soil and terrain
+are the same in both classes. What differs is the year (rainfall timing above all)
+and the burning. The control label is "likely": a community that was standing to be
+razed in 2024 most probably stood through 2020 and 2021, but no source was checked
+for damage in those years.
+
+2022 was considered and dropped: over these sites the catalogue holds no scenes from
+January to March 2022, and its before-scenes would come from Sentinel-1B and its
+after-scenes from Sentinel-1A.
+
+**Track fixed.** Every site, in every year, uses descending relative orbit 138
+(`fetch_pc_rtc.py --relative-orbit 138`), the only track with scenes over the area in
+all three years. The 2024 stacks come from Sentinel-1A and the 2020 and 2021 stacks
+from Sentinel-1B, since only one of the two imaged this area in each period. Before
+and after scenes within one site always come from the same satellite, so calibration
+differences between the two cancel in the change score. A site with no usable stack
+on that track is dropped and counted.
+
+**Footprints.** Yale's table gives one point per community, not an outline. Each
+footprint is a disc of 200 m radius around that point. The points were copied from
+the report's Appendix F twice, in different column orders, and the two copies agree
+on all 41 rows. They are kept in `local/` and never committed.
+
+**Polarisation.** VV is primary. VH is scored too and reported as secondary.
+
+**What this table can and cannot test.** By the season rule in `events.rainy_season`,
+which is not changed, every window here touches June, so every site falls in the
+rainy-season group and the after-scenes (mid June to mid August) fall at the start
+of the rains. This table therefore says nothing about hypothesis 1 (dry season) and
+can only speak to how the signal does in the rainy-season group. Thresholds, the
+footprint score, the stack rules and the publication rules are unchanged.
+
+**One added exploratory number.** Because each site has its own control, the share of
+sites whose 2024 score is higher than their 2021 score is also reported, as a paired
+check. It is exploratory and does not judge any hypothesis.
+
+**Known weaknesses, written down now.** Point footprints may miss part of a large
+community or include open ground. The closest pair of sites is under 1 km apart, so
+for a few sites the ring used by the amendment 1 score can overlap a neighbour's
+disc. Damage to these sites before October 2023 would fall inside the 2024
+before-scenes and lower their scores. A difference in when the rains started between
+2024 and 2021 shows up as a difference between the classes that has nothing to do
+with burning; the ring-corrected score is the check on that.

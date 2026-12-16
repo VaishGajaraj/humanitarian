@@ -44,6 +44,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--polarization", default="vv", choices=["vv", "vh"])
     parser.add_argument("--post-days", type=int, default=60)
     parser.add_argument("--pixel-size", type=float, default=10.0)
+    parser.add_argument(
+        "--relative-orbit", type=int, default=None,
+        help="use only this Sentinel-1 track, so every site is seen from the same geometry (amendment 3)",
+    )
     parser.add_argument("--scenes", type=Path, required=True, help="folder under local/ for the clipped rasters")
     parser.add_argument("--manifest", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -57,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
 
     manifest: dict[str, dict] = {}
     tested, usable = Counter(), Counter()
+    stack_sizes: dict[str, list[tuple[int, int]]] = {}
     for event in events:
         geometry = aois.get(event.event_id)
         if geometry is None:
@@ -68,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
             event.window_start - timedelta(days=PRE_DAYS),
             event.window_end + timedelta(days=args.post_days),
         )
+        if args.relative_orbit is not None:
+            scenes = [scene for scene in scenes if scene.path == args.relative_orbit]
         stacks = plan_stacks(scenes, event.window_start, event.window_end, post_days=args.post_days)
         if not stacks or not stacks[0].usable:
             continue
@@ -86,17 +93,29 @@ def main(argv: list[str] | None = None) -> int:
                 entry[side].append(str(out))
         manifest[event.event_id] = entry
         usable[season] += 1
+        stack_sizes.setdefault(event.kind.value, []).append((len(best.pre), len(best.post)))
 
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     summary = {
         "source": "Sentinel-1 RTC, Planetary Computer",
         "polarization": args.polarization,
+        "relative_orbit": args.relative_orbit,
         "events_with_usable_stacks": {season: f"{usable[season]} of {tested[season]}" for season in sorted(tested)},
+        "median_scenes_before_and_after": {
+            kind: [_median([pre for pre, _ in sizes]), _median([post for _, post in sizes])]
+            for kind, sizes in sorted(stack_sizes.items())
+        },
     }
     assert_public_safe(summary)
     print(json.dumps(summary, indent=2))
     return 0
+
+
+def _median(values: list[int]) -> float:
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    return float(ordered[middle]) if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
 
 
 def _search_box(geometry: dict) -> tuple[float, float, float, float]:
