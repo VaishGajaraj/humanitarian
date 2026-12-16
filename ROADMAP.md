@@ -22,8 +22,8 @@ confirmed, with the code public and failures reported as plainly as successes.
 
 ## Now: can free radar see a burned village in rural Sudan?
 
-`sudan_radar/`. Tests Sentinel-1 (C-band, free) and NISAR (L-band, free since 17 June
-2026) against 41 North Darfur communities that Yale's Humanitarian Research Lab
+`sudan_radar/`. Tests Sentinel-1 (C-band, free) and NISAR (L-band, free for passes
+from 17 June 2026, released from 20 July) against 41 North Darfur communities that Yale's Humanitarian Research Lab
 confirmed razed between 31 March and 12 June 2024, plus control villages.
 
 | Step | State |

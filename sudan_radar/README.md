@@ -196,7 +196,8 @@ Notes:
 - **NISAR over Sudan is not yet confirmed.** The mission's reference plan shows global
   ascending and descending passes, but I could not confirm acquisitions over Sudan
   from pages readable here. Step 4 answers it.
-- The 2024 Yale events predate NISAR's public data (from 17 June 2026), so they can only
+- The 2024 Yale events predate NISAR's public data (passes from 17 June 2026, released
+  from 20 July 2026), so they can only
   test Sentinel-1. Most windows are the report's overall 31 March to 12 June 2024.
 - Blocked on: a NASA Earthdata account for NISAR downloads. The cloud machine this was
   built on cannot reach ASF, so searches run locally.
