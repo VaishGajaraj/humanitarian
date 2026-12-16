@@ -93,7 +93,7 @@ ASF_SEARCH_URL = "https://api.daac.asf.alaska.edu/services/search/param"
 ASF_RADAR = Source("asf-sentinel-1", "GRD_HD", "radar")
 
 
-def asf_transport(url: str, retries: int = 3) -> bytes:
+def asf_transport(url: str, retries: int = 5) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "gapwatch"})
     for attempt in range(retries + 1):
         try:
@@ -102,15 +102,37 @@ def asf_transport(url: str, retries: int = 3) -> bytes:
         except (urllib.error.HTTPError, urllib.error.URLError) as error:
             if attempt == retries or (isinstance(error, urllib.error.HTTPError) and error.code < 500):
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(5 * 2 ** attempt)
     raise AssertionError("unreachable")
 
 
-def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_results: int = 20000) -> tuple[list[dict], dict]:
+def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_results: int = 5000,
+               chunk_days: int = 31) -> tuple[list[dict], dict]:
     """Sentinel-1 GRD_HD footprints from ASF, in the same shape as `search`.
 
-    ASF's param API has no paging, so one call asks for up to `max_results`; if the
-    answer fills that, the window is too long and the call fails rather than undercount."""
+    ASF's param API has no paging, and a country-sized year in one call came back as
+    a 502 from its gateway (first run, 16 Dec 2026). So the window is asked for in
+    pieces of `chunk_days`, each up to `max_results`; a piece that fills that fails
+    rather than undercount."""
+
+    from datetime import timedelta
+
+    items: list[dict] = []
+    calls = 0
+    record: dict = {}
+    piece_start = start
+    while piece_start <= end:
+        piece_end = min(end, piece_start + timedelta(days=chunk_days - 1))
+        piece, record = _search_asf_once(bbox, piece_start, piece_end, transport=transport, max_results=max_results)
+        items += piece
+        calls += 1
+        piece_start = piece_end + timedelta(days=1)
+    record = {**record, "query": {**record["query"], "start": f"{start.isoformat()}T00:00:00Z",
+                                  "end": f"{end.isoformat()}T23:59:59Z"}, "items": len(items), "pages": calls}
+    return items, record
+
+
+def _search_asf_once(bbox, start: date, end: date, *, transport, max_results: int) -> tuple[list[dict], dict]:
 
     from urllib.parse import urlencode
 

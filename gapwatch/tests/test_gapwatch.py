@@ -187,7 +187,8 @@ class FakeASF:
         ys = [float(c.split()[1]) for c in coords]
         west, east, south, north = min(xs), max(xs), min(ys), max(ys)
         rows = [r for r in self.table.get(("sentinel-1-grd", year), [])
-                if not (r[1][2] < west or r[1][0] > east or r[1][3] < south or r[1][1] > north)]
+                if not (r[1][2] < west or r[1][0] > east or r[1][3] < south or r[1][1] > north)
+                and q["start"][:10] <= r[0] <= q["end"][:10]]
         return json.dumps({"type": "FeatureCollection", "features": [
             {"type": "Feature", "geometry": __import__("conftest").square(*bounds),
              "properties": {"startTime": f"{day}T10:00:00Z", "platform": "Sentinel-1A", "pathNumber": i}}
@@ -239,3 +240,14 @@ def test_asf_refuses_a_full_answer():
     full = lambda url: json.dumps({"features": [{"geometry": None, "properties": {}}] * 3}).encode()
     with pytest.raises(RuntimeError):
         catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 12, 31), transport=full, max_results=3)
+
+
+def test_asf_asks_in_month_sized_pieces():
+    from gapwatch import catalogue
+    asked = []
+    def empty(url):
+        asked.append(url)
+        return b'{"features": []}'
+    items, record = catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 12, 31), transport=empty)
+    assert len(asked) == 12 and record["pages"] == 12 and items == []
+    assert record["query"]["start"].startswith("2022-01-01") and record["query"]["end"].startswith("2022-12-31")
