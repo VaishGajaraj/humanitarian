@@ -170,3 +170,44 @@ def compare(first: list[dict], second: list[dict], *, threshold: float = 0.10) -
 def read_csv(path: Path) -> list[dict]:
     with path.open() as handle:
         return list(csv.DictReader(handle))
+
+
+# --- Resuming a long run --------------------------------------------------------
+#
+# A full ledger takes hours. Each country is saved as soon as it is counted, in
+# <out>/areas/, so a run that stops can be started again and skips what is done.
+# A saved country is reused only if it was counted from the same archive, years and
+# grid, and its last quarter is still the last finished one.
+
+def _area_path(out: Path, iso3: str) -> Path:
+    return out / "areas" / f"{iso3}.json"
+
+
+def save_area(out: Path, iso3: str, rows: list[dict], provenance: list[dict], *, archive: str, years, cell: float,
+              today: date) -> None:
+    import json
+    record = {"iso3": iso3, "archive": archive, "years": [years.start, years.stop - 1], "cell": cell,
+              "last_quarter": _last_finished_quarter(today), "rows": rows, "provenance": provenance}
+    report.assert_no_shapes(record)
+    path = _area_path(out, iso3)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(record))
+    temporary.replace(path)
+
+
+def load_area(out: Path, iso3: str, *, archive: str, years, cell: float, today: date | None = None):
+    import json
+    path = _area_path(out, iso3)
+    if not path.exists():
+        return None
+    record = json.loads(path.read_text())
+    same = (record.get("archive") == archive and record.get("years") == [years.start, years.stop - 1]
+            and record.get("cell") == cell
+            and record.get("last_quarter") == _last_finished_quarter(today or date.today()))
+    return (record["rows"], record["provenance"]) if same else None
+
+
+def _last_finished_quarter(today: date) -> str:
+    quarter = (today.month - 1) // 3  # the quarter before the current one, 0 meaning Q4 of last year
+    return f"{today.year - 1} Q4" if quarter == 0 else f"{today.year} Q{quarter}"

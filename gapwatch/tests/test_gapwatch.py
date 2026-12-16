@@ -251,3 +251,27 @@ def test_asf_asks_in_month_sized_pieces():
     items, record = catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 12, 31), transport=empty)
     assert len(asked) == 12 and record["pages"] == 12 and items == []
     assert record["query"]["start"].startswith("2022-01-01") and record["query"]["end"].startswith("2022-12-31")
+
+
+def test_ledger_resumes_from_saved_countries(tmp_path):
+    t = ledger_table()
+    first = FakeCatalogue(t)
+    out = run_ledger(tmp_path, "pc", transport=first)
+    assert (out / "areas" / "AAA.json").exists() and first.calls
+    again = FakeCatalogue(t)
+    run_ledger(tmp_path, "pc", transport=again)
+    assert again.calls == [], "saved countries were searched again"
+    spells = list(__import__("csv").DictReader((out / "spells.csv").open()))
+    assert [(s["iso3"], s["from"], s["to"]) for s in spells] == [("AAA", "2022 Q1", "2022 Q3")]
+
+
+def test_saved_country_is_not_reused_after_a_new_quarter_ends(tmp_path):
+    from gapwatch import ledger
+    ledger.save_area(tmp_path, "AAA", [], [], archive="planetary", years=range(2021, 2023), cell=0.25,
+                     today=date(2023, 1, 5))
+    assert ledger.load_area(tmp_path, "AAA", archive="planetary", years=range(2021, 2023), cell=0.25,
+                            today=date(2023, 2, 1)) is not None
+    assert ledger.load_area(tmp_path, "AAA", archive="planetary", years=range(2021, 2023), cell=0.25,
+                            today=date(2023, 4, 2)) is None
+    assert ledger.load_area(tmp_path, "AAA", archive="asf", years=range(2021, 2023), cell=0.25,
+                            today=date(2023, 2, 1)) is None

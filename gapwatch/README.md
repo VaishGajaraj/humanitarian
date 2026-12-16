@@ -69,7 +69,8 @@ of cells below 3 passes, number of passes, which satellites), `spells.csv` (runs
 consecutive quarters in which at least 25% of a country's cells were dark) and
 `LEDGER.md`. Each country is searched once per year and split into quarters locally,
 about two minutes per country for 2019 to now. A quarter that has not ended is left
-out, because a part-quarter would read as a gap.
+out, because a part-quarter would read as a gap. Each country is saved in `<out>/areas/` as soon as it is
+counted, so a stopped run started again skips the countries already done.
 
 `--archive asf` counts NASA's Alaska Satellite Facility catalogue instead of
 Planetary Computer (same satellites, catalogued separately; GRD_HD, IW mode). Then
