@@ -460,3 +460,17 @@ def test_chart_shades_the_dark_run_and_labels_its_edges(tmp_path):
     assert svg.startswith("<svg") and svg.count("<path") == 1
     assert "2021 Q4: under 1%" in svg and "2022 Q1: 25%" in svg and "2022 Q3: 3%" in svg
     assert ">One<" in svg and ">Two<" in svg
+
+
+def test_a_footprint_across_the_date_line_covers_cells_on_both_sides():
+    from shapely.geometry import box, shape
+    from gapwatch import catalogue, coverage
+    crossing = {"type": "Polygon", "coordinates": [[[179.0, -18.0], [-179.0, -18.0], [-179.0, -16.0],
+                                                    [179.0, -16.0], [179.0, -18.0]]]}
+    fixed = catalogue.split_at_date_line(crossing)
+    assert shape(fixed).area == 4.0
+    cells = [box(179.5, -17.25, 179.75, -17.0), box(-179.75, -17.25, -179.5, -17.0), box(0, 0, 0.25, 0.25)]
+    items = [{"geometry": fixed, "pass": 1}]
+    assert coverage.looks_per_cell(items, cells) == [1, 1, 0]
+    plain = {"type": "Polygon", "coordinates": [[[10, 0], [11, 0], [11, 1], [10, 1], [10, 0]]]}
+    assert catalogue.split_at_date_line(plain) is plain

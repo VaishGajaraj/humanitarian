@@ -153,6 +153,29 @@ def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_res
     return items, record
 
 
+def split_at_date_line(geometry: dict) -> dict:
+    """A footprint that crosses the date line, written with longitudes jumping from about
+    +180 to about -180, reads as a shape wrapped the long way round the globe and misses
+    the cells it really covers. Such a polygon is unwrapped to 0..360 and cut back into
+    its two halves. Other shapes pass through unchanged."""
+
+    from shapely.geometry import box, mapping, shape
+    from shapely.ops import unary_union
+
+    if geometry.get("type") != "Polygon":
+        return geometry
+    ring = geometry["coordinates"][0]
+    lons = [point[0] for point in ring]
+    if max(lons) - min(lons) <= 180:
+        return geometry
+    unwrapped = shape({"type": "Polygon",
+                       "coordinates": [[[lon + 360 if lon < 0 else lon, lat] for lon, lat, *_ in ring]]})
+    east = unwrapped.intersection(box(0, -90, 180, 90))
+    west = unwrapped.intersection(box(180, -90, 360, 90))
+    from shapely.affinity import translate
+    return mapping(unary_union([east, translate(west, xoff=-360)]))
+
+
 def _search_asf_once(bbox, start: date, end: date, *, transport, max_results: int) -> tuple[list[dict], dict]:
 
     from urllib.parse import urlencode
@@ -175,7 +198,7 @@ def _search_asf_once(bbox, start: date, end: date, *, transport, max_results: in
         day = str(props.get("startTime") or "")[:10]
         platform = str(props.get("platform", "")).lower()
         items.append({"day": day, "pass": (day, platform, props.get("pathNumber")), "platform": platform,
-                      "geometry": feature["geometry"]})
+                      "geometry": split_at_date_line(feature["geometry"])})
     record = {"catalogue": "NASA Alaska Satellite Facility search API", "url": ASF_SEARCH_URL,
               "query": {k: v for k, v in params.items() if k != "maxResults"}, "items": len(items), "pages": 1}
     return items, record
