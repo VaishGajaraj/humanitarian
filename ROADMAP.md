@@ -38,7 +38,9 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | First real scores (Sentinel-1, March to June 2024 razings) | done 16 Dec: no detection (AUC 0.21, nothing above threshold); see the critique |
 | Dry-season event table | tried on Kutum, October 2024: no Sentinel-1 coverage there in 2022 to 2024 |
 | Coverage gap, 2022 to 2024 | found and recorded; a coverage check now comes before any new test |
-| Dry-season test on 2025 or later events, and coherence | next |
+| Dry-season test on 2025 or later events | blocked: Yale's 2025 North Darfur reports give no locations |
+| Dry-months step test on the first table (amendment 5) | pre-registered; running next |
+| Coherence | needs an Earthdata login (NISAR) or a reachable Sentinel-1 SLC archive |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 
 **Blocks only Vaish can lift:** a NASA Earthdata login, and either running the
