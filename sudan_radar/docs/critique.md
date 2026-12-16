@@ -3,6 +3,42 @@
 An honest running account of what is weak in this study, written as the work goes.
 Newest first. Each entry says what was found, how much it matters, and what was done.
 
+## 16 December 2026: the dry-season test could not run, because radar was not looking
+
+**What happened.** Amendment 4 pre-registered a dry-season test on Yale HRL's 14
+communities burned in Kutum locality on 2 to 12 October 2024. None of the 14 had a
+usable Sentinel-1 stack in 2024, and none in the primary control year, 2022. Only the
+2021 controls had one. So hypothesis 1 is still untested, and this is not a result
+about whether radar can see a burning.
+
+**Why** (label: confirmed in the Planetary Computer catalogue; not cross-checked
+against ESA's own catalogue, which this machine cannot reach). A new script,
+`scripts/pc_site_coverage.py`, counts Sentinel-1 passes per site and year, one per
+track and day. Medians per site:
+
+| Event table | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 to date |
+|---|---|---|---|---|---|---|---|---|
+| Yale, 41 sites near El Fasher | 60 | 60 | 55 | 21 | 30 | 24 | 52 | 52 |
+| Yale, 14 sites in Kutum | 31 | 29 | 28 | 0 | 0 | 1 | 20 | 32 |
+
+Sentinel-1B failed in December 2021, and Sentinel-1C began imaging in 2025. In
+between, Sentinel-1A alone covered the area around El Fasher at roughly a third to half the
+earlier rate, and did not image the Kutum sites at all in 2022 or 2023 and once in
+2024. So for northern Darfur, free C-band radar was largely missing for most of the
+war's first two years (label for the timing of the burnings: likely, since reported burnings in Darfur cluster in 2023 and 2024).
+
+**What this means for the study.**
+
+1. Coverage has to be checked before a test is designed, not after. The coverage
+   script now does that, and the Kutum check should have been run before amendment 4
+   was written. It cost nothing worse than a wasted pre-registration, since no score
+   was seen.
+2. The dry-season test needs events from 2025 or later, when Sentinel-1C covers the
+   area again, or NISAR's L-band from mid-2026.
+3. "Radar could have seen this" is itself worth knowing for anyone who plans to rely
+   on free radar for Sudan. The gap is about the satellites, not the sites, and is
+   reported at locality level only.
+
 ## 16 December 2026: the first real run, and it does not detect the burnings
 
 **What was run.** Sentinel-1 RTC backscatter from Planetary Computer, descending

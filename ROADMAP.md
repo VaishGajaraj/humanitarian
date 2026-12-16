@@ -36,7 +36,9 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | Footprints and controls | done: 200 m discs kept private; controls are the same sites in 2021 and 2020 |
 | Coverage probe | partly done: Planetary Computer covers the 2024 sites on track 138 in every year tested |
 | First real scores (Sentinel-1, March to June 2024 razings) | done 16 Dec: no detection (AUC 0.21, nothing above threshold); see the critique |
-| Dry-season event table and coherence | next: a test the first run could not make |
+| Dry-season event table | tried on Kutum, October 2024: no Sentinel-1 coverage there in 2022 to 2024 |
+| Coverage gap, 2022 to 2024 | found and recorded; a coverage check now comes before any new test |
+| Dry-season test on 2025 or later events, and coherence | next |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 
 **Blocks only Vaish can lift:** a NASA Earthdata login, and either running the
