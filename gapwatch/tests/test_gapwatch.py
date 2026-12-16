@@ -569,3 +569,16 @@ def test_asf_refusal_says_why_without_numbers(capsys):
     said = capsys.readouterr().err
     assert "ASF refused a search with 400" in said and "not valid" in said
     assert not any(ch.isdigit() for ch in said.split("400", 1)[1])
+
+
+def test_city_check_picks_by_name_or_by_size_and_ignores_a_blank_list():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("city_check", Path(__file__).resolve().parents[1] / "scripts" / "city_check.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    places = [{"properties": {"name": n, "adm0_a3": c, "pop_max": p}} for n, c, p in
+              [("Alpha", "AAA", 10), ("Beta", "AAA", 30), ("Gamma", "BBB", 20)]]
+    assert [p["properties"]["name"] for p in module.pick(places, [""], "AAA", 5)] == ["Beta", "Alpha"]
+    assert [p["properties"]["name"] for p in module.pick(places, ["gamma"], "", 5)] == ["Gamma"]
+    assert module.square(0.3, -0.1).bounds == (0.25, -0.25, 0.5, 0.0)
