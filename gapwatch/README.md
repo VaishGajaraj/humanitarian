@@ -71,6 +71,13 @@ consecutive quarters in which at least 25% of a country's cells were dark) and
 about two minutes per country for 2019 to now. A quarter that has not ended is left
 out, because a part-quarter would read as a gap.
 
+`--archive asf` counts NASA's Alaska Satellite Facility catalogue instead of
+Planetary Computer (same satellites, catalogued separately; GRD_HD, IW mode). Then
+`gapwatch compare a/ledger.csv b/ledger.csv` lists the quarters where the two
+archives disagree by more than 10 points, or where one calls a quarter dark and the
+other does not. The quarterly workflow job runs both archives and the comparison;
+ASF is not reachable from every machine, so it runs there.
+
 The published ledger is in [`ledger/`](ledger/). It holds country codes, counts,
 shares and satellite names only.
 

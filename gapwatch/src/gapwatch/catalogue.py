@@ -81,3 +81,58 @@ def search(source: Source, bbox, start: date, end: date, *, transport=default_tr
     record = {"catalogue": "Microsoft Planetary Computer STAC", "url": STAC_SEARCH_URL,
               "query": query_for_record, "items": len(items), "pages": pages}
     return items, record
+
+
+# --- A second archive: NASA's Alaska Satellite Facility (ASF) ------------------
+#
+# The same Sentinel-1 data, catalogued separately. Used to check the ledger against a
+# second archive, so a gap is not an artefact of one catalogue. ASF's search API is
+# reachable from GitHub's runners; it is not reachable from every machine.
+
+ASF_SEARCH_URL = "https://api.daac.asf.alaska.edu/services/search/param"
+ASF_RADAR = Source("asf-sentinel-1", "GRD_HD", "radar")
+
+
+def asf_transport(url: str, retries: int = 3) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "gapwatch"})
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310 (fixed https host)
+                return response.read()
+        except (urllib.error.HTTPError, urllib.error.URLError) as error:
+            if attempt == retries or (isinstance(error, urllib.error.HTTPError) and error.code < 500):
+                raise
+            time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
+
+
+def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_results: int = 20000) -> tuple[list[dict], dict]:
+    """Sentinel-1 GRD_HD footprints from ASF, in the same shape as `search`.
+
+    ASF's param API has no paging, so one call asks for up to `max_results`; if the
+    answer fills that, the window is too long and the call fails rather than undercount."""
+
+    from urllib.parse import urlencode
+
+    west, south, east, north = (round(v, 4) for v in bbox)
+    polygon = f"POLYGON(({west} {south},{east} {south},{east} {north},{west} {north},{west} {south}))"
+    params = {
+        "platform": "SENTINEL-1", "processingLevel": ASF_RADAR.collection, "beamMode": "IW",
+        "start": f"{start.isoformat()}T00:00:00Z", "end": f"{end.isoformat()}T23:59:59Z",
+        "output": "geojson", "maxResults": max_results,
+    }
+    url = f"{ASF_SEARCH_URL}?{urlencode(params)}&{urlencode({'intersectsWith': polygon})}"
+    page = json.loads(transport(url))
+    features = page.get("features", [])
+    if len(features) >= max_results:
+        raise RuntimeError(f"ASF returned {len(features)} results, the maximum asked for; shorten the window")
+    items = []
+    for feature in features:
+        props = feature.get("properties", {})
+        day = str(props.get("startTime") or "")[:10]
+        platform = str(props.get("platform", "")).lower()
+        items.append({"day": day, "pass": (day, platform, props.get("pathNumber")), "platform": platform,
+                      "geometry": feature["geometry"]})
+    record = {"catalogue": "NASA Alaska Satellite Facility search API", "url": ASF_SEARCH_URL,
+              "query": {k: v for k, v in params.items() if k != "maxResults"}, "items": len(items), "pages": 1}
+    return items, record
