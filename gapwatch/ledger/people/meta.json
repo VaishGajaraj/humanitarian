@@ -1,0 +1,14 @@
+{
+  "built": "2026-12-16",
+  "archive": "Microsoft Planetary Computer STAC, sentinel-1-grd (IW and EW)",
+  "places": "Natural Earth 10m populated places (simple), pop_max, from raw.githubusercontent.com/nvkelso/natural-earth-vector",
+  "cell_degrees": 0.25,
+  "minimum_looks_per_quarter": 3,
+  "years": [
+    2021,
+    2023
+  ],
+  "city_quarters_read": 88008,
+  "city_quarters_outside_every_outline": 5628,
+  "search_failed": []
+}

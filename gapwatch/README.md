@@ -118,7 +118,9 @@ counts per country and year how many events, and how many deaths, fell in a cell
 got fewer radar looks than the ledger's minimum in the event's own quarter. Events
 with a vague location are counted and left out. The events file must sit in `local/`;
 only `exposure.csv`, `totals.csv`, `meta.json` and `EXPOSURE.md` are written, with no
-event or place in them.
+event or place in them. A plain `weight` column is read too: `scripts/city_quarters.py`
+turns Natural Earth's populated places into city-quarters weighted by population, which
+is how `ledger/people/` counts city-dwellers in the dark.
 
 ## Safety
 
