@@ -92,8 +92,15 @@ square on four dates per city settles which is right, and the answer differs by 
 
 So a square within about 15 km of a swath's edge can be counted either way, and neither
 archive's outlines are right everywhere. This moves single cities, not the headline: the
-two archives still agree within a point for 165 of 174 countries. Whether South Sudan's
-gap has the same cause has not been checked. [unverified]
+two archives still agree within a point for 165 of 174 countries.
+
+South Sudan's gap has the same cause. [confirmed] Its 2022 difference is one town,
+Gogrial: five South Sudanese towns are dark in Microsoft's copy and four in NASA's.
+NASA's copy gives Gogrial one orbit track every 12 days (29 passes in 2022); Microsoft's
+copy holds those scenes but none of them reaches the centre of Gogrial's square, and the
+image has no data there on any of four dates checked (January, April, July and October
+2022). So NASA's outline is too wide there, as at Córdoba and Rosario, and Microsoft's
+count is right.
 
 Not yet in the second archive: the United States, whose last group is still running.
 Kazakhstan's search, refused once with an HTTP 400, went through when redone; the
