@@ -128,6 +128,19 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
 - **Unconfirmed.** Whether L-band (NISAR) would do better; that needs NISAR passes
   over Sudan and an Earthdata login.
 
+### F. The blind spot reached southern Libya
+
+The free radar gap was not only Sudan's. In September to December 2024, 69% of
+Libya's map cells got fewer than 3 Sentinel-1 looks, against none in 2025 and 2026.
+Sabha, the main city of the south, got 52 images in 2021, all from Sentinel-1B, and
+none at all from 2022 to 2024 in both Planetary Computer and NASA's archive. The coast
+(Tripoli, Benghazi) kept coverage. Same cause as central Sudan. Source: gapwatch's
+first full run, `gapwatch/docs/critique.md`. Status: confirmed for Sabha in two
+archives; the country share in one. Use as a paragraph in post 2, or a short
+follow-up ("the blind spot was bigger than Sudan"). Reporting has linked southern
+Libya to the war next door; that link is not checked here and stays out unless
+sourced.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)

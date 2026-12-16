@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
                                    cell=args.cell, sources=sources, transport=transport, max_cloud=args.max_cloud)
         rows.append(row)
         print(f"{area.iso3}: {', '.join(f['code'] for f in row['flags']) or 'no flags'}", file=sys.stderr)
-    rows.sort(key=lambda r: (-r["priority"], -r["stake"], r["iso3"]))
+    rows.sort(key=assess.sort_key)
 
     payload = {
         "run": {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "window_start": start.isoformat(),
