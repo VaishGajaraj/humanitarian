@@ -30,6 +30,10 @@ jobs:
       - name: planted_area tests
         run: python -m pytest -q
         working-directory: planted_area
+      - name: Every figure in the drafts carries a label
+        run: python posts/check_claims.py
+      - name: Claim checker tests
+        run: python -m pytest -q posts/tests
       - name: Install gapwatch
         run: python -m pip install -e "./gapwatch[test]"
       - name: gapwatch tests

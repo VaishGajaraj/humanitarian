@@ -139,7 +139,7 @@ nothing from the time it happened.
 
 These are counts of image products (frames), not passes, from two independent
 copies of the archive, Microsoft's and NASA's. The two disagree slightly (Microsoft's
-holds 222 for Kyiv, NASA's 243), and each number names its archive. I could not reach ESA's own catalogue. Commercial and national
+holds 222 for Kyiv, NASA's 243), and each number names its archive [confirmed].[^1] I could not reach ESA's own catalogue. Commercial and national
 radar satellites may have covered more of Sudan than I found; I only know of the
 case above. And I have not asked ESA whether anyone asked for Sudan to be added. If
 anyone knows, I would like to correct this.
