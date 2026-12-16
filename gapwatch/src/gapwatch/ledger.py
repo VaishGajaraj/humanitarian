@@ -42,8 +42,9 @@ def year_items(geometry, year: int, *, archive: str = "planetary", source=catalo
 
     items, seen, records = [], set(), []
     for box_ in boundaries.search_boxes(geometry):
-        if archive == "asf":
-            found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport)
+        if archive in ("asf", "asf-nisar"):
+            found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport,
+                                                 mission="nisar" if archive == "asf-nisar" else "sentinel-1")
         else:
             found, record = catalogue.search_split(source, box_, date(year, 1, 1), date(year, 12, 31),
                                                    transport=transport)

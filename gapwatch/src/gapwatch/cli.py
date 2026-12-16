@@ -91,8 +91,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     led.add_argument("--to-year", type=int, default=None, help="default: this year (finished quarters only)")
     led.add_argument("--cell", type=float, default=0.25)
     led.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
-    led.add_argument("--archive", choices=["planetary", "asf"], default="planetary",
-                     help="which catalogue to count: Microsoft Planetary Computer (default) or NASA's ASF")
+    led.add_argument("--archive", choices=["planetary", "asf", "asf-nisar"], default="planetary",
+                     help="which catalogue to count: Microsoft Planetary Computer (default), NASA's ASF, "
+                          "or NISAR's L-band products at ASF")
     led.add_argument("--source", choices=sorted(catalogue.SOURCES), default="sentinel-1",
                      help="what to count: Sentinel-1 radar (default), or cloud-free Sentinel-2 or Landsat")
     led.add_argument("--shard", default="", help="K/N: run only every Nth country, starting with the Kth (for parallel jobs)")
@@ -205,8 +206,9 @@ def pick_shard(areas: list, shard: str) -> list:
 
 def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) -> int:
     source = catalogue.SOURCES[args.source]
-    if args.archive == "asf" and source.kind != "radar":
-        raise SystemExit("ASF holds Sentinel-1 radar only; count optical with --archive planetary")
+    on_asf = args.archive in ("asf", "asf-nisar")
+    if on_asf and source.kind != "radar":
+        raise SystemExit("ASF holds radar only; count optical with --archive planetary")
     areas = load_watchlist(args.watchlist)
     wanted = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
     if wanted:
@@ -229,7 +231,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
             try:
                 area_rows, area_provenance = ledger.rows_for_area(
                     area, geometry, years, cell=args.cell, today=today, archive=args.archive, source=source,
-                    transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
+                    transport=(asf_transport or catalogue.asf_transport) if on_asf else transport)
             except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
                 # An archive outage loses this one area, named in the ledger, not the whole run.
                 failed.append(area.iso3)
@@ -243,6 +245,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
     spells = ledger.dark_spells(rows)
     meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "catalogue": ("NASA Alaska Satellite Facility search API (GRD_HD, IW)" if args.archive == "asf"
+                          else "NASA Alaska Satellite Facility search API (NISAR GCOV, L-band)" if args.archive == "asf-nisar"
                           else f"Microsoft Planetary Computer STAC ({source.collection}"
                                + (f", scenes up to {source.max_cloud:g}% cloud" if source.max_cloud is not None else "")
                                + ")"), "source": source.key, "cell_degrees": args.cell,

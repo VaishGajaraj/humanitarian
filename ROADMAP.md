@@ -252,6 +252,18 @@ Next for 2b, in order:
 - **Done.** The NASA archive agrees (7.5% and 7.2%), run with the workflow's `faults`
   job and `exposure --part`.
 
+### 2g. Does NISAR fill the gap? (search built; first run going)
+
+- **Question.** NISAR, NASA and ISRO's L-band radar, is free for passes from 17 June
+  2026. Does it look at the places Sentinel-1 left dark, Sudan first?
+- **How.** `gapwatch ledger --archive asf-nisar` counts NISAR GCOV products at ASF per
+  country per quarter, the same way as Sentinel-1; the workflow's `nisar` job runs it
+  for the crisis list in 2026, beside Sentinel-1 in the same archive. Search only: no
+  login, nothing downloaded.
+- **Why it matters.** L-band sees through more vegetation and decorrelates less, so if
+  it reaches Darfur it is the next test for the village study; if it does not, that is
+  a second gap worth reporting.
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,
