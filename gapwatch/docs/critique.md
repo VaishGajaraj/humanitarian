@@ -173,3 +173,22 @@ counted got fewer than three passes a quarter. Critique:
 24. *No data yet.* The tool is tested only on made-up events. UCDP's host is not
     reachable from the cloud machine. Nothing it says about the world exists until it
     has run on real events.
+
+## The world in two archives, partial (16 December 2026)
+
+25. *The two archives were not asked the same question.* The Planetary Computer search
+    counts every Sentinel-1 GRD product, in both the Interferometric Wide (IW) and the
+    Extra Wide (EW) mode; the ASF search asks for IW only. EW is a coarser mode used
+    mostly over polar land, sea ice and some remote ocean; a check over central
+    Greenland in early 2019 found 103 EW and 97 IW products in the Planetary Computer
+    catalogue. So where EW was taken, the Planetary Computer ledger counts a place as
+    seen and ASF may not. In the first three of six world parts (70 countries, 2,170
+    country-quarters), the archives disagree in 61 quarters, all in four places:
+    Greenland (15), the French Southern and Antarctic Lands (14), Fiji (31) and
+    Western Sahara (1). Every other country agrees in every quarter. Fiji is a
+    different problem: ASF reads a quarter of it as dark in every quarter of every
+    year, and IW products exist there in the Planetary Computer, so it is most likely
+    the date line in the ASF search or its footprints, not coverage [likely]. What it
+    means for the headline: counting EW can only make the Planetary Computer share of
+    dark land lower, so "nearly a quarter" is, if anything, low for IW, the mode that
+    damage mapping uses. The full two-archive join will say by how much.
