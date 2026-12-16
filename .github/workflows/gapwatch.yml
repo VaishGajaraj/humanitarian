@@ -24,6 +24,10 @@ on:
         description: "World and nisar jobs: which of the six parts to run, as a JSON list"
         required: false
         default: '["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]'
+      people_part:
+        description: "People job only: redo one earlier part (0-5), split by country into six"
+        required: false
+        default: ""
       parts_from_run:
         description: "World job only: earlier run ids (comma-separated, oldest first) whose finished parts to join with this run's"
         required: false
@@ -213,7 +217,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        # With people_part, one earlier part is redone, its countries split six ways.
+        part: ${{ fromJSON(github.event.inputs.people_part != '' && format('[{0}]', github.event.inputs.people_part) || '[0, 1, 2, 3, 4, 5]') }}
+        sub: ${{ fromJSON(github.event.inputs.people_part != '' && '[1, 2, 3, 4, 5, 6]' || '[0]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -231,7 +237,8 @@ jobs:
       - name: Exposure (ASF)
         run: |
           gapwatch exposure --events gapwatch/local/cities/part.csv --from-year 2021 --to-year 2023 \
-            --archive asf --local gapwatch/local --out gapwatch/local/people/asf
+            --archive asf ${{ matrix.sub != 0 && format('--part {0}/6', matrix.sub) || '' }} \
+            --local gapwatch/local --out gapwatch/local/people/asf
       - name: Print the counts
         if: always()
         run: |
@@ -241,7 +248,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gapwatch-people-${{ matrix.part }}
+          name: gapwatch-people-${{ matrix.part }}${{ matrix.sub != 0 && format('-s{0}', matrix.sub) || '' }}
           path: |
             gapwatch/local/people/asf/exposure.csv
             gapwatch/local/people/asf/meta.json
@@ -336,7 +343,7 @@ jobs:
         run: |
           for id in ${RUNS//,/ }; do
             case "$id" in (*[!0-9]*|'') echo "not a run id: $id"; exit 1;; esac
-            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'gapwatch-people-[0-9]' --dir "earlier/$id"
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'gapwatch-people-*' --dir "earlier/$id"
           done
           for f in earlier/*/*/exposure.csv; do
             echo "=== $f ==="; cat "$f"; echo "=== end ==="
