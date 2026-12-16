@@ -159,7 +159,8 @@ def split_at_date_line(geometry: dict) -> dict:
     the cells it really covers. Such a polygon is unwrapped to 0..360 and cut back into
     its two halves. Other shapes pass through unchanged."""
 
-    from shapely.geometry import box, mapping, shape
+    from shapely.affinity import translate
+    from shapely.geometry import Polygon, box, mapping
     from shapely.ops import unary_union
 
     if geometry.get("type") != "Polygon":
@@ -168,11 +169,9 @@ def split_at_date_line(geometry: dict) -> dict:
     lons = [point[0] for point in ring]
     if max(lons) - min(lons) <= 180:
         return geometry
-    unwrapped = shape({"type": "Polygon",
-                       "coordinates": [[[lon + 360 if lon < 0 else lon, lat] for lon, lat, *_ in ring]]})
+    unwrapped = Polygon([(lon % 360, lat) for lon, lat, *_ in ring])
     east = unwrapped.intersection(box(0, -90, 180, 90))
     west = unwrapped.intersection(box(180, -90, 360, 90))
-    from shapely.affinity import translate
     return mapping(unary_union([east, translate(west, xoff=-360)]))
 
 
