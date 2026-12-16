@@ -264,6 +264,13 @@ Next for 2b, in order:
   it reaches Darfur it is the next test for the village study; if it does not, that is
   a second gap worth reporting.
 
+### 2h. Same mode in both archives (done, 16 December 2026)
+
+- `--source sentinel-1-iw` counts land-mode scenes only in Planetary Computer. With it,
+  the two archives agree within half a point over 139 countries (28.7% and 28.3% dark
+  in the gap quarters). Left open: the French Southern and Antarctic Lands and four
+  countries that still differ (critique 34).
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,

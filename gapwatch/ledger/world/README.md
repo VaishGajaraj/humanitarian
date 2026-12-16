@@ -15,7 +15,9 @@ Redraw it with `gapwatch chart gapwatch/ledger/world/global.csv --out gapwatch/l
 
 **From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica got
 fewer than three free radar passes a quarter.** In 2019 to 2021 it was 1 to 3%.
-[confirmed for this archive]
+[confirmed for this archive] Counting only the land-imaging mode used to map damage, it
+was more than a quarter: about 28% of the land of 139 countries, the same in both
+archives (below). [confirmed in two archives]
 
 | Quarter | Share of land dark | Area dark | Countries at least 25% dark |
 |---|---|---|---|
@@ -112,6 +114,21 @@ countries (94 million km², everything here but Russia and North Korea) are now 
   [confirmed for the scene counts; the share in two archives]
 - **With Russia.** Over all 139 countries, the gap-quarter dark share averages 24.8% in
   Planetary Computer and 28.3% in ASF. [confirmed]
+- **Land mode, like for like (16 December 2026).** `gapwatch ledger --source
+  sentinel-1-iw` now asks Planetary Computer for IW scenes only. Recounted that way,
+  Russia, Canada and Greenland match ASF within about a point in every quarter of
+  2021 to 2025 (Russia 77 to 79% dark in the gap in both, Canada 28 to 33% against 13 to
+  21% counting every mode, Greenland about a quarter in both). Over the 139 countries
+  the gap-quarter dark share is 28.7% in Planetary Computer's land mode and 28.3% in
+  ASF. So the difference between the archives was the mode, not the catalogues, and in
+  the mode that matters for damage mapping the hole was more than a quarter of the land.
+  Tables: `land_mode_global.csv`, `land_mode_countries.csv`. [confirmed in two archives]
+- **One place the archives still disagree.** For the French Southern and Antarctic Lands
+  (about 8,000 km² of islands), Planetary Computer lists about 50 IW scenes a quarter and
+  ASF a handful of passes, so ASF reads it fully dark in some gap quarters. South Korea,
+  Bolivia, Namibia and Western Sahara differ by 5 to 16 points in one quarter or more.
+  These are archive listing differences, not mode, and are not yet explained.
+  [unverified cause]
 - **Still missing.** North Korea gets a server error from NASA's search even one day at
   a time, so it is left out of ASF (0.1% of the land).
 
@@ -126,8 +143,8 @@ the war started. What was wrong: earlier notes called the gap Sudan-specific. It
 ## Limits
 
 - The country shares here are Planetary Computer's; the second archive agrees within
-  about a point outside the polar EW places (above). Russia reads 15 points darker in
-  ASF, from the same EW mode. North Korea is not in the second archive.
+  about a point outside the polar EW places (above), and within about half a point
+  overall once both count the land mode only. North Korea is not in the second archive.
 - Natural Earth 1:110m outlines are coarse. Small islands get few cells, so a 100%
   share for the Falklands is a handful of cells.
 - Grid cells are 0.25 degrees, so a cell near the poles covers less ground than one at
