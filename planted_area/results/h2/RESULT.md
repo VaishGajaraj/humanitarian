@@ -1,0 +1,86 @@
+# Hypothesis 2 on real radar: the season signal follows the weather, not the fields
+
+Run 16 December 2026, settings as fixed in amendment 1 of
+[`../../docs/preregistration.md`](../../docs/preregistration.md) before any radar was
+read for scoring. Sentinel-1 VH (Planetary Computer, radiometrically terrain corrected),
+1 May to 15 October, 2019 to 2021, inside ESA WorldCover 2020 cropland, five Darfur
+states, against FAO's traditional sorghum and millet harvested area.
+
+## Pre-registered result: a bare pass that shows little
+
+| State | Squares | Scenes a year | FAO 2019 to 2020 | Radar | FAO 2020 to 2021 | Radar |
+|---|---|---|---|---|---|---|
+| North Darfur | 31 (cap of 3,000 draws reached) | 13 | up 64% | down 0.005 | down 53% | down 0.21 |
+| West Darfur | 40 | 13 | up 26% | up 0.27 | down 79% | down 0.31 |
+| South Darfur | 40 | 13 | up 15% | down 0.03 | down 3% | down 0.15 |
+| Central Darfur | 40 | 12 | down 49% | up 0.02 | down 20% | down 0.006 |
+| East Darfur | 40 | 13 | up 76% | up 0.08 | down 16% | down 0.16 |
+
+Radar columns are the change in the share of cropland pixels above the state's 2019
+median season variation (0.5 in 2019 by construction).
+
+- **Direction right in 7 of 10 pairs.** The registered pass mark is 7, so hypothesis 2
+  passes, by the smallest margin [confirmed: `result.json`].
+- **That is worse than knowing only the year.** Nine of the ten FAO changes move with
+  the year (up into 2020, down into 2021). A rule that said "up in 2020, down in 2021"
+  for every state scores 9 of 10. Amendment 1 named this weakness before scoring.
+- **All five right in 2021, two of five in 2020.** Every state's signal fell in 2021,
+  when every state's harvest fell. In 2020, the radar missed the rise in North and
+  South Darfur and showed a small rise in Central Darfur, the one state whose harvest
+  fell.
+- **Within a year, ranks agree weakly:** rank correlation across the five states 0.3
+  for the 2020 change and 0.7 for 2021. Five states are too few for these to mean much.
+
+## Exploratory check, decided after seeing the first states: unsown land moves the same way
+
+This was not pre-registered. In the same squares, the same season variation was
+measured on WorldCover shrubland, grassland and bare ground, which get the same rain
+but are not sown (each with its own 2019 median as threshold).
+
+| State | Change into 2020: cropland, unsown | Change into 2021: cropland, unsown |
+|---|---|---|
+| North Darfur | -0.020, -0.036 | -0.201, -0.170 |
+| West Darfur | +0.270, +0.257 | -0.312, -0.268 |
+| South Darfur | -0.029, -0.046 | -0.149, -0.096 |
+| Central Darfur | +0.022, +0.042 | -0.006, -0.033 |
+| East Darfur | +0.081, +0.094 | -0.161, -0.126 |
+
+Unsown land moved in the same direction as cropland in all 10 pairs, by nearly the
+same amount [confirmed: `control_exploratory.json`]. So what this signal measures in
+Darfur is the season (rain, soil moisture, grass), not whether fields were sown. The
+pass above is the weather tracking the harvest.
+
+One hint is left: cropland fell further than unsown land in 2021 in four of five
+states, and the cropland-minus-unsown difference points the way FAO's harvest moved in
+8 of 10 pairs, including Central Darfur's 2020 fall, the one pair against the year
+[unverified: exploratory, chosen after seeing the data, differences of 0.01 to 0.05
+with no uncertainty estimate]. Amendment 2 sets this difference up as a fresh test on
+seasons this run has not touched.
+
+## FAO's own reports disagree about Darfur in 2019
+
+Found after scoring, while looking for older tables. FAO's 2020 mission report, the
+source fixed in amendment 1, prints Darfur's 2019/20 harvested area. FAO's 2019 mission
+report prints different 2019/20 figures, and its 2018/19 figures for the five Darfur
+states are exactly the numbers the 2020 report gives as 2019/20, in both crops
+[confirmed: both tables read twice, each checked against its own percentage columns].
+The likeliest reading is that the 2020 report carried the 2018/19 Darfur figures
+forward as the previous season [likely, not confirmed with FAO].
+
+It does not change the scored directions: with the 2019 report's figures every state
+moves the same way into 2020, so direction agreement stays 7 of 10. It does change the
+within-year rank correlation for 2020, from 0.3 to -0.3. Both tables are in `data/`.
+For anyone using these tables for Darfur: the survey figures for one season can differ
+by more than a third between two FAO reports (Central Darfur 2019/20: 746 or 475
+thousand hectares of sorghum and millet).
+
+## Limits
+
+- WorldCover 2020 is a single-year map and misses many small rain-fed fields in the
+  Sahel; North Darfur reached only 31 squares in 3,000 draws.
+- FAO reports harvested, not planted, area.
+- The exploratory rerun lost one North Darfur square to a failed read (30 of 31) and
+  reproduced the other four states exactly; the scored run used all squares. The
+  runner now retries a failed square.
+- Square locations and pixel values stay in the git-ignored `local/` folder. Only
+  these state totals are published.

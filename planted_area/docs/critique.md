@@ -62,3 +62,25 @@ seasons.
 FAO lists semi-mechanized area, the season-variation signal everywhere. Write a pre-registration before real data, as in
 `sudan_radar/`. First real test: pre-war seasons (2017 to 2022) against FAO's
 estimates, where the answer is known, before any war season.
+
+## 16 December 2026: the first real test
+
+6. **The season signal passed its registered test and still failed the real question.**
+   Hypothesis 2 scored 7 of 10, exactly the pass mark, but a rule that knew only the
+   year scored 9 of 10, and shrubland, grassland and bare ground in the same squares
+   moved with cropland in all 10 state-years by about the same amount. The registered
+   bar was too low: it should have been set against the year-only baseline, not a fixed
+   70%, and amendment 1 saw the problem but kept the bar. Lesson for every later test
+   here: name the dumbest baseline that could pass and register the bar above it.
+   What survives is an exploratory hint: cropland minus unsown land tracked FAO's
+   direction in 8 of 10 pairs, with differences of 0.01 to 0.05 and no error bar. That
+   is the kind of after-the-fact pattern the village study already warned about (its
+   0.3 dB hint). It gets its own pre-registration on seasons not yet read.
+7. **The ground truth is shakier than it looked.** FAO's 2019 and 2020 mission reports
+   give different Darfur figures for 2019/20; the 2020 report's figures equal the 2019
+   report's 2018/19 figures exactly. Directions held, so the score did not move, but any
+   magnitude test on these tables needs both versions side by side.
+8. **The cropland map undercounts Darfur's fields.** North Darfur yielded 31 squares of
+   at least 30% WorldCover cropland in 3,000 random draws, South Darfur needed 1,768
+   draws for 40. A one-year map of small hand-sown fields in grassland misses many; the
+   squares that pass are the most obvious farmland, not a sample of all of it.

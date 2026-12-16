@@ -151,3 +151,11 @@ only the direction and size of change carry meaning, not the share itself.
 run happens in the repository's GitHub Actions. Actions logs and artifacts in a public
 repository are public, so the run prints and uploads only state-season aggregates:
 squares used, scenes per year, pixels scored, estimated share and direction of change.
+
+## Results
+
+- **Hypothesis 2, 16 December 2026:** 7 of 10, passes at the registered mark. Below the
+  9 of 10 that a year-only rule gets, and unsown land moved with cropland in all 10
+  state-years (exploratory). Read as: the signal follows the season, not sowing. See
+  [`../results/h2/RESULT.md`](../results/h2/RESULT.md).
+- **Hypotheses 1 and 3:** not run (need complex radar pairs).

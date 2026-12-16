@@ -8,17 +8,19 @@ each summer. This project tests whether radar, which sees through the rainy seas
 cloud, can check those estimates in conflict areas. Background and sources:
 [`../research/2026-12-16-planted-area-novelty.md`](../research/2026-12-16-planted-area-novelty.md).
 
-Status: signals and evaluation built and tested on **simulated** seasons only. No
-real radar data has been used yet. Every number below describes the simulation. The
-real test is pre-registered in [`docs/preregistration.md`](docs/preregistration.md):
-pre-war seasons 2019 to 2021 against FAO's survey tables, because free radar missed
-most of Sudan from 2022 to early 2025.
+Status: the first real test has run. On Sentinel-1 radar over the five Darfur states,
+2019 to 2021, the season-variation signal got the direction of FAO's harvest change
+right in 7 of 10 state-years, the registered pass mark, but unsown land in the same
+squares moved the same way in all 10. In Darfur this signal measures the season's
+weather, not sowing. Full result: [`results/h2/RESULT.md`](results/h2/RESULT.md). The
+test was pre-registered in [`docs/preregistration.md`](docs/preregistration.md). The
+simulation numbers further down describe simulated seasons only.
 
 ## The two signals
 
 | Signal | What it measures | Known weakness |
 |---|---|---|
-| `season_cv` | How much VH backscatter varies over the season. The signal in NISAR's own cropland algorithm (Sharp and others, *Remote Sensing* 17, 1094, 2025) | Grass greens with the rains too; the paper found grassland the main source of false positives in semi-arid areas (confirmed) |
+| `season_cv` | How much VH backscatter varies over the season. The signal in NISAR's own cropland algorithm (Sharp and others, *Remote Sensing* 17, 1094, 2025) | Grass greens with the rains too; the paper found grassland the main source of false positives in semi-arid areas (confirmed). On real Darfur radar, unsown land moved with cropland in 10 of 10 state-years (confirmed, `results/h2/`) |
 | `sowing_dip` | A short, sharp drop in 12-day coherence early in the season, when soil is turned at sowing | Only works if the soil is disturbed. Darfur's fields are mostly sown by hand with a planting stick, so it is meant for Kordofan's and the east's tractor-farmed schemes (likely; critique entry 5) |
 
 `combined_score` averages their ranks, so no weights are fit to data.
