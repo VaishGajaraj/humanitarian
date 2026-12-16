@@ -1,0 +1,13 @@
+# Per-pixel results and downloaded scenes never leave this machine.
+local/
+data/raw/
+results/private/
+*.tif
+*.tiff
+*.h5
+*.nc
+*.zip
+.netrc
+__pycache__/
+*.egg-info/
+.pytest_cache/

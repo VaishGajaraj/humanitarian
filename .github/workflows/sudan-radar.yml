@@ -25,3 +25,8 @@ jobs:
         working-directory: sudan_radar
       - name: Synthetic demo
         run: python sudan_radar/scripts/demo_synthetic.py
+      - name: Install planted_area
+        run: python -m pip install -e "./planted_area[test]"
+      - name: planted_area tests
+        run: python -m pytest -q
+        working-directory: planted_area

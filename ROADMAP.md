@@ -82,6 +82,14 @@ published work doing it; that is a claim about my search, so it is labelled like
   aggregates by locality and season.
 - **Reuses.** The change detection, coherence, safeguards and pre-registration
   pattern from `sudan_radar/`.
+- **Status (16 December 2026).** Signals and evaluation built in `planted_area/`
+  and tested on simulated seasons only. In simulation, NISAR's season-variation
+  signal ranks pixels well but tracked the change in planted area in only 55% to 65%
+  of areas, because grass greening moves the estimate; adding the sowing coherence
+  dip raised that to 85% inside a field mask. The dip depends on fields being
+  ploughed, and how fields are prepared in Darfur is still unverified. Next: an
+  agronomy source on field preparation, then a pre-registration, then pre-war seasons
+  against FAO's estimates. Critique: `planted_area/docs/critique.md`.
 
 ### 2. Where can free radar see at all? A coverage audit
 
