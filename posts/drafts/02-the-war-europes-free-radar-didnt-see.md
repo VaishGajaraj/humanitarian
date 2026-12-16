@@ -92,7 +92,10 @@ The answer came from another user: "First priority has always been for European 
 basis, with extra focus on 'seismically active' regions" [confirmed that it was
 said].[^11] ESA's own slides from November 2022 put it more formally: Sentinel-1A's
 plan was adjusted "to some extent only", "giving priority to Copernicus Services and
-Participating States to the Copernicus programme" [confirmed].[^14] So the gap was noticed, place by place. Nobody, as far as
+Participating States to the Copernicus programme" [confirmed].[^14] The archive shows
+that rule kept. In the 13 quarters of the gap, not one grid cell of any EU country,
+Norway, Iceland, Britain or Switzerland went without radar, and neither did Ukraine
+[confirmed for one archive].[^13] So the gap was noticed, place by place. Nobody, as far as
 I can tell, had counted it across countries or named where it fell [likely].
 
 What filled the hole was money. The UN's assessment of damage to Sudan's museums and
