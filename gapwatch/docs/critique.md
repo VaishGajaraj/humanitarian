@@ -220,3 +220,20 @@ counted got fewer than three passes a quarter. Critique:
     fails even one day at a time with a server error, which no client change can fix.
     One lesson for the tool: the job's results lived only in artifacts that the
     analysis machine cannot download, so the logs now print the counts too.
+
+## Earthquake country (16 December 2026)
+
+30. *A good-looking number that controls took apart.* Mapped active faults were dark
+    about a third as often as land in 2022 and 2023 (7 to 8% against a quarter), which
+    reads at first like ESA keeping earthquake country in view, as a forum user said it
+    did. Two controls changed that reading. Within each country, faults were still dark
+    less often than land, but only by about a third of the gap; the rest is which
+    countries kept coverage. Against each country's cities, faults were dark no less
+    often (7.4% against 6.7% expected). So the ledger cannot tell a seismic priority
+    from a population priority or from the shape of the land. The lesson for the tool:
+    an exposure share means little without a baseline, and land area is the weakest
+    one. The fault ledger reports both baselines.
+31. *Parts split by square, not by country.* The first run split the fault squares into
+    parts by column, so every part asked the archive about every country: six times the
+    searches for the same answer. The parts are now split by country. A `--part`
+    option in `exposure` that splits by country would make this the default.

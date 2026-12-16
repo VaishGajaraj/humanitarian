@@ -1,0 +1,4 @@
+year,countries,fault_km,fault_km_dark,share_fault_dark,countries_with_any_dark
+2021,98,398830,1069,0.003,5
+2022,98,398772,31372,0.079,18
+2023,98,398754,29597,0.074,19
