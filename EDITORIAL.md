@@ -170,8 +170,9 @@ pieces: southern Africa's interior, the eastern Sahara and the Nile, central Sou
 America, Kazakhstan, Mongolia and North Korea, inland Australia. Luanda and Astana got
 no free radar data at all for three years, in both archives; Windhoek, also covered
 only by the dead satellite in 2021, was picked up again. Source:
-`gapwatch/ledger/world/`. Status: the global share is one archive [confirmed for that
-archive]; the capitals and Novosibirsk are confirmed in two. The United States kept
+`gapwatch/ledger/world/`. Status: the global share is confirmed in two archives for
+138 countries (NASA's ASF reads 0.6 to 2 points darker, from the polar radar mode;
+Russia's rerun pending); the capitals and Novosibirsk are confirmed in two. The United States kept
 coverage. Strongest as the wide shot that opens or closes post 2 ("Sudan was not the
 only place; it was the place with the war"), or as a standalone data note with the
 quarterly table. Country and city level only.
