@@ -20,7 +20,7 @@ the second half.
 
 **Mapped active faults were under the radar hole about a third as often as land:
 7.9% of fault length in 2022 and 7.4% in 2023, against about a quarter of the land of
-the same 98 countries.** [confirmed for this archive]
+the same 98 countries.** [confirmed in two archives]
 
 | Year | Fault length counted | Share dark | Land of the same countries dark |
 |---|---|---|---|
@@ -52,6 +52,13 @@ steppe, outback, Siberia). That fits a seismic priority, but a population priori
 plain geography, fits it just as well. [likely: consistent with the forum's account;
 intent unverified]
 
+## The second archive (NASA's ASF)
+
+The workflow's `faults` job repeated the count in ASF (land-imaging mode only), six
+parts split by country. Over the same 98 countries the share of fault length dark was
+0.2% in 2021, 7.5% in 2022 and 7.2% in 2023, against 0.3%, 7.9% and 7.4% here. No
+country differs by more than six points. [confirmed in two archives]
+
 ## Limits
 
 - Only about 60% of the map's 664,000 km of fault lies inside the coarse country
@@ -60,7 +67,8 @@ intent unverified]
 - A fault is counted in the square that holds it, not along its whole surroundings, and
   the GEM map is uneven: well-mapped regions (China, the United States, the Andes) carry
   more kilometres than poorly mapped ones (much of Africa).
-- One archive. The NASA archive's `exposure --archive asf` would repeat it.
+- The share of fault length dark is confirmed in two archives (below); the country
+  shares in `countries.csv` are Planetary Computer's.
 
 ## Files
 
