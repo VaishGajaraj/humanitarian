@@ -90,3 +90,9 @@ def alternatives_for(flags: list[Flag]) -> list[str]:
     if "NO_FREE_VIEW" in codes or codes & {"OPTICAL_DARK", "OPTICAL_DROP"}:
         out += ALTERNATIVES["NO_FREE_VIEW"]
     return out
+
+
+def sort_key(row: dict) -> tuple:
+    """Order report rows: highest priority first, then any flagged country above
+    quiet ones (cloud-only flags have priority 0), then by stake, then code."""
+    return (-row["priority"], 0 if row["flags"] else 1, -row["stake"], row["iso3"])

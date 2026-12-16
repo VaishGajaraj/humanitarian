@@ -121,3 +121,13 @@ def test_shipped_watchlist_loads():
     from pathlib import Path
     areas = load_watchlist(Path(__file__).resolve().parents[1] / "data" / "watchlist.csv")
     assert len(areas) == 36 and len({a.iso3 for a in areas}) == 36
+
+
+def test_flagged_rows_sort_above_quiet_ones_at_equal_priority():
+    from gapwatch.assess import sort_key
+    rows = [
+        {"iso3": "AAA", "priority": 0.0, "stake": 5.0, "flags": []},
+        {"iso3": "BBB", "priority": 0.0, "stake": 3.0, "flags": [{"code": "OPTICAL_DARK"}]},
+        {"iso3": "CCC", "priority": 1.2, "stake": 2.0, "flags": [{"code": "RADAR_DARK"}]},
+    ]
+    assert [r["iso3"] for r in sorted(rows, key=sort_key)] == ["CCC", "BBB", "AAA"]

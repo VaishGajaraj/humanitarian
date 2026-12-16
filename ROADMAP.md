@@ -150,6 +150,11 @@ Inspired by how WireScreen and The Wire China pair a dataset with a publication
 - **Not taken from WireScreen.** Sales to defence or intelligence buyers, per-person
   dossiers, and paywalled data.
 
+First full run (16 Dec 2026): no radar gaps anywhere now; three cloud-only flags.
+The 2024 baselines showed southern Libya was dark too, which no flag raised. Next
+for 2b: a `ledger` mode that walks back through past windows and lists every
+country and year that went dark, and flagged countries sorting above quiet ones.
+
 ### 2c. Forecast the next gap from ESA's published plans (next)
 
 - **What.** ESA publishes Sentinel-1 acquisition plans as KML files, each covering

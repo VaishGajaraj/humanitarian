@@ -47,3 +47,52 @@ record stopped.
 **Safety check.** The report holds country codes, shares, counts and provenance; a
 test fails if any key named like a shape or coordinate appears. Outlines stay in the
 git-ignored `local/` folder.
+
+## First real run, 16 December 2026
+
+Window 13 September to 11 December 2026, all 36 countries, baselines 2025, 2024
+and 2021. Report kept in the git-ignored `local/reports/`.
+
+**Result.** No country lost free radar. Every country's radar median is 8 or more
+looks per cell in 90 days, and no cell anywhere fell below 3. Sudan's median is 8,
+the same as 2021. Three countries are flagged, all for cloud only (OPTICAL_DARK):
+Ecuador (68% of cells below 3 clear optical days), Honduras (46%) and Colombia (39%).
+None of them is flagged on radar, so radar still sees them. Confirmed from the
+catalogue; not checked against a second archive.
+
+**What the baselines show that the flags don't.** The 2024 column of the report is
+the useful part of this run. In the same September to December window of 2024,
+the share of cells below 3 radar looks was:
+
+| Country | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| Sudan | 82% | 0% | 0% |
+| Libya | 69% | 0% | 0% |
+| Chad | 46% | 17% | 0% |
+| South Sudan | 30% | 0% | 0% |
+| Central African Republic | 20% | 3% | 0% |
+
+Libya was not on my list. A spot check by city, Planetary Computer GRD images per
+year 2021 to 2025: Tripoli 168, 86, 86, 66, 244; Benghazi 109, 63, 68, 85, 251;
+Sabha 52, 0, 0, 0, 67; Kufra 55, 0, 0, 5, 71. Sabha's 2021 images are all from
+Sentinel-1B, and NASA's archive (ASF, every product type) has none for Sabha from
+2022 to 2024, raw data included. So the blind spot ran north into southern Libya,
+with the same cause as in central Sudan. Confirmed for Sabha in two archives;
+the country share is one archive. The coast kept coverage.
+
+**Critique of the tool, from this run.**
+
+7. *The monitor only shouts about now.* The Libya gap was sitting in a baseline
+   column and raised no flag, because flags are for the current window only. A
+   gap that has already closed is invisible unless someone reads the table. That
+   is the coverage ledger's job (ROADMAP 2b): a `ledger` mode that walks back
+   through past windows and lists every country and year that went dark.
+8. *Quiet is the normal result now.* With Sentinel-1C and 1D both flying, a
+   monthly run will mostly say "no radar gaps". That is still worth having, since
+   the 2022 to 2025 gap went unremarked for three years, but the monitor's value is
+   insurance, not a stream of findings. The forecast from ESA's plans (2c) is
+   the part that could warn before a gap, not after.
+9. *Priority reads 0.0 for everyone (fixed: flagged countries now sort above quiet ones),* including the three cloud flags, because
+   priority counts only radar and joint gaps. Correct by design, but it hides the
+   cloud flags at the bottom of the sort. The flagged countries should sort above
+   unflagged ones.
