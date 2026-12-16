@@ -36,6 +36,12 @@ on:
         description: "City-check job: Natural Earth place names, comma-separated"
         required: false
         default: ""
+      people_at:
+        description: "People job: judge each city at its square's centre (square) or its own position with a 15 km swath-edge range (point)"
+        required: false
+        type: choice
+        options: ["square", "point"]
+        default: "square"
       city_passes:
         description: "City-check job: list each pass (date, satellite, track) for this one year instead of counts"
         required: false
@@ -250,6 +256,7 @@ jobs:
         run: |
           gapwatch exposure --events gapwatch/local/cities/part.csv --from-year 2021 --to-year 2023 \
             --archive asf ${{ matrix.sub != 0 && format('--part {0}/6', matrix.sub) || '' }} \
+            ${{ github.event.inputs.people_at == 'point' && '--at point --edge-km 15' || '' }} \
             --local gapwatch/local --out gapwatch/local/people/asf
       - name: Print the counts
         if: always()
