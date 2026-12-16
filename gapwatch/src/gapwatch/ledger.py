@@ -1,0 +1,140 @@
+"""The coverage ledger: for each country and each quarter, how well free radar saw it.
+
+The monitor (`gapwatch run`) only raises flags about the latest window. A gap that
+has already closed, like southern Libya's in 2022 to 2024, only shows up if someone
+reads an old baseline column. The ledger walks back through every quarter instead,
+so past gaps are listed, dated and attributable to satellites.
+
+Radar only: it is the all-weather record, and its catalogue is small enough to read
+a year at a time. Each country is searched once per year and the footprints are
+split into quarters locally. Rows hold country codes, counts, shares and satellite
+names; never shapes or coordinates.
+"""
+
+from __future__ import annotations
+
+import csv
+from datetime import date
+from pathlib import Path
+
+from . import assess, boundaries, catalogue, coverage, report
+
+QUARTER_MONTHS = {1: (1, 3), 2: (4, 6), 3: (7, 9), 4: (10, 12)}
+FIELDS = ["iso3", "name", "year", "quarter", "cells", "median", "share_below_minimum",
+          "share_with_none", "minimum", "passes", "platforms"]
+
+
+def quarter_of(day: str) -> int:
+    return (int(day[5:7]) - 1) // 3 + 1
+
+
+def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
+    first, last = QUARTER_MONTHS[quarter]
+    end = date(year + 1, 1, 1) if last == 12 else date(year, last + 1, 1)
+    return date(year, first, 1), date.fromordinal(end.toordinal() - 1)
+
+
+def rows_for_area(area, geometry, years, *, cell, transport, today) -> tuple[list[dict], list[dict]]:
+    """One row per finished quarter. A quarter that has not ended yet is left out,
+    because a part-quarter would read as a gap."""
+
+    cells = boundaries.grid_cells(geometry, cell)
+    rows, provenance = [], []
+    for year in years:
+        if date(year, 1, 1) > today:
+            continue
+        items, record = catalogue.search(catalogue.RADAR, geometry.bounds, date(year, 1, 1), date(year, 12, 31),
+                                         transport=transport)
+        provenance.append({"iso3": area.iso3, "year": year, **record})
+        for quarter in QUARTER_MONTHS:
+            start, end = quarter_bounds(year, quarter)
+            if end >= today:
+                continue
+            in_quarter = [item for item in items if item["day"] and quarter_of(item["day"]) == quarter]
+            counts = coverage.looks_per_cell(in_quarter, cells)
+            summary = coverage.summarise(counts, minimum=assess.minimum_looks((end - start).days + 1))
+            rows.append({
+                "iso3": area.iso3, "name": area.name, "year": year, "quarter": quarter,
+                "cells": summary["cells"], "median": summary["median"],
+                "share_below_minimum": summary["share_below_minimum"],
+                "share_with_none": summary.get("share_with_none"), "minimum": summary["minimum"],
+                "passes": len({item["pass"] for item in in_quarter}),
+                "platforms": " ".join(sorted({item["platform"] for item in in_quarter if item["platform"]})),
+            })
+    return rows, provenance
+
+
+def dark_spells(rows: list[dict], *, threshold: float = assess.DARK_SHARE) -> list[dict]:
+    """Runs of consecutive quarters in which at least `threshold` of a country's cells
+    fell below the minimum. Longest and darkest first."""
+
+    spells: list[dict] = []
+    by_area: dict[str, list[dict]] = {}
+    for row in rows:
+        by_area.setdefault(row["iso3"], []).append(row)
+    for iso3, area_rows in by_area.items():
+        area_rows.sort(key=lambda r: (r["year"], r["quarter"]))
+        current: list[dict] = []
+        previous_index = None
+        for row in area_rows + [None]:
+            index = None if row is None else row["year"] * 4 + row["quarter"]
+            dark = row is not None and (row["share_below_minimum"] or 0) >= threshold
+            contiguous = previous_index is not None and index == previous_index + 1
+            if current and (not dark or not contiguous):
+                spells.append({
+                    "iso3": iso3, "name": current[0]["name"],
+                    "from": f"{current[0]['year']} Q{current[0]['quarter']}",
+                    "to": f"{current[-1]['year']} Q{current[-1]['quarter']}",
+                    "quarters": len(current),
+                    "worst_share": max(r["share_below_minimum"] for r in current),
+                })
+                current = []
+            if dark:
+                current.append(row)
+            previous_index = index
+    spells.sort(key=lambda s: (-s["quarters"], -s["worst_share"], s["iso3"]))
+    return spells
+
+
+def to_markdown(rows: list[dict], spells: list[dict], meta: dict) -> str:
+    lines = [
+        "# Free radar coverage ledger",
+        "",
+        f"Sentinel-1 GRD footprints from {meta['catalogue']}, read {meta['ran_at']}. "
+        f"Grid {meta['cell_degrees']} degrees. A cell is dark in a quarter if it got fewer than "
+        f"{meta['minimum']} distinct passes over its centre. A spell is a run of quarters in which "
+        f"at least {int(assess.DARK_SHARE * 100)}% of a country's cells were dark.",
+        "",
+        "Counts are of catalogued products in one archive. A country with no spell can still have dark "
+        "strips smaller than the threshold.",
+        "",
+        "## Dark spells",
+        "",
+    ]
+    if not spells:
+        lines.append("None.")
+    else:
+        lines += ["| Country | From | To | Quarters | Worst share dark |", "|---|---|---|---|---|"]
+        lines += [f"| {s['name']} ({s['iso3']}) | {s['from']} | {s['to']} | {s['quarters']} | {s['worst_share']:.0%} |"
+                  for s in spells]
+    lines += ["", "Full table: `ledger.csv` (one row per country and quarter).", ""]
+    return "\n".join(lines)
+
+
+def write(rows: list[dict], spells: list[dict], meta: dict, provenance: list[dict], out: Path) -> Path:
+    report.assert_no_shapes({"rows": rows, "spells": spells, "meta": meta, "provenance": provenance})
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "ledger.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        for row in sorted(rows, key=lambda r: (r["iso3"], r["year"], r["quarter"])):
+            writer.writerow({k: row[k] for k in FIELDS})
+    with (out / "spells.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["iso3", "name", "from", "to", "quarters", "worst_share"])
+        writer.writeheader()
+        writer.writerows(spells)
+    import json
+    (out / "provenance.json").write_text(json.dumps({"meta": meta, "searches": provenance}, indent=1) + "\n")
+    md = out / "LEDGER.md"
+    md.write_text(to_markdown(rows, spells, meta))
+    return md

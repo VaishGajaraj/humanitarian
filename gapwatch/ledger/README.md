@@ -1,0 +1,50 @@
+# Free radar coverage ledger, 2019 to Q3 2026
+
+Built on 16 December 2026 with `gapwatch ledger` over the 36 countries on the
+watchlist (INFORM Severity, June 2026, High or Very High). One archive: Microsoft
+Planetary Computer's Sentinel-1 GRD catalogue. Country level only.
+
+## What it shows
+
+Seven dark spells (runs of quarters with at least 25% of a country's cells below 3
+radar passes):
+
+| Country | Spell | Worst share dark | Reading |
+|---|---|---|---|
+| Sudan | 2022 Q1 to 2025 Q1 | 91% | The known gap. Median cell got 0 passes for 13 quarters. |
+| Chad | 2022 Q1 to 2025 Q1 | 82% | 46 to 47% dark every quarter from 2022 Q2 to 2025 Q1. |
+| Libya | 2022 Q1 to 2025 Q1 | 72% | The south. Median cell got 0 passes. |
+| South Sudan | 2022 Q1 to 2025 Q1 | 40% | About 30% dark throughout. |
+| Colombia | 2022 Q1 to 2024 Q2 | 59% | About 30% dark, then 14% until 2025 Q1. The east. |
+| Central African Republic | 2022 Q1 only | 68% | Then about 20% dark until 2025 Q1, under the threshold. |
+| Eritrea | 2019 Q1 only | 33% | Early in the catalogue; likely a plan change, not checked. |
+
+Every long spell starts in 2022 Q1, the first quarter after Sentinel-1B failed on 23
+December 2021, and ends in 2025 Q1 or Q2, when Sentinel-1C's data opened. 2022 Q1 is
+darker than the quarters after it nearly everywhere: ESA appears to have rebalanced
+Sentinel-1A's plan in spring 2022 (likely; not checked against ESA's plans).
+
+## Spot checks in a second archive (NASA's ASF, every product type, raw included)
+
+- Sabha, southern Libya: 0 products from 2022 to 2024. Confirmed.
+- Puerto Carreño, eastern Colombia: 0 products in 2022 and 2023; coverage returned on
+  15 August 2024 (Sentinel-1A, path 25). Confirmed. Mitú and Inírida, also in the east,
+  had 0 Planetary Computer images in 2023; Bogotá, Cúcuta and Leticia kept coverage.
+- Khartoum, Wad Madani, El Obeid (Sudan): 0 in 2023 to 2024; see `../../RETRO.md`.
+
+## How to read it
+
+- `ledger.csv`: one row per country and finished quarter: grid cells (0.25 degrees),
+  median distinct passes per cell, share of cells below the minimum, share with none,
+  number of passes, satellites.
+- `spells.csv`: the runs above.
+- `provenance.json`: every catalogue search, without its search box.
+
+## Limits
+
+- Product counts in one archive; the spot checks above are the only second-archive
+  checks.
+- The list is 36 crisis countries, so the edges of a gap stop at the list. Eastern
+  Colombia's gap may run into Venezuela and Brazil, which are not on it; not checked.
+- A country share hides where inside the country the gap was. City spot checks are
+  the only finer view here.

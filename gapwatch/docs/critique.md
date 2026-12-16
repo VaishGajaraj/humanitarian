@@ -96,3 +96,20 @@ the country share is one archive. The coast kept coverage.
    priority counts only radar and joint gaps. Correct by design, but it hides the
    cloud flags at the bottom of the sort. The flagged countries should sort above
    unflagged ones.
+
+## The ledger, first build, 16 December 2026
+
+36 countries, 2019 Q1 to 2026 Q3, about two minutes a country (four parallel runs,
+merged). Findings are in `../ledger/README.md`. Critique:
+
+10. *The 2022 Q1 spike is a transition, not a separate event.* Nearly every country is
+    darker in 2022 Q1 than in the quarters after, which turns the Central African
+    Republic's 2022 Q1 into a one-quarter "spell". Left as is, with a reading note,
+    rather than tuning the threshold until it goes away.
+11. *The edges stop at the watchlist.* The eastern Colombia gap likely continues into
+    countries that are not on the crisis list. A ledger of every country would show
+    the true shape of the 2022 to 2025 gap; about six hours of catalogue reads, fine
+    for the quarterly Actions job if the list is widened.
+12. *Still one archive.* The ledger counts Planetary Computer products. Spot checks
+    against ASF agree for every place checked so far (Sabha, Puerto Carreño, the four
+    Sudanese cities), but ASF as a second source in code would make that routine.

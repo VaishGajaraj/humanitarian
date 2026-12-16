@@ -141,6 +141,22 @@ follow-up ("the blind spot was bigger than Sudan"). Reporting has linked souther
 Libya to the war next door; that link is not checked here and stays out unless
 sourced.
 
+### G. Four crisis countries lost a third or more of their free radar for three years
+
+The coverage ledger (`gapwatch/ledger/`) walks every quarter since 2019 for the 36
+crisis countries. Sudan, Chad, Libya and South Sudan each had a dark spell from 2022
+Q1 to 2025 Q1: 13 quarters. In Chad, 46 to 47% of the map got fewer than 3 radar
+passes a quarter for three years; in Sudan 82 to 85%. Colombia is the surprise outside
+Africa: about 30% dark for two and a half years, in the east (Puerto Carreño had no
+Sentinel-1 data at all in 2022 and 2023 in NASA's archive; coverage came back on 15
+August 2024). Status: the country shares are one archive; the spot cities are
+confirmed in two. A 2026 forum thread on the Copernicus Data Space asked why the
+monthly radar mosaics had holes from 2022 to 2025 and was told it was Sentinel-1B
+plus a Europe-first plan; nobody there named the places. This names them. Strongest
+as the data drop that goes with post 2, or a short standalone ("The map of where
+Europe's free radar stopped looking, 2022 to 2025") with the table and no map of
+anything smaller than a country.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)

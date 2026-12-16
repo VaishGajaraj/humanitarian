@@ -1,0 +1,1117 @@
+iso3,name,year,quarter,cells,median,share_below_minimum,share_with_none,minimum,passes,platforms
+AFG,Afghanistan,2019,1,1130,18.0,0.0,0.0,3,123,sentinel-1a
+AFG,Afghanistan,2019,2,1130,20.0,0.0,0.0,3,127,sentinel-1a
+AFG,Afghanistan,2019,3,1130,20.0,0.0,0.0,3,128,sentinel-1a
+AFG,Afghanistan,2019,4,1130,22.0,0.0,0.0,3,134,sentinel-1a
+AFG,Afghanistan,2020,1,1130,19.0,0.0,0.0,3,125,sentinel-1a sentinel-1b
+AFG,Afghanistan,2020,2,1130,22.0,0.0,0.0,3,141,sentinel-1a sentinel-1b
+AFG,Afghanistan,2020,3,1130,19.0,0.0,0.0,3,132,sentinel-1a sentinel-1b
+AFG,Afghanistan,2020,4,1130,21.0,0.0,0.0,3,130,sentinel-1a
+AFG,Afghanistan,2021,1,1130,20.0,0.0,0.0,3,132,sentinel-1a
+AFG,Afghanistan,2021,2,1130,21.0,0.0,0.0,3,131,sentinel-1a
+AFG,Afghanistan,2021,3,1130,20.0,0.0,0.0,3,133,sentinel-1a
+AFG,Afghanistan,2021,4,1130,21.0,0.0,0.0,3,129,sentinel-1a
+AFG,Afghanistan,2022,1,1130,19.0,0.0,0.0,3,126,sentinel-1a
+AFG,Afghanistan,2022,2,1130,18.0,0.0,0.0,3,130,sentinel-1a
+AFG,Afghanistan,2022,3,1130,20.0,0.0,0.0,3,133,sentinel-1a
+AFG,Afghanistan,2022,4,1130,21.0,0.0,0.0,3,133,sentinel-1a
+AFG,Afghanistan,2023,1,1130,20.0,0.0,0.0,3,129,sentinel-1a
+AFG,Afghanistan,2023,2,1130,19.0,0.0,0.0,3,127,sentinel-1a
+AFG,Afghanistan,2023,3,1130,19.0,0.0,0.0,3,119,sentinel-1a
+AFG,Afghanistan,2023,4,1130,19.0,0.0,0.0,3,123,sentinel-1a
+AFG,Afghanistan,2024,1,1130,16.0,0.0,0.0,3,108,sentinel-1a
+AFG,Afghanistan,2024,2,1130,20.0,0.0,0.0,3,127,sentinel-1a
+AFG,Afghanistan,2024,3,1130,21.0,0.0,0.0,3,131,sentinel-1a
+AFG,Afghanistan,2024,4,1130,19.0,0.0,0.0,3,128,sentinel-1a
+AFG,Afghanistan,2025,1,1130,22.0,0.0,0.0,3,133,sentinel-1a
+AFG,Afghanistan,2025,2,1130,22.0,0.0,0.0,3,135,sentinel-1a
+AFG,Afghanistan,2025,3,1130,23.0,0.0,0.0,3,142,sentinel-1a sentinel-1c
+AFG,Afghanistan,2025,4,1130,23.0,0.0,0.0,3,140,sentinel-1a sentinel-1c
+AFG,Afghanistan,2026,1,1130,21.0,0.0,0.0,3,132,sentinel-1a
+AFG,Afghanistan,2026,2,1130,23.0,0.0,0.0,3,142,sentinel-1a sentinel-1d
+AFG,Afghanistan,2026,3,1130,20.0,0.0,0.0,3,134,sentinel-1d
+BFA,Burkina Faso,2019,1,415,8.0,0.0,0.0,3,55,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2019,2,415,7.0,0.0,0.0,3,56,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2019,3,415,8.0,0.0,0.0,3,57,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2019,4,415,8.0,0.0,0.0,3,61,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2020,1,415,7.0,0.0,0.0,3,53,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2020,2,415,8.0,0.0,0.0,3,58,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2020,3,415,7.0,0.0,0.0,3,65,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2020,4,415,8.0,0.0,0.0,3,61,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2021,1,415,8.0,0.0,0.0,3,59,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2021,2,415,7.0,0.0,0.0,3,57,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2021,3,415,8.0,0.0,0.0,3,58,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2021,4,415,8.0,0.0,0.0,3,56,sentinel-1a sentinel-1b
+BFA,Burkina Faso,2022,1,415,7.0,0.0,0.0,3,35,sentinel-1a
+BFA,Burkina Faso,2022,2,415,7.0,0.0,0.0,3,37,sentinel-1a
+BFA,Burkina Faso,2022,3,415,7.0,0.0,0.0,3,38,sentinel-1a
+BFA,Burkina Faso,2022,4,415,8.0,0.0,0.0,3,37,sentinel-1a
+BFA,Burkina Faso,2023,1,415,7.0,0.0,0.0,3,37,sentinel-1a
+BFA,Burkina Faso,2023,2,415,7.0,0.0,0.0,3,37,sentinel-1a
+BFA,Burkina Faso,2023,3,415,7.0,0.0,0.0,3,35,sentinel-1a
+BFA,Burkina Faso,2023,4,415,7.0,0.0,0.0,3,33,sentinel-1a
+BFA,Burkina Faso,2024,1,415,5.0,0.0,0.0,3,25,sentinel-1a
+BFA,Burkina Faso,2024,2,415,7.0,0.034,0.0,3,35,sentinel-1a
+BFA,Burkina Faso,2024,3,415,6.0,0.0,0.0,3,34,sentinel-1a
+BFA,Burkina Faso,2024,4,415,7.0,0.0,0.0,3,35,sentinel-1a
+BFA,Burkina Faso,2025,1,415,7.0,0.0,0.0,3,37,sentinel-1a
+BFA,Burkina Faso,2025,2,415,8.0,0.0,0.0,3,52,sentinel-1a sentinel-1c
+BFA,Burkina Faso,2025,3,415,7.0,0.0,0.0,3,55,sentinel-1a sentinel-1c
+BFA,Burkina Faso,2025,4,415,8.0,0.0,0.0,3,58,sentinel-1a sentinel-1c
+BFA,Burkina Faso,2026,1,415,8.0,0.0,0.0,3,54,sentinel-1a sentinel-1c
+BFA,Burkina Faso,2026,2,415,8.0,0.0,0.0,3,78,sentinel-1a sentinel-1c sentinel-1d
+BFA,Burkina Faso,2026,3,415,8.0,0.0,0.0,3,97,sentinel-1c sentinel-1d
+BGD,Bangladesh,2019,1,245,13.0,0.0,0.0,3,65,sentinel-1a sentinel-1b
+BGD,Bangladesh,2019,2,245,15.0,0.0,0.0,3,61,sentinel-1a sentinel-1b
+BGD,Bangladesh,2019,3,245,14.0,0.0,0.0,3,67,sentinel-1a sentinel-1b
+BGD,Bangladesh,2019,4,245,16.0,0.0,0.0,3,78,sentinel-1a sentinel-1b
+BGD,Bangladesh,2020,1,245,14.0,0.0,0.0,3,62,sentinel-1a sentinel-1b
+BGD,Bangladesh,2020,2,245,16.0,0.0,0.0,3,68,sentinel-1a sentinel-1b
+BGD,Bangladesh,2020,3,245,18.0,0.0,0.0,3,70,sentinel-1a sentinel-1b
+BGD,Bangladesh,2020,4,245,15.0,0.0,0.0,3,64,sentinel-1a
+BGD,Bangladesh,2021,1,245,16.0,0.0,0.0,3,67,sentinel-1a
+BGD,Bangladesh,2021,2,245,14.0,0.0,0.0,3,64,sentinel-1a
+BGD,Bangladesh,2021,3,245,15.0,0.0,0.0,3,64,sentinel-1a
+BGD,Bangladesh,2021,4,245,16.0,0.0,0.0,3,66,sentinel-1a
+BGD,Bangladesh,2022,1,245,14.0,0.0,0.0,3,62,sentinel-1a
+BGD,Bangladesh,2022,2,245,16.0,0.0,0.0,3,64,sentinel-1a
+BGD,Bangladesh,2022,3,245,16.0,0.0,0.0,3,66,sentinel-1a
+BGD,Bangladesh,2022,4,245,15.0,0.0,0.0,3,66,sentinel-1a
+BGD,Bangladesh,2023,1,245,15.0,0.0,0.0,3,64,sentinel-1a
+BGD,Bangladesh,2023,2,245,14.0,0.0,0.0,3,62,sentinel-1a
+BGD,Bangladesh,2023,3,245,15.0,0.0,0.0,3,62,sentinel-1a
+BGD,Bangladesh,2023,4,245,14.0,0.0,0.0,3,57,sentinel-1a
+BGD,Bangladesh,2024,1,245,11.0,0.0,0.0,3,50,sentinel-1a
+BGD,Bangladesh,2024,2,245,12.0,0.0,0.0,3,47,sentinel-1a
+BGD,Bangladesh,2024,3,245,13.0,0.0,0.0,3,59,sentinel-1a
+BGD,Bangladesh,2024,4,245,14.0,0.0,0.0,3,59,sentinel-1a
+BGD,Bangladesh,2025,1,245,15.0,0.0,0.0,3,66,sentinel-1a
+BGD,Bangladesh,2025,2,245,14.0,0.0,0.0,3,61,sentinel-1a sentinel-1c
+BGD,Bangladesh,2025,3,245,16.0,0.0,0.0,3,69,sentinel-1a
+BGD,Bangladesh,2025,4,245,16.0,0.0,0.0,3,72,sentinel-1a sentinel-1c
+BGD,Bangladesh,2026,1,245,15.0,0.0,0.0,3,64,sentinel-1a
+BGD,Bangladesh,2026,2,245,16.0,0.0,0.0,3,67,sentinel-1a sentinel-1d
+BGD,Bangladesh,2026,3,245,16.0,0.0,0.0,3,66,sentinel-1c sentinel-1d
+CAF,Central African Republic,2019,1,909,8.0,0.026,0.026,3,127,sentinel-1a sentinel-1b
+CAF,Central African Republic,2019,2,909,7.0,0.003,0.003,3,125,sentinel-1a sentinel-1b
+CAF,Central African Republic,2019,3,909,8.0,0.003,0.003,3,128,sentinel-1a sentinel-1b
+CAF,Central African Republic,2019,4,909,8.0,0.003,0.003,3,135,sentinel-1a sentinel-1b
+CAF,Central African Republic,2020,1,909,8.0,0.003,0.003,3,122,sentinel-1a sentinel-1b
+CAF,Central African Republic,2020,2,909,8.0,0.003,0.003,3,137,sentinel-1a sentinel-1b
+CAF,Central African Republic,2020,3,909,8.0,0.003,0.003,3,122,sentinel-1a sentinel-1b
+CAF,Central African Republic,2020,4,909,8.0,0.003,0.003,3,129,sentinel-1a sentinel-1b
+CAF,Central African Republic,2021,1,909,8.0,0.003,0.003,3,132,sentinel-1a sentinel-1b
+CAF,Central African Republic,2021,2,909,7.0,0.003,0.003,3,129,sentinel-1a sentinel-1b
+CAF,Central African Republic,2021,3,909,7.0,0.003,0.003,3,124,sentinel-1a sentinel-1b
+CAF,Central African Republic,2021,4,909,7.0,0.003,0.003,3,122,sentinel-1a sentinel-1b
+CAF,Central African Republic,2022,1,909,0.0,0.684,0.684,3,68,sentinel-1a
+CAF,Central African Republic,2022,2,909,7.0,0.219,0.218,3,78,sentinel-1a
+CAF,Central African Republic,2022,3,909,8.0,0.219,0.219,3,83,sentinel-1a
+CAF,Central African Republic,2022,4,909,8.0,0.219,0.219,3,79,sentinel-1a
+CAF,Central African Republic,2023,1,909,7.0,0.219,0.219,3,82,sentinel-1a
+CAF,Central African Republic,2023,2,909,7.0,0.219,0.219,3,82,sentinel-1a
+CAF,Central African Republic,2023,3,909,7.0,0.205,0.204,3,74,sentinel-1a
+CAF,Central African Republic,2023,4,909,7.0,0.204,0.202,3,78,sentinel-1a
+CAF,Central African Republic,2024,1,909,6.0,0.204,0.204,3,64,sentinel-1a
+CAF,Central African Republic,2024,2,909,7.0,0.205,0.204,3,73,sentinel-1a
+CAF,Central African Republic,2024,3,909,7.0,0.204,0.204,3,75,sentinel-1a
+CAF,Central African Republic,2024,4,909,7.0,0.204,0.204,3,74,sentinel-1a
+CAF,Central African Republic,2025,1,909,7.0,0.205,0.204,3,86,sentinel-1a sentinel-1c
+CAF,Central African Republic,2025,2,909,10.0,0.094,0.094,3,114,sentinel-1a sentinel-1c
+CAF,Central African Republic,2025,3,909,11.0,0.0,0.0,3,128,sentinel-1a sentinel-1c
+CAF,Central African Republic,2025,4,909,8.0,0.025,0.0,3,121,sentinel-1a sentinel-1c
+CAF,Central African Republic,2026,1,909,8.0,0.025,0.0,3,115,sentinel-1a sentinel-1c
+CAF,Central African Republic,2026,2,909,13.0,0.0,0.0,3,157,sentinel-1a sentinel-1c sentinel-1d
+CAF,Central African Republic,2026,3,909,18.0,0.0,0.0,3,201,sentinel-1c sentinel-1d
+CMR,Cameroon,2019,1,693,13.0,0.001,0.001,3,93,sentinel-1a sentinel-1b
+CMR,Cameroon,2019,2,693,11.0,0.001,0.001,3,94,sentinel-1a sentinel-1b
+CMR,Cameroon,2019,3,693,13.0,0.001,0.001,3,96,sentinel-1a sentinel-1b
+CMR,Cameroon,2019,4,693,14.0,0.001,0.001,3,99,sentinel-1a sentinel-1b
+CMR,Cameroon,2020,1,693,11.0,0.001,0.0,3,91,sentinel-1a sentinel-1b
+CMR,Cameroon,2020,2,693,14.0,0.001,0.001,3,99,sentinel-1a sentinel-1b
+CMR,Cameroon,2020,3,693,13.0,0.001,0.001,3,89,sentinel-1a sentinel-1b
+CMR,Cameroon,2020,4,693,13.0,0.001,0.001,3,96,sentinel-1a sentinel-1b
+CMR,Cameroon,2021,1,693,15.0,0.001,0.001,3,96,sentinel-1a sentinel-1b
+CMR,Cameroon,2021,2,693,14.0,0.001,0.001,3,91,sentinel-1a sentinel-1b
+CMR,Cameroon,2021,3,693,11.0,0.001,0.001,3,87,sentinel-1a sentinel-1b
+CMR,Cameroon,2021,4,693,13.0,0.001,0.001,3,94,sentinel-1a sentinel-1b
+CMR,Cameroon,2022,1,693,7.0,0.001,0.001,3,66,sentinel-1a
+CMR,Cameroon,2022,2,693,13.0,0.001,0.001,3,71,sentinel-1a
+CMR,Cameroon,2022,3,693,15.0,0.001,0.001,3,76,sentinel-1a
+CMR,Cameroon,2022,4,693,14.0,0.001,0.001,3,74,sentinel-1a
+CMR,Cameroon,2023,1,693,14.0,0.001,0.001,3,73,sentinel-1a
+CMR,Cameroon,2023,2,693,14.0,0.001,0.001,3,72,sentinel-1a
+CMR,Cameroon,2023,3,693,13.0,0.0,0.0,3,69,sentinel-1a
+CMR,Cameroon,2023,4,693,13.0,0.0,0.0,3,70,sentinel-1a
+CMR,Cameroon,2024,1,693,10.0,0.0,0.0,3,52,sentinel-1a
+CMR,Cameroon,2024,2,693,9.0,0.0,0.0,3,67,sentinel-1a
+CMR,Cameroon,2024,3,693,12.0,0.0,0.0,3,68,sentinel-1a
+CMR,Cameroon,2024,4,693,12.0,0.0,0.0,3,70,sentinel-1a
+CMR,Cameroon,2025,1,693,15.0,0.0,0.0,3,84,sentinel-1a sentinel-1c
+CMR,Cameroon,2025,2,693,17.0,0.0,0.0,3,87,sentinel-1a sentinel-1c
+CMR,Cameroon,2025,3,693,15.0,0.0,0.0,3,90,sentinel-1a sentinel-1c
+CMR,Cameroon,2025,4,693,15.0,0.0,0.0,3,91,sentinel-1a sentinel-1c
+CMR,Cameroon,2026,1,693,12.0,0.0,0.0,3,87,sentinel-1a sentinel-1c
+CMR,Cameroon,2026,2,693,17.0,0.0,0.0,3,120,sentinel-1a sentinel-1c sentinel-1d
+CMR,Cameroon,2026,3,693,22.0,0.0,0.0,3,166,sentinel-1c sentinel-1d
+COD,DR Congo,2019,1,3217,7.0,0.011,0.01,3,262,sentinel-1a sentinel-1b
+COD,DR Congo,2019,2,3217,7.0,0.008,0.007,3,276,sentinel-1a sentinel-1b
+COD,DR Congo,2019,3,3217,7.0,0.008,0.007,3,281,sentinel-1a sentinel-1b
+COD,DR Congo,2019,4,3217,8.0,0.008,0.007,3,305,sentinel-1a sentinel-1b
+COD,DR Congo,2020,1,3217,7.0,0.008,0.007,3,274,sentinel-1a sentinel-1b
+COD,DR Congo,2020,2,3217,8.0,0.007,0.001,3,305,sentinel-1a sentinel-1b
+COD,DR Congo,2020,3,3217,7.0,0.007,0.007,3,279,sentinel-1a sentinel-1b
+COD,DR Congo,2020,4,3217,7.0,0.007,0.007,3,295,sentinel-1a sentinel-1b
+COD,DR Congo,2021,1,3217,8.0,0.007,0.007,3,297,sentinel-1a sentinel-1b
+COD,DR Congo,2021,2,3217,8.0,0.008,0.001,3,293,sentinel-1a sentinel-1b
+COD,DR Congo,2021,3,3217,8.0,0.006,0.006,3,286,sentinel-1a sentinel-1b
+COD,DR Congo,2021,4,3217,7.0,0.006,0.006,3,271,sentinel-1a sentinel-1b
+COD,DR Congo,2022,1,3217,7.0,0.015,0.015,3,128,sentinel-1a
+COD,DR Congo,2022,2,3217,7.0,0.015,0.015,3,136,sentinel-1a
+COD,DR Congo,2022,3,3217,7.0,0.015,0.015,3,141,sentinel-1a
+COD,DR Congo,2022,4,3217,7.0,0.015,0.015,3,138,sentinel-1a
+COD,DR Congo,2023,1,3217,7.0,0.015,0.015,3,140,sentinel-1a
+COD,DR Congo,2023,2,3217,8.0,0.015,0.015,3,138,sentinel-1a
+COD,DR Congo,2023,3,3217,7.0,0.011,0.011,3,126,sentinel-1a
+COD,DR Congo,2023,4,3217,7.0,0.011,0.011,3,134,sentinel-1a
+COD,DR Congo,2024,1,3217,7.0,0.011,0.011,3,111,sentinel-1a
+COD,DR Congo,2024,2,3217,7.0,0.024,0.011,3,126,sentinel-1a
+COD,DR Congo,2024,3,3217,7.0,0.011,0.011,3,126,sentinel-1a
+COD,DR Congo,2024,4,3217,7.0,0.011,0.011,3,129,sentinel-1a
+COD,DR Congo,2025,1,3217,8.0,0.011,0.011,3,172,sentinel-1a sentinel-1c
+COD,DR Congo,2025,2,3217,9.0,0.006,0.002,3,259,sentinel-1a sentinel-1c
+COD,DR Congo,2025,3,3217,8.0,0.0,0.0,3,284,sentinel-1a sentinel-1c
+COD,DR Congo,2025,4,3217,8.0,0.0,0.0,3,303,sentinel-1a sentinel-1c
+COD,DR Congo,2026,1,3217,8.0,0.0,0.0,3,293,sentinel-1a sentinel-1c
+COD,DR Congo,2026,2,3217,11.0,0.0,0.0,3,374,sentinel-1a sentinel-1c sentinel-1d
+COD,DR Congo,2026,3,3217,16.0,0.0,0.0,3,384,sentinel-1c sentinel-1d
+COL,Colombia,2019,1,1650,13.0,0.0,0.0,3,257,sentinel-1a sentinel-1b
+COL,Colombia,2019,2,1650,10.0,0.0,0.0,3,240,sentinel-1a sentinel-1b
+COL,Colombia,2019,3,1650,12.0,0.01,0.01,3,238,sentinel-1a sentinel-1b
+COL,Colombia,2019,4,1650,15.0,0.0,0.0,3,286,sentinel-1a sentinel-1b
+COL,Colombia,2020,1,1650,13.0,0.0,0.0,3,255,sentinel-1a sentinel-1b
+COL,Colombia,2020,2,1650,15.0,0.0,0.0,3,275,sentinel-1a sentinel-1b
+COL,Colombia,2020,3,1650,14.0,0.0,0.0,3,252,sentinel-1a sentinel-1b
+COL,Colombia,2020,4,1650,14.0,0.0,0.0,3,274,sentinel-1a sentinel-1b
+COL,Colombia,2021,1,1650,12.0,0.005,0.004,3,262,sentinel-1a sentinel-1b
+COL,Colombia,2021,2,1650,14.0,0.004,0.0,3,262,sentinel-1a sentinel-1b
+COL,Colombia,2021,3,1650,14.0,0.004,0.0,3,275,sentinel-1a sentinel-1b
+COL,Colombia,2021,4,1650,12.0,0.005,0.005,3,246,sentinel-1a sentinel-1b
+COL,Colombia,2022,1,1650,2.0,0.591,0.281,3,120,sentinel-1a
+COL,Colombia,2022,2,1650,7.0,0.299,0.299,3,143,sentinel-1a
+COL,Colombia,2022,3,1650,7.0,0.299,0.299,3,144,sentinel-1a
+COL,Colombia,2022,4,1650,7.0,0.299,0.299,3,160,sentinel-1a
+COL,Colombia,2023,1,1650,8.0,0.299,0.299,3,161,sentinel-1a
+COL,Colombia,2023,2,1650,7.0,0.299,0.299,3,153,sentinel-1a
+COL,Colombia,2023,3,1650,7.0,0.287,0.287,3,144,sentinel-1a
+COL,Colombia,2023,4,1650,7.0,0.287,0.287,3,148,sentinel-1a
+COL,Colombia,2024,1,1650,5.0,0.287,0.287,3,129,sentinel-1a
+COL,Colombia,2024,2,1650,7.0,0.287,0.287,3,136,sentinel-1a
+COL,Colombia,2024,3,1650,5.0,0.142,0.136,3,143,sentinel-1a
+COL,Colombia,2024,4,1650,6.0,0.136,0.131,3,137,sentinel-1a
+COL,Colombia,2025,1,1650,8.0,0.136,0.08,3,170,sentinel-1a sentinel-1c
+COL,Colombia,2025,2,1650,22.0,0.0,0.0,3,309,sentinel-1a sentinel-1c
+COL,Colombia,2025,3,1650,21.0,0.0,0.0,3,305,sentinel-1a sentinel-1c
+COL,Colombia,2025,4,1650,22.0,0.0,0.0,3,313,sentinel-1a sentinel-1c
+COL,Colombia,2026,1,1650,22.0,0.0,0.0,3,306,sentinel-1a sentinel-1c
+COL,Colombia,2026,2,1650,27.0,0.0,0.0,3,370,sentinel-1a sentinel-1c sentinel-1d
+COL,Colombia,2026,3,1650,18.0,0.0,0.0,3,316,sentinel-1c sentinel-1d
+CUB,Cuba,2019,1,224,16.0,0.0,0.0,3,82,sentinel-1a
+CUB,Cuba,2019,2,224,15.0,0.0,0.0,3,81,sentinel-1a sentinel-1b
+CUB,Cuba,2019,3,224,16.0,0.0,0.0,3,89,sentinel-1a sentinel-1b
+CUB,Cuba,2019,4,224,16.0,0.0,0.0,3,93,sentinel-1a
+CUB,Cuba,2020,1,224,14.0,0.0,0.0,3,78,sentinel-1a
+CUB,Cuba,2020,2,224,15.0,0.0,0.0,3,90,sentinel-1a
+CUB,Cuba,2020,3,224,15.0,0.0,0.0,3,86,sentinel-1a sentinel-1b
+CUB,Cuba,2020,4,224,14.0,0.0,0.0,3,90,sentinel-1a sentinel-1b
+CUB,Cuba,2021,1,224,15.0,0.0,0.0,3,93,sentinel-1a sentinel-1b
+CUB,Cuba,2021,2,224,14.0,0.0,0.0,3,87,sentinel-1a sentinel-1b
+CUB,Cuba,2021,3,224,16.0,0.0,0.0,3,96,sentinel-1a sentinel-1b
+CUB,Cuba,2021,4,224,15.0,0.0,0.0,3,98,sentinel-1a sentinel-1b
+CUB,Cuba,2022,1,224,14.0,0.0,0.0,3,80,sentinel-1a
+CUB,Cuba,2022,2,224,13.0,0.0,0.0,3,81,sentinel-1a
+CUB,Cuba,2022,3,224,16.0,0.0,0.0,3,86,sentinel-1a
+CUB,Cuba,2022,4,224,15.0,0.0,0.0,3,85,sentinel-1a
+CUB,Cuba,2023,1,224,15.0,0.0,0.0,3,88,sentinel-1a
+CUB,Cuba,2023,2,224,15.0,0.0,0.0,3,81,sentinel-1a
+CUB,Cuba,2023,3,224,14.0,0.0,0.0,3,83,sentinel-1a
+CUB,Cuba,2023,4,224,13.0,0.0,0.0,3,83,sentinel-1a
+CUB,Cuba,2024,1,224,12.0,0.0,0.0,3,73,sentinel-1a
+CUB,Cuba,2024,2,224,12.0,0.0,0.0,3,78,sentinel-1a
+CUB,Cuba,2024,3,224,14.0,0.0,0.0,3,78,sentinel-1a
+CUB,Cuba,2024,4,224,14.0,0.0,0.0,3,81,sentinel-1a
+CUB,Cuba,2025,1,224,15.0,0.0,0.0,3,88,sentinel-1a sentinel-1c
+CUB,Cuba,2025,2,224,15.0,0.0,0.0,3,115,sentinel-1a sentinel-1c
+CUB,Cuba,2025,3,224,15.0,0.0,0.0,3,114,sentinel-1a sentinel-1c
+CUB,Cuba,2025,4,224,18.0,0.0,0.0,3,123,sentinel-1a sentinel-1c
+CUB,Cuba,2026,1,224,16.0,0.0,0.0,3,108,sentinel-1a sentinel-1c
+CUB,Cuba,2026,2,224,16.0,0.0,0.0,3,123,sentinel-1a sentinel-1c sentinel-1d
+CUB,Cuba,2026,3,224,16.0,0.0,0.0,3,113,sentinel-1c sentinel-1d
+DJI,Djibouti,2019,1,47,18.0,0.0,0.0,3,26,sentinel-1a sentinel-1b
+DJI,Djibouti,2019,2,47,20.0,0.0,0.0,3,35,sentinel-1a sentinel-1b
+DJI,Djibouti,2019,3,47,22.0,0.0,0.0,3,34,sentinel-1a sentinel-1b
+DJI,Djibouti,2019,4,47,22.0,0.0,0.0,3,36,sentinel-1a sentinel-1b
+DJI,Djibouti,2020,1,47,20.0,0.0,0.0,3,31,sentinel-1a sentinel-1b
+DJI,Djibouti,2020,2,47,24.0,0.0,0.0,3,37,sentinel-1a sentinel-1b
+DJI,Djibouti,2020,3,47,20.0,0.0,0.0,3,34,sentinel-1a sentinel-1b
+DJI,Djibouti,2020,4,47,21.0,0.0,0.0,3,35,sentinel-1a sentinel-1b
+DJI,Djibouti,2021,1,47,22.0,0.0,0.0,3,37,sentinel-1a sentinel-1b
+DJI,Djibouti,2021,2,47,23.0,0.0,0.0,3,36,sentinel-1a sentinel-1b
+DJI,Djibouti,2021,3,47,21.0,0.0,0.0,3,35,sentinel-1a sentinel-1b
+DJI,Djibouti,2021,4,47,20.0,0.0,0.0,3,33,sentinel-1a sentinel-1b
+DJI,Djibouti,2022,1,47,6.0,0.0,0.0,3,12,sentinel-1a
+DJI,Djibouti,2022,2,47,15.0,0.0,0.0,3,29,sentinel-1a
+DJI,Djibouti,2022,3,47,16.0,0.0,0.0,3,32,sentinel-1a
+DJI,Djibouti,2022,4,47,15.0,0.0,0.0,3,30,sentinel-1a
+DJI,Djibouti,2023,1,47,15.0,0.0,0.0,3,29,sentinel-1a
+DJI,Djibouti,2023,2,47,15.0,0.0,0.0,3,29,sentinel-1a
+DJI,Djibouti,2023,3,47,15.0,0.0,0.0,3,28,sentinel-1a
+DJI,Djibouti,2023,4,47,15.0,0.0,0.0,3,25,sentinel-1a
+DJI,Djibouti,2024,1,47,10.0,0.0,0.0,3,22,sentinel-1a
+DJI,Djibouti,2024,2,47,16.0,0.0,0.0,3,29,sentinel-1a
+DJI,Djibouti,2024,3,47,14.0,0.0,0.0,3,30,sentinel-1a
+DJI,Djibouti,2024,4,47,13.0,0.0,0.0,3,23,sentinel-1a
+DJI,Djibouti,2025,1,47,16.0,0.0,0.0,3,30,sentinel-1a sentinel-1c
+DJI,Djibouti,2025,2,47,29.0,0.0,0.0,3,49,sentinel-1a sentinel-1c
+DJI,Djibouti,2025,3,47,29.0,0.0,0.0,3,50,sentinel-1a sentinel-1c
+DJI,Djibouti,2025,4,47,32.0,0.0,0.0,3,54,sentinel-1a sentinel-1c
+DJI,Djibouti,2026,1,47,30.0,0.0,0.0,3,51,sentinel-1a sentinel-1c
+DJI,Djibouti,2026,2,47,37.0,0.0,0.0,3,60,sentinel-1a sentinel-1c sentinel-1d
+DJI,Djibouti,2026,3,47,31.0,0.0,0.0,3,49,sentinel-1c sentinel-1d
+ECU,Ecuador,2019,1,380,22.0,0.003,0.003,3,72,sentinel-1a sentinel-1b
+ECU,Ecuador,2019,2,380,13.0,0.003,0.003,3,60,sentinel-1a sentinel-1b
+ECU,Ecuador,2019,3,380,13.0,0.013,0.013,3,52,sentinel-1a sentinel-1b
+ECU,Ecuador,2019,4,380,16.0,0.003,0.003,3,78,sentinel-1a sentinel-1b
+ECU,Ecuador,2020,1,380,15.0,0.003,0.003,3,68,sentinel-1a sentinel-1b
+ECU,Ecuador,2020,2,380,16.0,0.003,0.003,3,63,sentinel-1a sentinel-1b
+ECU,Ecuador,2020,3,380,14.0,0.003,0.003,3,62,sentinel-1a sentinel-1b
+ECU,Ecuador,2020,4,380,18.0,0.053,0.037,3,69,sentinel-1a sentinel-1b
+ECU,Ecuador,2021,1,380,18.0,0.003,0.003,3,66,sentinel-1a sentinel-1b
+ECU,Ecuador,2021,2,380,15.0,0.003,0.003,3,61,sentinel-1a sentinel-1b
+ECU,Ecuador,2021,3,380,23.0,0.005,0.005,3,70,sentinel-1a sentinel-1b
+ECU,Ecuador,2021,4,380,22.0,0.005,0.005,3,65,sentinel-1a sentinel-1b
+ECU,Ecuador,2022,1,380,10.0,0.087,0.0,3,26,sentinel-1a
+ECU,Ecuador,2022,2,380,14.0,0.0,0.0,3,49,sentinel-1a
+ECU,Ecuador,2022,3,380,15.0,0.0,0.0,3,52,sentinel-1a
+ECU,Ecuador,2022,4,380,14.0,0.0,0.0,3,51,sentinel-1a
+ECU,Ecuador,2023,1,380,15.0,0.0,0.0,3,52,sentinel-1a
+ECU,Ecuador,2023,2,380,14.0,0.0,0.0,3,47,sentinel-1a
+ECU,Ecuador,2023,3,380,13.0,0.0,0.0,3,43,sentinel-1a
+ECU,Ecuador,2023,4,380,13.0,0.0,0.0,3,49,sentinel-1a
+ECU,Ecuador,2024,1,380,11.0,0.0,0.0,3,41,sentinel-1a
+ECU,Ecuador,2024,2,380,12.0,0.0,0.0,3,44,sentinel-1a
+ECU,Ecuador,2024,3,380,12.0,0.0,0.0,3,44,sentinel-1a
+ECU,Ecuador,2024,4,380,11.0,0.0,0.0,3,41,sentinel-1a
+ECU,Ecuador,2025,1,380,15.0,0.0,0.0,3,55,sentinel-1a sentinel-1c
+ECU,Ecuador,2025,2,380,28.0,0.0,0.0,3,106,sentinel-1a sentinel-1c
+ECU,Ecuador,2025,3,380,30.0,0.0,0.0,3,112,sentinel-1a sentinel-1c
+ECU,Ecuador,2025,4,380,31.0,0.0,0.0,3,113,sentinel-1a sentinel-1c
+ECU,Ecuador,2026,1,380,28.0,0.0,0.0,3,109,sentinel-1a sentinel-1c
+ECU,Ecuador,2026,2,380,35.0,0.0,0.0,3,141,sentinel-1a sentinel-1c sentinel-1d
+ECU,Ecuador,2026,3,380,31.0,0.0,0.0,3,107,sentinel-1c sentinel-1d
+ERI,Eritrea,2019,1,213,4.0,0.333,0.0,3,49,sentinel-1a sentinel-1b
+ERI,Eritrea,2019,2,213,9.0,0.0,0.0,3,61,sentinel-1a sentinel-1b
+ERI,Eritrea,2019,3,213,12.0,0.0,0.0,3,66,sentinel-1a sentinel-1b
+ERI,Eritrea,2019,4,213,10.0,0.0,0.0,3,69,sentinel-1a sentinel-1b
+ERI,Eritrea,2020,1,213,9.0,0.0,0.0,3,61,sentinel-1a sentinel-1b
+ERI,Eritrea,2020,2,213,11.0,0.0,0.0,3,71,sentinel-1a sentinel-1b
+ERI,Eritrea,2020,3,213,14.0,0.0,0.0,3,68,sentinel-1a sentinel-1b
+ERI,Eritrea,2020,4,213,14.0,0.0,0.0,3,69,sentinel-1a sentinel-1b
+ERI,Eritrea,2021,1,213,15.0,0.0,0.0,3,70,sentinel-1a sentinel-1b
+ERI,Eritrea,2021,2,213,14.0,0.0,0.0,3,69,sentinel-1a sentinel-1b
+ERI,Eritrea,2021,3,213,13.0,0.0,0.0,3,65,sentinel-1a sentinel-1b
+ERI,Eritrea,2021,4,213,14.0,0.0,0.0,3,65,sentinel-1a sentinel-1b
+ERI,Eritrea,2022,1,213,6.0,0.0,0.0,3,33,sentinel-1a
+ERI,Eritrea,2022,2,213,8.0,0.0,0.0,3,51,sentinel-1a
+ERI,Eritrea,2022,3,213,8.0,0.0,0.0,3,52,sentinel-1a
+ERI,Eritrea,2022,4,213,7.0,0.0,0.0,3,50,sentinel-1a
+ERI,Eritrea,2023,1,213,8.0,0.0,0.0,3,48,sentinel-1a
+ERI,Eritrea,2023,2,213,7.0,0.0,0.0,3,51,sentinel-1a
+ERI,Eritrea,2023,3,213,8.0,0.0,0.0,3,51,sentinel-1a
+ERI,Eritrea,2023,4,213,7.0,0.164,0.0,3,42,sentinel-1a
+ERI,Eritrea,2024,1,213,6.0,0.0,0.0,3,38,sentinel-1a
+ERI,Eritrea,2024,2,213,7.0,0.0,0.0,3,51,sentinel-1a
+ERI,Eritrea,2024,3,213,8.0,0.0,0.0,3,51,sentinel-1a
+ERI,Eritrea,2024,4,213,7.0,0.0,0.0,3,49,sentinel-1a
+ERI,Eritrea,2025,1,213,8.0,0.0,0.0,3,51,sentinel-1a sentinel-1c
+ERI,Eritrea,2025,2,213,8.0,0.0,0.0,3,84,sentinel-1a sentinel-1c
+ERI,Eritrea,2025,3,213,13.0,0.0,0.0,3,95,sentinel-1a sentinel-1c
+ERI,Eritrea,2025,4,213,15.0,0.0,0.0,3,91,sentinel-1a sentinel-1c
+ERI,Eritrea,2026,1,213,14.0,0.0,0.0,3,89,sentinel-1a sentinel-1c
+ERI,Eritrea,2026,2,213,14.0,0.0,0.0,3,101,sentinel-1a sentinel-1c sentinel-1d
+ERI,Eritrea,2026,3,213,11.0,0.0,0.0,3,83,sentinel-1c sentinel-1d
+ETH,Ethiopia,2019,1,1609,6.0,0.182,0.0,3,139,sentinel-1a sentinel-1b
+ETH,Ethiopia,2019,2,1609,7.0,0.0,0.0,3,162,sentinel-1a sentinel-1b
+ETH,Ethiopia,2019,3,1609,11.0,0.0,0.0,3,174,sentinel-1a sentinel-1b
+ETH,Ethiopia,2019,4,1609,9.0,0.105,0.0,3,185,sentinel-1a sentinel-1b
+ETH,Ethiopia,2020,1,1609,9.0,0.0,0.0,3,155,sentinel-1a sentinel-1b
+ETH,Ethiopia,2020,2,1609,11.0,0.0,0.0,3,183,sentinel-1a sentinel-1b
+ETH,Ethiopia,2020,3,1609,9.0,0.0,0.0,3,172,sentinel-1a sentinel-1b
+ETH,Ethiopia,2020,4,1609,8.0,0.0,0.0,3,183,sentinel-1a sentinel-1b
+ETH,Ethiopia,2021,1,1609,10.0,0.0,0.0,3,181,sentinel-1a sentinel-1b
+ETH,Ethiopia,2021,2,1609,10.0,0.0,0.0,3,177,sentinel-1a sentinel-1b
+ETH,Ethiopia,2021,3,1609,10.0,0.0,0.0,3,181,sentinel-1a sentinel-1b
+ETH,Ethiopia,2021,4,1609,9.0,0.0,0.0,3,170,sentinel-1a sentinel-1b
+ETH,Ethiopia,2022,1,1609,6.0,0.0,0.0,3,105,sentinel-1a
+ETH,Ethiopia,2022,2,1609,8.0,0.0,0.0,3,125,sentinel-1a
+ETH,Ethiopia,2022,3,1609,8.0,0.0,0.0,3,127,sentinel-1a
+ETH,Ethiopia,2022,4,1609,7.0,0.0,0.0,3,132,sentinel-1a
+ETH,Ethiopia,2023,1,1609,8.0,0.0,0.0,3,126,sentinel-1a
+ETH,Ethiopia,2023,2,1609,7.0,0.0,0.0,3,126,sentinel-1a
+ETH,Ethiopia,2023,3,1609,8.0,0.0,0.0,3,121,sentinel-1a
+ETH,Ethiopia,2023,4,1609,7.0,0.024,0.0,3,115,sentinel-1a
+ETH,Ethiopia,2024,1,1609,6.0,0.0,0.0,3,100,sentinel-1a
+ETH,Ethiopia,2024,2,1609,8.0,0.045,0.0,3,122,sentinel-1a
+ETH,Ethiopia,2024,3,1609,8.0,0.0,0.0,3,125,sentinel-1a
+ETH,Ethiopia,2024,4,1609,8.0,0.0,0.0,3,127,sentinel-1a
+ETH,Ethiopia,2025,1,1609,8.0,0.0,0.0,3,137,sentinel-1a sentinel-1c
+ETH,Ethiopia,2025,2,1609,15.0,0.0,0.0,3,215,sentinel-1a sentinel-1c
+ETH,Ethiopia,2025,3,1609,14.0,0.0,0.0,3,209,sentinel-1a sentinel-1c
+ETH,Ethiopia,2025,4,1609,16.0,0.0,0.0,3,210,sentinel-1a sentinel-1c
+ETH,Ethiopia,2026,1,1609,15.0,0.0,0.0,3,207,sentinel-1a sentinel-1c
+ETH,Ethiopia,2026,2,1609,17.0,0.0,0.0,3,242,sentinel-1a sentinel-1c sentinel-1d
+ETH,Ethiopia,2026,3,1609,15.0,0.0,0.0,3,228,sentinel-1c sentinel-1d
+GTM,Guatemala,2019,1,192,24.0,0.0,0.0,3,72,sentinel-1a sentinel-1b
+GTM,Guatemala,2019,2,192,26.0,0.0,0.0,3,72,sentinel-1a sentinel-1b
+GTM,Guatemala,2019,3,192,27.0,0.0,0.0,3,76,sentinel-1a sentinel-1b
+GTM,Guatemala,2019,4,192,31.0,0.0,0.0,3,83,sentinel-1a sentinel-1b
+GTM,Guatemala,2020,1,192,21.0,0.0,0.0,3,71,sentinel-1a sentinel-1b
+GTM,Guatemala,2020,2,192,25.0,0.0,0.0,3,76,sentinel-1a sentinel-1b
+GTM,Guatemala,2020,3,192,28.0,0.0,0.0,3,76,sentinel-1a sentinel-1b
+GTM,Guatemala,2020,4,192,30.0,0.0,0.0,3,82,sentinel-1a sentinel-1b
+GTM,Guatemala,2021,1,192,30.0,0.0,0.0,3,82,sentinel-1a sentinel-1b
+GTM,Guatemala,2021,2,192,27.0,0.0,0.0,3,74,sentinel-1a sentinel-1b
+GTM,Guatemala,2021,3,192,27.0,0.0,0.0,3,78,sentinel-1a sentinel-1b
+GTM,Guatemala,2021,4,192,27.0,0.0,0.0,3,73,sentinel-1a sentinel-1b
+GTM,Guatemala,2022,1,192,14.0,0.0,0.0,3,46,sentinel-1a
+GTM,Guatemala,2022,2,192,11.0,0.0,0.0,3,46,sentinel-1a
+GTM,Guatemala,2022,3,192,8.0,0.0,0.0,3,35,sentinel-1a
+GTM,Guatemala,2022,4,192,8.0,0.0,0.0,3,40,sentinel-1a
+GTM,Guatemala,2023,1,192,9.0,0.0,0.0,3,39,sentinel-1a
+GTM,Guatemala,2023,2,192,12.0,0.0,0.0,3,44,sentinel-1a
+GTM,Guatemala,2023,3,192,14.5,0.0,0.0,3,46,sentinel-1a
+GTM,Guatemala,2023,4,192,13.0,0.0,0.0,3,46,sentinel-1a
+GTM,Guatemala,2024,1,192,10.0,0.0,0.0,3,40,sentinel-1a
+GTM,Guatemala,2024,2,192,13.0,0.0,0.0,3,47,sentinel-1a
+GTM,Guatemala,2024,3,192,15.0,0.0,0.0,3,50,sentinel-1a
+GTM,Guatemala,2024,4,192,15.0,0.0,0.0,3,50,sentinel-1a
+GTM,Guatemala,2025,1,192,16.0,0.0,0.0,3,55,sentinel-1a sentinel-1c
+GTM,Guatemala,2025,2,192,29.0,0.0,0.0,3,89,sentinel-1a sentinel-1c
+GTM,Guatemala,2025,3,192,29.0,0.0,0.0,3,84,sentinel-1a sentinel-1c
+GTM,Guatemala,2025,4,192,30.0,0.0,0.0,3,90,sentinel-1a sentinel-1c
+GTM,Guatemala,2026,1,192,27.0,0.0,0.0,3,79,sentinel-1a sentinel-1c
+GTM,Guatemala,2026,2,192,29.0,0.0,0.0,3,82,sentinel-1a sentinel-1c sentinel-1d
+GTM,Guatemala,2026,3,192,25.0,0.0,0.0,3,76,sentinel-1c sentinel-1d
+HND,Honduras,2019,1,196,14.0,0.0,0.0,3,50,sentinel-1a
+HND,Honduras,2019,2,196,14.0,0.0,0.0,3,48,sentinel-1a
+HND,Honduras,2019,3,196,14.0,0.0,0.0,3,52,sentinel-1a
+HND,Honduras,2019,4,196,16.0,0.0,0.0,3,53,sentinel-1a
+HND,Honduras,2020,1,196,14.0,0.0,0.0,3,50,sentinel-1a
+HND,Honduras,2020,2,196,15.0,0.0,0.0,3,53,sentinel-1a sentinel-1b
+HND,Honduras,2020,3,196,14.0,0.0,0.0,3,49,sentinel-1a
+HND,Honduras,2020,4,196,16.0,0.0,0.0,3,58,sentinel-1a sentinel-1b
+HND,Honduras,2021,1,196,15.0,0.0,0.0,3,50,sentinel-1a
+HND,Honduras,2021,2,196,12.0,0.0,0.0,3,47,sentinel-1a
+HND,Honduras,2021,3,196,14.0,0.0,0.0,3,50,sentinel-1a
+HND,Honduras,2021,4,196,15.0,0.0,0.0,3,49,sentinel-1a
+HND,Honduras,2022,1,196,12.0,0.0,0.0,3,45,sentinel-1a
+HND,Honduras,2022,2,196,14.0,0.0,0.0,3,48,sentinel-1a
+HND,Honduras,2022,3,196,12.0,0.0,0.0,3,42,sentinel-1a
+HND,Honduras,2022,4,196,13.0,0.0,0.0,3,43,sentinel-1a
+HND,Honduras,2023,1,196,15.0,0.0,0.0,3,44,sentinel-1a
+HND,Honduras,2023,2,196,14.0,0.0,0.0,3,47,sentinel-1a
+HND,Honduras,2023,3,196,14.0,0.0,0.0,3,55,sentinel-1a
+HND,Honduras,2023,4,196,14.0,0.0,0.0,3,55,sentinel-1a
+HND,Honduras,2024,1,196,13.0,0.0,0.0,3,47,sentinel-1a
+HND,Honduras,2024,2,196,16.0,0.0,0.0,3,55,sentinel-1a
+HND,Honduras,2024,3,196,15.0,0.0,0.0,3,58,sentinel-1a
+HND,Honduras,2024,4,196,14.0,0.0,0.0,3,59,sentinel-1a
+HND,Honduras,2025,1,196,15.0,0.0,0.0,3,60,sentinel-1a sentinel-1c
+HND,Honduras,2025,2,196,15.0,0.0,0.0,3,62,sentinel-1a sentinel-1c
+HND,Honduras,2025,3,196,16.0,0.0,0.0,3,63,sentinel-1a sentinel-1c
+HND,Honduras,2025,4,196,16.0,0.0,0.0,3,68,sentinel-1a sentinel-1c
+HND,Honduras,2026,1,196,14.0,0.0,0.0,3,60,sentinel-1a sentinel-1c
+HND,Honduras,2026,2,196,15.0,0.0,0.0,3,48,sentinel-1a sentinel-1d
+HND,Honduras,2026,3,196,15.0,0.0,0.0,3,48,sentinel-1c sentinel-1d
+HTI,Haiti,2019,1,66,11.0,0.0,0.0,3,34,sentinel-1a
+HTI,Haiti,2019,2,66,10.0,0.0,0.0,3,29,sentinel-1a sentinel-1b
+HTI,Haiti,2019,3,66,12.0,0.0,0.0,3,34,sentinel-1a
+HTI,Haiti,2019,4,66,16.0,0.0,0.0,3,45,sentinel-1a
+HTI,Haiti,2020,1,66,11.0,0.0,0.0,3,33,sentinel-1a
+HTI,Haiti,2020,2,66,11.0,0.0,0.0,3,32,sentinel-1a
+HTI,Haiti,2020,3,66,14.0,0.0,0.0,3,39,sentinel-1a
+HTI,Haiti,2020,4,66,15.0,0.0,0.0,3,43,sentinel-1a
+HTI,Haiti,2021,1,66,15.0,0.0,0.0,3,46,sentinel-1a
+HTI,Haiti,2021,2,66,15.0,0.0,0.0,3,42,sentinel-1a
+HTI,Haiti,2021,3,66,18.0,0.0,0.0,3,51,sentinel-1a sentinel-1b
+HTI,Haiti,2021,4,66,20.0,0.0,0.0,3,52,sentinel-1a sentinel-1b
+HTI,Haiti,2022,1,66,13.0,0.0,0.0,3,39,sentinel-1a
+HTI,Haiti,2022,2,66,13.0,0.0,0.0,3,36,sentinel-1a
+HTI,Haiti,2022,3,66,11.0,0.0,0.0,3,34,sentinel-1a
+HTI,Haiti,2022,4,66,15.0,0.0,0.0,3,43,sentinel-1a
+HTI,Haiti,2023,1,66,15.0,0.0,0.0,3,42,sentinel-1a
+HTI,Haiti,2023,2,66,14.0,0.0,0.0,3,37,sentinel-1a
+HTI,Haiti,2023,3,66,13.0,0.0,0.0,3,36,sentinel-1a
+HTI,Haiti,2023,4,66,13.0,0.0,0.0,3,36,sentinel-1a
+HTI,Haiti,2024,1,66,11.0,0.0,0.0,3,35,sentinel-1a
+HTI,Haiti,2024,2,66,11.0,0.0,0.0,3,34,sentinel-1a
+HTI,Haiti,2024,3,66,13.0,0.0,0.0,3,36,sentinel-1a
+HTI,Haiti,2024,4,66,12.0,0.0,0.0,3,37,sentinel-1a
+HTI,Haiti,2025,1,66,16.0,0.0,0.0,3,43,sentinel-1a sentinel-1c
+HTI,Haiti,2025,2,66,28.0,0.0,0.0,3,62,sentinel-1a sentinel-1c
+HTI,Haiti,2025,3,66,24.0,0.0,0.0,3,57,sentinel-1a sentinel-1c
+HTI,Haiti,2025,4,66,30.0,0.0,0.0,3,67,sentinel-1a sentinel-1c
+HTI,Haiti,2026,1,66,29.0,0.0,0.0,3,60,sentinel-1a sentinel-1c
+HTI,Haiti,2026,2,66,30.0,0.0,0.0,3,60,sentinel-1a sentinel-1c sentinel-1d
+HTI,Haiti,2026,3,66,26.0,0.0,0.0,3,60,sentinel-1c sentinel-1d
+IRN,Iran,2019,1,2654,20.0,0.0,0.0,3,222,sentinel-1a sentinel-1b
+IRN,Iran,2019,2,2654,21.0,0.0,0.0,3,231,sentinel-1a sentinel-1b
+IRN,Iran,2019,3,2654,21.0,0.0,0.0,3,232,sentinel-1a sentinel-1b
+IRN,Iran,2019,4,2654,23.0,0.0,0.0,3,237,sentinel-1a sentinel-1b
+IRN,Iran,2020,1,2654,20.0,0.0,0.0,3,216,sentinel-1a sentinel-1b
+IRN,Iran,2020,2,2654,23.0,0.0,0.0,3,246,sentinel-1a sentinel-1b
+IRN,Iran,2020,3,2654,20.0,0.0,0.0,3,220,sentinel-1a sentinel-1b
+IRN,Iran,2020,4,2654,22.0,0.0,0.0,3,236,sentinel-1a sentinel-1b
+IRN,Iran,2021,1,2654,23.0,0.0,0.0,3,237,sentinel-1a sentinel-1b
+IRN,Iran,2021,2,2654,22.0,0.0,0.0,3,237,sentinel-1a sentinel-1b
+IRN,Iran,2021,3,2654,22.0,0.0,0.0,3,235,sentinel-1a sentinel-1b
+IRN,Iran,2021,4,2654,21.0,0.0,0.0,3,221,sentinel-1a sentinel-1b
+IRN,Iran,2022,1,2654,16.0,0.0,0.0,3,156,sentinel-1a
+IRN,Iran,2022,2,2654,20.0,0.0,0.0,3,171,sentinel-1a
+IRN,Iran,2022,3,2654,21.0,0.0,0.0,3,178,sentinel-1a
+IRN,Iran,2022,4,2654,20.0,0.0,0.0,3,172,sentinel-1a
+IRN,Iran,2023,1,2654,19.0,0.0,0.0,3,171,sentinel-1a
+IRN,Iran,2023,2,2654,21.0,0.0,0.0,3,172,sentinel-1a
+IRN,Iran,2023,3,2654,19.0,0.0,0.0,3,161,sentinel-1a
+IRN,Iran,2023,4,2654,18.0,0.0,0.0,3,162,sentinel-1a
+IRN,Iran,2024,1,2654,16.0,0.0,0.0,3,143,sentinel-1a
+IRN,Iran,2024,2,2654,18.0,0.0,0.0,3,171,sentinel-1a
+IRN,Iran,2024,3,2654,20.0,0.0,0.0,3,176,sentinel-1a
+IRN,Iran,2024,4,2654,20.0,0.0,0.0,3,176,sentinel-1a
+IRN,Iran,2025,1,2654,22.0,0.0,0.0,3,184,sentinel-1a sentinel-1c
+IRN,Iran,2025,2,2654,22.0,0.0,0.0,3,236,sentinel-1a sentinel-1c
+IRN,Iran,2025,3,2654,23.0,0.0,0.0,3,301,sentinel-1a sentinel-1c
+IRN,Iran,2025,4,2654,23.0,0.0,0.0,3,321,sentinel-1a sentinel-1c
+IRN,Iran,2026,1,2654,22.0,0.0,0.0,3,304,sentinel-1a sentinel-1c
+IRN,Iran,2026,2,2654,24.0,0.0,0.0,3,361,sentinel-1a sentinel-1c sentinel-1d
+IRN,Iran,2026,3,2654,23.0,0.0,0.0,3,307,sentinel-1c sentinel-1d
+IRQ,Iraq,2019,1,754,26.0,0.0,0.0,3,173,sentinel-1a sentinel-1b
+IRQ,Iraq,2019,2,754,28.0,0.0,0.0,3,182,sentinel-1a sentinel-1b
+IRQ,Iraq,2019,3,754,29.0,0.0,0.0,3,181,sentinel-1a sentinel-1b
+IRQ,Iraq,2019,4,754,30.0,0.0,0.0,3,181,sentinel-1a sentinel-1b
+IRQ,Iraq,2020,1,754,26.0,0.0,0.0,3,167,sentinel-1a sentinel-1b
+IRQ,Iraq,2020,2,754,30.0,0.0,0.0,3,191,sentinel-1a sentinel-1b
+IRQ,Iraq,2020,3,754,29.0,0.0,0.0,3,176,sentinel-1a sentinel-1b
+IRQ,Iraq,2020,4,754,30.0,0.0,0.0,3,183,sentinel-1a sentinel-1b
+IRQ,Iraq,2021,1,754,28.0,0.0,0.0,3,184,sentinel-1a sentinel-1b
+IRQ,Iraq,2021,2,754,28.0,0.0,0.0,3,184,sentinel-1a sentinel-1b
+IRQ,Iraq,2021,3,754,29.0,0.0,0.0,3,181,sentinel-1a sentinel-1b
+IRQ,Iraq,2021,4,754,28.0,0.0,0.0,3,167,sentinel-1a sentinel-1b
+IRQ,Iraq,2022,1,754,13.0,0.052,0.05,3,86,sentinel-1a
+IRQ,Iraq,2022,2,754,15.0,0.052,0.05,3,95,sentinel-1a
+IRQ,Iraq,2022,3,754,15.0,0.052,0.05,3,98,sentinel-1a
+IRQ,Iraq,2022,4,754,14.0,0.052,0.05,3,96,sentinel-1a
+IRQ,Iraq,2023,1,754,15.0,0.053,0.052,3,95,sentinel-1a
+IRQ,Iraq,2023,2,754,15.0,0.052,0.049,3,98,sentinel-1a
+IRQ,Iraq,2023,3,754,15.0,0.048,0.048,3,99,sentinel-1a
+IRQ,Iraq,2023,4,754,14.0,0.048,0.048,3,96,sentinel-1a
+IRQ,Iraq,2024,1,754,10.0,0.049,0.048,3,81,sentinel-1a
+IRQ,Iraq,2024,2,754,14.0,0.048,0.048,3,99,sentinel-1a
+IRQ,Iraq,2024,3,754,15.0,0.048,0.048,3,99,sentinel-1a
+IRQ,Iraq,2024,4,754,14.0,0.048,0.048,3,101,sentinel-1a
+IRQ,Iraq,2025,1,754,16.0,0.048,0.029,3,109,sentinel-1a sentinel-1c
+IRQ,Iraq,2025,2,754,30.0,0.0,0.0,3,199,sentinel-1a sentinel-1c
+IRQ,Iraq,2025,3,754,33.0,0.0,0.0,3,201,sentinel-1a sentinel-1c
+IRQ,Iraq,2025,4,754,34.0,0.0,0.0,3,205,sentinel-1a sentinel-1c
+IRQ,Iraq,2026,1,754,32.0,0.0,0.0,3,194,sentinel-1a sentinel-1c
+IRQ,Iraq,2026,2,754,40.0,0.0,0.0,3,239,sentinel-1a sentinel-1c sentinel-1d
+IRQ,Iraq,2026,3,754,35.0,0.0,0.0,3,203,sentinel-1c sentinel-1d
+KEN,Kenya,2019,1,846,11.0,0.008,0.0,3,119,sentinel-1a sentinel-1b
+KEN,Kenya,2019,2,846,13.0,0.0,0.0,3,136,sentinel-1a sentinel-1b
+KEN,Kenya,2019,3,846,13.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+KEN,Kenya,2019,4,846,15.0,0.008,0.0,3,156,sentinel-1a sentinel-1b
+KEN,Kenya,2020,1,846,13.0,0.0,0.0,3,134,sentinel-1a sentinel-1b
+KEN,Kenya,2020,2,846,14.0,0.0,0.0,3,156,sentinel-1a sentinel-1b
+KEN,Kenya,2020,3,846,13.0,0.0,0.0,3,143,sentinel-1a sentinel-1b
+KEN,Kenya,2020,4,846,14.0,0.0,0.0,3,154,sentinel-1a sentinel-1b
+KEN,Kenya,2021,1,846,14.0,0.0,0.0,3,151,sentinel-1a sentinel-1b
+KEN,Kenya,2021,2,846,14.0,0.0,0.0,3,153,sentinel-1a sentinel-1b
+KEN,Kenya,2021,3,846,14.0,0.0,0.0,3,150,sentinel-1a sentinel-1b
+KEN,Kenya,2021,4,846,14.0,0.0,0.0,3,149,sentinel-1a sentinel-1b
+KEN,Kenya,2022,1,846,7.0,0.0,0.0,3,106,sentinel-1a
+KEN,Kenya,2022,2,846,6.0,0.0,0.0,3,106,sentinel-1a
+KEN,Kenya,2022,3,846,8.0,0.0,0.0,3,115,sentinel-1a
+KEN,Kenya,2022,4,846,7.0,0.0,0.0,3,120,sentinel-1a
+KEN,Kenya,2023,1,846,7.0,0.0,0.0,3,113,sentinel-1a
+KEN,Kenya,2023,2,846,7.0,0.0,0.0,3,113,sentinel-1a
+KEN,Kenya,2023,3,846,7.0,0.0,0.0,3,105,sentinel-1a
+KEN,Kenya,2023,4,846,7.0,0.002,0.0,3,105,sentinel-1a
+KEN,Kenya,2024,1,846,7.0,0.0,0.0,3,94,sentinel-1a
+KEN,Kenya,2024,2,846,7.0,0.004,0.0,3,99,sentinel-1a
+KEN,Kenya,2024,3,846,7.0,0.0,0.0,3,112,sentinel-1a
+KEN,Kenya,2024,4,846,7.0,0.0,0.0,3,114,sentinel-1a
+KEN,Kenya,2025,1,846,8.0,0.0,0.0,3,123,sentinel-1a sentinel-1c
+KEN,Kenya,2025,2,846,15.0,0.0,0.0,3,166,sentinel-1a sentinel-1c
+KEN,Kenya,2025,3,846,16.0,0.0,0.0,3,169,sentinel-1a sentinel-1c
+KEN,Kenya,2025,4,846,16.0,0.0,0.0,3,175,sentinel-1a sentinel-1c
+KEN,Kenya,2026,1,846,15.0,0.0,0.0,3,170,sentinel-1a sentinel-1c
+KEN,Kenya,2026,2,846,18.0,0.0,0.0,3,195,sentinel-1a sentinel-1c sentinel-1d
+KEN,Kenya,2026,3,846,15.0,0.0,0.0,3,182,sentinel-1c sentinel-1d
+LBN,Lebanon,2019,1,29,43.0,0.0,0.0,3,58,sentinel-1a sentinel-1b
+LBN,Lebanon,2019,2,29,43.0,0.0,0.0,3,59,sentinel-1a sentinel-1b
+LBN,Lebanon,2019,3,29,42.0,0.0,0.0,3,56,sentinel-1a sentinel-1b
+LBN,Lebanon,2019,4,29,45.0,0.0,0.0,3,60,sentinel-1a sentinel-1b
+LBN,Lebanon,2020,1,29,41.0,0.0,0.0,3,56,sentinel-1a sentinel-1b
+LBN,Lebanon,2020,2,29,46.0,0.0,0.0,3,62,sentinel-1a sentinel-1b
+LBN,Lebanon,2020,3,29,38.0,0.0,0.0,3,51,sentinel-1a sentinel-1b
+LBN,Lebanon,2020,4,29,42.0,0.0,0.0,3,56,sentinel-1a sentinel-1b
+LBN,Lebanon,2021,1,29,44.0,0.0,0.0,3,59,sentinel-1a sentinel-1b
+LBN,Lebanon,2021,2,29,44.0,0.0,0.0,3,59,sentinel-1a sentinel-1b
+LBN,Lebanon,2021,3,29,44.0,0.0,0.0,3,59,sentinel-1a sentinel-1b
+LBN,Lebanon,2021,4,29,40.0,0.0,0.0,3,54,sentinel-1a sentinel-1b
+LBN,Lebanon,2022,1,29,21.0,0.0,0.0,3,29,sentinel-1a
+LBN,Lebanon,2022,2,29,21.0,0.0,0.0,3,29,sentinel-1a
+LBN,Lebanon,2022,3,29,22.0,0.0,0.0,3,29,sentinel-1a
+LBN,Lebanon,2022,4,29,23.0,0.0,0.0,3,31,sentinel-1a
+LBN,Lebanon,2023,1,29,22.0,0.0,0.0,3,29,sentinel-1a
+LBN,Lebanon,2023,2,29,22.0,0.0,0.0,3,30,sentinel-1a
+LBN,Lebanon,2023,3,29,19.0,0.0,0.0,3,26,sentinel-1a
+LBN,Lebanon,2023,4,29,21.0,0.0,0.0,3,28,sentinel-1a
+LBN,Lebanon,2024,1,29,19.0,0.0,0.0,3,24,sentinel-1a
+LBN,Lebanon,2024,2,29,19.0,0.0,0.0,3,25,sentinel-1a
+LBN,Lebanon,2024,3,29,21.0,0.0,0.0,3,29,sentinel-1a
+LBN,Lebanon,2024,4,29,19.0,0.0,0.0,3,27,sentinel-1a
+LBN,Lebanon,2025,1,29,24.0,0.0,0.0,3,32,sentinel-1a sentinel-1c
+LBN,Lebanon,2025,2,29,43.0,0.0,0.0,3,57,sentinel-1a sentinel-1c
+LBN,Lebanon,2025,3,29,44.0,0.0,0.0,3,58,sentinel-1a sentinel-1c
+LBN,Lebanon,2025,4,29,47.0,0.0,0.0,3,63,sentinel-1a sentinel-1c
+LBN,Lebanon,2026,1,29,43.0,0.0,0.0,3,59,sentinel-1a sentinel-1c
+LBN,Lebanon,2026,2,29,52.0,0.0,0.0,3,70,sentinel-1a sentinel-1c sentinel-1d
+LBN,Lebanon,2026,3,29,46.0,0.0,0.0,3,61,sentinel-1c sentinel-1d
+LBY,Libya,2019,1,2503,8.0,0.0,0.0,3,261,sentinel-1a sentinel-1b
+LBY,Libya,2019,2,2503,9.0,0.0,0.0,3,263,sentinel-1a sentinel-1b
+LBY,Libya,2019,3,2503,8.0,0.0,0.0,3,267,sentinel-1a sentinel-1b
+LBY,Libya,2019,4,2503,8.0,0.0,0.0,3,279,sentinel-1a sentinel-1b
+LBY,Libya,2020,1,2503,8.0,0.0,0.0,3,251,sentinel-1a sentinel-1b
+LBY,Libya,2020,2,2503,8.0,0.0,0.0,3,277,sentinel-1a sentinel-1b
+LBY,Libya,2020,3,2503,8.0,0.013,0.01,3,253,sentinel-1a sentinel-1b
+LBY,Libya,2020,4,2503,8.0,0.013,0.01,3,265,sentinel-1a sentinel-1b
+LBY,Libya,2021,1,2503,8.0,0.021,0.021,3,269,sentinel-1a sentinel-1b
+LBY,Libya,2021,2,2503,8.0,0.021,0.021,3,261,sentinel-1a sentinel-1b
+LBY,Libya,2021,3,2503,8.0,0.021,0.021,3,263,sentinel-1a sentinel-1b
+LBY,Libya,2021,4,2503,7.0,0.021,0.021,3,256,sentinel-1a sentinel-1b
+LBY,Libya,2022,1,2503,0.0,0.643,0.643,3,130,sentinel-1a
+LBY,Libya,2022,2,2503,0.0,0.716,0.716,3,136,sentinel-1a
+LBY,Libya,2022,3,2503,0.0,0.716,0.716,3,139,sentinel-1a
+LBY,Libya,2022,4,2503,0.0,0.716,0.716,3,145,sentinel-1a
+LBY,Libya,2023,1,2503,0.0,0.716,0.716,3,139,sentinel-1a
+LBY,Libya,2023,2,2503,0.0,0.716,0.714,3,141,sentinel-1a
+LBY,Libya,2023,3,2503,0.0,0.701,0.701,3,135,sentinel-1a
+LBY,Libya,2023,4,2503,0.0,0.701,0.701,3,133,sentinel-1a
+LBY,Libya,2024,1,2503,0.0,0.701,0.701,3,115,sentinel-1a
+LBY,Libya,2024,2,2503,0.0,0.701,0.699,3,133,sentinel-1a
+LBY,Libya,2024,3,2503,0.0,0.712,0.692,3,134,sentinel-1a
+LBY,Libya,2024,4,2503,0.0,0.698,0.684,3,138,sentinel-1a
+LBY,Libya,2025,1,2503,1.0,0.704,0.362,3,149,sentinel-1a sentinel-1c
+LBY,Libya,2025,2,2503,14.0,0.0,0.0,3,288,sentinel-1a sentinel-1c
+LBY,Libya,2025,3,2503,15.0,0.0,0.0,3,285,sentinel-1a sentinel-1c
+LBY,Libya,2025,4,2503,15.0,0.0,0.0,3,288,sentinel-1a sentinel-1c
+LBY,Libya,2026,1,2503,15.0,0.0,0.0,3,284,sentinel-1a sentinel-1c
+LBY,Libya,2026,2,2503,20.0,0.0,0.0,3,335,sentinel-1a sentinel-1c sentinel-1d
+LBY,Libya,2026,3,2503,15.0,0.0,0.0,3,289,sentinel-1c sentinel-1d
+MDG,Madagascar,2019,1,899,7.0,0.0,0.0,3,95,sentinel-1a sentinel-1b
+MDG,Madagascar,2019,2,899,8.0,0.001,0.001,3,101,sentinel-1a sentinel-1b
+MDG,Madagascar,2019,3,899,8.0,0.001,0.001,3,100,sentinel-1a sentinel-1b
+MDG,Madagascar,2019,4,899,7.0,0.131,0.001,3,103,sentinel-1a sentinel-1b
+MDG,Madagascar,2020,1,899,10.0,0.001,0.001,3,100,sentinel-1a sentinel-1b
+MDG,Madagascar,2020,2,899,8.0,0.002,0.002,3,110,sentinel-1a sentinel-1b
+MDG,Madagascar,2020,3,899,7.0,0.002,0.002,3,102,sentinel-1a sentinel-1b
+MDG,Madagascar,2020,4,899,7.0,0.002,0.002,3,106,sentinel-1a sentinel-1b
+MDG,Madagascar,2021,1,899,8.0,0.002,0.002,3,109,sentinel-1a sentinel-1b
+MDG,Madagascar,2021,2,899,8.0,0.002,0.002,3,106,sentinel-1a sentinel-1b
+MDG,Madagascar,2021,3,899,8.0,0.002,0.002,3,104,sentinel-1a sentinel-1b
+MDG,Madagascar,2021,4,899,7.0,0.002,0.002,3,102,sentinel-1a sentinel-1b
+MDG,Madagascar,2022,1,899,9.0,0.002,0.001,3,74,sentinel-1a
+MDG,Madagascar,2022,2,899,7.0,0.004,0.002,3,72,sentinel-1a
+MDG,Madagascar,2022,3,899,7.0,0.002,0.002,3,78,sentinel-1a
+MDG,Madagascar,2022,4,899,7.0,0.002,0.002,3,81,sentinel-1a
+MDG,Madagascar,2023,1,899,8.0,0.002,0.0,3,82,sentinel-1a
+MDG,Madagascar,2023,2,899,8.0,0.002,0.002,3,82,sentinel-1a
+MDG,Madagascar,2023,3,899,8.0,0.0,0.0,3,73,sentinel-1a
+MDG,Madagascar,2023,4,899,7.0,0.0,0.0,3,74,sentinel-1a
+MDG,Madagascar,2024,1,899,7.0,0.0,0.0,3,62,sentinel-1a
+MDG,Madagascar,2024,2,899,8.0,0.0,0.0,3,69,sentinel-1a
+MDG,Madagascar,2024,3,899,8.0,0.0,0.0,3,72,sentinel-1a
+MDG,Madagascar,2024,4,899,8.0,0.0,0.0,3,84,sentinel-1a
+MDG,Madagascar,2025,1,899,9.0,0.0,0.0,3,91,sentinel-1a sentinel-1c
+MDG,Madagascar,2025,2,899,8.0,0.0,0.0,3,120,sentinel-1a sentinel-1c
+MDG,Madagascar,2025,3,899,8.0,0.0,0.0,3,123,sentinel-1a sentinel-1c
+MDG,Madagascar,2025,4,899,8.0,0.0,0.0,3,120,sentinel-1a sentinel-1c
+MDG,Madagascar,2026,1,899,13.0,0.0,0.0,3,126,sentinel-1a sentinel-1c
+MDG,Madagascar,2026,2,899,8.0,0.0,0.0,3,129,sentinel-1a sentinel-1c sentinel-1d
+MDG,Madagascar,2026,3,899,8.0,0.0,0.0,3,118,sentinel-1c sentinel-1d
+MLI,Mali,2019,1,1820,8.0,0.002,0.001,3,150,sentinel-1a sentinel-1b
+MLI,Mali,2019,2,1820,7.0,0.001,0.0,3,147,sentinel-1a sentinel-1b
+MLI,Mali,2019,3,1820,7.0,0.0,0.0,3,149,sentinel-1a sentinel-1b
+MLI,Mali,2019,4,1820,8.0,0.0,0.0,3,159,sentinel-1a sentinel-1b
+MLI,Mali,2020,1,1820,7.0,0.001,0.001,3,143,sentinel-1a sentinel-1b
+MLI,Mali,2020,2,1820,8.0,0.001,0.001,3,157,sentinel-1a sentinel-1b
+MLI,Mali,2020,3,1820,7.0,0.0,0.0,3,148,sentinel-1a sentinel-1b
+MLI,Mali,2020,4,1820,7.0,0.0,0.0,3,154,sentinel-1a sentinel-1b
+MLI,Mali,2021,1,1820,8.0,0.001,0.0,3,152,sentinel-1a sentinel-1b
+MLI,Mali,2021,2,1820,7.0,0.001,0.0,3,150,sentinel-1a sentinel-1b
+MLI,Mali,2021,3,1820,8.0,0.001,0.0,3,148,sentinel-1a sentinel-1b
+MLI,Mali,2021,4,1820,7.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+MLI,Mali,2022,1,1820,7.0,0.001,0.001,3,68,sentinel-1a
+MLI,Mali,2022,2,1820,7.0,0.001,0.001,3,75,sentinel-1a
+MLI,Mali,2022,3,1820,7.0,0.001,0.001,3,76,sentinel-1a
+MLI,Mali,2022,4,1820,7.0,0.001,0.001,3,73,sentinel-1a
+MLI,Mali,2023,1,1820,8.0,0.001,0.001,3,75,sentinel-1a
+MLI,Mali,2023,2,1820,7.0,0.001,0.001,3,74,sentinel-1a
+MLI,Mali,2023,3,1820,7.0,0.0,0.0,3,68,sentinel-1a
+MLI,Mali,2023,4,1820,7.0,0.0,0.0,3,66,sentinel-1a
+MLI,Mali,2024,1,1820,5.0,0.0,0.0,3,57,sentinel-1a
+MLI,Mali,2024,2,1820,6.0,0.032,0.0,3,69,sentinel-1a
+MLI,Mali,2024,3,1820,6.0,0.0,0.0,3,67,sentinel-1a
+MLI,Mali,2024,4,1820,7.0,0.0,0.0,3,69,sentinel-1a
+MLI,Mali,2025,1,1820,8.0,0.0,0.0,3,75,sentinel-1a sentinel-1c
+MLI,Mali,2025,2,1820,7.0,0.001,0.0,3,157,sentinel-1a sentinel-1c
+MLI,Mali,2025,3,1820,7.0,0.0,0.0,3,166,sentinel-1a sentinel-1c
+MLI,Mali,2025,4,1820,8.0,0.0,0.0,3,171,sentinel-1a sentinel-1c
+MLI,Mali,2026,1,1820,8.0,0.0,0.0,3,164,sentinel-1a sentinel-1c
+MLI,Mali,2026,2,1820,8.0,0.0,0.0,3,205,sentinel-1a sentinel-1c sentinel-1d
+MLI,Mali,2026,3,1820,8.0,0.0,0.0,3,180,sentinel-1c sentinel-1d
+MMR,Myanmar,2019,1,1078,15.0,0.0,0.0,3,141,sentinel-1a sentinel-1b
+MMR,Myanmar,2019,2,1078,15.0,0.0,0.0,3,132,sentinel-1a sentinel-1b
+MMR,Myanmar,2019,3,1078,18.0,0.0,0.0,3,142,sentinel-1a sentinel-1b
+MMR,Myanmar,2019,4,1078,16.0,0.0,0.0,3,158,sentinel-1a sentinel-1b
+MMR,Myanmar,2020,1,1078,15.0,0.0,0.0,3,138,sentinel-1a sentinel-1b
+MMR,Myanmar,2020,2,1078,15.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+MMR,Myanmar,2020,3,1078,15.0,0.0,0.0,3,143,sentinel-1a sentinel-1b
+MMR,Myanmar,2020,4,1078,15.0,0.0,0.0,3,149,sentinel-1a sentinel-1b
+MMR,Myanmar,2021,1,1078,15.0,0.0,0.0,3,153,sentinel-1a sentinel-1b
+MMR,Myanmar,2021,2,1078,15.0,0.0,0.0,3,148,sentinel-1a sentinel-1b
+MMR,Myanmar,2021,3,1078,15.0,0.0,0.0,3,149,sentinel-1a sentinel-1b
+MMR,Myanmar,2021,4,1078,15.0,0.0,0.0,3,144,sentinel-1a sentinel-1b
+MMR,Myanmar,2022,1,1078,14.0,0.0,0.0,3,94,sentinel-1a
+MMR,Myanmar,2022,2,1078,15.0,0.0,0.0,3,103,sentinel-1a
+MMR,Myanmar,2022,3,1078,16.0,0.0,0.0,3,103,sentinel-1a
+MMR,Myanmar,2022,4,1078,15.0,0.0,0.0,3,106,sentinel-1a
+MMR,Myanmar,2023,1,1078,15.0,0.0,0.0,3,103,sentinel-1a
+MMR,Myanmar,2023,2,1078,13.0,0.0,0.0,3,86,sentinel-1a
+MMR,Myanmar,2023,3,1078,11.0,0.0,0.0,3,83,sentinel-1a
+MMR,Myanmar,2023,4,1078,12.0,0.0,0.0,3,90,sentinel-1a
+MMR,Myanmar,2024,1,1078,11.0,0.0,0.0,3,77,sentinel-1a
+MMR,Myanmar,2024,2,1078,9.0,0.0,0.0,3,75,sentinel-1a
+MMR,Myanmar,2024,3,1078,9.0,0.015,0.0,3,79,sentinel-1a
+MMR,Myanmar,2024,4,1078,10.0,0.0,0.0,3,78,sentinel-1a
+MMR,Myanmar,2025,1,1078,15.0,0.0,0.0,3,96,sentinel-1a sentinel-1c
+MMR,Myanmar,2025,2,1078,17.0,0.0,0.0,3,133,sentinel-1a sentinel-1c
+MMR,Myanmar,2025,3,1078,17.0,0.0,0.0,3,178,sentinel-1a sentinel-1c
+MMR,Myanmar,2025,4,1078,16.0,0.0,0.0,3,189,sentinel-1a sentinel-1c
+MMR,Myanmar,2026,1,1078,21.0,0.0,0.0,3,159,sentinel-1a sentinel-1c
+MMR,Myanmar,2026,2,1078,16.0,0.0,0.0,3,212,sentinel-1a sentinel-1c sentinel-1d
+MMR,Myanmar,2026,3,1078,15.0,0.0,0.0,3,132,sentinel-1c sentinel-1d
+MOZ,Mozambique,2019,1,1247,16.0,0.0,0.0,3,175,sentinel-1a sentinel-1b
+MOZ,Mozambique,2019,2,1247,17.0,0.0,0.0,3,194,sentinel-1a sentinel-1b
+MOZ,Mozambique,2019,3,1247,15.0,0.0,0.0,3,190,sentinel-1a sentinel-1b
+MOZ,Mozambique,2019,4,1247,16.0,0.0,0.0,3,199,sentinel-1a sentinel-1b
+MOZ,Mozambique,2020,1,1247,14.0,0.0,0.0,3,183,sentinel-1a sentinel-1b
+MOZ,Mozambique,2020,2,1247,16.0,0.0,0.0,3,210,sentinel-1a sentinel-1b
+MOZ,Mozambique,2020,3,1247,15.0,0.0,0.0,3,190,sentinel-1a sentinel-1b
+MOZ,Mozambique,2020,4,1247,16.0,0.0,0.0,3,191,sentinel-1a sentinel-1b
+MOZ,Mozambique,2021,1,1247,18.0,0.0,0.0,3,196,sentinel-1a sentinel-1b
+MOZ,Mozambique,2021,2,1247,15.0,0.0,0.0,3,185,sentinel-1a sentinel-1b
+MOZ,Mozambique,2021,3,1247,15.0,0.0,0.0,3,191,sentinel-1a sentinel-1b
+MOZ,Mozambique,2021,4,1247,14.0,0.0,0.0,3,182,sentinel-1a sentinel-1b
+MOZ,Mozambique,2022,1,1247,8.0,0.006,0.0,3,103,sentinel-1a
+MOZ,Mozambique,2022,2,1247,8.0,0.001,0.0,3,100,sentinel-1a
+MOZ,Mozambique,2022,3,1247,8.0,0.0,0.0,3,108,sentinel-1a
+MOZ,Mozambique,2022,4,1247,7.0,0.0,0.0,3,112,sentinel-1a
+MOZ,Mozambique,2023,1,1247,8.0,0.0,0.0,3,111,sentinel-1a
+MOZ,Mozambique,2023,2,1247,8.0,0.0,0.0,3,107,sentinel-1a
+MOZ,Mozambique,2023,3,1247,8.0,0.0,0.0,3,103,sentinel-1a
+MOZ,Mozambique,2023,4,1247,7.0,0.001,0.0,3,103,sentinel-1a
+MOZ,Mozambique,2024,1,1247,7.0,0.0,0.0,3,84,sentinel-1a
+MOZ,Mozambique,2024,2,1247,8.0,0.0,0.0,3,102,sentinel-1a
+MOZ,Mozambique,2024,3,1247,8.0,0.0,0.0,3,100,sentinel-1a
+MOZ,Mozambique,2024,4,1247,8.0,0.0,0.0,3,109,sentinel-1a
+MOZ,Mozambique,2025,1,1247,8.0,0.0,0.0,3,118,sentinel-1a sentinel-1c
+MOZ,Mozambique,2025,2,1247,19.0,0.0,0.0,3,201,sentinel-1a sentinel-1c
+MOZ,Mozambique,2025,3,1247,22.0,0.0,0.0,3,203,sentinel-1a sentinel-1c
+MOZ,Mozambique,2025,4,1247,23.0,0.0,0.0,3,205,sentinel-1a sentinel-1c
+MOZ,Mozambique,2026,1,1247,20.0,0.0,0.0,3,198,sentinel-1a sentinel-1c
+MOZ,Mozambique,2026,2,1247,23.0,0.0,0.0,3,236,sentinel-1a sentinel-1c sentinel-1d
+MOZ,Mozambique,2026,3,1247,20.0,0.0,0.0,3,204,sentinel-1c sentinel-1d
+MWI,Malawi,2019,1,196,16.0,0.0,0.0,3,66,sentinel-1a sentinel-1b
+MWI,Malawi,2019,2,196,15.0,0.0,0.0,3,67,sentinel-1a sentinel-1b
+MWI,Malawi,2019,3,196,14.0,0.0,0.0,3,65,sentinel-1a sentinel-1b
+MWI,Malawi,2019,4,196,16.0,0.0,0.0,3,71,sentinel-1a sentinel-1b
+MWI,Malawi,2020,1,196,14.0,0.0,0.0,3,67,sentinel-1a sentinel-1b
+MWI,Malawi,2020,2,196,16.0,0.0,0.0,3,75,sentinel-1a sentinel-1b
+MWI,Malawi,2020,3,196,12.0,0.0,0.0,3,64,sentinel-1a sentinel-1b
+MWI,Malawi,2020,4,196,15.0,0.0,0.0,3,73,sentinel-1a sentinel-1b
+MWI,Malawi,2021,1,196,15.0,0.0,0.0,3,72,sentinel-1a sentinel-1b
+MWI,Malawi,2021,2,196,15.0,0.0,0.0,3,71,sentinel-1a sentinel-1b
+MWI,Malawi,2021,3,196,14.0,0.0,0.0,3,71,sentinel-1a sentinel-1b
+MWI,Malawi,2021,4,196,13.0,0.0,0.0,3,67,sentinel-1a sentinel-1b
+MWI,Malawi,2022,1,196,8.0,0.005,0.005,3,33,sentinel-1a
+MWI,Malawi,2022,2,196,8.0,0.0,0.0,3,40,sentinel-1a
+MWI,Malawi,2022,3,196,8.0,0.0,0.0,3,45,sentinel-1a
+MWI,Malawi,2022,4,196,7.0,0.0,0.0,3,45,sentinel-1a
+MWI,Malawi,2023,1,196,8.0,0.0,0.0,3,44,sentinel-1a
+MWI,Malawi,2023,2,196,8.0,0.0,0.0,3,43,sentinel-1a
+MWI,Malawi,2023,3,196,8.0,0.0,0.0,3,44,sentinel-1a
+MWI,Malawi,2023,4,196,6.5,0.0,0.0,3,39,sentinel-1a
+MWI,Malawi,2024,1,196,7.0,0.0,0.0,3,34,sentinel-1a
+MWI,Malawi,2024,2,196,8.0,0.0,0.0,3,41,sentinel-1a
+MWI,Malawi,2024,3,196,8.0,0.0,0.0,3,37,sentinel-1a
+MWI,Malawi,2024,4,196,8.0,0.0,0.0,3,43,sentinel-1a
+MWI,Malawi,2025,1,196,8.0,0.0,0.0,3,46,sentinel-1a sentinel-1c
+MWI,Malawi,2025,2,196,14.0,0.0,0.0,3,78,sentinel-1a sentinel-1c
+MWI,Malawi,2025,3,196,16.0,0.0,0.0,3,84,sentinel-1a sentinel-1c
+MWI,Malawi,2025,4,196,16.0,0.0,0.0,3,85,sentinel-1a sentinel-1c
+MWI,Malawi,2026,1,196,15.0,0.0,0.0,3,82,sentinel-1a sentinel-1c
+MWI,Malawi,2026,2,196,18.0,0.0,0.0,3,94,sentinel-1a sentinel-1c sentinel-1d
+MWI,Malawi,2026,3,196,15.5,0.0,0.0,3,80,sentinel-1c sentinel-1d
+NER,Niger,2019,1,1729,8.0,0.005,0.005,3,159,sentinel-1a sentinel-1b
+NER,Niger,2019,2,1729,7.0,0.0,0.0,3,159,sentinel-1a sentinel-1b
+NER,Niger,2019,3,1729,8.0,0.001,0.0,3,160,sentinel-1a sentinel-1b
+NER,Niger,2019,4,1729,8.0,0.0,0.0,3,161,sentinel-1a sentinel-1b
+NER,Niger,2020,1,1729,8.0,0.0,0.0,3,142,sentinel-1a sentinel-1b
+NER,Niger,2020,2,1729,8.0,0.0,0.0,3,157,sentinel-1a sentinel-1b
+NER,Niger,2020,3,1729,8.0,0.002,0.002,3,154,sentinel-1a sentinel-1b
+NER,Niger,2020,4,1729,8.0,0.002,0.002,3,147,sentinel-1a sentinel-1b
+NER,Niger,2021,1,1729,8.0,0.002,0.002,3,147,sentinel-1a sentinel-1b
+NER,Niger,2021,2,1729,7.0,0.002,0.002,3,142,sentinel-1a sentinel-1b
+NER,Niger,2021,3,1729,7.0,0.002,0.002,3,137,sentinel-1a sentinel-1b
+NER,Niger,2021,4,1729,8.0,0.002,0.002,3,136,sentinel-1a sentinel-1b
+NER,Niger,2022,1,1729,7.0,0.0,0.0,3,61,sentinel-1a
+NER,Niger,2022,2,1729,7.0,0.002,0.002,3,77,sentinel-1a
+NER,Niger,2022,3,1729,8.0,0.002,0.002,3,84,sentinel-1a
+NER,Niger,2022,4,1729,7.0,0.002,0.002,3,82,sentinel-1a
+NER,Niger,2023,1,1729,8.0,0.002,0.002,3,81,sentinel-1a
+NER,Niger,2023,2,1729,7.0,0.002,0.002,3,81,sentinel-1a
+NER,Niger,2023,3,1729,7.0,0.0,0.0,3,74,sentinel-1a
+NER,Niger,2023,4,1729,7.0,0.0,0.0,3,76,sentinel-1a
+NER,Niger,2024,1,1729,5.0,0.0,0.0,3,58,sentinel-1a
+NER,Niger,2024,2,1729,6.0,0.002,0.0,3,71,sentinel-1a
+NER,Niger,2024,3,1729,7.0,0.0,0.0,3,73,sentinel-1a
+NER,Niger,2024,4,1729,6.0,0.0,0.0,3,71,sentinel-1a
+NER,Niger,2025,1,1729,8.0,0.01,0.0,3,86,sentinel-1a sentinel-1c
+NER,Niger,2025,2,1729,10.0,0.003,0.0,3,156,sentinel-1a sentinel-1c
+NER,Niger,2025,3,1729,8.0,0.0,0.0,3,154,sentinel-1a sentinel-1c
+NER,Niger,2025,4,1729,8.0,0.0,0.0,3,143,sentinel-1a sentinel-1c
+NER,Niger,2026,1,1729,8.0,0.0,0.0,3,139,sentinel-1a sentinel-1c
+NER,Niger,2026,2,1729,8.0,0.0,0.0,3,167,sentinel-1a sentinel-1c sentinel-1d
+NER,Niger,2026,3,1729,8.0,0.0,0.0,3,148,sentinel-1c sentinel-1d
+NGA,Nigeria,2019,1,1296,8.0,0.0,0.0,3,110,sentinel-1a sentinel-1b
+NGA,Nigeria,2019,2,1296,7.0,0.0,0.0,3,116,sentinel-1a sentinel-1b
+NGA,Nigeria,2019,3,1296,8.0,0.0,0.0,3,118,sentinel-1a sentinel-1b
+NGA,Nigeria,2019,4,1296,8.0,0.0,0.0,3,117,sentinel-1a sentinel-1b
+NGA,Nigeria,2020,1,1296,8.0,0.0,0.0,3,104,sentinel-1a sentinel-1b
+NGA,Nigeria,2020,2,1296,8.0,0.0,0.0,3,114,sentinel-1a sentinel-1b
+NGA,Nigeria,2020,3,1296,7.0,0.0,0.0,3,103,sentinel-1a sentinel-1b
+NGA,Nigeria,2020,4,1296,7.0,0.0,0.0,3,113,sentinel-1a sentinel-1b
+NGA,Nigeria,2021,1,1296,8.0,0.0,0.0,3,110,sentinel-1a sentinel-1b
+NGA,Nigeria,2021,2,1296,7.0,0.0,0.0,3,108,sentinel-1a sentinel-1b
+NGA,Nigeria,2021,3,1296,8.0,0.0,0.0,3,104,sentinel-1a sentinel-1b
+NGA,Nigeria,2021,4,1296,8.0,0.0,0.0,3,105,sentinel-1a sentinel-1b
+NGA,Nigeria,2022,1,1296,7.0,0.0,0.0,3,83,sentinel-1a
+NGA,Nigeria,2022,2,1296,8.0,0.0,0.0,3,98,sentinel-1a
+NGA,Nigeria,2022,3,1296,8.0,0.0,0.0,3,104,sentinel-1a
+NGA,Nigeria,2022,4,1296,8.0,0.0,0.0,3,107,sentinel-1a
+NGA,Nigeria,2023,1,1296,8.0,0.0,0.0,3,102,sentinel-1a
+NGA,Nigeria,2023,2,1296,7.0,0.0,0.0,3,104,sentinel-1a
+NGA,Nigeria,2023,3,1296,7.0,0.0,0.0,3,94,sentinel-1a
+NGA,Nigeria,2023,4,1296,8.0,0.0,0.0,3,96,sentinel-1a
+NGA,Nigeria,2024,1,1296,6.0,0.012,0.0,3,78,sentinel-1a
+NGA,Nigeria,2024,2,1296,7.0,0.0,0.0,3,87,sentinel-1a
+NGA,Nigeria,2024,3,1296,7.0,0.0,0.0,3,92,sentinel-1a
+NGA,Nigeria,2024,4,1296,7.0,0.0,0.0,3,94,sentinel-1a
+NGA,Nigeria,2025,1,1296,8.0,0.0,0.0,3,108,sentinel-1a sentinel-1c
+NGA,Nigeria,2025,2,1296,8.0,0.0,0.0,3,125,sentinel-1a sentinel-1c
+NGA,Nigeria,2025,3,1296,7.0,0.0,0.0,3,116,sentinel-1a sentinel-1c
+NGA,Nigeria,2025,4,1296,8.0,0.0,0.0,3,110,sentinel-1a sentinel-1c
+NGA,Nigeria,2026,1,1296,7.0,0.0,0.0,3,107,sentinel-1a sentinel-1c
+NGA,Nigeria,2026,2,1296,10.0,0.0,0.0,3,136,sentinel-1a sentinel-1c sentinel-1d
+NGA,Nigeria,2026,3,1296,15.0,0.0,0.0,3,164,sentinel-1c sentinel-1d
+PAK,Pakistan,2019,1,1462,16.0,0.0,0.0,3,138,sentinel-1a sentinel-1b
+PAK,Pakistan,2019,2,1462,16.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+PAK,Pakistan,2019,3,1462,16.0,0.0,0.0,3,149,sentinel-1a sentinel-1b
+PAK,Pakistan,2019,4,1462,16.0,0.0,0.0,3,166,sentinel-1a sentinel-1b
+PAK,Pakistan,2020,1,1462,15.0,0.0,0.0,3,148,sentinel-1a sentinel-1b
+PAK,Pakistan,2020,2,1462,16.0,0.0,0.0,3,168,sentinel-1a sentinel-1b
+PAK,Pakistan,2020,3,1462,15.0,0.0,0.0,3,161,sentinel-1a sentinel-1b
+PAK,Pakistan,2020,4,1462,15.0,0.0,0.0,3,160,sentinel-1a sentinel-1b
+PAK,Pakistan,2021,1,1462,16.0,0.0,0.0,3,163,sentinel-1a sentinel-1b
+PAK,Pakistan,2021,2,1462,15.0,0.0,0.0,3,162,sentinel-1a sentinel-1b
+PAK,Pakistan,2021,3,1462,16.0,0.0,0.0,3,161,sentinel-1a sentinel-1b
+PAK,Pakistan,2021,4,1462,16.0,0.0,0.0,3,158,sentinel-1a sentinel-1b
+PAK,Pakistan,2022,1,1462,15.0,0.0,0.0,3,144,sentinel-1a
+PAK,Pakistan,2022,2,1462,16.0,0.0,0.0,3,149,sentinel-1a
+PAK,Pakistan,2022,3,1462,16.0,0.0,0.0,3,152,sentinel-1a
+PAK,Pakistan,2022,4,1462,16.0,0.0,0.0,3,151,sentinel-1a
+PAK,Pakistan,2023,1,1462,16.0,0.0,0.0,3,144,sentinel-1a
+PAK,Pakistan,2023,2,1462,15.0,0.0,0.0,3,146,sentinel-1a
+PAK,Pakistan,2023,3,1462,17.0,0.0,0.0,3,138,sentinel-1a
+PAK,Pakistan,2023,4,1462,17.0,0.0,0.0,3,138,sentinel-1a
+PAK,Pakistan,2024,1,1462,14.0,0.0,0.0,3,122,sentinel-1a
+PAK,Pakistan,2024,2,1462,17.0,0.0,0.0,3,145,sentinel-1a
+PAK,Pakistan,2024,3,1462,19.0,0.0,0.0,3,152,sentinel-1a
+PAK,Pakistan,2024,4,1462,17.0,0.0,0.0,3,149,sentinel-1a
+PAK,Pakistan,2025,1,1462,20.0,0.0,0.0,3,156,sentinel-1a
+PAK,Pakistan,2025,2,1462,21.0,0.0,0.0,3,160,sentinel-1a sentinel-1c
+PAK,Pakistan,2025,3,1462,22.0,0.0,0.0,3,167,sentinel-1a sentinel-1c
+PAK,Pakistan,2025,4,1462,22.0,0.0,0.0,3,162,sentinel-1a sentinel-1c
+PAK,Pakistan,2026,1,1462,20.0,0.0,0.0,3,153,sentinel-1a
+PAK,Pakistan,2026,2,1462,17.0,0.0,0.0,3,165,sentinel-1a sentinel-1d
+PAK,Pakistan,2026,3,1462,16.0,0.0,0.0,3,154,sentinel-1d
+PHL,Philippines,2019,1,575,16.0,0.0,0.0,3,69,sentinel-1a sentinel-1b
+PHL,Philippines,2019,2,575,14.0,0.0,0.0,3,67,sentinel-1a sentinel-1b
+PHL,Philippines,2019,3,575,15.0,0.0,0.0,3,73,sentinel-1a sentinel-1b
+PHL,Philippines,2019,4,575,16.0,0.0,0.0,3,81,sentinel-1a sentinel-1b
+PHL,Philippines,2020,1,575,18.0,0.0,0.0,3,77,sentinel-1a sentinel-1b
+PHL,Philippines,2020,2,575,17.0,0.0,0.0,3,78,sentinel-1a sentinel-1b
+PHL,Philippines,2020,3,575,14.0,0.0,0.0,3,70,sentinel-1a sentinel-1b
+PHL,Philippines,2020,4,575,15.0,0.0,0.0,3,80,sentinel-1a sentinel-1b
+PHL,Philippines,2021,1,575,16.0,0.0,0.0,3,71,sentinel-1a sentinel-1b
+PHL,Philippines,2021,2,575,14.0,0.0,0.0,3,72,sentinel-1a sentinel-1b
+PHL,Philippines,2021,3,575,17.0,0.0,0.0,3,73,sentinel-1a sentinel-1b
+PHL,Philippines,2021,4,575,14.0,0.0,0.0,3,73,sentinel-1a sentinel-1b
+PHL,Philippines,2022,1,575,7.0,0.0,0.0,3,40,sentinel-1a
+PHL,Philippines,2022,2,575,8.0,0.0,0.0,3,44,sentinel-1a
+PHL,Philippines,2022,3,575,8.0,0.0,0.0,3,44,sentinel-1a
+PHL,Philippines,2022,4,575,8.0,0.0,0.0,3,47,sentinel-1a
+PHL,Philippines,2023,1,575,8.0,0.0,0.0,3,43,sentinel-1a
+PHL,Philippines,2023,2,575,7.0,0.0,0.0,3,43,sentinel-1a
+PHL,Philippines,2023,3,575,7.0,0.0,0.0,3,40,sentinel-1a
+PHL,Philippines,2023,4,575,7.0,0.0,0.0,3,38,sentinel-1a
+PHL,Philippines,2024,1,575,6.0,0.0,0.0,3,31,sentinel-1a
+PHL,Philippines,2024,2,575,7.0,0.0,0.0,3,36,sentinel-1a
+PHL,Philippines,2024,3,575,7.0,0.0,0.0,3,42,sentinel-1a
+PHL,Philippines,2024,4,575,7.0,0.0,0.0,3,44,sentinel-1a
+PHL,Philippines,2025,1,575,8.0,0.0,0.0,3,47,sentinel-1a sentinel-1c
+PHL,Philippines,2025,2,575,15.0,0.0,0.0,3,76,sentinel-1a sentinel-1c
+PHL,Philippines,2025,3,575,22.0,0.0,0.0,3,105,sentinel-1a sentinel-1c
+PHL,Philippines,2025,4,575,23.0,0.0,0.0,3,107,sentinel-1a sentinel-1c
+PHL,Philippines,2026,1,575,22.0,0.0,0.0,3,103,sentinel-1a sentinel-1c
+PHL,Philippines,2026,2,575,28.0,0.0,0.0,3,120,sentinel-1a sentinel-1c sentinel-1d
+PHL,Philippines,2026,3,575,22.0,0.0,0.0,3,100,sentinel-1c sentinel-1d
+PSE,Palestine,2019,1,19,43.0,0.0,0.0,3,43,sentinel-1a sentinel-1b
+PSE,Palestine,2019,2,19,43.0,0.0,0.0,3,43,sentinel-1a sentinel-1b
+PSE,Palestine,2019,3,19,42.0,0.0,0.0,3,42,sentinel-1a sentinel-1b
+PSE,Palestine,2019,4,19,45.0,0.0,0.0,3,45,sentinel-1a sentinel-1b
+PSE,Palestine,2020,1,19,41.0,0.0,0.0,3,41,sentinel-1a sentinel-1b
+PSE,Palestine,2020,2,19,46.0,0.0,0.0,3,46,sentinel-1a sentinel-1b
+PSE,Palestine,2020,3,19,35.0,0.0,0.0,3,38,sentinel-1a sentinel-1b
+PSE,Palestine,2020,4,19,43.0,0.0,0.0,3,43,sentinel-1a sentinel-1b
+PSE,Palestine,2021,1,19,43.0,0.0,0.0,3,44,sentinel-1a sentinel-1b
+PSE,Palestine,2021,2,19,44.0,0.0,0.0,3,44,sentinel-1a sentinel-1b
+PSE,Palestine,2021,3,19,43.0,0.0,0.0,3,44,sentinel-1a sentinel-1b
+PSE,Palestine,2021,4,19,40.0,0.0,0.0,3,40,sentinel-1a sentinel-1b
+PSE,Palestine,2022,1,19,23.0,0.0,0.0,3,23,sentinel-1a
+PSE,Palestine,2022,2,19,21.0,0.0,0.0,3,21,sentinel-1a
+PSE,Palestine,2022,3,19,22.0,0.0,0.0,3,22,sentinel-1a
+PSE,Palestine,2022,4,19,24.0,0.0,0.0,3,24,sentinel-1a
+PSE,Palestine,2023,1,19,22.0,0.0,0.0,3,22,sentinel-1a
+PSE,Palestine,2023,2,19,23.0,0.0,0.0,3,23,sentinel-1a
+PSE,Palestine,2023,3,19,19.0,0.0,0.0,3,19,sentinel-1a
+PSE,Palestine,2023,4,19,21.0,0.0,0.0,3,21,sentinel-1a
+PSE,Palestine,2024,1,19,18.0,0.0,0.0,3,19,sentinel-1a
+PSE,Palestine,2024,2,19,18.0,0.0,0.0,3,18,sentinel-1a
+PSE,Palestine,2024,3,19,22.0,0.0,0.0,3,23,sentinel-1a
+PSE,Palestine,2024,4,19,17.0,0.0,0.0,3,20,sentinel-1a
+PSE,Palestine,2025,1,19,24.0,0.0,0.0,3,24,sentinel-1a sentinel-1c
+PSE,Palestine,2025,2,19,43.0,0.0,0.0,3,43,sentinel-1a sentinel-1c
+PSE,Palestine,2025,3,19,44.0,0.0,0.0,3,44,sentinel-1a sentinel-1c
+PSE,Palestine,2025,4,19,47.0,0.0,0.0,3,47,sentinel-1a sentinel-1c
+PSE,Palestine,2026,1,19,44.0,0.0,0.0,3,44,sentinel-1a sentinel-1c
+PSE,Palestine,2026,2,19,52.0,0.0,0.0,3,52,sentinel-1a sentinel-1c sentinel-1d
+PSE,Palestine,2026,3,19,46.0,0.0,0.0,3,46,sentinel-1c sentinel-1d
+SDN,Sudan,2019,1,2626,8.0,0.143,0.0,3,146,sentinel-1a sentinel-1b
+SDN,Sudan,2019,2,2626,8.0,0.0,0.0,3,163,sentinel-1a sentinel-1b
+SDN,Sudan,2019,3,2626,8.0,0.0,0.0,3,168,sentinel-1a sentinel-1b
+SDN,Sudan,2019,4,2626,8.0,0.0,0.0,3,172,sentinel-1a sentinel-1b
+SDN,Sudan,2020,1,2626,7.0,0.0,0.0,3,154,sentinel-1a sentinel-1b
+SDN,Sudan,2020,2,2626,8.0,0.0,0.0,3,174,sentinel-1a sentinel-1b
+SDN,Sudan,2020,3,2626,7.0,0.0,0.0,3,166,sentinel-1a sentinel-1b
+SDN,Sudan,2020,4,2626,8.0,0.0,0.0,3,173,sentinel-1a sentinel-1b
+SDN,Sudan,2021,1,2626,8.0,0.0,0.0,3,168,sentinel-1a sentinel-1b
+SDN,Sudan,2021,2,2626,7.0,0.018,0.0,3,168,sentinel-1a sentinel-1b
+SDN,Sudan,2021,3,2626,7.0,0.0,0.0,3,165,sentinel-1a sentinel-1b
+SDN,Sudan,2021,4,2626,7.0,0.0,0.0,3,156,sentinel-1a sentinel-1b
+SDN,Sudan,2022,1,2626,0.0,0.906,0.906,3,46,sentinel-1a
+SDN,Sudan,2022,2,2626,0.0,0.828,0.827,3,62,sentinel-1a
+SDN,Sudan,2022,3,2626,0.0,0.826,0.6,3,65,sentinel-1a
+SDN,Sudan,2022,4,2626,0.0,0.828,0.827,3,66,sentinel-1a
+SDN,Sudan,2023,1,2626,0.0,0.828,0.826,3,63,sentinel-1a
+SDN,Sudan,2023,2,2626,0.0,0.828,0.825,3,66,sentinel-1a
+SDN,Sudan,2023,3,2626,0.0,0.821,0.821,3,59,sentinel-1a
+SDN,Sudan,2023,4,2626,0.0,0.853,0.821,3,62,sentinel-1a
+SDN,Sudan,2024,1,2626,0.0,0.821,0.821,3,51,sentinel-1a
+SDN,Sudan,2024,2,2626,0.0,0.824,0.821,3,61,sentinel-1a
+SDN,Sudan,2024,3,2626,0.0,0.821,0.755,3,64,sentinel-1a
+SDN,Sudan,2024,4,2626,0.0,0.821,0.821,3,65,sentinel-1a
+SDN,Sudan,2025,1,2626,0.0,0.821,0.67,3,80,sentinel-1a sentinel-1c
+SDN,Sudan,2025,2,2626,8.0,0.094,0.059,3,200,sentinel-1a sentinel-1c
+SDN,Sudan,2025,3,2626,8.0,0.0,0.0,3,190,sentinel-1a sentinel-1c
+SDN,Sudan,2025,4,2626,8.0,0.0,0.0,3,175,sentinel-1a sentinel-1c
+SDN,Sudan,2026,1,2626,8.0,0.0,0.0,3,169,sentinel-1a sentinel-1c
+SDN,Sudan,2026,2,2626,10.0,0.0,0.0,3,207,sentinel-1a sentinel-1c sentinel-1d
+SDN,Sudan,2026,3,2626,8.0,0.0,0.0,3,167,sentinel-1c sentinel-1d
+SOM,Somalia,2019,1,739,10.0,0.091,0.0,3,128,sentinel-1a sentinel-1b
+SOM,Somalia,2019,2,739,12.0,0.0,0.0,3,139,sentinel-1a sentinel-1b
+SOM,Somalia,2019,3,739,13.0,0.0,0.0,3,143,sentinel-1a sentinel-1b
+SOM,Somalia,2019,4,739,14.0,0.0,0.0,3,151,sentinel-1a sentinel-1b
+SOM,Somalia,2020,1,739,11.0,0.0,0.0,3,124,sentinel-1a sentinel-1b
+SOM,Somalia,2020,2,739,13.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+SOM,Somalia,2020,3,739,14.0,0.0,0.0,3,134,sentinel-1a sentinel-1b
+SOM,Somalia,2020,4,739,14.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+SOM,Somalia,2021,1,739,14.0,0.0,0.0,3,143,sentinel-1a sentinel-1b
+SOM,Somalia,2021,2,739,14.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+SOM,Somalia,2021,3,739,14.0,0.0,0.0,3,142,sentinel-1a sentinel-1b
+SOM,Somalia,2021,4,739,12.0,0.0,0.0,3,131,sentinel-1a sentinel-1b
+SOM,Somalia,2022,1,739,7.0,0.0,0.0,3,88,sentinel-1a
+SOM,Somalia,2022,2,739,7.0,0.0,0.0,3,109,sentinel-1a
+SOM,Somalia,2022,3,739,8.0,0.0,0.0,3,111,sentinel-1a
+SOM,Somalia,2022,4,739,8.0,0.0,0.0,3,112,sentinel-1a
+SOM,Somalia,2023,1,739,8.0,0.0,0.0,3,107,sentinel-1a
+SOM,Somalia,2023,2,739,8.0,0.0,0.0,3,108,sentinel-1a
+SOM,Somalia,2023,3,739,7.0,0.0,0.0,3,105,sentinel-1a
+SOM,Somalia,2023,4,739,8.0,0.0,0.0,3,102,sentinel-1a
+SOM,Somalia,2024,1,739,6.0,0.0,0.0,3,82,sentinel-1a
+SOM,Somalia,2024,2,739,7.0,0.001,0.0,3,101,sentinel-1a
+SOM,Somalia,2024,3,739,7.0,0.0,0.0,3,102,sentinel-1a
+SOM,Somalia,2024,4,739,7.0,0.0,0.0,3,102,sentinel-1a
+SOM,Somalia,2025,1,739,8.0,0.0,0.0,3,113,sentinel-1a sentinel-1c
+SOM,Somalia,2025,2,739,16.0,0.0,0.0,3,179,sentinel-1a sentinel-1c
+SOM,Somalia,2025,3,739,16.0,0.0,0.0,3,173,sentinel-1a sentinel-1c
+SOM,Somalia,2025,4,739,16.0,0.0,0.0,3,176,sentinel-1a sentinel-1c
+SOM,Somalia,2026,1,739,16.0,0.0,0.0,3,173,sentinel-1a sentinel-1c
+SOM,Somalia,2026,2,739,19.0,0.0,0.0,3,200,sentinel-1a sentinel-1c sentinel-1d
+SOM,Somalia,2026,3,739,24.0,0.0,0.0,3,198,sentinel-1c sentinel-1d
+SSD,South Sudan,2019,1,913,8.0,0.044,0.001,3,98,sentinel-1a sentinel-1b
+SSD,South Sudan,2019,2,913,9.0,0.001,0.001,3,108,sentinel-1a sentinel-1b
+SSD,South Sudan,2019,3,913,13.0,0.001,0.001,3,111,sentinel-1a sentinel-1b
+SSD,South Sudan,2019,4,913,12.0,0.044,0.001,3,111,sentinel-1a sentinel-1b
+SSD,South Sudan,2020,1,913,11.0,0.001,0.001,3,102,sentinel-1a sentinel-1b
+SSD,South Sudan,2020,2,913,11.0,0.001,0.001,3,113,sentinel-1a sentinel-1b
+SSD,South Sudan,2020,3,913,11.0,0.001,0.001,3,105,sentinel-1a sentinel-1b
+SSD,South Sudan,2020,4,913,12.0,0.001,0.001,3,113,sentinel-1a sentinel-1b
+SSD,South Sudan,2021,1,913,11.0,0.001,0.001,3,115,sentinel-1a sentinel-1b
+SSD,South Sudan,2021,2,913,9.0,0.055,0.001,3,109,sentinel-1a sentinel-1b
+SSD,South Sudan,2021,3,913,10.0,0.001,0.001,3,109,sentinel-1a sentinel-1b
+SSD,South Sudan,2021,4,913,10.0,0.001,0.001,3,105,sentinel-1a sentinel-1b
+SSD,South Sudan,2022,1,913,7.0,0.317,0.317,3,61,sentinel-1a
+SSD,South Sudan,2022,2,913,6.0,0.312,0.312,3,66,sentinel-1a
+SSD,South Sudan,2022,3,913,6.0,0.312,0.297,3,71,sentinel-1a
+SSD,South Sudan,2022,4,913,7.0,0.312,0.312,3,74,sentinel-1a
+SSD,South Sudan,2023,1,913,7.0,0.312,0.301,3,72,sentinel-1a
+SSD,South Sudan,2023,2,913,7.0,0.312,0.312,3,73,sentinel-1a
+SSD,South Sudan,2023,3,913,6.0,0.297,0.297,3,68,sentinel-1a
+SSD,South Sudan,2023,4,913,7.0,0.312,0.297,3,73,sentinel-1a
+SSD,South Sudan,2024,1,913,6.0,0.297,0.297,3,66,sentinel-1a
+SSD,South Sudan,2024,2,913,4.0,0.395,0.297,3,70,sentinel-1a
+SSD,South Sudan,2024,3,913,7.0,0.297,0.297,3,76,sentinel-1a
+SSD,South Sudan,2024,4,913,6.0,0.297,0.297,3,78,sentinel-1a
+SSD,South Sudan,2025,1,913,7.0,0.297,0.297,3,83,sentinel-1a
+SSD,South Sudan,2025,2,913,12.0,0.084,0.084,3,121,sentinel-1a sentinel-1c
+SSD,South Sudan,2025,3,913,11.0,0.0,0.0,3,133,sentinel-1a sentinel-1c
+SSD,South Sudan,2025,4,913,8.0,0.0,0.0,3,118,sentinel-1a sentinel-1c
+SSD,South Sudan,2026,1,913,8.0,0.0,0.0,3,119,sentinel-1a sentinel-1c
+SSD,South Sudan,2026,2,913,12.0,0.0,0.0,3,143,sentinel-1a sentinel-1c sentinel-1d
+SSD,South Sudan,2026,3,913,15.0,0.0,0.0,3,148,sentinel-1c sentinel-1d
+SYR,Syria,2019,1,347,37.0,0.0,0.0,3,135,sentinel-1a sentinel-1b
+SYR,Syria,2019,2,347,41.0,0.0,0.0,3,143,sentinel-1a sentinel-1b
+SYR,Syria,2019,3,347,40.0,0.0,0.0,3,140,sentinel-1a sentinel-1b
+SYR,Syria,2019,4,347,42.0,0.0,0.0,3,148,sentinel-1a sentinel-1b
+SYR,Syria,2020,1,347,37.0,0.0,0.0,3,133,sentinel-1a sentinel-1b
+SYR,Syria,2020,2,347,43.0,0.0,0.0,3,150,sentinel-1a sentinel-1b
+SYR,Syria,2020,3,347,38.0,0.0,0.0,3,139,sentinel-1a sentinel-1b
+SYR,Syria,2020,4,347,43.0,0.0,0.0,3,144,sentinel-1a sentinel-1b
+SYR,Syria,2021,1,347,44.0,0.0,0.0,3,146,sentinel-1a sentinel-1b
+SYR,Syria,2021,2,347,40.0,0.0,0.0,3,141,sentinel-1a sentinel-1b
+SYR,Syria,2021,3,347,42.0,0.0,0.0,3,145,sentinel-1a sentinel-1b
+SYR,Syria,2021,4,347,41.0,0.0,0.0,3,138,sentinel-1a sentinel-1b
+SYR,Syria,2022,1,347,19.0,0.0,0.0,3,67,sentinel-1a
+SYR,Syria,2022,2,347,21.0,0.0,0.0,3,72,sentinel-1a
+SYR,Syria,2022,3,347,21.0,0.0,0.0,3,74,sentinel-1a
+SYR,Syria,2022,4,347,23.0,0.0,0.0,3,77,sentinel-1a
+SYR,Syria,2023,1,347,21.0,0.0,0.0,3,73,sentinel-1a
+SYR,Syria,2023,2,347,22.0,0.0,0.0,3,75,sentinel-1a
+SYR,Syria,2023,3,347,20.0,0.0,0.0,3,68,sentinel-1a
+SYR,Syria,2023,4,347,20.0,0.0,0.0,3,70,sentinel-1a
+SYR,Syria,2024,1,347,16.0,0.0,0.0,3,59,sentinel-1a
+SYR,Syria,2024,2,347,19.0,0.0,0.0,3,69,sentinel-1a
+SYR,Syria,2024,3,347,21.0,0.0,0.0,3,74,sentinel-1a
+SYR,Syria,2024,4,347,17.0,0.0,0.0,3,70,sentinel-1a
+SYR,Syria,2025,1,347,22.0,0.0,0.0,3,78,sentinel-1a sentinel-1c
+SYR,Syria,2025,2,347,42.0,0.0,0.0,3,147,sentinel-1a sentinel-1c
+SYR,Syria,2025,3,347,42.0,0.0,0.0,3,150,sentinel-1a sentinel-1c
+SYR,Syria,2025,4,347,43.0,0.0,0.0,3,151,sentinel-1a sentinel-1c
+SYR,Syria,2026,1,347,41.0,0.0,0.0,3,143,sentinel-1a sentinel-1c
+SYR,Syria,2026,2,347,51.0,0.0,0.0,3,179,sentinel-1a sentinel-1c sentinel-1d
+SYR,Syria,2026,3,347,42.0,0.0,0.0,3,150,sentinel-1c sentinel-1d
+TCD,Chad,2019,1,1836,7.0,0.0,0.0,3,119,sentinel-1a sentinel-1b
+TCD,Chad,2019,2,1836,8.0,0.0,0.0,3,129,sentinel-1a sentinel-1b
+TCD,Chad,2019,3,1836,8.0,0.0,0.0,3,131,sentinel-1a sentinel-1b
+TCD,Chad,2019,4,1836,8.0,0.001,0.0,3,130,sentinel-1a sentinel-1b
+TCD,Chad,2020,1,1836,8.0,0.0,0.0,3,118,sentinel-1a sentinel-1b
+TCD,Chad,2020,2,1836,8.0,0.0,0.0,3,127,sentinel-1a sentinel-1b
+TCD,Chad,2020,3,1836,7.0,0.001,0.0,3,123,sentinel-1a sentinel-1b
+TCD,Chad,2020,4,1836,7.0,0.0,0.0,3,114,sentinel-1a sentinel-1b
+TCD,Chad,2021,1,1836,8.0,0.0,0.0,3,115,sentinel-1a sentinel-1b
+TCD,Chad,2021,2,1836,8.0,0.0,0.0,3,114,sentinel-1a sentinel-1b
+TCD,Chad,2021,3,1836,8.0,0.001,0.0,3,108,sentinel-1a sentinel-1b
+TCD,Chad,2021,4,1836,7.0,0.001,0.0,3,106,sentinel-1a sentinel-1b
+TCD,Chad,2022,1,1836,0.0,0.82,0.82,3,19,sentinel-1a
+TCD,Chad,2022,2,1836,6.0,0.468,0.468,3,60,sentinel-1a
+TCD,Chad,2022,3,1836,6.0,0.468,0.468,3,70,sentinel-1a
+TCD,Chad,2022,4,1836,6.0,0.468,0.468,3,66,sentinel-1a
+TCD,Chad,2023,1,1836,6.0,0.468,0.468,3,68,sentinel-1a
+TCD,Chad,2023,2,1836,6.0,0.468,0.467,3,66,sentinel-1a
+TCD,Chad,2023,3,1836,6.0,0.458,0.457,3,61,sentinel-1a
+TCD,Chad,2023,4,1836,5.0,0.457,0.457,3,61,sentinel-1a
+TCD,Chad,2024,1,1836,4.0,0.457,0.457,3,48,sentinel-1a
+TCD,Chad,2024,2,1836,5.0,0.457,0.457,3,61,sentinel-1a
+TCD,Chad,2024,3,1836,6.0,0.458,0.456,3,61,sentinel-1a
+TCD,Chad,2024,4,1836,6.0,0.458,0.458,3,61,sentinel-1a
+TCD,Chad,2025,1,1836,7.0,0.458,0.358,3,72,sentinel-1a sentinel-1c
+TCD,Chad,2025,2,1836,10.0,0.117,0.044,3,163,sentinel-1a sentinel-1c
+TCD,Chad,2025,3,1836,10.0,0.06,0.0,3,151,sentinel-1a sentinel-1c
+TCD,Chad,2025,4,1836,8.0,0.167,0.0,3,129,sentinel-1a sentinel-1c
+TCD,Chad,2026,1,1836,8.0,0.167,0.0,3,125,sentinel-1a sentinel-1c
+TCD,Chad,2026,2,1836,11.0,0.0,0.0,3,157,sentinel-1a sentinel-1c sentinel-1d
+TCD,Chad,2026,3,1836,8.0,0.0,0.0,3,127,sentinel-1c sentinel-1d
+TUR,Türkiye,2019,1,1473,39.0,0.0,0.0,3,290,sentinel-1a sentinel-1b
+TUR,Türkiye,2019,2,1473,41.0,0.0,0.0,3,301,sentinel-1a sentinel-1b
+TUR,Türkiye,2019,3,1473,41.0,0.0,0.0,3,305,sentinel-1a sentinel-1b
+TUR,Türkiye,2019,4,1473,45.0,0.0,0.0,3,320,sentinel-1a sentinel-1b
+TUR,Türkiye,2020,1,1473,38.0,0.0,0.0,3,281,sentinel-1a sentinel-1b
+TUR,Türkiye,2020,2,1473,45.0,0.0,0.0,3,318,sentinel-1a sentinel-1b
+TUR,Türkiye,2020,3,1473,41.0,0.0,0.0,3,298,sentinel-1a sentinel-1b
+TUR,Türkiye,2020,4,1473,43.0,0.0,0.0,3,311,sentinel-1a sentinel-1b
+TUR,Türkiye,2021,1,1473,44.0,0.0,0.0,3,314,sentinel-1a sentinel-1b
+TUR,Türkiye,2021,2,1473,41.0,0.0,0.0,3,305,sentinel-1a sentinel-1b
+TUR,Türkiye,2021,3,1473,42.0,0.0,0.0,3,305,sentinel-1a sentinel-1b
+TUR,Türkiye,2021,4,1473,41.0,0.0,0.0,3,293,sentinel-1a sentinel-1b
+TUR,Türkiye,2022,1,1473,20.0,0.0,0.0,3,149,sentinel-1a
+TUR,Türkiye,2022,2,1473,21.0,0.0,0.0,3,158,sentinel-1a
+TUR,Türkiye,2022,3,1473,22.0,0.0,0.0,3,162,sentinel-1a
+TUR,Türkiye,2022,4,1473,23.0,0.0,0.0,3,168,sentinel-1a
+TUR,Türkiye,2023,1,1473,22.0,0.0,0.0,3,161,sentinel-1a
+TUR,Türkiye,2023,2,1473,22.0,0.0,0.0,3,163,sentinel-1a
+TUR,Türkiye,2023,3,1473,21.0,0.0,0.0,3,153,sentinel-1a
+TUR,Türkiye,2023,4,1473,21.0,0.0,0.0,3,157,sentinel-1a
+TUR,Türkiye,2024,1,1473,17.0,0.0,0.0,3,133,sentinel-1a
+TUR,Türkiye,2024,2,1473,20.0,0.0,0.0,3,154,sentinel-1a
+TUR,Türkiye,2024,3,1473,21.0,0.0,0.0,3,161,sentinel-1a
+TUR,Türkiye,2024,4,1473,20.0,0.0,0.0,3,158,sentinel-1a
+TUR,Türkiye,2025,1,1473,23.0,0.0,0.0,3,173,sentinel-1a sentinel-1c
+TUR,Türkiye,2025,2,1473,43.0,0.0,0.0,3,316,sentinel-1a sentinel-1c
+TUR,Türkiye,2025,3,1473,44.0,0.0,0.0,3,324,sentinel-1a sentinel-1c
+TUR,Türkiye,2025,4,1473,45.0,0.0,0.0,3,325,sentinel-1a sentinel-1c
+TUR,Türkiye,2026,1,1473,43.0,0.0,0.0,3,316,sentinel-1a sentinel-1c
+TUR,Türkiye,2026,2,1473,52.0,0.0,0.0,3,374,sentinel-1a sentinel-1c sentinel-1d
+TUR,Türkiye,2026,3,1473,45.0,0.0,0.0,3,331,sentinel-1c sentinel-1d

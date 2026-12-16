@@ -14,7 +14,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import assess, boundaries, catalogue, coverage, report
+from . import assess, boundaries, catalogue, coverage, ledger, report
 from .watchlist import load_watchlist
 
 
@@ -82,7 +82,20 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     run.add_argument("--cell", type=float, default=0.25)
     run.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
     run.add_argument("--out", type=Path, required=True)
+    led = sub.add_parser("ledger", help="walk back through past quarters and list every country that went dark on free radar")
+    led.add_argument("--watchlist", type=Path, required=True)
+    led.add_argument("--areas", default="", help="comma-separated ISO3 codes; default all")
+    led.add_argument("--from-year", type=int, default=2019)
+    led.add_argument("--to-year", type=int, default=None, help="default: this year (finished quarters only)")
+    led.add_argument("--cell", type=float, default=0.25)
+    led.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
+    led.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+
+    if "local" not in args.local.resolve().parts:
+        parser.error("--local must be a folder named local (it is git-ignored)")
+    if args.command == "ledger":
+        return run_ledger(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today())
 
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
@@ -119,6 +132,33 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     payload["changes"] = report.changes(rows, report.latest_previous(args.out, end.isoformat()) if args.out.exists() else None)
     json_path, md_path = report.write(payload, args.out)
     print(str(md_path))
+    return 0
+
+
+def run_ledger(args, *, transport, fetch_boundaries, today) -> int:
+    areas = load_watchlist(args.watchlist)
+    wanted = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
+    if wanted:
+        areas = [a for a in areas if a.iso3 in wanted]
+    outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
+    years = range(args.from_year, (args.to_year or today.year) + 1)
+    rows, provenance, skipped = [], [], []
+    for area in areas:
+        geometry = outlines.get(area.iso3)
+        if geometry is None:
+            skipped.append(area.iso3)
+            continue
+        area_rows, area_provenance = ledger.rows_for_area(area, geometry, years, cell=args.cell,
+                                                          transport=transport, today=today)
+        rows += area_rows
+        provenance += area_provenance
+        print(f"{area.iso3}: {len(area_rows)} quarters", file=sys.stderr)
+    spells = ledger.dark_spells(rows)
+    meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd)", "cell_degrees": args.cell,
+            "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
+            "skipped_no_outline": skipped}
+    print(str(ledger.write(rows, spells, meta, provenance, args.out)))
     return 0
 
 
