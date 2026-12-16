@@ -30,3 +30,8 @@ jobs:
       - name: planted_area tests
         run: python -m pytest -q
         working-directory: planted_area
+      - name: Install gapwatch
+        run: python -m pip install -e "./gapwatch[test]"
+      - name: gapwatch tests
+        run: python -m pytest -q
+        working-directory: gapwatch

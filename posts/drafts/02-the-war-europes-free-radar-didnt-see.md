@@ -76,8 +76,11 @@ heritage sites, published in December 2025, names only commercial optical
 satellites [confirmed].[^5] A commercial radar company
 imaged Khartoum's airport for its customers from April 2023 [confirmed].[^6] That is
 good work. It is also work that depends on who can pay, or who can persuade a company
-to point a satellite. For two years, what the rest of us could check for ourselves
-stopped at Sudan's edges.
+to point a satellite. Free optical imagery never stopped: Europe's Sentinel-2
+saw almost all of Sudan through 2023, even in the rainy season [confirmed].[^9] But
+at 10 metres a pixel, by daylight and only when the sky was clear, it shows burn scars
+and fields, not what happened under smoke or at night. For two years, the free
+all-weather record stopped at Sudan's edges.
 
 ## What it means for my own test
 
@@ -119,5 +122,9 @@ V.
 [^6]: Capella Space, "Case Study: Measuring the Impact of the Battle of Khartoum",
     2023.
 [^7]: `sudan_radar/docs/critique.md`.
+[^9]: `gapwatch` backtest, April to June and July to September 2023: Sentinel-2
+    scenes under 30% cloud reached at least 3 clear days in 98% of Sudan's 0.25 degree
+    grid cells in each window; Sentinel-1 radar in 17 to 18%. Method:
+    `gapwatch/README.md`.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.

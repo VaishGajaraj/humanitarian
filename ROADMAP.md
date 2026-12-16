@@ -120,7 +120,7 @@ published work doing it; that is a claim about my search, so it is labelled like
   does most of it.
 - **Safety.** State-level counts carry no risk.
 
-### 2b. A public coverage ledger, and the monitor that writes it (in progress)
+### 2b. A public coverage ledger, and the monitor that writes it (first version merged)
 
 Inspired by how WireScreen and The Wire China pair a dataset with a publication
 (`research/2026-12-16-wirescreen-teardown.md`).
@@ -138,6 +138,10 @@ Inspired by how WireScreen and The Wire China pair a dataset with a publication
 - **Users.** Open-source investigators and newsrooms planning stories, humanitarian
   mapping teams deciding where to request commercial tasking, ESA and Copernicus as an
   outside check, researchers separating absence from blindness.
+- **Backtest (16 Dec).** Run as if on 30 June 2023, it flags Sudan (83% of the
+  country below one radar look a month), Chad (47%) and South Sudan (31%), and not
+  Mali. It also showed free optical imagery kept seeing Sudan, which corrected the
+  draft post. See `gapwatch/docs/critique.md`.
 - **Critique.** It shows where satellites did not look, not what happened there. One
   catalogue (Planetary Computer) is a single point of failure; add ASF for radar. A
   full run of 36 countries takes about two hours. Sentinel-1's plans are published in
