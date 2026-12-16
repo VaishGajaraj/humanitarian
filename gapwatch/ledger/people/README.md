@@ -123,7 +123,8 @@ hit harder than the countryside around them.
 
 Adding the city-dwellers under the hole in the countries the map leaves out (about 80
 million in each year, half of them in Russia and a quarter in China) gives **at least
-230 million people a quarter in 2023, and 270 million in 2022**. It is a floor: in
+230 million people a quarter in 2023, and 270 million in 2022**. [confirmed for one archive]
+It is a floor: in
 Sudan, Russia and the rest, only city-dwellers are counted.
 
 The two counts differ most where people live outside the listed towns: Namibia 71% of

@@ -327,6 +327,9 @@ Next for 2b, in order:
   footnote it never defines. Its first run found five unlabelled or wrongly labelled
   figures in the two drafts, all fixed. The ledger for other people's claims comes
   after it.
+- **Second piece (16 December 2026).** `check_claims.py --findings` holds the ledgers'
+  and results' READMEs and the editorial plan to the same rule for their bold findings,
+  in CI.
 
 ## Considered and dropped
 
