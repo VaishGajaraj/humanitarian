@@ -14,6 +14,8 @@ results keep no geometry. Everything here runs on the researcher's own machine.
 from __future__ import annotations
 
 import json
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from datetime import date
@@ -25,18 +27,29 @@ STAC_SEARCH_URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 TOKEN_URL = "https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-rtc"
 COLLECTION = "sentinel-1-rtc"
 MAX_PAGES = 20
+RETRIES = 3  # the catalogue sometimes answers 502 under load
 
 Transport = Callable[[str, "bytes | None"], bytes]
 """(url, body) -> response bytes. A body means POST with JSON."""
 
 
-def _default_transport(url: str, body: bytes | None) -> bytes:
+def _default_transport(url: str, body: bytes | None, *, sleep: Callable[[float], None] = time.sleep) -> bytes:
     headers = {"User-Agent": "sudan-radar-validation"}
     if body is not None:
         headers["Content-Type"] = "application/json"
-    request = urllib.request.Request(url, data=body, headers=headers, method="POST" if body else "GET")
-    with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 (fixed https host)
-        return response.read()
+    for attempt in range(RETRIES + 1):
+        request = urllib.request.Request(url, data=body, headers=headers, method="POST" if body else "GET")
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 (fixed https host)
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or attempt == RETRIES:
+                raise
+        except urllib.error.URLError:
+            if attempt == RETRIES:
+                raise
+        sleep(5.0 * 2**attempt)
+    raise AssertionError("unreachable")
 
 
 @dataclass(frozen=True)

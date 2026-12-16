@@ -122,3 +122,29 @@ def test_fetch_script_clips_scenes_and_writes_a_manifest(tmp_path, monkeypatch, 
 
     with pytest.raises(SystemExit):
         module.main(["--events", str(events), "--aois", str(aois), "--scenes", str(tmp_path / "out"), "--manifest", str(manifest)])
+
+
+def test_default_transport_retries_server_errors_but_not_client_errors(monkeypatch):
+    import io
+    import urllib.error
+
+    from sudan_radar import pc_rtc
+
+    calls = []
+
+    def fake_urlopen(request, timeout):
+        calls.append(request.full_url)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(request.full_url, 502, "Bad Gateway", {}, io.BytesIO(b""))
+        return io.BytesIO(b"ok")
+
+    monkeypatch.setattr(pc_rtc.urllib.request, "urlopen", fake_urlopen)
+    assert pc_rtc._default_transport("https://example.org/x", None, sleep=lambda s: None) == b"ok"
+    assert len(calls) == 3
+
+    def refuse(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr(pc_rtc.urllib.request, "urlopen", refuse)
+    with pytest.raises(urllib.error.HTTPError):
+        pc_rtc._default_transport("https://example.org/x", None, sleep=lambda s: None)
