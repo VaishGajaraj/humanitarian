@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geolocate"
+version = "0.1.0"
+description = "Find every place in an area where the clues seen in a photo or video occur together, using open Overture Maps data."
+requires-python = ">=3.10"
+dependencies = ["shapely>=2", "numpy", "scipy", "pyarrow>=14"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+geolocate = "geolocate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
