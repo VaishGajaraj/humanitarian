@@ -107,7 +107,7 @@ published work doing it; that is a claim about my search, so it is labelled like
   counted the same day: Mali, Burkina Faso, Niger, Tigray and eastern Congo kept
   coverage. Corrected later the same day by the world ledger
   (`gapwatch/ledger/world/`): the gap was not Sudan's alone; about 20 countries and a
-  fifth of the land counted went dark from 2022 to early 2025. Next: NISAR once its catalogue is reachable.
+  quarter of the world's land outside Antarctica went dark from 2022 to early 2025. Next: NISAR once its catalogue is reachable.
 
 
 - **Question.** For each Sudanese state and month since 2023, how many Sentinel-1 and

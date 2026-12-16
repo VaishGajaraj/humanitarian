@@ -1270,6 +1270,37 @@ FIN,Finland,2025,4,1141,86.0,0.0,0.0,3,309,sentinel-1a sentinel-1c
 FIN,Finland,2026,1,1141,89.0,0.0,0.0,3,301,sentinel-1a sentinel-1c
 FIN,Finland,2026,2,1141,101.0,0.0,0.0,3,354,sentinel-1a sentinel-1c sentinel-1d
 FIN,Finland,2026,3,1141,91.0,0.0,0.0,3,323,sentinel-1c sentinel-1d
+FJI,Fiji,2019,1,47,12.0,0.0,0.0,3,24,sentinel-1a
+FJI,Fiji,2019,2,47,14.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2019,3,47,14.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2019,4,47,16.0,0.0,0.0,3,31,sentinel-1a
+FJI,Fiji,2020,1,47,14.0,0.0,0.0,3,27,sentinel-1a sentinel-1b
+FJI,Fiji,2020,2,47,16.0,0.0,0.0,3,32,sentinel-1a sentinel-1b
+FJI,Fiji,2020,3,47,15.0,0.0,0.0,3,29,sentinel-1a
+FJI,Fiji,2020,4,47,15.0,0.0,0.0,3,29,sentinel-1a sentinel-1b
+FJI,Fiji,2021,1,47,15.0,0.0,0.0,3,30,sentinel-1a
+FJI,Fiji,2021,2,47,13.0,0.0,0.0,3,26,sentinel-1a
+FJI,Fiji,2021,3,47,15.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2021,4,47,15.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2022,1,47,14.0,0.0,0.0,3,27,sentinel-1a
+FJI,Fiji,2022,2,47,14.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2022,3,47,15.0,0.0,0.0,3,30,sentinel-1a
+FJI,Fiji,2022,4,47,15.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2023,1,47,15.0,0.0,0.0,3,30,sentinel-1a
+FJI,Fiji,2023,2,47,15.0,0.0,0.0,3,27,sentinel-1a
+FJI,Fiji,2023,3,47,12.0,0.0,0.0,3,24,sentinel-1a
+FJI,Fiji,2023,4,47,14.0,0.0,0.0,3,26,sentinel-1a
+FJI,Fiji,2024,1,47,11.0,0.0,0.0,3,21,sentinel-1a
+FJI,Fiji,2024,2,47,13.0,0.0,0.0,3,26,sentinel-1a
+FJI,Fiji,2024,3,47,14.0,0.0,0.0,3,26,sentinel-1a
+FJI,Fiji,2024,4,47,14.0,0.0,0.0,3,27,sentinel-1a
+FJI,Fiji,2025,1,47,15.0,0.0,0.0,3,30,sentinel-1a
+FJI,Fiji,2025,2,47,15.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2025,3,47,16.0,0.0,0.0,3,32,sentinel-1a
+FJI,Fiji,2025,4,47,15.0,0.0,0.0,3,29,sentinel-1a
+FJI,Fiji,2026,1,47,14.0,0.0,0.0,3,28,sentinel-1a
+FJI,Fiji,2026,2,47,16.0,0.0,0.0,3,32,sentinel-1a sentinel-1d
+FJI,Fiji,2026,3,47,16.0,0.0,0.0,3,31,sentinel-1d
 FLK,Falkland Islands,2019,1,53,8.0,0.057,0.057,3,9,sentinel-1b
 FLK,Falkland Islands,2019,2,53,7.0,0.057,0.057,3,7,sentinel-1b
 FLK,Falkland Islands,2019,3,53,7.0,0.057,0.057,3,7,sentinel-1b
@@ -3223,6 +3254,37 @@ ROU,Romania,2025,4,502,47.0,0.0,0.0,3,199,sentinel-1a sentinel-1c
 ROU,Romania,2026,1,502,45.0,0.0,0.0,3,192,sentinel-1a sentinel-1c
 ROU,Romania,2026,2,502,56.0,0.0,0.0,3,230,sentinel-1a sentinel-1c sentinel-1d
 ROU,Romania,2026,3,502,47.0,0.0,0.0,3,198,sentinel-1c sentinel-1d
+RUS,Russia,2019,1,48785,12.0,0.11,0.042,3,1803,sentinel-1a sentinel-1b
+RUS,Russia,2019,2,48785,12.0,0.052,0.008,3,1790,sentinel-1a sentinel-1b
+RUS,Russia,2019,3,48785,10.0,0.069,0.041,3,1816,sentinel-1a sentinel-1b
+RUS,Russia,2019,4,48785,8.0,0.14,0.109,3,1898,sentinel-1a sentinel-1b
+RUS,Russia,2020,1,48785,9.0,0.081,0.041,3,1705,sentinel-1a sentinel-1b
+RUS,Russia,2020,2,48785,10.0,0.117,0.052,3,1855,sentinel-1a sentinel-1b
+RUS,Russia,2020,3,48785,11.0,0.063,0.009,3,1776,sentinel-1a sentinel-1b
+RUS,Russia,2020,4,48785,12.0,0.044,0.026,3,1828,sentinel-1a sentinel-1b
+RUS,Russia,2021,1,48785,13.0,0.04,0.026,3,1882,sentinel-1a sentinel-1b
+RUS,Russia,2021,2,48785,11.0,0.043,0.008,3,1770,sentinel-1a sentinel-1b
+RUS,Russia,2021,3,48785,12.0,0.03,0.012,3,1795,sentinel-1a sentinel-1b
+RUS,Russia,2021,4,48785,12.0,0.033,0.025,3,1753,sentinel-1a sentinel-1b
+RUS,Russia,2022,1,48785,0.0,0.606,0.584,3,944,sentinel-1a
+RUS,Russia,2022,2,48785,0.0,0.63,0.61,3,973,sentinel-1a
+RUS,Russia,2022,3,48785,0.0,0.623,0.593,3,995,sentinel-1a
+RUS,Russia,2022,4,48785,0.0,0.631,0.614,3,1000,sentinel-1a
+RUS,Russia,2023,1,48785,0.0,0.615,0.605,3,993,sentinel-1a
+RUS,Russia,2023,2,48785,0.0,0.641,0.629,3,968,sentinel-1a
+RUS,Russia,2023,3,48785,0.0,0.636,0.612,3,889,sentinel-1a
+RUS,Russia,2023,4,48785,0.0,0.635,0.627,3,904,sentinel-1a
+RUS,Russia,2024,1,48785,0.0,0.62,0.589,3,791,sentinel-1a
+RUS,Russia,2024,2,48785,0.0,0.601,0.57,3,907,sentinel-1a
+RUS,Russia,2024,3,48785,0.0,0.623,0.586,3,969,sentinel-1a
+RUS,Russia,2024,4,48785,0.0,0.595,0.595,3,982,sentinel-1a
+RUS,Russia,2025,1,48785,1.0,0.594,0.392,3,1096,sentinel-1a sentinel-1c
+RUS,Russia,2025,2,48785,11.0,0.098,0.048,3,1924,sentinel-1a sentinel-1c
+RUS,Russia,2025,3,48785,12.0,0.015,0.007,3,1934,sentinel-1a sentinel-1c
+RUS,Russia,2025,4,48785,14.0,0.008,0.006,3,1997,sentinel-1a sentinel-1c
+RUS,Russia,2026,1,48785,13.0,0.026,0.024,3,1834,sentinel-1a sentinel-1c
+RUS,Russia,2026,2,48785,15.0,0.008,0.007,3,2141,sentinel-1a sentinel-1c sentinel-1d
+RUS,Russia,2026,3,48785,14.0,0.003,0.001,3,1909,sentinel-1c sentinel-1d
 RWA,Rwanda,2019,1,46,21.0,0.0,0.0,3,34,sentinel-1a sentinel-1b
 RWA,Rwanda,2019,2,46,21.0,0.0,0.0,3,40,sentinel-1a sentinel-1b
 RWA,Rwanda,2019,3,46,22.0,0.0,0.0,3,43,sentinel-1a sentinel-1b
@@ -3998,6 +4060,37 @@ URY,Uruguay,2025,4,315,16.0,0.0,0.0,3,54,sentinel-1a sentinel-1c
 URY,Uruguay,2026,1,315,15.0,0.0,0.0,3,52,sentinel-1a sentinel-1c
 URY,Uruguay,2026,2,315,17.0,0.0,0.0,3,59,sentinel-1a sentinel-1c sentinel-1d
 URY,Uruguay,2026,3,315,14.0,0.07,0.003,3,48,sentinel-1c sentinel-1d
+USA,United States of America,2019,1,18801,12.0,0.021,0.007,3,991,sentinel-1a sentinel-1b
+USA,United States of America,2019,2,18801,13.0,0.006,0.004,3,978,sentinel-1a sentinel-1b
+USA,United States of America,2019,3,18801,14.0,0.001,0.001,3,1062,sentinel-1a sentinel-1b
+USA,United States of America,2019,4,18801,15.0,0.002,0.002,3,1163,sentinel-1a sentinel-1b
+USA,United States of America,2020,1,18801,14.0,0.001,0.001,3,1035,sentinel-1a sentinel-1b
+USA,United States of America,2020,2,18801,15.0,0.001,0.001,3,1048,sentinel-1a sentinel-1b
+USA,United States of America,2020,3,18801,14.0,0.001,0.001,3,990,sentinel-1a sentinel-1b
+USA,United States of America,2020,4,18801,15.0,0.004,0.004,3,1089,sentinel-1a sentinel-1b
+USA,United States of America,2021,1,18801,15.0,0.004,0.004,3,1114,sentinel-1a sentinel-1b
+USA,United States of America,2021,2,18801,14.0,0.004,0.004,3,997,sentinel-1a sentinel-1b
+USA,United States of America,2021,3,18801,15.0,0.004,0.004,3,1043,sentinel-1a sentinel-1b
+USA,United States of America,2021,4,18801,14.0,0.004,0.004,3,1031,sentinel-1a sentinel-1b
+USA,United States of America,2022,1,18801,8.0,0.034,0.027,3,528,sentinel-1a
+USA,United States of America,2022,2,18801,9.0,0.015,0.015,3,521,sentinel-1a
+USA,United States of America,2022,3,18801,10.0,0.015,0.015,3,543,sentinel-1a
+USA,United States of America,2022,4,18801,13.0,0.018,0.015,3,562,sentinel-1a
+USA,United States of America,2023,1,18801,14.0,0.018,0.015,3,567,sentinel-1a
+USA,United States of America,2023,2,18801,12.0,0.015,0.015,3,534,sentinel-1a
+USA,United States of America,2023,3,18801,11.0,0.019,0.012,3,495,sentinel-1a
+USA,United States of America,2023,4,18801,12.0,0.012,0.012,3,531,sentinel-1a
+USA,United States of America,2024,1,18801,10.0,0.012,0.012,3,452,sentinel-1a
+USA,United States of America,2024,2,18801,10.0,0.059,0.012,3,486,sentinel-1a
+USA,United States of America,2024,3,18801,12.0,0.012,0.012,3,522,sentinel-1a
+USA,United States of America,2024,4,18801,12.0,0.012,0.012,3,531,sentinel-1a
+USA,United States of America,2025,1,18801,14.0,0.012,0.011,3,631,sentinel-1a sentinel-1c
+USA,United States of America,2025,2,18801,20.0,0.001,0.001,3,1012,sentinel-1a sentinel-1c
+USA,United States of America,2025,3,18801,19.0,0.001,0.001,3,1060,sentinel-1a sentinel-1c
+USA,United States of America,2025,4,18801,18.0,0.004,0.001,3,1134,sentinel-1a sentinel-1c
+USA,United States of America,2026,1,18801,16.0,0.006,0.004,3,1081,sentinel-1a sentinel-1c
+USA,United States of America,2026,2,18801,17.0,0.001,0.0,3,1221,sentinel-1a sentinel-1c sentinel-1d
+USA,United States of America,2026,3,18801,15.0,0.001,0.001,3,1049,sentinel-1c sentinel-1d
 UZB,Uzbekistan,2019,1,930,20.0,0.0,0.0,3,186,sentinel-1a sentinel-1b
 UZB,Uzbekistan,2019,2,930,21.0,0.0,0.0,3,192,sentinel-1a sentinel-1b
 UZB,Uzbekistan,2019,3,930,21.0,0.0,0.0,3,193,sentinel-1a sentinel-1b
