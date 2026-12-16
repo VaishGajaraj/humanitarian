@@ -109,6 +109,16 @@ def test_fetch_script_clips_scenes_and_writes_a_manifest(tmp_path, monkeypatch, 
         assert np.allclose(clipped.read(1), 0.3)
     printed = json.loads(capsys.readouterr().out)
     assert printed["events_with_usable_stacks"] == {"rainy_season": "1 of 1"}
+    assert printed["median_scenes_before_and_after"] == {"burned": [2.0, 2.0]}
+
+    # A fixed track that none of the scenes are on leaves no usable stack.
+    code = module.main([
+        "--events", str(events), "--aois", str(aois), "--scenes", str(local / "scenes"),
+        "--manifest", str(manifest), "--relative-orbit", "138",
+    ])
+    assert code == 0
+    assert json.loads(manifest.read_text()) == {}
+    assert json.loads(capsys.readouterr().out)["events_with_usable_stacks"] == {"rainy_season": "0 of 1"}
 
     with pytest.raises(SystemExit):
         module.main(["--events", str(events), "--aois", str(aois), "--scenes", str(tmp_path / "out"), "--manifest", str(manifest)])
