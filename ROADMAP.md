@@ -96,9 +96,13 @@ published work doing it; that is a claim about my search, so it is labelled like
   signal ranks pixels well but tracked the change in planted area in only 55% to 65%
   of areas, because grass greening moves the estimate; adding the sowing coherence
   dip raised that to 85% inside a field mask. The dip depends on fields being
-  ploughed, and how fields are prepared in Darfur is still unverified. Next: an
-  agronomy source on field preparation, then a pre-registration, then pre-war seasons
-  against FAO's estimates. Critique: `planted_area/docs/critique.md`.
+  ploughed. Checked 16 Dec: Darfur's farmland is almost all traditional, sown by
+  hand with a planting stick (World Bank 1979; FAO's 2023 assessment lists no
+  semi-mechanized area in North, South or East Darfur), while South and North
+  Kordofan have large tractor-farmed schemes [likely]. So the sowing dip is for
+  Kordofan and the east; Darfur needs another signal. Next: a pre-registration split
+  by farming system, then pre-war seasons against FAO's estimates. Critique:
+  `planted_area/docs/critique.md` (entry 5).
 
 ### 2. Where can free radar see at all? A coverage audit (first version done)
 
