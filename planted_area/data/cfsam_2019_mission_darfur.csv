@@ -1,0 +1,20 @@
+# Traditional rain-fed sorghum and millet harvested area, thousand hectares, Darfur states,
+# as printed in FAO's 2019 Crop and Food Supply Assessment Mission report on Sudan
+# (28 February 2020, Table 12), https://www.fao.org/3/ca7787en/ca7787en.pdf
+# Licence CC BY-NC-SA 3.0 IGO. Each value was checked against the table's own
+# "as % of" columns. Printed traditional totals: sorghum 3,166 (2018/19) and 2,662
+# (2019/20); millet 3,616 and 2,856.
+# The 2020 report (cb4159en) prints, as its 2019/20 column for these states, exactly
+# the 2018/19 values below; its national 2019/20 total (sorghum 3,411) also differs.
+# So FAO's two reports disagree on Darfur in 2019/20. See results/h2/RESULT.md.
+season,state,sorghum_kha,millet_kha
+2018/19,North Darfur,235,276
+2018/19,West Darfur,260,563
+2018/19,South Darfur,483,794
+2018/19,Central Darfur,185,561
+2018/19,East Darfur,252,294
+2019/20,North Darfur,214,196
+2019/20,West Darfur,171,654
+2019/20,South Darfur,507,651
+2019/20,Central Darfur,205,270
+2019/20,East Darfur,343,299

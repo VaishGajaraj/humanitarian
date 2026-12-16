@@ -106,10 +106,20 @@ def worldcover_tile(lon: float, lat: float) -> str:
     return f"{'N' if lat0 >= 0 else 'S'}{abs(lat0):02d}{'E' if lon0 >= 0 else 'W'}{abs(lon0):03d}"
 
 
-def cropland(lon: float, lat: float, grid: Grid) -> np.ndarray:
+def land_classes(lon: float, lat: float, grid: Grid) -> np.ndarray:
     url = "/vsicurl/" + WORLDCOVER.format(tile=worldcover_tile(lon, lat))
-    classes = read_geotiff(url, grid, resampling="nearest")
-    return classes == CROPLAND_CLASS
+    return read_geotiff(url, grid, resampling="nearest")
+
+
+def cropland(lon: float, lat: float, grid: Grid) -> np.ndarray:
+    return land_classes(lon, lat, grid) == CROPLAND_CLASS
+
+
+# Exploratory, added after the first scored states were seen (not pre-registered):
+# shrubland, grassland and bare ground in the same squares, which get the same rain
+# but are not sown. If their season variation moves like the cropland's, the signal
+# is the weather, not the fields.
+CONTROL_CLASSES = (20, 30, 60)
 
 
 def sample_squares(state: str, outline, log) -> list[dict]:
@@ -138,7 +148,9 @@ def square_cv(square: dict, token: Token) -> dict | None:
 
     lon, lat = square["lon"], square["lat"]
     grid = square_grid(lon, lat)
-    mask = cropland(lon, lat, grid)
+    classes = land_classes(lon, lat, grid)
+    mask = classes == CROPLAND_CLASS
+    other = np.isin(classes, CONTROL_CLASSES)
     box = (lon - 0.005, lat - 0.005, lon + 0.005, lat + 0.005)
     (m0, d0), (m1, d1) = SEASON
     by_year = {year: [s for s in pc_rtc.search_rtc(box, date(year, m0, d0), date(year, m1, d1)) if any(n == "vh" for n, _ in s.assets)] for year in realdata.H2_YEARS}
@@ -152,6 +164,7 @@ def square_cv(square: dict, token: Token) -> dict | None:
         stack[stack <= 0] = np.nan
         cv = season_cv(stack)
         out[year] = cv[mask & np.isfinite(cv)]
+        out[("control", year)] = cv[other & np.isfinite(cv)]
     return out
 
 
@@ -197,6 +210,10 @@ def main() -> int:
         }
         if kept and min(v.size for v in pooled.values()) >= 200:
             entry["shares"] = realdata.state_shares(pooled, realdata.H2_YEARS[0])
+        control = {year: np.concatenate([r[("control", year)] for r in kept]) if kept else np.array([]) for year in realdata.H2_YEARS}
+        entry["control_pixels"] = {year: int(v.size) for year, v in control.items()}
+        if kept and min(v.size for v in control.values()) >= 200:
+            entry["control_shares"] = realdata.state_shares(control, realdata.H2_YEARS[0])
         summary[state] = entry
         log(f"{state}: {entry['squares_used']} of {entry['squares_sampled']} squares used; shares {entry.get('shares')}")
 
@@ -213,12 +230,18 @@ def main() -> int:
     return 0
 
 
-def _safe(fn, square, token, log):
-    try:
-        return fn(square, token)
-    except Exception as error:  # one bad square must not sink a state; it is counted
-        log(f"a square failed: {type(error).__name__}: {str(error)[:120]}")
-        return False
+def _safe(fn, square, token, log, tries: int = 3):
+    """Run one square; a read that fails (a network hiccup) is tried again, then counted."""
+
+    for attempt in range(tries):
+        try:
+            return fn(square, token)
+        except Exception as error:  # one bad square must not sink a state; it is counted
+            if attempt == tries - 1:
+                log(f"a square failed {tries} times: {type(error).__name__}: {str(error)[:120]}")
+                return False
+            time.sleep(5)
+    return False
 
 
 if __name__ == "__main__":
