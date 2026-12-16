@@ -101,8 +101,19 @@ countries (94 million km², everything here but Russia and North Korea) are now 
   Fiji now agrees in every quarter. Brazil first failed on repeated gateway errors; a
   failing month is now split and asked again, and Brazil agrees in every quarter.
   [confirmed]
-- **Still missing.** Russia is rerunning. North Korea gets a server error from NASA's
-  search even one day at a time, so it is left out of ASF (0.1% of the land).
+- **Russia: darker still in the land mode.** Russia is now in both (139 countries,
+  111 million km²). Before the gap the archives agree on Russia (4.0% dark in both in
+  early 2021). In the gap quarters, 60 to 64% of Russia was dark in Planetary Computer
+  and 76 to 79% in ASF. The difference is the same polar mode: over Arctic Siberia,
+  Planetary Computer holds 149 IW and 49 EW scenes for the third quarter of 2021 and
+  only 11 EW scenes, no IW, for the third quarter of 2023; over central Siberia, 327 IW
+  scenes against none. So the Arctic coast was seen only in the coarse sea-ice mode. In
+  the mode used to map damage on land, about four fifths of Russia went without.
+  [confirmed for the scene counts; the share in two archives]
+- **With Russia.** Over all 139 countries, the gap-quarter dark share averages 24.8% in
+  Planetary Computer and 28.3% in ASF. [confirmed]
+- **Still missing.** North Korea gets a server error from NASA's search even one day at
+  a time, so it is left out of ASF (0.1% of the land).
 
 ## Why it matters for the Sudan work
 
@@ -115,8 +126,8 @@ the war started. What was wrong: earlier notes called the gap Sudan-specific. It
 ## Limits
 
 - The country shares here are Planetary Computer's; the second archive agrees within
-  about a point outside the polar EW places (above). Russia and North Korea are not yet
-  in the second archive.
+  about a point outside the polar EW places (above). Russia reads 15 points darker in
+  ASF, from the same EW mode. North Korea is not in the second archive.
 - Natural Earth 1:110m outlines are coarse. Small islands get few cells, so a 100%
   share for the Falklands is a handful of cells.
 - Grid cells are 0.25 degrees, so a cell near the poles covers less ground than one at
