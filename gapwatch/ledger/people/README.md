@@ -4,7 +4,7 @@ Built on 16 December 2026 with `gapwatch exposure`, run on Natural Earth's publi
 of 7,342 populated places, each weighted by its population and counted once a quarter.
 A city counts as dark in a quarter when the 0.25 degree square around its centre got
 fewer than three Sentinel-1 passes. Counted in Microsoft Planetary Computer, and
-checked in NASA's archive (ASF) for 174 of 175 countries (see "The second archive"
+checked in NASA's archive (ASF) for all 175 countries (see "The second archive"
 below). Country and year totals only: no city's position is published.
 
 ## What it shows
@@ -18,6 +18,10 @@ radar went dark: about 150 to 170 million people in an average quarter, against 
 | 2021 | 0.2% | 5 million | 11 |
 | 2022 | 7.3% | 167 million | 40 |
 | 2023 | 6.5% | 147 million | 39 |
+
+About 9 million of the 2022 figure is Chicago, counted dark all year
+because the centre of its grid square is in Lake Michigan; it was not dark in 2023 (see "The second archive"
+below). [confirmed] A recount that judges each city at its own position is under way.
 
 That is far less than the share of land that went dark (nearly a quarter, `../world/`),
 because the hole lay mostly over desert, steppe and Siberia. But where it covered
@@ -53,17 +57,17 @@ over a disaster) is not something the archive says. [unverified]
 ## The second archive (NASA's ASF), 16 December 2026
 
 The same cities, the same squares and the same three-pass rule, searched in NASA's
-copy of the Sentinel-1 archive. For the 174 countries where every city-quarter was
-counted in both (2.0 billion listed people a quarter):
+copy of the Sentinel-1 archive, every city-quarter counted in both, for all 175
+countries (2.3 billion listed people a quarter):
 
 | Year | Planetary Computer | NASA ASF |
 |---|---|---|
-| 2021 | 0.24% (4.9 million) | 0.06% (1.1 million) |
-| 2022 | 7.7% (157 million) | 7.2% (147 million) |
-| 2023 | 6.9% (141 million) | 6.6% (135 million) |
+| 2021 | 0.23% (5.1 million) | 0.10% (2.4 million) |
+| 2022 | 7.3% (167 million) | 6.6% (149 million) |
+| 2023 | 6.5% (147 million) | 6.0% (137 million) |
 
 **The two archives agree that about 7% of listed city-dwellers lost free radar in 2022
-and 2023, against almost none in 2021.** [confirmed in two archives] In 165 of the 174
+and 2023, against almost none in 2021.** [confirmed in two archives] In 164 of the 175
 countries the two shares are within one point, in each of the two years. Kazakhstan
 reads 55% and 51% in 2022, 50% and 48% in 2023. The worst-hit countries
 read the same in both: Zimbabwe 98% in 2023 in each, Angola 97%, Mongolia 96% and 95%,
@@ -72,8 +76,22 @@ Sudan 89% and 87%, North Korea 67% and 66%, Russia 42% and 43%, Brazil 25% and 2
 
 Where they differ by more than five points, NASA's archive is the less dark one:
 Venezuela (30% against 17% in 2022, 24% against 16% in 2023), Argentina (29% against 21%
-in 2022) and South Sudan (47% against 41% in 2022). Antarctica's few research stations
-also differ, but they hold about 500 people.
+in 2022), South Sudan (47% against 41% in 2022) and the United States (4.2% against
+0.9% in 2022, 2.6% against 0.8% in 2023). Antarctica's few research stations also
+differ, but they hold about 500 people.
+
+**The United States gap is one city whose square's centre is in a lake.** [confirmed]
+Chicago (about 9 million in Natural Earth's metro figure) is dark in all four quarters
+of 2022 in Microsoft's copy: zero passes cover the centre of its 0.25 degree square,
+which lies in Lake Michigan, where the radar does not image. The same year, 29 passes
+cover the city itself in Microsoft's copy. NASA's four-corner outlines
+are drawn across the water, so its count for the same square is 6 to 8 passes a
+quarter in 2022 in the standard land mode. Rerunning the US count
+reproduces the ledger exactly (51 dark city-quarters), and the other dark US places
+are small Midwest and Northwest towns. So in Microsoft's count about 9 million of the
+US's 10 million dark in 2022 are an artefact of where the square's centre falls, not
+a gap in coverage. Any coastal city can have the same problem; the recount judged at
+each city's own position is under way.
 
 **The difference is how each archive draws a scene's outline at the edge of a swath,
 not missing scenes.** [confirmed] Listing every 2022 pass over five cities in both
@@ -92,7 +110,7 @@ square on four dates per city settles which is right, and the answer differs by 
 
 So a square within about 15 km of a swath's edge can be counted either way, and neither
 archive's outlines are right everywhere. This moves single cities, not the headline: the
-two archives still agree within a point for 165 of 174 countries.
+two archives still agree within a point for 164 of 175 countries.
 
 South Sudan's gap has the same cause. [confirmed] Its 2022 difference is one town,
 Gogrial: five South Sudanese towns are dark in Microsoft's copy and four in NASA's.
@@ -102,7 +120,6 @@ image has no data there on any of four dates checked (January, April, July and O
 2022). So NASA's outline is too wide there, as at Córdoba and Rosario, and Microsoft's
 count is right.
 
-Not yet in the second archive: the United States, whose last group is still running.
 Kazakhstan's search, refused once with an HTTP 400, went through when redone; the
 refusal did not recur, so its cause is not known. [unverified cause] The single-city checks above now hold in NASA's
 archive too: no passes at all over Pyongyang, Harare, Luanda and Novosibirsk in 2022 or
