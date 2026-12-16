@@ -16,6 +16,13 @@ forum added that the rest of the world got coverage "on a best effort basis, wit
 focus on 'seismically active' regions" (a user's words, not ESA's). This ledger tests
 the second half.
 
+ESA had said so itself, six months earlier. Its mission manager's talk at the Living
+Planet Symposium on 25 May 2022 lists the changes to Sentinel-1A's plan, all outside
+Europe: "Tectonic areas and priority volcanoes, in South America, Africa and New
+Zealand", Antarctic ice sheets, and small targets worldwide, with "Remaining gaps on
+tectonic mask (~ 9%)" (slides 7 and 8). [confirmed: read through a page reader] So the seismic
+focus was ESA's stated plan, not only a forum user's reading.
+
 ## What it shows
 
 **Mapped active faults were under the radar hole about a third as often as land:
@@ -48,9 +55,13 @@ Mongolia (81%), Australia (43%), Venezuela (31%) and Bolivia (54%).
 
 The plain reading is that the remaining satellite kept watching populated and
 mountainous ground near the plate boundaries and let the empty interiors go (desert,
-steppe, outback, Siberia). That fits a seismic priority, but a population priority, or
-plain geography, fits it just as well. [likely: consistent with the forum's account;
-intent unverified]
+steppe, outback, Siberia). ESA stated a seismic priority (above), and the 7 to 8% of
+fault length dark here sits close to the "~ 9%" gap ESA gave for its own tectonic mask,
+which is not public, so the two cannot be compared line for line. [likely] What this
+count cannot do is show that the seismic priority, rather than population or
+geography, is why faults fared better than land; cities fared as well. One mismatch:
+ESA names Mongolia among the added tectonic areas, yet 81% of Mongolia's mapped fault
+length was dark in 2023. [confirmed for both figures; why unverified]
 
 ## The second archive (NASA's ASF)
 
