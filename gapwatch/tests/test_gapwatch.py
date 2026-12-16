@@ -539,3 +539,18 @@ def test_asf_nisar_search_asks_for_nisar_products_not_sentinel_1():
     assert items[0]["platform"] == "nisar"
     catalogue.search_asf((0, 0, 1, 1), date(2026, 8, 1), date(2026, 8, 10), transport=transport)
     assert asked[1]["platform"] == ["SENTINEL-1"] and asked[1]["beamMode"] == ["IW"]
+
+
+def test_land_mode_source_asks_the_catalogue_for_iw_scenes_only():
+    from gapwatch import catalogue
+    sent = []
+
+    def transport(url, body):
+        sent.append(json.loads(body))
+        return json.dumps({"features": [], "links": []}).encode()
+
+    catalogue.search(catalogue.RADAR_IW, (30, 10, 31, 11), date(2023, 1, 1), date(2023, 3, 31), transport=transport)
+    catalogue.search(catalogue.RADAR, (30, 10, 31, 11), date(2023, 1, 1), date(2023, 3, 31), transport=transport)
+    assert sent[0]["query"] == {"sar:instrument_mode": {"eq": "IW"}}
+    assert "query" not in sent[1]
+    assert catalogue.SOURCES["sentinel-1-iw"] is catalogue.RADAR_IW

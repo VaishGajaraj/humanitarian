@@ -248,6 +248,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
                           else "NASA Alaska Satellite Facility search API (NISAR GCOV, L-band)" if args.archive == "asf-nisar"
                           else f"Microsoft Planetary Computer STAC ({source.collection}"
                                + (f", scenes up to {source.max_cloud:g}% cloud" if source.max_cloud is not None else "")
+                               + (f", {source.mode} mode only" if source.mode is not None else "")
                                + ")"), "source": source.key, "cell_degrees": args.cell,
             "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "skipped_no_outline": skipped, "search_failed": failed}
