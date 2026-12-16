@@ -78,7 +78,11 @@ jobs:
       - name: Compare the two archives
         run: |
           gapwatch compare gapwatch/local/ledger/planetary/ledger.csv gapwatch/local/ledger/asf/ledger.csv \
-            > gapwatch/local/ledger/disagreements.txt
+            | tee gapwatch/local/ledger/disagreements.txt
+          # Also print both spell tables to the log, which can be read without
+          # downloading the artifact.
+          sed -n '/## Dark spells/,$p' gapwatch/local/ledger/planetary/LEDGER.md
+          sed -n '/## Dark spells/,$p' gapwatch/local/ledger/asf/LEDGER.md
           cat gapwatch/local/ledger/planetary/LEDGER.md >> "$GITHUB_STEP_SUMMARY"
           echo "## Second archive (ASF)" >> "$GITHUB_STEP_SUMMARY"
           sed -n '/## Dark spells/,$p' gapwatch/local/ledger/asf/LEDGER.md >> "$GITHUB_STEP_SUMMARY"
