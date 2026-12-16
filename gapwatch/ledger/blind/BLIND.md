@@ -17,7 +17,7 @@ Read 2026-12-16. Grid 0.25 degrees. A cell is blind in a quarter if neither Sent
 | Angola (AGO) | 2023 Q1 | 87% | 39% | 33% |
 | Colombia (COL) | 2022 Q2 | 30% | 88% | 28% |
 | Colombia (COL) | 2023 Q2 | 30% | 81% | 25% |
+| Russia (RUS) | 2022 Q4 | 63% | 38% | 23% |
 | Venezuela (VEN) | 2022 Q4 | 55% | 44% | 21% |
-| Colombia (COL) | 2024 Q2 | 29% | 74% | 21% |
 
 Full table: `blind.csv`.

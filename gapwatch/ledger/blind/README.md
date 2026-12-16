@@ -15,11 +15,10 @@ For each country and quarter, `blind.csv` gives three shares of 0.25 degree cell
 
 Country level only: codes, counts and shares. No cell is named or mapped.
 
-Counted so far (16 Dec 2026): Angola, Algeria, Bolivia, Botswana, Chad, Colombia,
-Egypt, Guyana, Kazakhstan, Libya, Namibia, Paraguay, South Sudan, Sudan, Venezuela,
-Zambia and Zimbabwe for 2022 to 2024, and Gabon and Suriname (controls) for 2023.
-Russia, Australia, Mongolia, North Korea and Brazil are still running and will be
-added.
+Counted (16 Dec 2026), 2022 to 2024: Angola, Algeria, Australia, Bolivia, Botswana,
+Brazil, Chad, Colombia, Egypt, Guyana, Kazakhstan, Libya, Mongolia, Namibia, North
+Korea, Paraguay, Russia, South Sudan, Sudan, Venezuela, Zambia and Zimbabwe, with
+Gabon and Suriname as controls.
 
 ## What it shows
 
@@ -33,13 +32,23 @@ and about a fifth of Zimbabwe and Zambia (2023 Q1) had no free look of either ki
 [confirmed for this archive and these thresholds]. Colombia and Venezuela had some
 blind ground in every one of the 12 quarters.
 
+**The far north in winter.** Russia lost radar over about 60% of its land in every
+quarter, but optical kept looking through most of the year: under 4% blind from
+January to September. Each October to December it was not: 23% of Russia was blind in
+2022, 19% in 2023 and 13% in 2024 [confirmed for this archive], an area of a few
+million square kilometres. The likely reason is the polar night: optical satellites
+need daylight, and the far north gets little of it in those months [likely]. Inland
+Australia, Mongolia, Kazakhstan and North Korea lost much of their radar but stayed
+almost fully seen by optical (under 8% blind in any quarter), and Brazil, which lost
+about 14% of its radar, never passed 3% blind.
+
 **The control: a cloudy country that kept radar.** Gabon's optical record was 84 to
 97% clouded out in every quarter of 2023, worse than Guyana's. Its radar was never
-cut, so none of it was blind. Malaysia, Indonesia, Peru and Papua New Guinea, also
+cut, so none of it was blind (0.2% at most from 2022 to 2024). Malaysia, Indonesia, Peru and Papua New Guinea, also
 cloudy, kept their radar too (about 2% dark at most in 2023). The radar cut did not fall on the
 cloudy tropics in general; in South America it fell on the north and the interior,
-and that is where blindness followed. Suriname, which lost some radar, was 15% blind
-in the first half of 2023.
+and that is where blindness followed. Suriname, which lost some radar, was up to 15% blind
+in five quarters of 2022 and 2023.
 
 **What this changes for the Sudan story.** Sudan's war was not unseen: free optical
 pictures covered almost all of it, even in the rainy season. What was lost there was

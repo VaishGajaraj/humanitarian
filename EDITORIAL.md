@@ -204,7 +204,10 @@ thresholds]; scene cloud is approximate. This also sharpens post 2: Sudan's war 
 seen by free optical; what Sudan lost was the night-and-cloud record and the radar
 methods. A standalone data note could lead with Guyana and Gabon side by side. Country
 level only; Guyana and Venezuela have their own border dispute, so no map of the blind
-ground.
+ground. Added 16 Dec: Russia, the biggest piece of the radar hole, stayed seen by
+optical most of the year but was 13 to 23% blind each October to December, likely
+because optical needs daylight and the far north has little then [likely]; inland
+Australia, Mongolia, Kazakhstan and North Korea stayed almost fully seen.
 
 ## Post ideas, soonest first
 
