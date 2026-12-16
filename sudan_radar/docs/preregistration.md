@@ -76,3 +76,15 @@ works from a threshold, not from an AUC.
 **What does not change.** Every setting in the table above, the hypotheses, and the
 publication rules. The ring band's size (100 m gap, 300 m wide) is fixed here, before
 any real data, so it cannot be tuned to the results either.
+
+### Amendment 2, 16 December 2026: the coherence estimator moved, unchanged
+
+Still before any real radar scene has been scored.
+
+The NISAR readers now call `understory_core.l2_products` in the Understory repo,
+which holds the project's NISAR code, and `coherence.py` was removed from this
+package. The estimator there (`windowed_coherence`) is the same boxcar estimator,
+line for line, and the window is still 5 by 5 GSLC pixels, fixed in
+`loaders.read_nisar_gslc_pair`. No setting, hypothesis or publication rule changes;
+only the "where it lives" entry for the coherence window in the table above is out of
+date.

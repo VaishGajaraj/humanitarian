@@ -7,13 +7,16 @@ scenes line up pixel for pixel whatever grid they were delivered on. Two readers
   HyP3 InSAR coherence GeoTIFFs. Anything rasterio can open works.
 * ``read_nisar_gcov``: NISAR L2 GCOV HDF5 backscatter.
 * ``read_nisar_gslc_pair``: coherence from a pair of NISAR L2 GSLC granules on the same
-  track, estimated at native resolution (see coherence.py) and then resampled.
+  track, estimated at native resolution and then resampled.
 
-The HDF5 dataset paths follow the published NISAR product layouts as we read them
-(label: unverified until a real Sudan granule has been opened). They are parameters
-so they can be corrected without a code change.
+The two NISAR readers are thin wrappers: reading the HDF5 and estimating coherence
+is done by ``understory_core.l2_products`` in the Understory repo, which owns NISAR
+code. They only ask it for the window around the grid and resample the result. The
+product layouts are as read from NISAR's documents (label: unverified until a real
+Sudan granule has been opened).
 
-rasterio and h5py are optional: ``pip install -e "./sudan_radar[raster]"``.
+rasterio is optional: ``pip install -e "./sudan_radar[raster]"``. The NISAR readers
+also need ``pip install -e "./sudan_radar[nisar]"``.
 Footprints arrive in lon/lat (EPSG:4326) and are never written anywhere by this module.
 """
 
@@ -26,8 +29,9 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-DEFAULT_GCOV_DATASET = "/science/LSAR/GCOV/grids/frequencyA/HHHH"  # unverified on real data
-DEFAULT_GSLC_DATASET = "/science/LSAR/GSLC/grids/frequencyA/HH"  # unverified on real data
+NISAR_PAD_M = 100.0
+"""Extra margin read around the grid, so the coherence window and resampling have
+real pixels at the grid's edge."""
 
 
 @dataclass(frozen=True)
@@ -135,28 +139,36 @@ def read_nisar_gcov(
     path: Path,
     grid: Grid,
     *,
-    dataset: str = DEFAULT_GCOV_DATASET,
+    polarization: str = "HHHH",
+    frequency: str = "frequencyA",
     resampling: str = "bilinear",
 ) -> np.ndarray:
-    """Read one polarisation of a NISAR GCOV granule and resample it onto ``grid``.
+    """One polarisation of a NISAR GCOV granule, resampled onto ``grid``.
 
-    Reads only the block that covers the grid, since a GCOV frame is far larger than
-    a village.
+    Reads only the window that covers the grid. All NaN if the granule misses it.
     """
 
-    block, transform, crs = _read_h5_block(Path(path), grid, dataset)
-    if block is None:
+    from understory_core.l2_products import BoundsOutsideGranuleError, extract_gcov_backscatter
+
+    try:
+        layer = extract_gcov_backscatter(
+            path,
+            polarization=polarization,
+            frequency=frequency,
+            bounds=_grid_bounds(grid, pad=NISAR_PAD_M),
+            bounds_crs=grid.crs,
+        )
+    except BoundsOutsideGranuleError:
         return np.full(grid.shape, np.nan, dtype="float32")
-    block = block.astype("float32")
-    block[~np.isfinite(block)] = np.nan
-    return _reproject(block, transform, crs, grid, resampling)
+    return _reproject_layer(layer, grid, resampling)
 
 
 def read_nisar_gslc_pair(
     pair: Sequence[Path],
     grid: Grid,
     *,
-    dataset: str = DEFAULT_GSLC_DATASET,
+    polarization: str = "HH",
+    frequency: str = "frequencyA",
     window: int = 5,
     resampling: str = "average",
 ) -> np.ndarray:
@@ -166,19 +178,23 @@ def read_nisar_gslc_pair(
     window means the same thing for every pair.
     """
 
-    from .coherence import coherence_from_slc
+    from understory_core.l2_products import BoundsOutsideGranuleError, extract_gslc_coherence
 
     if len(pair) != 2:
         raise ValueError("a GSLC coherence item must name exactly two granules")
-    (first, transform, crs), (second, transform_b, crs_b) = (
-        _read_h5_block(Path(path), grid, dataset) for path in pair
-    )
-    if first is None or second is None:
+    try:
+        gamma = extract_gslc_coherence(
+            pair[0],
+            pair[1],
+            window=window,
+            polarization=polarization,
+            frequency=frequency,
+            bounds=_grid_bounds(grid, pad=NISAR_PAD_M),
+            bounds_crs=grid.crs,
+        )
+    except BoundsOutsideGranuleError:
         return np.full(grid.shape, np.nan, dtype="float32")
-    if first.shape != second.shape or tuple(transform) != tuple(transform_b) or crs != crs_b:
-        raise ValueError("the two GSLC granules are not on the same grid; use scenes from one track")
-    gamma = coherence_from_slc(first, second, window=window)
-    return _reproject(gamma, transform, crs, grid, resampling)
+    return _reproject_layer(gamma, grid, resampling)
 
 
 def build_stack(items: Sequence, grid: Grid, reader: Reader) -> np.ndarray:
@@ -225,37 +241,19 @@ def _reproject(source: np.ndarray, src_transform, src_crs, grid: Grid, resamplin
     return destination
 
 
-def _read_h5_block(path: Path, grid: Grid, dataset: str):
-    """The part of an HDF5 grid that covers ``grid``, with its transform and CRS.
+def _reproject_layer(layer, grid: Grid, resampling: str) -> np.ndarray:
+    """Resample an xarray layer with pixel-centre x/y coordinates and a ``crs`` attribute."""
 
-    Coordinates are taken as pixel centres from the sibling ``xCoordinates`` and
-    ``yCoordinates`` datasets and the EPSG code from the sibling ``projection``
-    dataset. Returns (None, None, crs) when the granule does not reach the grid.
-    """
-
-    import h5py
     from affine import Affine
-    from rasterio.crs import CRS
-    from rasterio.warp import transform_bounds
 
-    with h5py.File(path, "r") as handle:
-        if dataset not in handle:
-            raise KeyError(f"{dataset} not found in {path.name}; pass dataset= to match the product")
-        group = handle[dataset].parent
-        x = np.asarray(group["xCoordinates"][()], dtype="float64")
-        y = np.asarray(group["yCoordinates"][()], dtype="float64")
-        crs = CRS.from_epsg(int(group["projection"].attrs["epsg_code"]))
-
-        left, bottom, right, top = transform_bounds(grid.crs, crs, *_grid_bounds(grid))
-        dx, dy = float(x[1] - x[0]), float(y[1] - y[0])
-        cols = _index_range(x, left, right, abs(dx))
-        rows = _index_range(y, bottom, top, abs(dy))
-        if cols is None or rows is None:
-            return None, None, crs
-        block = np.asarray(handle[dataset][rows[0] : rows[1], cols[0] : cols[1]])
-
-    transform = Affine(dx, 0.0, x[cols[0]] - dx / 2.0, 0.0, dy, y[rows[0]] - dy / 2.0)
-    return block, transform, crs
+    x = np.asarray(layer["x"], dtype="float64")
+    y = np.asarray(layer["y"], dtype="float64")
+    if x.size < 2 or y.size < 2:
+        raise ValueError("the granule window is under two pixels across; cannot place it")
+    dx, dy = float(x[1] - x[0]), float(y[1] - y[0])
+    transform = Affine(dx, 0.0, x[0] - dx / 2.0, 0.0, dy, y[0] - dy / 2.0)
+    values = np.asarray(layer.values, dtype="float32")
+    return _reproject(values, transform, layer.attrs["crs"], grid, resampling)
 
 
 def _describe(source) -> str:
@@ -264,19 +262,10 @@ def _describe(source) -> str:
     return source.name
 
 
-def _grid_bounds(grid: Grid) -> tuple[float, float, float, float]:
+def _grid_bounds(grid: Grid, *, pad: float = 0.0) -> tuple[float, float, float, float]:
     a, _, c, _, e, f = grid.transform
     rows, cols = grid.shape
-    return c, f + e * rows, c + a * cols, f
-
-
-def _index_range(centres: np.ndarray, low: float, high: float, step: float) -> tuple[int, int] | None:
-    """Half-open index range of pixel centres within [low, high], padded by two pixels."""
-
-    inside = np.nonzero((centres >= low - 2 * step) & (centres <= high + 2 * step))[0]
-    if inside.size == 0:
-        return None
-    return int(inside.min()), int(inside.max()) + 1
+    return c - pad, f + e * rows - pad, c + a * cols + pad, f + pad
 
 
 def _points(geometry: dict) -> list[tuple[float, float]]:

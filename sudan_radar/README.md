@@ -74,7 +74,7 @@ src/sudan_radar/
   validate.py             AUC and rates, split by season; public summary
   search.py               ASF SearchAPI client (stdlib only), per-track stack planning
   loaders.py              GeoTIFF, NISAR GCOV and GSLC-pair readers onto one grid per footprint
-  coherence.py            windowed coherence from two co-registered complex images
+                          (NISAR reading itself comes from understory-core, the Understory repo)
 docs/preregistration.md   hypotheses and settings fixed before any real data
 scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
@@ -91,7 +91,7 @@ local/                    (git-ignored) footprints, downloads, per-site results
 
 ```
 cd sudan_radar
-python -m pip install -e ".[test,raster]"
+python -m pip install -e ".[test,raster,nisar]"
 python -m pytest
 ```
 
@@ -118,7 +118,7 @@ locally. Nothing in these steps puts a location in the repository; run
    ```
    git clone https://github.com/VaishGajaraj/humanitarian && cd humanitarian
    python -m venv .venv && source .venv/bin/activate
-   python -m pip install -e "./sudan_radar[test,raster]"
+   python -m pip install -e "./sudan_radar[test,raster,nisar]"
    python -m pytest sudan_radar
    python sudan_radar/scripts/demo_synthetic.py
    ```

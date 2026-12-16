@@ -1,5 +1,6 @@
 """Loader tests. The footprint is a made-up square in the open Atlantic, far from anyone."""
 
+import importlib.util
 from pathlib import Path
 
 import numpy as np
@@ -98,6 +99,9 @@ def test_read_geotiff_resamples_and_masks_nodata(tmp_path):
 
 
 h5py = pytest.importorskip("h5py")
+nisar = pytest.mark.skipif(
+    importlib.util.find_spec("understory_core") is None, reason="needs the nisar extra"
+)
 
 
 def _write_gcov(path, grid, value, pixel=20.0, offset=0.0, product="GCOV", name="HHHH"):
@@ -114,6 +118,7 @@ def _write_gcov(path, grid, value, pixel=20.0, offset=0.0, product="GCOV", name=
         freq["projection"].attrs["epsg_code"] = int(grid.crs.split(":")[1])
 
 
+@nisar
 def test_read_nisar_gcov_reads_the_block(tmp_path):
     from sudan_radar.loaders import grid_for, read_nisar_gcov
 
@@ -125,6 +130,7 @@ def test_read_nisar_gcov_reads_the_block(tmp_path):
     assert np.allclose(layer, 0.2)
 
 
+@nisar
 def test_read_nisar_gcov_errors_and_gaps(tmp_path):
     from sudan_radar.loaders import grid_for, read_nisar_gcov
 
@@ -132,13 +138,14 @@ def test_read_nisar_gcov_errors_and_gaps(tmp_path):
     path = tmp_path / "gcov.h5"
     _write_gcov(path, grid, 0.2)
     with pytest.raises(KeyError):
-        read_nisar_gcov(path, grid, dataset="/science/LSAR/GCOV/grids/frequencyA/HVHV")
+        read_nisar_gcov(path, grid, polarization="HVHV")
 
     far = tmp_path / "far.h5"
     _write_gcov(far, grid, 0.2, offset=1_000_000.0)
     assert np.isnan(read_nisar_gcov(far, grid)).all()
 
 
+@nisar
 def test_read_nisar_gslc_pair_estimates_coherence_on_native_pixels(tmp_path):
     from sudan_radar.loaders import grid_for, read_nisar_gslc_pair
 
