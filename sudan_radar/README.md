@@ -80,7 +80,9 @@ scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
 scripts/score_run.py      scores downloaded scenes; prints only the public summary
-scripts/demo_synthetic.py end-to-end plumbing check on simulated scenes
+scripts/demo_synthetic.py end-to-end plumbing check on simulated arrays
+scripts/simulate_village_run.py  simulated files on disk, through score_run, with rain
+docs/critique.md          running critique of this study, newest first
 tests/                    synthetic-data tests for every module
 local/                    (git-ignored) footprints, downloads, per-site results
 ```
@@ -115,7 +117,6 @@ locally. Nothing in these steps puts a location in the repository; run
 1. **Set up and test.**
    ```
    git clone https://github.com/VaishGajaraj/humanitarian && cd humanitarian
-   git checkout sudan-radar-novelty-check
    python -m venv .venv && source .venv/bin/activate
    python -m pip install -e "./sudan_radar[test,raster]"
    python -m pytest sudan_radar
@@ -175,17 +176,23 @@ locally. Nothing in these steps puts a location in the repository; run
 Notes:
 - `demo_synthetic.py` separates burned and control sites perfectly because the simulated
   damage is clear. That only shows the code path works; it says nothing about Sudan.
-- **The 80 m limit.** NISAR's ready-made coherence (in the GUNW product) is 80 m per
-  pixel. A rural village can be only a few such pixels, and single huts are far
-  smaller, so GUNW coherence alone is not expected to resolve villages. GCOV
-  backscatter comes at 10 m to 20 m. For L-band coherence at village scale, the plan is
-  to form interferograms from NISAR GSLC ourselves (pixel sizes per ASF's NISAR products
-  overview): `--reader nisar_gslc_pair` with manifest items that are pairs of granules,
-  e.g. `"pre": [["a.h5", "b.h5"], ["b.h5", "c.h5"]]`. Coherence is estimated on GSLC's
-  own pixels with a 5 by 5 window, then averaged onto the 10 m grid. This assumes the
+- `simulate_village_run.py` is harder: thatched villages that barely stand out, partial
+  burns, controls that change for ordinary reasons, and rain. It writes real files and
+  runs `score_run.py` on them, with and without the ring correction. What it shows, and
+  what it cannot show, is in `docs/critique.md`.
+- **NISAR coherence resolution.** NISAR's ready-made interferogram product (GUNW)
+  carries coherence at 20 m in its wrapped-interferogram layer and 80 m in its
+  unwrapped layer (label: likely, from the product layout the Understory repo
+  reads). At 20 m a village of a few hundred metres is still around a hundred
+  pixels, so GUNW's 20 m coherence may be enough for village-level change, and it
+  needs no interferogram processing of our own. Single huts stay far below either
+  posting. For finer coherence, form it from NISAR GSLC (5 m to 10 m):
+  `--reader nisar_gslc_pair` with manifest items that are pairs of granules, e.g.
+  `"pre": [["a.h5", "b.h5"], ["b.h5", "c.h5"]]`. Coherence is estimated on GSLC's own
+  pixels with a 5 by 5 window, then averaged onto the 10 m grid. This assumes the
   GSLCs of one track share a grid with topographic phase already removed (label:
-  likely; to be confirmed on a real pair). If that is too heavy, the L-band test falls
-  back to backscatter only.
+  likely; to be confirmed on a real pair). The NISAR readers are moving to the
+  Understory repo, which owns NISAR code; this study will call them from there.
 - **NISAR over Sudan is not yet confirmed.** The mission's reference plan shows global
   ascending and descending passes, but I could not confirm acquisitions over Sudan
   from pages readable here. Step 4 answers it.

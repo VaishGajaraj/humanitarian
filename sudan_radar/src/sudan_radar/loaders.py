@@ -91,6 +91,36 @@ def footprint_mask(geometry: dict, grid: Grid) -> np.ndarray:
     return ~outside
 
 
+def ring_mask(footprint: np.ndarray, grid: Grid, *, gap_m: float = 100.0, width_m: float = 300.0) -> np.ndarray:
+    """Boolean array on ``grid``: a band of land around the footprint, for a local background.
+
+    The band starts ``gap_m`` outside the footprint (so the village edge and nearby
+    huts are left out) and is ``width_m`` wide. Distances are measured square, along
+    rows and columns, which is close enough for a background sample. The default band
+    fits inside the 500 m buffer that ``grid_for`` adds.
+    """
+
+    if gap_m < 0 or width_m <= 0:
+        raise ValueError("gap_m must not be negative and width_m must be positive")
+    inner = int(math.ceil(gap_m / grid.pixel_size))
+    outer = inner + int(math.ceil(width_m / grid.pixel_size))
+    return _dilate(footprint, outer) & ~_dilate(footprint, inner)
+
+
+def _dilate(mask: np.ndarray, radius: int) -> np.ndarray:
+    """Grow a boolean mask by ``radius`` pixels in every direction (a square neighbourhood)."""
+
+    if radius <= 0:
+        return mask.astype(bool).copy()
+    size = 2 * radius + 1
+    padded = np.pad(mask.astype(np.int64), radius)
+    total = np.cumsum(np.cumsum(np.pad(padded, ((1, 0), (1, 0))), axis=0), axis=1)
+    rows, cols = mask.shape
+    window = total[size:size + rows, size:size + cols] - total[:rows, size:size + cols]
+    window = window - total[size:size + rows, :cols] + total[:rows, :cols]
+    return window > 0
+
+
 def read_geotiff(path: Path, grid: Grid, *, band: int = 1, resampling: str = "bilinear") -> np.ndarray:
     """Resample one band of a raster onto ``grid``. No-data becomes NaN."""
 

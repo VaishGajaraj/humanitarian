@@ -84,7 +84,6 @@ def coherence_drop(pre_coherence: np.ndarray, post_coherence: np.ndarray) -> np.
     return drop
 
 
-
 def footprint_score(change_map: np.ndarray, mask: np.ndarray, *, percentile: float = 75.0) -> float:
     """Summarise a change map inside one settlement footprint.
 
@@ -99,6 +98,35 @@ def footprint_score(change_map: np.ndarray, mask: np.ndarray, *, percentile: flo
     if values.size == 0:
         return float("nan")
     return float(np.percentile(values, percentile))
+
+
+def background_corrected_score(
+    change_map: np.ndarray,
+    mask: np.ndarray,
+    ring: np.ndarray,
+    *,
+    percentile: float = 75.0,
+    min_ring_pixels: int = 20,
+) -> float:
+    """Footprint score minus the typical change in a ring of land around it.
+
+    Exploratory, added by amendment 1 of docs/preregistration.md. Rain and growing
+    vegetation change the whole scene, so a control village in the rainy season can
+    score as high as a burned one. Subtracting the ring's median change removes what
+    the village shares with its surroundings and keeps what is local to it.
+
+    Known weakness: if the land around a village also burned, or is farmland that
+    changes more than the village does, the correction removes real signal or adds
+    false signal. Returns NaN when the ring has fewer than ``min_ring_pixels`` valid
+    pixels.
+    """
+
+    if ring.shape != change_map.shape:
+        raise ValueError("ring must match the change map's shape")
+    ring_values = change_map[ring.astype(bool) & np.isfinite(change_map)]
+    if ring_values.size < min_ring_pixels:
+        return float("nan")
+    return footprint_score(change_map, mask, percentile=percentile) - float(np.median(ring_values))
 
 
 def _check_stack(stack: np.ndarray, name: str) -> None:

@@ -54,3 +54,25 @@ Only the aggregate summary that `score_run.py` prints: counts, AUC, and detectio
 false alarm rates, by season, with small groups withheld. No per-site scores, no
 maps, no footprints, no new detections. Wording follows `guardrails.public_wording`:
 radar change is "consistent with destruction", and the cause is not determined.
+
+## Amendments
+
+### Amendment 1, 16 December 2026: an exploratory ring-corrected score
+
+Still before any real radar scene has been scored.
+
+**What is added.** A second, exploratory score: the footprint score minus the median
+change in a band of land 100 m to 400 m outside the footprint
+(`change.background_corrected_score`, `loaders.ring_mask`, `score_run --background ring`).
+It is reported beside the pre-registered score, never in place of it, and it is not
+used to judge hypotheses 1 to 3.
+
+**Why.** The simulated run (`scripts/simulate_village_run.py`) showed that in the rainy
+season the whole scene loses coherence, so most control villages pass the 0.30
+coherence threshold and the false alarm rate becomes useless (0.60 in the simulation,
+against 0.05 with the ring correction). AUC held up better, but an investigator
+works from a threshold, not from an AUC.
+
+**What does not change.** Every setting in the table above, the hypotheses, and the
+publication rules. The ring band's size (100 m gap, 300 m wide) is fixed here, before
+any real data, so it cannot be tuned to the results either.

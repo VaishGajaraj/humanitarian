@@ -57,3 +57,31 @@ def test_inputs_are_validated():
 def test_footprint_score_handles_empty_or_nodata_masks():
     change = np.full(SHAPE, np.nan)
     assert np.isnan(footprint_score(change, _village_mask()))
+
+
+def test_background_correction_removes_change_shared_with_the_surroundings():
+    from sudan_radar.change import background_corrected_score
+
+    change_map = np.full((20, 20), 2.0)  # the whole scene changed, as after rain
+    mask = np.zeros((20, 20), dtype=bool)
+    mask[8:12, 8:12] = True
+    ring = np.zeros_like(mask)
+    ring[2:18, 2:18] = True
+    ring[6:14, 6:14] = False
+    assert background_corrected_score(change_map, mask, ring) == pytest.approx(0.0)
+
+    change_map[mask] = 5.0  # extra change only inside the village
+    assert background_corrected_score(change_map, mask, ring) == pytest.approx(3.0)
+
+
+def test_background_correction_needs_enough_ring_pixels():
+    from sudan_radar.change import background_corrected_score
+
+    change_map = np.ones((10, 10))
+    mask = np.zeros((10, 10), dtype=bool)
+    mask[4:6, 4:6] = True
+    ring = np.zeros_like(mask)
+    ring[0, :5] = True
+    assert np.isnan(background_corrected_score(change_map, mask, ring))
+    with pytest.raises(ValueError):
+        background_corrected_score(change_map, mask, ring[:5])
