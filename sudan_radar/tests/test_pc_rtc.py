@@ -148,3 +148,55 @@ def test_default_transport_retries_server_errors_but_not_client_errors(monkeypat
     monkeypatch.setattr(pc_rtc.urllib.request, "urlopen", refuse)
     with pytest.raises(urllib.error.HTTPError):
         pc_rtc._default_transport("https://example.org/x", None, sleep=lambda s: None)
+
+
+def test_frames_of_one_acquisition_count_once_and_are_mosaicked(tmp_path, monkeypatch, capsys):
+    pytest.importorskip("rasterio")
+    from datetime import datetime, timezone
+
+    from sudan_radar.loaders import grid_for
+
+    spec = importlib.util.spec_from_file_location("fetch_pc_rtc", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    def scene(name, day, hour):
+        return RtcScene(name, datetime(2026, *day, hour, tzinfo=timezone.utc), "DESCENDING", 138, None, None, (("vv", name),))
+
+    found = [
+        scene("a1", (5, 1), 4), scene("a2", (5, 1), 4),  # two slices of one pass
+        scene("b1", (5, 13), 4), scene("c1", (6, 20), 4), scene("d1", (7, 2), 4),
+    ]
+    reps, frames = module._one_per_day(found)
+    assert [r.scene_id for r in reps] == ["a1", "b1", "c1", "d1"]
+    assert [f.scene_id for f in frames["a1"]] == ["a1", "a2"]
+
+    grid = grid_for(SQUARE)
+    half = np.full(grid.shape, np.nan, dtype="float32")
+    half[:, : grid.shape[1] // 2] = 0.2
+    other = np.full(grid.shape, 0.4, dtype="float32")
+    layers = {"a1": half, "a2": other}
+    monkeypatch.setattr(module, "read_geotiff", lambda href, g: layers.get(href, np.full(grid.shape, 0.3, dtype="float32")))
+    monkeypatch.setattr(module, "search_rtc", lambda *args, **kwargs: found)
+    monkeypatch.setattr(module, "fetch_token", lambda: "unused")
+    monkeypatch.setattr(module, "sign", lambda href, token: href)
+
+    events = tmp_path / "events.csv"
+    events.write_text(
+        HEADER + "e1,burned,Example Monitor,https://example.org/r,Example State,Example Locality,2026-06-01,2026-06-10,confirmed\n",
+        encoding="utf-8",
+    )
+    local = tmp_path / "local"
+    local.mkdir()
+    aois = local / "aois.geojson"
+    aois.write_text(json.dumps({"features": [{"properties": {"event_id": "e1"}, "geometry": SQUARE}]}), encoding="utf-8")
+    manifest = local / "manifest.json"
+    assert module.main(["--events", str(events), "--aois", str(aois), "--scenes", str(local / "s"), "--manifest", str(manifest)]) == 0
+    entry = json.loads(manifest.read_text())["e1"]
+    assert len(entry["pre"]) == 2
+
+    import rasterio
+
+    with rasterio.open(entry["pre"][0]) as merged:
+        data = merged.read(1)
+    assert np.allclose(data[:, : grid.shape[1] // 2], 0.2) and np.allclose(data[:, grid.shape[1] // 2 :], 0.4)

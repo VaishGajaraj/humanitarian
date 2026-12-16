@@ -25,6 +25,8 @@ from collections import Counter
 from datetime import timedelta
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from sudan_radar.events import load_events, load_local_aois  # noqa: E402
@@ -75,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.relative_orbit is not None:
             scenes = [scene for scene in scenes if scene.path == args.relative_orbit]
+        scenes, frames = _one_per_day(scenes)
         stacks = plan_stacks(scenes, event.window_start, event.window_end, post_days=args.post_days)
         if not stacks or not stacks[0].usable:
             continue
@@ -88,7 +91,10 @@ def main(argv: list[str] | None = None) -> int:
             for scene in chosen:
                 out = folder / f"{scene.scene_id}_{args.polarization}.tif"
                 if not out.exists():
-                    layer = read_geotiff(sign(scene.href(args.polarization), token), grid)
+                    layer = None
+                    for frame in frames[scene.scene_id]:
+                        part = read_geotiff(sign(frame.href(args.polarization), token), grid)
+                        layer = part if layer is None else np.where(np.isfinite(layer), layer, part)
                     _write(out, layer, grid)
                 entry[side].append(str(out))
         manifest[event.event_id] = entry
@@ -110,6 +116,23 @@ def main(argv: list[str] | None = None) -> int:
     assert_public_safe(summary)
     print(json.dumps(summary, indent=2))
     return 0
+
+
+def _one_per_day(scenes):
+    """Merge frames of one acquisition: same track, same day, adjacent slices.
+
+    A site near a slice boundary can appear in two frames taken seconds apart. Counted
+    as two scenes, they would double that date's weight in the before or after stack,
+    so each (track, day) becomes one scene whose frames are mosaicked when read
+    (amendment 4).
+    """
+
+    groups: dict = {}
+    for scene in scenes:
+        groups.setdefault((scene.track, scene.acquired.date()), []).append(scene)
+    representatives = [members[0] for members in groups.values()]
+    frames = {members[0].scene_id: members for members in groups.values()}
+    return sorted(representatives, key=lambda scene: scene.acquired), frames
 
 
 def _median(values: list[int]) -> float:

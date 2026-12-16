@@ -149,3 +149,53 @@ disc. Damage to these sites before October 2023 would fall inside the 2024
 before-scenes and lower their scores. A difference in when the rains started between
 2024 and 2021 shows up as a difference between the classes that has nothing to do
 with burning; the ring-corrected score is the check on that.
+
+### Amendment 4, 16 December 2026: a second, dry-season event table
+
+Written after the first real run (amendment 3, results in `docs/critique.md`) and
+before any scene of this second table has been downloaded or scored. Checked
+beforehand: only which Sentinel-1 scenes the catalogue holds over Kutum locality, by
+year, platform and track.
+
+**Why.** Every window in the first table touched June, so its after-scenes fell in the
+early rains and hypothesis 1 (dry season) was never tested. Yale HRL's report on 14
+communities burned in Kutum locality between 2 and 12 October 2024 gives a window
+that the season rule in `events.rainy_season`, unchanged, puts in the dry season. The
+after-scenes (13 October to 11 December) fall after the rains end.
+
+**Events.** `data/events_yale_hrl_kutum_oct2024.csv`, ids `yk24-01` to `yk24-14`, one
+window for all, 2 to 12 October 2024, the report's own overall dates. The report's
+per-community windows all fall inside it. Its coordinates were copied twice, from the
+summary table and from the community pages; they agree. Footprints are 200 m discs,
+kept in `local/`.
+
+**Controls.** The same 14 sites over 2 to 12 October:
+
+- **Primary: 2022** (`data/controls_placebo_kutum_2022.csv`, ids `pk22-NN`). Pre-war,
+  and imaged by Sentinel-1A on track 138 like 2024, with about the same number of
+  scenes, so satellite and stack size match.
+- **Secondary: 2021** (`pk21-NN`), Sentinel-1B on track 138.
+- **Year-to-year check:** 2022 against 2021, both pre-war, reported beside the paired
+  check, because the first run showed that the year alone can move the score as much
+  as anything else.
+
+**Everything else** is as in the table above and amendment 3: track 138 only, VV
+primary and VH secondary, the backscatter threshold of 3.0, the 75th percentile, the
+ring-corrected score as exploratory, groups under 5 withheld.
+
+**One processing fix, applying to both classes.** Around Kutum some passes are cut
+into two adjacent frames, so a site near the cut appears twice on the same day.
+Counted as two scenes, that date would weigh double in the t-statistic. The fetch
+step now treats each track and day as one scene and mosaics its frames
+(`fetch_pc_rtc._one_per_day`). The first run had no same-day duplicates, so its
+results are unchanged.
+
+**Known weaknesses, written down now.** Fourteen sites per class is small; an AUC
+from 14 against 14 has a wide margin. The 180-day before-stack reaches back into the
+rainy season (April to October), so before-scenes vary a lot and the t-statistic
+will be damped for both classes. The communities are within a few kilometres of each
+other, so one bad year in that area moves them all together.
+
+**What would count.** Hypothesis 1 passes if the VV AUC against 2022 is at least
+0.70. It fails otherwise, including if the year-to-year check shows the 2022 against
+2021 difference to be as large as the 2024 against 2022 one.
