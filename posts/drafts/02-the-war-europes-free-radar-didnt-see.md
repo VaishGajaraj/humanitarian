@@ -65,6 +65,8 @@ Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of
 southern Libya, where the city of Sabha got no data for three years [confirmed for
 Sabha in two archives; the shares in one].[^12]
 
+![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
+
 Sudan was one of the darkest pieces of that hole, and the only one with a war of
 its size. Being covered only by the dead satellite made a place likely to go dark,
 not certain: Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, and
