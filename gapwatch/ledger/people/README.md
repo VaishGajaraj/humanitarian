@@ -9,9 +9,11 @@ below). Country and year totals only: no city's position is published.
 
 ## What it shows
 
-**In 2022 and 2023, about 7% of the world's listed city-dwellers lived where free
-radar went dark: about 150 to 170 million people in an average quarter, against under
-1% (5 million) in 2021.** [confirmed for this archive]
+**In 2022 and 2023, about 6 to 7% of the world's listed city-dwellers lived where free
+radar went dark: about 140 to 160 million people in an average quarter, against under
+1% (5 million) in 2021.** [confirmed for this archive] Those figures judge each city at
+its own position (below); the table that follows judges it by the centre of its grid
+square, which reads about half a point higher.
 
 | Year | Share of city population dark | People dark, average quarter | Countries with any |
 |---|---|---|---|
@@ -21,7 +23,9 @@ radar went dark: about 150 to 170 million people in an average quarter, against 
 
 About 9 million of the 2022 figure is Chicago, counted dark all year
 because the centre of its grid square is in Lake Michigan; it was not dark in 2023 (see "The second archive"
-below). [confirmed] A recount that judges each city at its own position is under way.
+below). [confirmed] Judged at each city's own position, the figures are 6.9% (156
+million) in 2022 and 6.2% (141 million) in 2023; see "Judged at each city's own
+position" below.
 
 That is far less than the share of land that went dark (nearly a quarter, `../world/`),
 because the hole lay mostly over desert, steppe and Siberia. But where it covered
@@ -90,8 +94,8 @@ quarter in 2022 in the standard land mode. Rerunning the US count
 reproduces the ledger exactly (51 dark city-quarters), and the other dark US places
 are small Midwest and Northwest towns. So in Microsoft's count about 9 million of the
 US's 10 million dark in 2022 are an artefact of where the square's centre falls, not
-a gap in coverage. Any coastal city can have the same problem; the recount judged at
-each city's own position is under way.
+a gap in coverage. Any coastal city can have the same problem; the recount below judges
+each city at its own position.
 
 **The difference is how each archive draws a scene's outline at the edge of a swath,
 not missing scenes.** [confirmed] Listing every 2022 pass over five cities in both
@@ -126,6 +130,46 @@ archive too: no passes at all over Pyongyang, Harare, Luanda and Novosibirsk in 
 2023, and none over Rio de Janeiro in 2023 (two in each of its first two quarters of
 2022). [confirmed in two archives] Table: `second_archive.csv`
 (per country and year: people per quarter, people dark in each archive, share in each).
+
+## Judged at each city's own position (16 December 2026)
+
+Everything above asks whether the centre of the 0.25 degree square around a city was
+imaged. That centre can fall on water the radar does not image (Chicago, above), and
+for 306 of Natural Earth's 7,342 places the position the ledger reads differs from the
+map point by more than 1 km (critique 42 in `../../docs/critique.md`). So the count was
+run again asking about each city's own listed position (`gapwatch exposure --at
+point`), with a range: outlines grown by 15 km (a pass counts if it comes within 15 km)
+and shrunk by 15 km (the city must lie at least 15 km inside), 15 km being the most the
+two archives' outlines were seen to differ.
+
+**Judged at the city itself, 6.9% of listed city-dwellers were under the radar hole in
+2022 and 6.2% in 2023 (156 and 141 million a quarter), against 7.3% and 6.5% by grid
+square.** [confirmed for this archive]
+
+| Year | By grid square | At the city | Outlines 15 km wider | Outlines 15 km narrower |
+|---|---|---|---|---|
+| 2021 | 0.23% | 0.23% (5 million) | 0.18% | 7.1% |
+| 2022 | 7.3% | 6.9% (156 million) | 5.9% (135 million) | 17.7% (403 million) |
+| 2023 | 6.5% | 6.2% (141 million) | 5.3% (121 million) | 16.7% (380 million) |
+
+Growing the outlines moves the count by about a point; shrinking them more than
+doubles it, and even 2021 reads 7%. So many cities sit within 15 km of a swath's edge,
+where the outline decides. The narrow column is an outer bound, not an estimate: it
+treats every outline as 15 km too wide, while the image checks at five towns found the
+outlines wrong in both directions. The count at the city is the best single figure.
+[likely]
+
+Where it moved most:
+
+- **United States:** 4.2% to 0.5% in 2022 (Chicago).
+- **Venezuela:** 30% to 18% in 2022 and 24% to 17% in 2023, close to NASA's 17% and 16%.
+- **South Sudan:** 47% to 25% in 2022; Wau and Gogrial are covered at their own
+  positions, though not at their squares' centres.
+
+Botswana went the other way, 46% to 49% in 2022. Every other country moved by less
+than three points. Table: `at_point.csv` (per
+country and year: people per quarter, people dark by square, at the city, and with
+outlines grown and shrunk). The same recount in NASA's archive is running.
 
 ## Counting everyone, not just cities (16 December 2026)
 
