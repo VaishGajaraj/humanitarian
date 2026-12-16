@@ -70,6 +70,10 @@ what is still unconfirmed. Strongest first. None is drafted or published yet.
   Sudan in wartime; the war simply started inside a hole that already existed. Others
   have mentioned the gap in passing (CEOBS, Van Den Hoek in MERIP); nobody I found has
   measured it or set it against Ukraine and Gaza.
+- **The sharper version.** It was not the Sahel in general. Mali, Burkina Faso,
+  Niger, Tigray and eastern Congo kept 25 to 30 passes a year through 2023 and 2024.
+  The dark band sat over Sudan's middle. Of the region's wars, the one that went
+  unwatched was the largest.
 - **Unconfirmed.** Why central Sudan was dropped from the single-satellite plan
   (likely: whole tracks left out, not a decision about Sudan); whether commercial
   radar filled the gap, and for whom.
