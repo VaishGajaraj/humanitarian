@@ -469,6 +469,30 @@ def test_exposure_edge_range_grows_and_shrinks_the_outlines(tmp_path):
     assert json.loads((out / "meta.json").read_text())["edge_km"] == 40.0
 
 
+def test_exposure_at_point_judges_the_event_not_its_square_centre(tmp_path):
+    import csv as csv_
+    # Radar covers west of -19.64. The event at -19.65 is covered, but its square
+    # (-19.75..-19.5) is centred at -19.625, outside the footprint.
+    t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19.64, -39))}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv_.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-02-10", "-39.6", "-19.65", "7", "1"])
+    darks = []
+    for at in ("square", "point"):
+        out = local / f"exposure_{at}"
+        assert main(["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+                     "--local", str(local), "--out", str(out), "--at", at],
+                    transport=FakeCatalogue(t), fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                    today=date(2023, 1, 5)) == 0
+        darks.append(next(csv_.DictReader((out / "exposure.csv").open()))["weight_dark"])
+        assert json.loads((out / "meta.json").read_text())["at"] == at
+    assert darks == ["7", "0"]
+
+
 def test_exposure_refuses_an_events_file_outside_local(tmp_path):
     events = tmp_path / "events.csv"
     events.write_text("date_start,latitude,longitude\n2022-01-01,0,0\n")

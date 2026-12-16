@@ -117,6 +117,8 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     ex.add_argument("--part", default="1/1", help="N/M: search only the Nth of M country groups, balanced by events")
     ex.add_argument("--edge-km", type=float, default=0.0,
                     help="also count with scene outlines grown and shrunk by this many km (swath-edge range)")
+    ex.add_argument("--at", choices=["square", "point"], default="square",
+                    help="judge each event at its square's centre (the ledgers so far) or at its own position")
     ch = sub.add_parser("chart", help="draw the one-page chart of the dark share by quarter from global.csv")
     ch.add_argument("global_csv", type=Path)
     ch.add_argument("--out", type=Path, required=True, help="the SVG to write")
@@ -276,7 +278,8 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
         try:
             country_rows, _ = exposure.rows_for_country(iso3, grouped[iso3], years, cell=args.cell, transport=search,
                                                         archive=args.archive, today=today,
-                                                        edge_km=getattr(args, "edge_km", 0.0))
+                                                        edge_km=getattr(args, "edge_km", 0.0),
+                                                        at=getattr(args, "at", "square"))
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             failed.append(iso3)
             print(f"{iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
@@ -289,7 +292,7 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
             "left_out_unreadable": note["unreadable"], "outside_every_outline": outside,
             "weight_column": note["weight_column"], "search_failed": failed,
             "part": f"{part + 1}/{parts}", "countries": sorted(grouped),
-            "edge_km": getattr(args, "edge_km", 0.0)}
+            "edge_km": getattr(args, "edge_km", 0.0), "at": getattr(args, "at", "square")}
     print(str(exposure.write(rows, meta, args.out)))
     return 0
 
