@@ -21,7 +21,7 @@ on:
         type: choice
         options: ["run", "ledger", "world", "people", "people-print", "faults", "nisar"]
       shards:
-        description: "World job only: which of the six parts to run, as a JSON list"
+        description: "World and nisar jobs: which of the six parts to run, as a JSON list"
         required: false
         default: '["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]'
       parts_from_run:
@@ -284,12 +284,17 @@ jobs:
 
   nisar:
     # Does the new free L-band satellite (NISAR) see the crisis countries? Counts NISAR
-    # GCOV products at ASF per country per quarter for 2026, beside Sentinel-1 in the
-    # same archive. Searching needs no login; nothing is downloaded. Country-quarter
-    # rows only, printed to the log.
+    # GCOV products at ASF per country per quarter for 2026, in six parallel parts.
+    # Searching needs no login; nothing is downloaded. Country-quarter rows only,
+    # printed to the log as each country finishes, so a stopped part still reports.
+    # Sentinel-1 for 2026 is already in the crisis ledger, so it is not repeated here.
     if: github.event.inputs.job == 'nisar'
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(github.event.inputs.shards || '["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -297,20 +302,26 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: python -m pip install -e "./gapwatch"
-      - name: Ledgers (NISAR and Sentinel-1 at ASF, 2026)
+      - name: NISAR ledger at ASF, 2026
         env:
+          SHARD: ${{ matrix.shard }}
           AREAS: ${{ github.event.inputs.areas }}
         run: |
-          for archive in asf-nisar asf; do
-            gapwatch ledger --archive "$archive" --watchlist gapwatch/data/watchlist.csv --from-year 2026 --to-year 2026 \
-              ${AREAS:+--areas "$AREAS"} --local gapwatch/local --out "gapwatch/local/nisar/$archive" || true
-          done
+          gapwatch ledger --archive asf-nisar --watchlist gapwatch/data/watchlist.csv --from-year 2026 --to-year 2026 \
+            ${AREAS:+--areas "$AREAS"} --shard "$SHARD" --local gapwatch/local --out gapwatch/local/nisar || true
       - name: Print the counts
         if: always()
         run: |
-          for archive in asf-nisar asf; do
-            echo "=== $archive ledger.csv ==="; cat "gapwatch/local/nisar/$archive/ledger.csv" || true; echo "=== end ==="
-          done
+          echo "=== nisar rows ==="
+          python - <<'PY'
+          import glob, json
+          print("iso3,year,quarter,cells,share_below_minimum,passes")
+          for path in sorted(glob.glob("gapwatch/local/nisar/areas/*.json")):
+              record = json.load(open(path))
+              for r in record["rows"]:
+                  print(",".join(str(r.get(k, "")) for k in ("iso3", "year", "quarter", "cells", "share_below_minimum", "passes")))
+          PY
+          echo "=== end ==="
 
   people-print:
     # By hand: print the country-year counts from an earlier people run's artifacts.
