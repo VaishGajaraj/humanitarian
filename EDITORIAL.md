@@ -74,9 +74,12 @@ what is still unconfirmed. Strongest first. None is drafted or published yet.
   Niger, Tigray and eastern Congo kept 25 to 30 passes a year through 2023 and 2024.
   The dark band sat over Sudan's middle. Of the region's wars, the one that went
   unwatched was the largest.
+- **The turn in the story.** The UN's own comprehensive damage assessment of Sudan
+  lists only commercial optical imagery; a commercial radar firm imaged Khartoum's
+  airport for its customers. Seeing Sudan's war from space depended on who could pay.
 - **Unconfirmed.** Why central Sudan was dropped from the single-satellite plan
-  (likely: whole tracks left out, not a decision about Sudan); whether commercial
-  radar filled the gap, and for whom.
+  (likely: whole tracks left out, not a decision about Sudan); how much of Sudan any
+  commercial radar covered.
 - **Safety.** City-level counts only.
 
 ### B. The satellite came back three days after the war's second anniversary

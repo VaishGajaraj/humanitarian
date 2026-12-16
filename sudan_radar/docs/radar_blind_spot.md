@@ -155,6 +155,27 @@ siege was imaged once.
   its pre-war rate, so radar did exist for the 2023 killings around El Geneina. It was
   central Sudan that went dark.
 
+## Who filled the gap, and with what (confirmed from each source's own text)
+
+- **Commercial optical imagery did most of the work.** UNOSAT's comprehensive damage
+  assessment of Sudan (product CE20231504SDN, December 2025) lists only
+  very-high-resolution commercial optical images (WorldView, GeoEye, Pléiades) and
+  does not mention radar. Yale's Humanitarian Research Lab reports on Khartoum and
+  Darfur also rest on commercial optical imagery and fire detections.
+- **Commercial radar was there for some places, for paying users.** Capella Space
+  published a case study of Khartoum International Airport using its own radar images
+  tasked from April 2023, with amplitude change detection through the summer of 2023.
+  Its images are sold through its console; the case study does not say the data was
+  open.
+- **Academic fire mapping used commercial optical too.** A 2025 study of near-real
+  time fire detection in the Sudan conflict (arXiv 2512.07925) uses PlanetScope
+  imagery.
+
+What this means (likely): in central Sudan in 2023 and 2024, what could be seen from
+space depended on who could pay for it or get a provider to task a satellite. The
+free, all-weather, everywhere-every-12-days record that researchers and small newsrooms
+used for Ukraine and Gaza did not exist there.
+
 ## Limits
 
 - Counts are of catalogue entries, not of usable images; some images may be partly
@@ -164,7 +185,8 @@ siege was imaged once.
   cities (likely). I could not reach ESA's own catalogue from this machine.
 - Other radar satellites (commercial, and national missions such as RADARSAT,
   ALOS-2 and COSMO-SkyMed) may have imaged Sudan; this note is about free, open data.
-  Whether commercial radar filled the gap, and for whom, is unverified.
+  Capella's Khartoum work shows commercial radar existed for some places; how much of
+  Sudan any commercial radar covered is unverified.
 
 ## How to check it yourself
 
