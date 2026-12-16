@@ -194,23 +194,41 @@ Why not to believe it yet:
 1. *It was found by looking.* The direction was not set before scoring, and I
    checked two polarisations and two scores. One of four pointing strongly is what
    chance plus a real effect would both produce.
-2. *It may be the season, not the razing.* The 2024 window starts at the end of the
-   dry season. If 2024's first rains came earlier or later around these sites than in
-   2020 and 2021, the ring of farmland can green up while bare compounds do not, and
-   the contrast falls. The year-to-year check argues against a general seasonal
-   swing but not against one specific to 2024.
-3. *One satellite in 2024, another in 2020 and 2021.* 2024 is Sentinel-1A, the
-   controls Sentinel-1B. Calibration offsets cancel because each date's contrast is
-   inside one image, but the two satellites' noise floors differ, and VH is near the
-   noise floor over dry land. A lower noise floor on one satellite could shrink
-   contrast on its own.
+2. *It may be the season, not the razing.* Checked the same day (see below). The
+   ring did not green up: it got darker too. So the specific worry, farmland around
+   the village brightening while compounds stay bare, is ruled out. But a different
+   one remains: in 2024 the whole area darkened over the window more than in 2020 or
+   2021, and villages darkened more than their surroundings. A drier late dry season
+   in 2024 that affects compounds more than open ground would look the same as
+   razing.
+3. *Two satellites.* Checked: every 2024 series is Sentinel-1A and every control
+   series Sentinel-1B, so each series comes from one satellite and a calibration
+   offset between them cannot create a change within a series. The satellites still
+   differ in level (2024 village VH is about 1 dB brighter before the window), and VH
+   sits near the noise floor over dry land, so a difference in how each responds near
+   that floor is not ruled out.
 4. *Shared weather.* The sites cluster, so 37 sites are far fewer than 37
    independent tests; the p-values overstate the evidence.
 
 **What would make it real.** A new event set, with the direction fixed beforehand.
-That is now amendment 6 in `preregistration.md`. Point 3 can be checked without new
-events: compare VH contrast of the same sites in 2021 between Sentinel-1A and
-Sentinel-1B dates. Not done yet.
+That is now amendment 6 in `preregistration.md`.
+
+**Where the darkening comes from (checked 16 December 2026, exploratory).** Splitting
+the VH contrast into its two parts, the change from before the window to its last two
+dates, as medians:
+
+| | Village change (dB) | Ring change (dB) | Villages darker | Rings darker |
+|---|---|---|---|---|
+| 2024, razed | -0.42 | -0.13 | 86% | 92% |
+| 2021, same sites | +0.17 | -0.05 | 31% | 62% |
+| 2020, same sites | +0.22 | +0.01 | 18% | 38% |
+
+The village itself lost about half a decibel of cross-polarised return while it rose
+slightly in normal years; the ring darkened a little in 2024 too. This fits razing
+(burned thatch, fences and trees no longer scatter) and also fits a drier 2024. It
+cannot separate them; only new events can. VV shows the same pattern with a larger
+area-wide darkening (ring -0.58 dB in 2024, against -0.30 and -0.27), which is why
+VV contrast showed little.
 
 **The bigger finding from this round** is not about villages but about the archive:
 Sentinel-1 took almost no images of central Sudan from 2022 until April 2025. It is
