@@ -67,6 +67,37 @@ ASF also lists some non-standard products over El Fasher in 2022 to 2024 (one SL
 scene and a number of derived or burst products); none adds an independent pass.
 Counts were taken on 16 December 2026.
 
+## Was Sudan singled out? Other conflict areas, same years
+
+The same count (Planetary Computer, 0.25 degree cells, distinct passes) over a box
+around each country or region. Boxes overlap neighbours at the edges, so shares are
+approximate.
+
+| Area | Median passes 2021 | Median passes 2023 | Cells with none, 2023 | Cells with none, 2024 |
+|---|---|---|---|---|
+| Sudan | 30 | 0 | 67% | 62% |
+| Darfur (within Sudan) | 28 | 0 | 74% | 68% |
+| Chad | 53 | 28 | 39% | 38% |
+| South Sudan | 41 | 27 | 33% | 34% |
+| Niger | 30 | 29 | 8% | 8% |
+| Mali | 30 | 29 | 7% | 7% |
+| Burkina Faso | 55 | 29 | 0% | 0% |
+| Tigray, Ethiopia | 55 | 30 | 0% | 0% |
+| Eastern DR Congo | 73 | 57 | 0% | 0% |
+
+**What this shows (confirmed for the archive).** Losing a satellite halved the
+passes almost everywhere, but only one area went dark. The dark area is a band
+centred on Sudan's middle longitudes (in 2023 nearly every cell from Darfur's
+eastern edge to the Nile valley had no pass), which spills into the eastern half of
+Chad's northern desert and the western part of South Sudan. The Sahel's other
+conflicts (Mali, Burkina Faso, Niger), Tigray and eastern Congo kept about 25 to 30
+passes a year. Eastern Chad's border area, where most refugees from Darfur went,
+kept about 28 passes a year, with a fifth of it dark.
+
+**What it does not show.** Whether anyone chose this. A band of tracks dropped from
+the plan for any reason, cost, downlink capacity or priority elsewhere, would look
+the same. I found no statement from ESA about Sudan (unverified either way).
+
 ## Why (likely)
 
 - **Confirmed:** Sentinel-1B failed on 23 December 2021 and the mission was ended

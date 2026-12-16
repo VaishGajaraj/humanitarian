@@ -101,9 +101,10 @@ published work doing it; that is a claim about my search, so it is labelled like
 ### 2. Where can free radar see at all? A coverage audit (first version done)
 
 - **Status (16 December 2026).** Done for Sudan with Sentinel-1:
-  `sudan_radar/docs/radar_blind_spot.md`. Next: the same count for other conflict
-  zones in the Sahel (Chad, Mali, Burkina Faso, Niger, South Sudan) and for NISAR once
-  its catalogue is reachable.
+  `sudan_radar/docs/radar_blind_spot.md`. Neighbours and other conflicts
+  counted the same day: only Sudan went dark (Chad and South Sudan lost a third at the
+  edges nearest Sudan; Mali, Burkina Faso, Niger, Tigray and eastern Congo kept
+  coverage). Next: NISAR once its catalogue is reachable.
 
 
 - **Question.** For each Sudanese state and month since 2023, how many Sentinel-1 and
