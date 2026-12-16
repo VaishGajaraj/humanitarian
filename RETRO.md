@@ -185,3 +185,20 @@ What went badly:
 - EDITORIAL entry D re-labelled.
 - `gapwatch/` (the coverage monitor) counts a cell as seen only when a swath covers
   its centre, which avoids the El Fasher edge problem by construction.
+
+## Follow-up, 16 December 2026 (after the coverage ledger)
+
+- **Quotes re-checked word for word.** CEOBS (21 May 2025): "a failure of the ESA's
+  Sentinel-1 satellite meant that the data required for Sudan was unavailable".
+  MERIP (11 Feb 2026, Van Den Hoek): "In this case, we saw very clear gaps over a
+  stretch of Africa, which included Sudan." Both match the draft.
+- **"The only public mentions I found" was wrong.** Two more turned up: a Purdue
+  graduate poster on wartime Khartoum (fall 2026) says radar "was limited by a gap of
+  more than two years in image coverage", and a February 2026 thread on the
+  Copernicus Data Space forum asked about holes in the 2022 to 2025 radar mosaics.
+  The draft now cites both, and the novelty claim is narrowed to "nobody had counted
+  it across countries or named where it fell".
+- **A claim I nearly added and cut.** While adding the ledger to the draft I wrote
+  "wherever the dead satellite had been the only one looking, nobody looked". Bogotá
+  and Cúcuta were Sentinel-1B only in 2021 and Sentinel-1A covered them in 2023, so
+  the sentence was false. The draft says the narrower true thing.
