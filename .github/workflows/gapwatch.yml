@@ -14,13 +14,19 @@ on:
         description: "ISO3 codes, comma-separated (blank for the whole watchlist)"
         required: false
         default: ""
+      job:
+        description: "Which to run by hand: the monthly monitor or the ledger"
+        required: false
+        default: "run"
+        type: choice
+        options: ["run", "ledger"]
 
 permissions:
   contents: read
 
 jobs:
   run:
-    if: github.event.schedule != '0 6 3 1,4,7,10 *'
+    if: (github.event_name == 'schedule' && github.event.schedule != '0 6 3 1,4,7,10 *') || github.event.inputs.job == 'run'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -47,7 +53,7 @@ jobs:
 
   ledger:
     # Quarterly: rebuild the coverage ledger from 2019 to the last finished quarter.
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 6 3 1,4,7,10 *'
+    if: github.event.schedule == '0 6 3 1,4,7,10 *' || github.event.inputs.job == 'ledger'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -57,14 +63,27 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: python -m pip install -e "./gapwatch"
-      - name: Ledger
+      - name: Ledger (Planetary Computer)
         env:
           AREAS: ${{ github.event.inputs.areas }}
         run: |
           gapwatch ledger --watchlist gapwatch/data/watchlist.csv --from-year 2019 \
-            ${AREAS:+--areas "$AREAS"} --local gapwatch/local --out gapwatch/local/ledger
-      - name: Summary
-        run: cat gapwatch/local/ledger/LEDGER.md >> "$GITHUB_STEP_SUMMARY"
+            ${AREAS:+--areas "$AREAS"} --local gapwatch/local --out gapwatch/local/ledger/planetary
+      - name: Ledger (NASA ASF, second archive)
+        env:
+          AREAS: ${{ github.event.inputs.areas }}
+        run: |
+          gapwatch ledger --archive asf --watchlist gapwatch/data/watchlist.csv --from-year 2019 \
+            ${AREAS:+--areas "$AREAS"} --local gapwatch/local --out gapwatch/local/ledger/asf
+      - name: Compare the two archives
+        run: |
+          gapwatch compare gapwatch/local/ledger/planetary/ledger.csv gapwatch/local/ledger/asf/ledger.csv \
+            > gapwatch/local/ledger/disagreements.txt
+          cat gapwatch/local/ledger/planetary/LEDGER.md >> "$GITHUB_STEP_SUMMARY"
+          echo "## Second archive (ASF)" >> "$GITHUB_STEP_SUMMARY"
+          sed -n '/## Dark spells/,$p' gapwatch/local/ledger/asf/LEDGER.md >> "$GITHUB_STEP_SUMMARY"
+          echo "## Quarters where the archives disagree" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat gapwatch/local/ledger/disagreements.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: gapwatch-ledger-${{ github.run_id }}

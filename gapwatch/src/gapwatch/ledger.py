@@ -34,7 +34,7 @@ def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
     return date(year, first, 1), date.fromordinal(end.toordinal() - 1)
 
 
-def rows_for_area(area, geometry, years, *, cell, transport, today) -> tuple[list[dict], list[dict]]:
+def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str = "planetary") -> tuple[list[dict], list[dict]]:
     """One row per finished quarter. A quarter that has not ended yet is left out,
     because a part-quarter would read as a gap."""
 
@@ -43,8 +43,12 @@ def rows_for_area(area, geometry, years, *, cell, transport, today) -> tuple[lis
     for year in years:
         if date(year, 1, 1) > today:
             continue
-        items, record = catalogue.search(catalogue.RADAR, geometry.bounds, date(year, 1, 1), date(year, 12, 31),
-                                         transport=transport)
+        if archive == "asf":
+            items, record = catalogue.search_asf(geometry.bounds, date(year, 1, 1), date(year, 12, 31),
+                                                 transport=transport)
+        else:
+            items, record = catalogue.search(catalogue.RADAR, geometry.bounds, date(year, 1, 1), date(year, 12, 31),
+                                             transport=transport)
         provenance.append({"iso3": area.iso3, "year": year, **record})
         for quarter in QUARTER_MONTHS:
             start, end = quarter_bounds(year, quarter)
@@ -138,3 +142,31 @@ def write(rows: list[dict], spells: list[dict], meta: dict, provenance: list[dic
     md = out / "LEDGER.md"
     md.write_text(to_markdown(rows, spells, meta))
     return md
+
+
+def compare(first: list[dict], second: list[dict], *, threshold: float = 0.10) -> list[dict]:
+    """Quarters where two archives disagree about how dark a country was: the share of
+    cells below the minimum differs by more than `threshold`, or one calls it a dark
+    quarter (at least DARK_SHARE) and the other does not. Rows present in only one
+    archive are listed too."""
+
+    key = lambda r: (r["iso3"], int(r["year"]), int(r["quarter"]))
+    a = {key(r): r for r in first}
+    b = {key(r): r for r in second}
+    out = []
+    for k in sorted(set(a) | set(b)):
+        if k not in a or k not in b:
+            out.append({"iso3": k[0], "year": k[1], "quarter": k[2], "first": a.get(k, {}).get("share_below_minimum"),
+                        "second": b.get(k, {}).get("share_below_minimum"), "reason": "missing in one archive"})
+            continue
+        x, y = float(a[k]["share_below_minimum"]), float(b[k]["share_below_minimum"])
+        dark_x, dark_y = x >= assess.DARK_SHARE, y >= assess.DARK_SHARE
+        if abs(x - y) > threshold or dark_x != dark_y:
+            out.append({"iso3": k[0], "year": k[1], "quarter": k[2], "first": x, "second": y,
+                        "reason": "dark in one archive only" if dark_x != dark_y else "shares differ"})
+    return out
+
+
+def read_csv(path: Path) -> list[dict]:
+    with path.open() as handle:
+        return list(csv.DictReader(handle))

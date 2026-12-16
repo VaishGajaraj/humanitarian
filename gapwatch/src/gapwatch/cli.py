@@ -67,7 +67,8 @@ def assess_area(area, geometry, *, start, end, baseline_years, cell, sources, tr
     return row, minimum
 
 
-def main(argv: list[str] | None = None, *, transport=catalogue.default_transport, fetch_boundaries=None, today=None) -> int:
+def main(argv: list[str] | None = None, *, transport=catalogue.default_transport, fetch_boundaries=None, today=None,
+         asf_transport=None) -> int:
     parser = argparse.ArgumentParser(prog="gapwatch", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run")
@@ -89,13 +90,26 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     led.add_argument("--to-year", type=int, default=None, help="default: this year (finished quarters only)")
     led.add_argument("--cell", type=float, default=0.25)
     led.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
+    led.add_argument("--archive", choices=["planetary", "asf"], default="planetary",
+                     help="which catalogue to count: Microsoft Planetary Computer (default) or NASA's ASF")
     led.add_argument("--out", type=Path, required=True)
+    cmp_ = sub.add_parser("compare", help="list quarters where two ledgers (two archives) disagree")
+    cmp_.add_argument("first", type=Path, help="ledger.csv from one archive")
+    cmp_.add_argument("second", type=Path, help="ledger.csv from the other")
+    cmp_.add_argument("--threshold", type=float, default=0.10)
     args = parser.parse_args(argv)
 
+    if args.command == "compare":
+        disagreements = ledger.compare(ledger.read_csv(args.first), ledger.read_csv(args.second), threshold=args.threshold)
+        for row in disagreements:
+            print(f"{row['iso3']} {row['year']} Q{row['quarter']}: {row['first']} vs {row['second']} ({row['reason']})")
+        print(f"{len(disagreements)} quarters disagree", file=sys.stderr)
+        return 0
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
     if args.command == "ledger":
-        return run_ledger(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today())
+        return run_ledger(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today(),
+                          asf_transport=asf_transport)
 
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
@@ -135,7 +149,7 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     return 0
 
 
-def run_ledger(args, *, transport, fetch_boundaries, today) -> int:
+def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) -> int:
     areas = load_watchlist(args.watchlist)
     wanted = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
     if wanted:
@@ -148,14 +162,16 @@ def run_ledger(args, *, transport, fetch_boundaries, today) -> int:
         if geometry is None:
             skipped.append(area.iso3)
             continue
-        area_rows, area_provenance = ledger.rows_for_area(area, geometry, years, cell=args.cell,
-                                                          transport=transport, today=today)
+        area_rows, area_provenance = ledger.rows_for_area(
+            area, geometry, years, cell=args.cell, today=today, archive=args.archive,
+            transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
         rows += area_rows
         provenance += area_provenance
         print(f"{area.iso3}: {len(area_rows)} quarters", file=sys.stderr)
     spells = ledger.dark_spells(rows)
     meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd)", "cell_degrees": args.cell,
+            "catalogue": ("NASA Alaska Satellite Facility search API (GRD_HD, IW)" if args.archive == "asf"
+                          else "Microsoft Planetary Computer STAC (sentinel-1-grd)"), "cell_degrees": args.cell,
             "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "skipped_no_outline": skipped}
     print(str(ledger.write(rows, spells, meta, provenance, args.out)))

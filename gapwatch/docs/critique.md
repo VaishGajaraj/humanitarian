@@ -110,6 +110,6 @@ merged). Findings are in `../ledger/README.md`. Critique:
     countries that are not on the crisis list. A ledger of every country would show
     the true shape of the 2022 to 2025 gap; about six hours of catalogue reads, fine
     for the quarterly Actions job if the list is widened.
-12. *Still one archive.* The ledger counts Planetary Computer products. Spot checks
+12. *Still one archive (addressed: `--archive asf` and `gapwatch compare`, run in the quarterly job).* The ledger counts Planetary Computer products. Spot checks
     against ASF agree for every place checked so far (Sabha, Puerto Carreño, the four
     Sudanese cities), but ASF as a second source in code would make that routine.

@@ -166,3 +166,76 @@ def test_dark_spells_break_on_a_missing_quarter():
     row = lambda y, q, s: {"iso3": "AAA", "name": "Alpha", "year": y, "quarter": q, "share_below_minimum": s}
     spells = dark_spells([row(2022, 1, 0.9), row(2022, 2, 0.8), row(2022, 4, 0.7), row(2023, 1, 0.1)])
     assert [(s["from"], s["to"], s["quarters"]) for s in spells] == [("2022 Q1", "2022 Q2", 2), ("2022 Q4", "2022 Q4", 1)]
+
+
+class FakeASF:
+    """Answers ASF param-API GET requests from the same table shape as FakeCatalogue,
+    in ASF's GeoJSON form (startTime, platform, pathNumber)."""
+
+    def __init__(self, table):
+        self.table = table
+        self.urls = []
+
+    def __call__(self, url):
+        from urllib.parse import parse_qs, urlparse
+        self.urls.append(url)
+        q = {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
+        assert q["processingLevel"] == "GRD_HD" and q["output"] == "geojson"
+        year = int(q["start"][:4])
+        coords = q["intersectsWith"][len("POLYGON(("):-2].split(",")
+        xs = [float(c.split()[0]) for c in coords]
+        ys = [float(c.split()[1]) for c in coords]
+        west, east, south, north = min(xs), max(xs), min(ys), max(ys)
+        rows = [r for r in self.table.get(("sentinel-1-grd", year), [])
+                if not (r[1][2] < west or r[1][0] > east or r[1][3] < south or r[1][1] > north)]
+        return json.dumps({"type": "FeatureCollection", "features": [
+            {"type": "Feature", "geometry": __import__("conftest").square(*bounds),
+             "properties": {"startTime": f"{day}T10:00:00Z", "platform": "Sentinel-1A", "pathNumber": i}}
+            for i, (day, bounds) in enumerate(rows)]}).encode()
+
+
+def ledger_table():
+    return {
+        ("sentinel-1-grd", 2021): every_month(2021, AAA) + every_month(2021, BBB),
+        ("sentinel-1-grd", 2022): every_month(2022, AAA, range(10, 13)) + every_month(2022, BBB),
+    }
+
+
+def run_ledger(tmp_path, name, **kwargs):
+    local = tmp_path / "local"
+    out = local / name
+    extra = ["--archive", "asf"] if "asf_transport" in kwargs else []
+    assert main(["ledger", "--watchlist", str(watchlist(tmp_path)), "--from-year", "2021", "--to-year", "2022",
+                 "--local", str(local), "--out", str(out), *extra],
+                fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2023, 1, 5), **kwargs) == 0
+    return out
+
+
+def test_asf_ledger_matches_and_compare_is_quiet(tmp_path, capsys):
+    t = ledger_table()
+    planetary = run_ledger(tmp_path, "pc", transport=FakeCatalogue(t))
+    asf = FakeASF(t)
+    other = run_ledger(tmp_path, "asf", asf_transport=asf)
+    assert asf.urls, "the ASF archive was not asked"
+    spells = list(__import__("csv").DictReader((other / "spells.csv").open()))
+    assert [(s["iso3"], s["from"], s["to"]) for s in spells] == [("AAA", "2022 Q1", "2022 Q3")]
+    assert "Alaska Satellite Facility" in (other / "LEDGER.md").read_text()
+    capsys.readouterr()
+    assert main(["compare", str(planetary / "ledger.csv"), str(other / "ledger.csv")]) == 0
+    assert "0 quarters disagree" in capsys.readouterr().err
+
+
+def test_compare_names_a_quarter_dark_in_one_archive_only():
+    from gapwatch.ledger import compare
+    row = lambda s: [{"iso3": "AAA", "year": "2022", "quarter": "1", "share_below_minimum": str(s)}]
+    out = compare(row(0.30), row(0.22))
+    assert [(r["year"], r["quarter"], r["reason"]) for r in out] == [(2022, 1, "dark in one archive only")]
+    assert compare(row(0.05), row(0.10)) == []
+
+
+def test_asf_refuses_a_full_answer():
+    from gapwatch import catalogue
+    full = lambda url: json.dumps({"features": [{"geometry": None, "properties": {}}] * 3}).encode()
+    with pytest.raises(RuntimeError):
+        catalogue.search_asf((-20, -40, -19, -39), date(2022, 1, 1), date(2022, 12, 31), transport=full, max_results=3)
