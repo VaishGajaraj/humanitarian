@@ -141,13 +141,28 @@ def search_asf(bbox, start: date, end: date, *, transport=asf_transport, max_res
     items: list[dict] = []
     calls = 0
     record: dict = {}
+    pieces = []
     piece_start = start
     while piece_start <= end:
         piece_end = min(end, piece_start + timedelta(days=chunk_days - 1))
-        piece, record = _search_asf_once(bbox, piece_start, piece_end, transport=transport, max_results=max_results)
+        pieces.append((piece_start, piece_end))
+        piece_start = piece_end + timedelta(days=1)
+    while pieces:
+        piece_start, piece_end = pieces.pop(0)
+        try:
+            piece, record = _search_asf_once(bbox, piece_start, piece_end, transport=transport,
+                                             max_results=max_results)
+        except urllib.error.HTTPError as error:
+            # The gateway's 5xx answers come back for the same big pieces again and again
+            # (North Korea, Russia, Brazil, 16 Dec 2026), so after the transport's own
+            # retries a failing piece is halved and asked again, down to one day.
+            if error.code < 500 or piece_start == piece_end:
+                raise
+            middle = piece_start + (piece_end - piece_start) // 2
+            pieces[:0] = [(piece_start, middle), (middle + timedelta(days=1), piece_end)]
+            continue
         items += piece
         calls += 1
-        piece_start = piece_end + timedelta(days=1)
     record = {**record, "query": {**record["query"], "start": f"{start.isoformat()}T00:00:00Z",
                                   "end": f"{end.isoformat()}T23:59:59Z"}, "items": len(items), "pages": calls}
     return items, record
