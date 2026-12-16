@@ -1,0 +1,118 @@
+# Roadmap
+
+Kept current as the work moves. Last revised 16 December 2026.
+
+## Goal
+
+Open, reproducible software and findings that help people who document harm to
+civilians, such as Khthon, Yale's Humanitarian Research Lab and the Centre for
+Information Resilience, decide which free satellite data they can rely on, and for
+what. The particular angle here is testing: does a free data source actually show
+what people assume it shows, measured against harm that others have already
+confirmed, with the code public and failures reported as plainly as successes.
+
+## Rules that apply to everything below
+
+- No precise location of a person, village, camp or facility in this repository.
+  Footprints and per-site results live in git-ignored `local/` folders.
+- Every claim is labelled confirmed, likely or unverified.
+- Publish aggregates and methods, never new detections or maps that could guide an
+  attack or expose people.
+- Research only: no contact with people on the ground, armed groups or officials.
+
+## Now: can free radar see a burned village in rural Sudan?
+
+`sudan_radar/`. Tests Sentinel-1 (C-band, free) and NISAR (L-band, free since 17 June
+2026) against 41 North Darfur communities that Yale's Humanitarian Research Lab
+confirmed razed between 31 March and 12 June 2024, plus control villages.
+
+| Step | State |
+|---|---|
+| Novelty check | done: optical documentation is extensive; radar on rural Sudan was not found |
+| Change detection, scoring, safeguards, CI | merged |
+| Pre-registration of hypotheses and thresholds | merged, amendment 1 added 16 Dec |
+| Simulated end-to-end run and first critique | merged (`sudan_radar/docs/critique.md`) |
+| NISAR readers | moved to the Understory repo (PR #8, merged); this study will call them from there |
+| Footprints and control villages | to do, on a local machine, never committed |
+| Coverage probe: how many scenes exist per state and month | to do; this machine cannot reach the radar archives |
+| First real scores (Sentinel-1, dry season 2024) | blocked on the two rows above |
+| First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
+
+**Blocks only Vaish can lift:** a NASA Earthdata login, and either running the
+search and download steps on his own machine or allowing this cloud machine to reach
+a radar archive (for example Microsoft's Planetary Computer, which serves
+Sentinel-1 terrain-corrected backscatter without an account).
+
+## Next avenues, ranked
+
+Each was checked against published work on 16 December 2026. "New" means I found no
+published work doing it; that is a claim about my search, so it is labelled likely.
+
+### 1. Were the fields planted? Radar for rain-fed farming under cloud
+
+- **Question.** In Darfur and Kordofan's rain-fed belt, how much farmland was planted
+  in each rainy season since 2023, compared with before the war?
+- **Why it matters.** Planting is decided in June and July, months before a harvest
+  fails. A drop in planted area is an early famine signal, and Sudan has confirmed
+  famine (IPC Phase 5) in parts of North Darfur and South Kordofan per FEWS NET.
+- **What exists (confirmed).** Optical NDVI studies of farmland loss: World Vision's
+  *The Hollowed Earth* (July 2026, about 40,000 km² degraded), Al Jazeera's Sentinel-2
+  analysis of the Gezira, Rahad and Suki schemes (May 2026), and IFPRI's Greater
+  Khartoum working paper (2025). They centre on irrigated schemes in the east and
+  centre. FAO published a remote-sensing estimate of summer cultivated area whose
+  sensors I could not read.
+- **Why it may be new (likely).** The rain-fed west is cloudy exactly when it is
+  planted, which limits optical sensors. Radar sees through cloud, and ploughing and
+  crop emergence change backscatter and coherence. I found no published radar
+  estimate of planted area in conflict-affected Darfur or Kordofan. Check FAO's
+  method before building.
+- **Data.** Sentinel-1 since 2017 (a pre-war baseline), NISAR from mid-2026, crop
+  masks from public products.
+- **Who it helps.** Famine early warning (FEWS NET, WFP, FAO), aid planners, and
+  journalists checking claims about harvests.
+- **Safety.** Field-level maps show where people live and farm. Publish only
+  aggregates by locality and season.
+- **Reuses.** The change detection, coherence, safeguards and pre-registration
+  pattern from `sudan_radar/`.
+
+### 2. Where can free radar see at all? A coverage audit
+
+- **Question.** For each Sudanese state and month since 2023, how many Sentinel-1 and
+  NISAR scenes exist, from how many tracks, and how long are the gaps?
+- **Why it matters.** Sentinel-1B failed in December 2021, which halved revisits in
+  many places until Sentinel-1C launched in December 2024, and NISAR's coverage of Sudan is not yet confirmed. Investigators need
+  to know where radar is even an option before they try it.
+- **Why it may be new (likely).** Coverage maps exist per mission, but I found none
+  framed around conflict zones and the windows investigators care about.
+- **Data.** ASF search results only; no downloads. `scripts/coverage_probe.py` already
+  does most of it.
+- **Safety.** State-level counts carry no risk.
+
+### 3. A claims ledger: confirmed, likely, unverified
+
+- **Question.** For each reported attack on a settlement, which sources report it,
+  what evidence each rests on, and what label it earns.
+- **Why it matters.** It makes this work auditable, gives the radar study cleaner
+  ground truth, and lets a reader see why something is called confirmed.
+- **What exists (confirmed).** Verification toolkits and standards (for example the
+  Berkeley Protocol and OSINT verification checklists), and monitors' own databases.
+- **Why build it anyway.** Not for novelty. It is a small, open schema and checker
+  that the other avenues depend on.
+- **Safety.** Locality-level only; no coordinates; sources linked, not copied.
+
+## Considered and dropped
+
+- **Displacement camp growth.** Already documented closely with optical imagery by
+  Yale HRL and news organisations, including Tawila and Dar As Salaam. Camps are
+  large and visible, so radar adds little. Dropped.
+- **Damage to water points, hospitals and markets.** Single wells and buildings are
+  below free radar's resolution, and hospital damage in Khartoum is already counted
+  by Yale HRL. A live map of working water points or clinics could guide an attack.
+  Dropped.
+
+## How the work runs
+
+Each piece goes through the same loop: build it, critique it honestly (is it
+correct, is it safe, would an investigator use it), write the critique into the repo,
+fix what can be fixed, then pick the next item. Critiques live beside the code, for
+example `sudan_radar/docs/critique.md`.
