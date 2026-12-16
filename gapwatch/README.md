@@ -55,6 +55,25 @@ A full run of 36 countries makes a few hundred catalogue queries and takes on th
 order of two hours. The scheduled workflow (`.github/workflows/gapwatch.yml`) runs it
 monthly and keeps the report as a downloadable artifact.
 
+### The ledger: every past quarter
+
+```bash
+gapwatch ledger --watchlist gapwatch/data/watchlist.csv --from-year 2019 \
+    --local gapwatch/local --out gapwatch/local/ledger
+```
+
+`run` only flags the latest window, so a gap that has already closed never raises
+a flag. `ledger` walks back through every finished quarter, radar only, and writes
+`ledger.csv` (one row per country and quarter: cells, median passes per cell, share
+of cells below 3 passes, number of passes, which satellites), `spells.csv` (runs of
+consecutive quarters in which at least 25% of a country's cells were dark) and
+`LEDGER.md`. Each country is searched once per year and split into quarters locally,
+about two minutes per country for 2019 to now. A quarter that has not ended is left
+out, because a part-quarter would read as a gap.
+
+The published ledger is in [`ledger/`](ledger/). It holds country codes, counts,
+shares and satellite names only.
+
 ## Safety
 
 - Country level only. The report holds country codes, counts, shares, flags and

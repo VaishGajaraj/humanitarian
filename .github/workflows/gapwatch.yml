@@ -7,6 +7,7 @@ name: gapwatch monthly run
 on:
   schedule:
     - cron: "0 6 3 * *"  # 06:00 UTC on the 3rd of each month
+    - cron: "0 6 3 1,4,7,10 *"  # the ledger, quarterly
   workflow_dispatch:
     inputs:
       areas:
@@ -19,6 +20,7 @@ permissions:
 
 jobs:
   run:
+    if: github.event.schedule != '0 6 3 1,4,7,10 *'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -41,4 +43,30 @@ jobs:
         with:
           name: gapwatch-${{ github.run_id }}
           path: gapwatch/local/reports/gapwatch_*
+          retention-days: 400
+
+  ledger:
+    # Quarterly: rebuild the coverage ledger from 2019 to the last finished quarter.
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 6 3 1,4,7,10 *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./gapwatch"
+      - name: Ledger
+        env:
+          AREAS: ${{ github.event.inputs.areas }}
+        run: |
+          gapwatch ledger --watchlist gapwatch/data/watchlist.csv --from-year 2019 \
+            ${AREAS:+--areas "$AREAS"} --local gapwatch/local --out gapwatch/local/ledger
+      - name: Summary
+        run: cat gapwatch/local/ledger/LEDGER.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gapwatch-ledger-${{ github.run_id }}
+          path: gapwatch/local/ledger
           retention-days: 400

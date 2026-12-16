@@ -6,6 +6,7 @@ Open-data work on humanitarian problems.
 - [`sudan_radar/`](sudan_radar/) — can free radar see a burned village in rural Sudan? A validation study against burnings that established monitors have already published.
 - [`planted_area/`](planted_area/) — can free radar tell whether rain-fed fields were planted, as an early famine signal? Simulated so far.
 - [`gapwatch/`](gapwatch/) — which crisis countries have free satellites stopped looking at? Monthly coverage counts for 36 countries, with flags, a severity ranking and what can still be used.
+- [`gapwatch/ledger/`](gapwatch/ledger/) — the coverage ledger: free radar passes per country and quarter since 2019. Sudan, Chad, Libya and South Sudan went dark from 2022 to 2025; so did eastern Colombia.
 - [`RETRO.md`](RETRO.md) — every headline claim re-checked, and what was wrong.
 - [`ROADMAP.md`](ROADMAP.md) and [`EDITORIAL.md`](EDITORIAL.md) — what comes next, and how it becomes posts.
 

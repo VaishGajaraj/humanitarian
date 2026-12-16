@@ -131,3 +131,38 @@ def test_flagged_rows_sort_above_quiet_ones_at_equal_priority():
         {"iso3": "CCC", "priority": 1.2, "stake": 2.0, "flags": [{"code": "RADAR_DARK"}]},
     ]
     assert [r["iso3"] for r in sorted(rows, key=sort_key)] == ["CCC", "BBB", "AAA"]
+
+
+def every_month(year, bounds, months_=range(1, 13)):
+    return [(f"{year}-{m:02d}-{d:02d}", bounds) for m in months_ for d in (5, 15)]
+
+
+def test_ledger_lists_a_closed_gap_as_a_dated_spell(tmp_path):
+    from gapwatch import ledger
+    t = {
+        ("sentinel-1-grd", 2021): every_month(2021, AAA) + every_month(2021, BBB),
+        # Alpha goes dark for three quarters of 2022, then comes back in October.
+        ("sentinel-1-grd", 2022): every_month(2022, AAA, range(10, 13)) + every_month(2022, BBB),
+        ("sentinel-1-grd", 2023): every_month(2023, AAA) + every_month(2023, BBB),
+    }
+    local = tmp_path / "local"
+    out = local / "ledger"
+    code = main(["ledger", "--watchlist", str(watchlist(tmp_path)), "--from-year", "2021", "--to-year", "2023",
+                 "--local", str(local), "--out", str(out)],
+                transport=FakeCatalogue(t), fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2023, 5, 2))
+    assert code == 0
+    rows = list(__import__("csv").DictReader((out / "ledger.csv").open()))
+    # 2021 and 2022 have 4 quarters each; 2023 only Q1 has ended.
+    assert len([r for r in rows if r["iso3"] == "AAA"]) == 9
+    spells = list(__import__("csv").DictReader((out / "spells.csv").open()))
+    assert [(s["iso3"], s["from"], s["to"], s["quarters"]) for s in spells] == [("AAA", "2022 Q1", "2022 Q3", "3")]
+    assert "Dark spells" in (out / "LEDGER.md").read_text()
+    assert ledger.quarter_bounds(2024, 1) == (date(2024, 1, 1), date(2024, 3, 31))
+
+
+def test_dark_spells_break_on_a_missing_quarter():
+    from gapwatch.ledger import dark_spells
+    row = lambda y, q, s: {"iso3": "AAA", "name": "Alpha", "year": y, "quarter": q, "share_below_minimum": s}
+    spells = dark_spells([row(2022, 1, 0.9), row(2022, 2, 0.8), row(2022, 4, 0.7), row(2023, 1, 0.1)])
+    assert [(s["from"], s["to"], s["quarters"]) for s in spells] == [("2022 Q1", "2022 Q2", 2), ("2022 Q4", "2022 Q4", 1)]

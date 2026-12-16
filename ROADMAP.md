@@ -154,8 +154,11 @@ First full run (16 Dec 2026): no radar gaps anywhere now; three cloud-only flags
 The 2024 baselines showed southern Libya was dark too, which no flag raised. Next
 for 2b: a `ledger` mode that walks back through past windows and lists every
 country and year that went dark, and flagged countries sorting above quiet ones.
+Ledger built and published in `gapwatch/ledger/` (16 Dec 2026): Sudan, Chad, Libya
+and South Sudan dark from 2022 Q1 to 2025 Q1, Colombia's east to mid-2024. Next: run
+it on every country, not just the crisis list, and add ASF as a second archive.
 
-### 2c. Forecast the next gap from ESA's published plans (next)
+### 2c. Forecast the next gap from ESA's published plans (on hold: prior art)
 
 - **What.** ESA publishes Sentinel-1 acquisition plans as KML files, each covering
   about the next 20 days, per satellite (now Sentinel-1C and 1D; Sentinel-1A's plans
@@ -170,6 +173,21 @@ country and year that went dark, and flagged countries sorting above quiet ones.
   names inside each data take need checking against a real file before the parser is
   trusted.
 - **Safety.** Plans are public and global; output stays country level.
+- **Prior art (16 Dec 2026), checked before building.** Two open tools already read
+  ESA's plans per place: `swathcast` (egagli on GitHub; Sentinel-1, Sentinel-2,
+  Landsat and NISAR plans, with a live map) and `overpass-planner` (simon-donike;
+  compares predicted passes with ESA's plans). Rebuilding a per-place forecast would
+  copy them. What neither does, as far as their READMEs say, is run a list of crises
+  and say which ones are about to go dark. If that is ever wanted, the cheaper route
+  is a thin wrapper that reads one of them, not a new parser. Until then the ledger
+  (2b) is the better use of time.
+- **Practitioners already noticed the gaps, without naming places.** A February 2026
+  thread on the Copernicus Data Space forum, "Missing Sentinel-1 IW Monthly Mosaic
+  coverage (2022–2025)", asked why mosaics had holes. Replies put it down to the
+  Sentinel-1B failure and to plans that put Europe first and the rest on a best-effort
+  basis; none named which countries were affected (read through a summary; quote
+  word for word from the page before citing). The ledger answers that question for
+  the crisis list.
 
 ### 3. A claims ledger: confirmed, likely, unverified
 
