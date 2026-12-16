@@ -68,6 +68,10 @@ published work doing it; that is a claim about my search, so it is labelled like
   those estimates in conflict areas, where cloud and grass greening are hardest on
   optical methods, and dating planting from the coherence drop that ploughing
   causes. Details: `research/2026-12-16-planted-area-novelty.md`.
+- **Sharpest form.** NISAR's own published cropland algorithm (variation of VH
+  backscatter over a season) is weakest in semi-arid grassland, where Sudan's
+  rain-fed belt lies. Test it there, then test whether adding coherence (lost when a
+  field is ploughed) fixes the grassland false positives.
 - **Before building.** Read FAO's full report (its site is blocked from this
   machine) and reuse published Sentinel-1 cropland work from the Sahel.
 - **Data.** Sentinel-1 since 2017 (a pre-war baseline), NISAR from mid-2026, crop

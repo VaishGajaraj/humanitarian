@@ -17,6 +17,21 @@ each rainy season since the war began in April 2023, and is anyone already doing
 | Al Jazeera (May 2026) | NDVI decline in the Gezira, Rahad and Suki schemes under RSF control | Sentinel-2, Planet | Irrigated schemes in Gezira, Sennar, Gedaref, Khartoum | confirmed |
 | IFPRI working paper 23 (2025) | Greater Khartoum: cultivated area down 22%, centre-pivot land down 87%, NDVI down 36% | Satellite imagery, sensor not named on the summary page | Greater Khartoum | confirmed (summary page) |
 
+Radar methods that exist elsewhere:
+
+- **NISAR's own cropland-area algorithm**, adapted to Sentinel-1 by Sharp and others,
+  "Modifying NISAR's Cropland Area Algorithm to Map Cropland Extent Globally",
+  *Remote Sensing* 17, 1094 (March 2025). It marks a pixel as active cropland when the
+  coefficient of variation of its VH backscatter over a season passes a threshold.
+  Accuracy was 84% to 92% in the test areas, but the semi-arid ones did worst:
+  Morocco 74% to 83%, and the dry zone of Myanmar was overpredicted. Grassland was
+  the main source of false positives, and the authors say the method works better
+  where fields are bordered by trees than by grass or bare ground. No Sudan or Sahel
+  area was tested; coherence was not used (confirmed).
+- **Sentinel-1 with Sentinel-2 in smallholder systems**, Trivedi and others,
+  *Remote Sensing* 15, 3014 (2023), eastern Ghana: arable land mapped with an AUC of
+  0.78; Sentinel-1 features ranked second in importance (confirmed).
+
 No radar-based estimate of planted area in Darfur or Kordofan since 2023 was found
 (likely; searches on 16 December 2026, standard and extended).
 
@@ -45,6 +60,17 @@ would not be the first number. What would be new:
   Darfur and Kordofan. FEWS NET and FAO reports are the reference, at state level.
 - Sentinel-1 coverage over Sudan was thin from 2022 until Sentinel-1C. The coverage
   probe answers how thin.
+
+## The sharpest version
+
+NISAR's own cropland algorithm, already published and partly tested, has its known
+weakness exactly where Sudan's rain-fed belt is: semi-arid land where grass greens
+with the crops. So the test that fits the niche is: **does the NISAR cropland
+algorithm (on Sentinel-1 now, on NISAR's L-band later) work in Darfur and Kordofan,
+and does adding coherence, which drops when a field is ploughed and stays higher on
+undisturbed grass, fix the grassland problem?** Ground truth: FAO's state-level
+cultivated-area estimates and pre-war crop masks, compared on years before the war
+first.
 
 ## Decision
 
