@@ -582,3 +582,10 @@ def test_city_check_picks_by_name_or_by_size_and_ignores_a_blank_list():
     assert [p["properties"]["name"] for p in module.pick(places, [""], "AAA", 5)] == ["Beta", "Alpha"]
     assert [p["properties"]["name"] for p in module.pick(places, ["gamma"], "", 5)] == ["Gamma"]
     assert module.square(0.3, -0.1).bounds == (0.25, -0.25, 0.5, 0.0)
+    cell = module.square(0.3, -0.1)
+    over = {"type": "Polygon", "coordinates": [[[0, -1], [1, -1], [1, 1], [0, 1], [0, -1]]]}
+    beside = {"type": "Polygon", "coordinates": [[[2, -1], [3, -1], [3, 1], [2, 1], [2, -1]]]}
+    items = [{"day": "2022-01-02", "pass": ("2022-01-02", "sentinel-1a", 5), "geometry": over},
+             {"day": "2022-01-02", "pass": ("2022-01-02", "sentinel-1a", 5), "geometry": over},
+             {"day": "2022-01-03", "pass": ("2022-01-03", "sentinel-1a", 9), "geometry": beside}]
+    assert module.passes_over(items, cell) == [("2022-01-02", "sentinel-1a", "5")]
