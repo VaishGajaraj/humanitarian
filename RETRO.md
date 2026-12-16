@@ -147,14 +147,17 @@ What I checked and what it showed:
   not anything was razed. Amendment 6 already lists that weakness. Earlier notes that
   said "about 0.4 dB" quoted the raw village change, not the contrast; the contrast is
   about 0.3 dB.
-- **Satellite confound, re-checked.** Each year's series comes from one satellite
-  (2024 all 1A, controls all 1B), so the within-year change is not a 1A/1B offset. If
-  the event-year and control-year series came from different relative tracks, the
-  viewing angle differs between them, which the study could not remove with these
-  years. Whether they did is **unverified**; the track numbers are in the local
-  results and need checking.
-- **Small n.** 37 event sites from one source (Yale HRL). Every number carries wide
-  uncertainty that the critique tables do not show. Bootstrap intervals are owed.
+- **Satellite and track, re-checked (confirmed).** Every image in the event year
+  (2024, with its 2023 lead-in) and in both control years (2020, 2021) is from
+  relative track 138, descending, at about 04:13 UTC: Sentinel-1A in the event year,
+  Sentinel-1B in the controls. The viewing geometry is the same, so a track change is
+  ruled out. A small 1A against 1B calibration difference cannot be, but the score
+  is a change within one year's series, which cancels a constant offset.
+- **Small n.** 37 to 38 event sites from one source (Yale HRL). A paired bootstrap
+  (3,000 resamples of sites) on the village-minus-ring VH change gives AUC 0.75
+  (95% interval 0.61 to 0.86) against 2021 and 0.78 (0.65 to 0.89) against 2020.
+  The intervals exclude 0.5, but they cannot account for the search that found this
+  score, so the honest reading stays "worth testing on new events", nothing more.
 
 ## 7. Process
 

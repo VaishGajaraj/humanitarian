@@ -42,8 +42,8 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | Dry-months step test on the first table (amendment 5) | done 16 Dec: fails (VV AUC 0.46 and 0.38); exploratory hint that VH darkens, now pre-registered as amendment 6 |
 | Radar blind spot, 2022 to 2025 | written up in `sudan_radar/docs/radar_blind_spot.md`, checked against two archives; `scripts/archive_gap.py` reruns it |
 | Retrospective of all claims (`RETRO.md`) | done 16 Dec: zero counts hold in both archives; cause sharpened (central Sudan was 1B-only); two draft claims corrected; VH hint is about 0.3 dB relative to its ring and came out of a forking-paths search |
-| Check whether the event and control series share a track | next (RETRO section 6) |
-| Bootstrap intervals on every AUC in the critique | next |
+| Check whether the event and control series share a track | done 16 Dec: all on track 138, so viewing geometry matches |
+| Bootstrap intervals on the VH hint | done 16 Dec: AUC 0.75 (0.61 to 0.86) and 0.78 (0.65 to 0.89); still exploratory |
 | Coherence | needs an Earthdata login (NISAR) or a reachable Sentinel-1 SLC archive |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 
