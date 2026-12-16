@@ -155,3 +155,21 @@ counted got fewer than three passes a quarter. Critique:
     (Russia 61.5% by cell, 64.5% by area in Q1; Kazakhstan 59.6% and 58.5%). Russia's
     dark part is bigger by area, not smaller, so the "nearly a quarter" headline is,
     if anything, slightly low. Weighting stays a one-off check, not a schema change.
+
+## Events in the dark, first build, 16 December 2026
+
+21. *Recorded events are not all events.* `exposure` counts events that a dataset
+    recorded. Where nobody could see, fewer events may have been recorded, so the dark
+    share is likely an undercount. The tool cannot correct for that; a reader should
+    read the share as a floor.
+22. *Wrong cell.* An event placed at a district's centre can land in a neighbouring
+    0.25 degree cell. Events with vague locations are left out (UCDP `where_prec`
+    above 3, ACLED `geo_precision` above 2), but second-order districts can still be
+    larger than a cell. A check worth running once data is in: the share with
+    `where_prec` 1 only, against the share with 1 to 3.
+23. *Long events.* An event is placed in the quarter it started. UCDP events that run
+    over weeks can cross a quarter boundary; they are few, but the count of such
+    events should go in `meta.json` once real data shows how many there are.
+24. *No data yet.* The tool is tested only on made-up events. UCDP's host is not
+    reachable from the cloud machine. Nothing it says about the world exists until it
+    has run on real events.
