@@ -1,7 +1,7 @@
 <!--
 Draft only, not published. Every claim below carries a label (confirmed, likely,
 unverified) and a footnote. Numbers from the simulation are labelled simulated.
-Check every footnote link and access date before publishing.
+Footnotes 2 to 4 were read on 16 December 2026; footnote 1 on 15 December.
 -->
 
 # Before I look: can free radar see a burned village?
@@ -35,14 +35,19 @@ already confirmed.
 Radar satellites send their own microwave pulse and record the echo, so they work at
 night and through cloud. Two of them are free.
 
-Europe's Sentinel-1 has imaged most of the world every week or two since 2014, in
-C-band, a wavelength of about 5.5 cm [confirmed].[^2] NASA and ISRO's NISAR satellite
-began releasing data to the public on 17 June 2026, in L-band, about 24 cm, which
-passes through vegetation and is more sensitive to changes in the ground surface
-[confirmed].[^3]
+Europe's Sentinel-1 has flown since April 2014, in C-band, a wavelength of about
+5.5 cm [confirmed].[^2] One of its two satellites was lost and declared finished in 2022,
+and a replacement only launched in December 2024 [confirmed].[^2] Over Sudan that left
+gaps; one study of Khartoum reported more than two years without usable images
+[confirmed, from its abstract].[^5] NASA and ISRO's NISAR satellite uses L-band, about 25 cm, which
+passes through vegetation and picks up subtle changes in the ground. Its first
+public data came out on 20 July 2026, covering passes from 17 June onward, and it
+revisits the same place every 12 days [confirmed].[^3]
 
 Radar has been used to map war damage before, mostly in cities, where concrete
-buildings give a strong echo and their collapse changes it a lot.[^4] In Sudan I
+buildings give a strong echo and their collapse changes it a lot. One open method,
+which my code borrows from, was tested on twelve cities in Ukraine, Gaza, Syria and
+Iraq [confirmed].[^4] In Sudan I
 found radar damage work for Khartoum, but nothing testing it on rural villages
 [likely; this is a claim about my own search].[^5]
 
@@ -122,12 +127,27 @@ V.
     Communities around El-Fasher", 10 March 2026, covering 31 March to 12 June 2024.
     Sensors listed in the report: NASA FIRMS (VIIRS and MODIS), Planet, Airbus, Vantor
     and Sentinel-2. https://ysph.yale.edu/download-file/f2198498-1b4e-4e83-8abb-56055b36b73e/
-[^2]: European Space Agency, Sentinel-1 mission overview. Link to add before publishing.
-[^3]: NASA and ASF NISAR data release notes. Link to add before publishing.
-[^4]: For example, the open Pixel-Wise T-Test method for building damage (Ballinger,
-    2024), validated in cities. Link to add before publishing.
-[^5]: The novelty check behind this claim, with the sources searched:
-    `research/` in https://github.com/VaishGajaraj/humanitarian
+[^2]: European Space Agency, "Sentinel-1: Facts and figures": Sentinel-1A launched
+    3 April 2014, Sentinel-1C on 5 December 2024, radar at 5.405 GHz (C-band); the
+    page says Sentinel-1B's mission ended in 2022.
+    https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures
+    Accessed 16 December 2026.
+[^3]: NASA Earthdata, "NISAR L-band data released, expanding the record of surface
+    changes": release began 20 July 2026 for observations from 17 June 2026, about
+    25 cm wavelength, 12-day revisit.
+    https://www.earthdata.nasa.gov/news/nisar-l-band-data-released-expanding-record-surface-changes
+    and ASF, "NISAR L-Band Data Now Publicly Available",
+    https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/
+    Both accessed 16 December 2026.
+[^4]: Ollie Ballinger, "Open Access Battle Damage Detection via Pixel-Wise T-Test on
+    Sentinel-1 Imagery", arXiv:2405.06323, May 2024. Tested on twelve cities in
+    Ukraine, Palestine, Syria and Iraq; AUC 0.88 in Ukraine and 0.81 in Gaza.
+    https://arxiv.org/abs/2405.06323 Accessed 16 December 2026.
+[^5]: The novelty check, with every source searched and its label:
+    `research/2026-12-15-sudan-radar-novelty-check.md` in
+    https://github.com/VaishGajaraj/humanitarian . The Khartoum coverage gap is from
+    Jiashu Hu's Purdue poster (fall 2026),
+    https://docs.lib.purdue.edu/purduepolygradsymposium/2026fall/presentations/1
 [^6]: Pre-registration, written 15 December 2026:
     `sudan_radar/docs/preregistration.md`.
 [^7]: Amendment 1, 16 December 2026, in the same file. The simulation and its numbers:
