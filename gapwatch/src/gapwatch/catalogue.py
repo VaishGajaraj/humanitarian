@@ -83,6 +83,27 @@ def search(source: Source, bbox, start: date, end: date, *, transport=default_tr
     return items, record
 
 
+def search_split(source: Source, bbox, start: date, end: date, *, transport=default_transport,
+                 max_pages: int = 100) -> tuple[list[dict], dict]:
+    """Like ``search``, but a window with too many pages is split in two and each half
+    searched again, down to single days. Optical catalogues over big countries need it."""
+
+    from datetime import timedelta
+
+    try:
+        items, record = search(source, bbox, start, end, transport=transport, max_pages=max_pages)
+        return items, {**record, "windows": 1}
+    except RuntimeError:
+        if start >= end:
+            raise
+    middle = start + timedelta(days=(end - start).days // 2)
+    first, a = search_split(source, bbox, start, middle, transport=transport, max_pages=max_pages)
+    second, b = search_split(source, bbox, middle + timedelta(days=1), end, transport=transport, max_pages=max_pages)
+    query = {**a["query"], "datetime": f"{start.isoformat()}T00:00:00Z/{end.isoformat()}T23:59:59Z"}
+    return first + second, {**a, "query": query, "items": a["items"] + b["items"], "pages": a["pages"] + b["pages"],
+                            "windows": a["windows"] + b["windows"]}
+
+
 # --- A second archive: NASA's Alaska Satellite Facility (ASF) ------------------
 #
 # The same Sentinel-1 data, catalogued separately. Used to check the ledger against a

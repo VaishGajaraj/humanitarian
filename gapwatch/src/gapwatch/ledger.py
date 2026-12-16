@@ -35,7 +35,8 @@ def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
     return date(year, first, 1), date.fromordinal(end.toordinal() - 1)
 
 
-def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str = "planetary") -> tuple[list[dict], list[dict]]:
+def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str = "planetary",
+                  source=catalogue.RADAR) -> tuple[list[dict], list[dict]]:
     """One row per finished quarter. A quarter that has not ended yet is left out,
     because a part-quarter would read as a gap."""
 
@@ -49,7 +50,7 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
             if archive == "asf":
                 found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport)
             else:
-                found, record = catalogue.search(catalogue.RADAR, box_, date(year, 1, 1), date(year, 12, 31),
+                found, record = catalogue.search_split(source, box_, date(year, 1, 1), date(year, 12, 31),
                                                  transport=transport)
             provenance.append({"iso3": area.iso3, "year": year, **record})
             for item in found:
@@ -74,6 +75,72 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
                 "platforms": " ".join(sorted({item["platform"] for item in in_quarter if item["platform"]})),
             })
     return rows, provenance
+
+
+BLIND_FIELDS = ["iso3", "name", "year", "quarter", "cells", "minimum", "radar_dark", "optical_dark", "blind"]
+
+
+def blind_rows(area, geometry, years, *, cell, transport, today) -> tuple[list[dict], list[dict]]:
+    """Per finished quarter: the share of cells free radar missed, the share cloud-free
+    optical missed, and the share both missed. The last is where nothing free saw."""
+
+    cells = boundaries.grid_cells(geometry, cell)
+    rows, provenance = [], []
+    for year in years:
+        if date(year, 1, 1) > today:
+            continue
+        found = {}
+        for source in (catalogue.RADAR, catalogue.OPTICAL):
+            items, seen = [], set()
+            for box_ in boundaries.search_boxes(geometry):
+                got, record = catalogue.search_split(source, box_, date(year, 1, 1), date(year, 12, 31),
+                                                     transport=transport)
+                provenance.append({"iso3": area.iso3, "year": year, **record})
+                for item in got:
+                    key = (item["pass"], json.dumps(item["geometry"], sort_keys=True))
+                    if key not in seen:
+                        seen.add(key)
+                        items.append(item)
+            found[source.kind] = items
+        for quarter in QUARTER_MONTHS:
+            start, end = quarter_bounds(year, quarter)
+            if end >= today:
+                continue
+            minimum = assess.minimum_looks((end - start).days + 1)
+            counts = {kind: coverage.looks_per_cell([i for i in items if i["day"] and quarter_of(i["day"]) == quarter],
+                                                    cells) for kind, items in found.items()}
+            n = len(cells) or 1
+            rows.append({
+                "iso3": area.iso3, "name": area.name, "year": year, "quarter": quarter, "cells": len(cells),
+                "minimum": minimum,
+                "radar_dark": round(sum(c < minimum for c in counts["radar"]) / n, 3),
+                "optical_dark": round(sum(c < minimum for c in counts["optical"]) / n, 3),
+                "blind": assess.joint_blind_share(counts["radar"], counts["optical"], minimum) or 0.0,
+            })
+    return rows, provenance
+
+
+def write_blind(rows: list[dict], meta: dict, provenance: list[dict], out: Path) -> Path:
+    report.assert_no_shapes({"rows": rows, "meta": meta, "provenance": provenance})
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "blind.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=BLIND_FIELDS)
+        writer.writeheader()
+        for row in sorted(rows, key=lambda r: (r["iso3"], r["year"], r["quarter"])):
+            writer.writerow({k: row[k] for k in BLIND_FIELDS})
+    (out / "provenance.json").write_text(json.dumps({"meta": meta, "searches": provenance}, indent=1) + "\n")
+    worst = sorted(rows, key=lambda r: -r["blind"])[:15]
+    lines = ["# Where nothing free saw", "",
+             f"Read {meta['ran_at']}. Grid {meta['cell_degrees']} degrees. A cell is blind in a quarter if neither "
+             f"Sentinel-1 radar nor a Sentinel-2 scene with at most {catalogue.OPTICAL.max_cloud:g}% cloud gave it "
+             f"{meta['minimum']} looks. Scene cloud is a whole-scene figure, so a cell can be cloudy in a scene "
+             "counted as clear, and clear in one left out.", "",
+             "| Country | Quarter | Radar dark | Optical dark | Blind (neither) |", "|---|---|---|---|---|"]
+    lines += [f"| {r['name']} ({r['iso3']}) | {r['year']} Q{r['quarter']} | {r['radar_dark']:.0%} | "
+              f"{r['optical_dark']:.0%} | {r['blind']:.0%} |" for r in worst]
+    md = out / "BLIND.md"
+    md.write_text("\n".join(lines + ["", "Full table: `blind.csv`.", ""]))
+    return md
 
 
 def dark_spells(rows: list[dict], *, threshold: float = assess.DARK_SHARE) -> list[dict]:
@@ -109,12 +176,14 @@ def dark_spells(rows: list[dict], *, threshold: float = assess.DARK_SHARE) -> li
 
 
 def to_markdown(rows: list[dict], spells: list[dict], meta: dict) -> str:
+    optical = meta.get("source", "sentinel-1") != "sentinel-1"
+    looks = "distinct days with a mostly cloud-free scene" if optical else "distinct passes"
     lines = [
-        "# Free radar coverage ledger",
+        "# Free optical coverage ledger" if optical else "# Free radar coverage ledger",
         "",
-        f"Sentinel-1 GRD footprints from {meta['catalogue']}, read {meta['ran_at']}. "
+        f"Footprints from {meta['catalogue']}, read {meta['ran_at']}. "
         f"Grid {meta['cell_degrees']} degrees. A cell is dark in a quarter if it got fewer than "
-        f"{meta['minimum']} distinct passes over its centre. A spell is a run of quarters in which "
+        f"{meta['minimum']} {looks} over its centre. A spell is a run of quarters in which "
         f"at least {int(assess.DARK_SHARE * 100)}% of a country's cells were dark.",
         "",
         "Counts are of catalogued products in one archive. A country with no spell can still have dark "

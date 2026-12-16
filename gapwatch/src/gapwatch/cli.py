@@ -92,7 +92,17 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     led.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
     led.add_argument("--archive", choices=["planetary", "asf"], default="planetary",
                      help="which catalogue to count: Microsoft Planetary Computer (default) or NASA's ASF")
+    led.add_argument("--source", choices=sorted(catalogue.SOURCES), default="sentinel-1",
+                     help="what to count: Sentinel-1 radar (default), or cloud-free Sentinel-2 or Landsat")
     led.add_argument("--out", type=Path, required=True)
+    bl = sub.add_parser("blind", help="per country and quarter: where neither free radar nor cloud-free optical saw")
+    bl.add_argument("--watchlist", type=Path, required=True)
+    bl.add_argument("--areas", default="", help="comma-separated ISO3 codes; default all")
+    bl.add_argument("--from-year", type=int, default=2019)
+    bl.add_argument("--to-year", type=int, default=None)
+    bl.add_argument("--cell", type=float, default=0.25)
+    bl.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
+    bl.add_argument("--out", type=Path, required=True)
     cmp_ = sub.add_parser("compare", help="list quarters where two ledgers (two archives) disagree")
     cmp_.add_argument("first", type=Path, help="ledger.csv from one archive")
     cmp_.add_argument("second", type=Path, help="ledger.csv from the other")
@@ -107,6 +117,8 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
         return 0
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
+    if args.command == "blind":
+        return run_blind(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today())
     if args.command == "ledger":
         return run_ledger(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today(),
                           asf_transport=asf_transport)
@@ -150,27 +162,31 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
 
 
 def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) -> int:
+    source = catalogue.SOURCES[args.source]
+    if args.archive == "asf" and source.kind != "radar":
+        raise SystemExit("ASF holds Sentinel-1 radar only; count optical with --archive planetary")
     areas = load_watchlist(args.watchlist)
     wanted = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
     if wanted:
         areas = [a for a in areas if a.iso3 in wanted]
     outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
     years = range(args.from_year, (args.to_year or today.year) + 1)
+    saved_as = args.archive if source is catalogue.RADAR else f"{args.archive}:{source.key}"
     rows, provenance, skipped = [], [], []
     for area in areas:
         geometry = outlines.get(area.iso3)
         if geometry is None:
             skipped.append(area.iso3)
             continue
-        saved = ledger.load_area(args.out, area.iso3, archive=args.archive, years=years, cell=args.cell, today=today)
+        saved = ledger.load_area(args.out, area.iso3, archive=saved_as, years=years, cell=args.cell, today=today)
         if saved is not None:
             area_rows, area_provenance = saved
             print(f"{area.iso3}: {len(area_rows)} quarters (saved earlier)", file=sys.stderr)
         else:
             area_rows, area_provenance = ledger.rows_for_area(
-                area, geometry, years, cell=args.cell, today=today, archive=args.archive,
+                area, geometry, years, cell=args.cell, today=today, archive=args.archive, source=source,
                 transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
-            ledger.save_area(args.out, area.iso3, area_rows, area_provenance, archive=args.archive, years=years,
+            ledger.save_area(args.out, area.iso3, area_rows, area_provenance, archive=saved_as, years=years,
                              cell=args.cell, today=today)
             print(f"{area.iso3}: {len(area_rows)} quarters", file=sys.stderr)
         rows += area_rows
@@ -178,10 +194,39 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
     spells = ledger.dark_spells(rows)
     meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "catalogue": ("NASA Alaska Satellite Facility search API (GRD_HD, IW)" if args.archive == "asf"
-                          else "Microsoft Planetary Computer STAC (sentinel-1-grd)"), "cell_degrees": args.cell,
+                          else f"Microsoft Planetary Computer STAC ({source.collection}"
+                               + (f", scenes up to {source.max_cloud:g}% cloud" if source.max_cloud is not None else "")
+                               + ")"), "source": source.key, "cell_degrees": args.cell,
             "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "skipped_no_outline": skipped}
     print(str(ledger.write(rows, spells, meta, provenance, args.out)))
+    return 0
+
+
+def run_blind(args, *, transport, fetch_boundaries, today) -> int:
+    areas = load_watchlist(args.watchlist)
+    wanted = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
+    if wanted:
+        areas = [a for a in areas if a.iso3 in wanted]
+    outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
+    years = range(args.from_year, (args.to_year or today.year) + 1)
+    rows, provenance = [], []
+    for area in areas:
+        geometry = outlines.get(area.iso3)
+        if geometry is None:
+            continue
+        saved = ledger.load_area(args.out, area.iso3, archive="planetary:blind", years=years, cell=args.cell, today=today)
+        if saved is None:
+            saved = ledger.blind_rows(area, geometry, years, cell=args.cell, transport=transport, today=today)
+            ledger.save_area(args.out, area.iso3, *saved, archive="planetary:blind", years=years, cell=args.cell,
+                             today=today)
+        print(f"{area.iso3}: {len(saved[0])} quarters", file=sys.stderr)
+        rows += saved[0]
+        provenance += saved[1]
+    meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd, sentinel-2-l2a)",
+            "cell_degrees": args.cell, "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1]}
+    print(str(ledger.write_blind(rows, meta, provenance, args.out)))
     return 0
 
 

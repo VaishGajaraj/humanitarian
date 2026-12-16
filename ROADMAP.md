@@ -158,6 +158,16 @@ country and year that went dark, and flagged countries sorting above quiet ones.
 Ledger built and published in `gapwatch/ledger/` (16 Dec 2026): Sudan, Chad, Libya
 and South Sudan dark from 2022 Q1 to 2025 Q1, Colombia's east to mid-2024. Next: run
 it on every country, not just the crisis list, and add ASF as a second archive.
+Done the same day: every country but Antarctica (`gapwatch/ledger/world/`, nearly a
+quarter of the world's land dark 2022 Q1 to 2025 Q1, Russia a third of it; every
+Copernicus country at 0%), and ASF as a second archive in the quarterly job.
+Next for 2b, in order:
+1. Read the 36-country two-archive comparison and publish it in `gapwatch/ledger/`.
+2. Run the ASF ledger on the world list in GitHub's runners, in parallel jobs (one
+   job per batch of countries), so the global share is in two archives.
+3. An equal-area grid, so the global share does not lean on country areas.
+4. The same ledger for Sentinel-2's cloud-free optical, to answer whether the
+   optical record filled the radar hole in the same places.
 
 ### 2c. Forecast the next gap from ESA's published plans (on hold: prior art)
 
@@ -186,8 +196,8 @@ it on every country, not just the crisis list, and add ASF as a second archive.
   thread on the Copernicus Data Space forum, "Missing Sentinel-1 IW Monthly Mosaic
   coverage (2022–2025)", asked why mosaics had holes. Replies put it down to the
   Sentinel-1B failure and to plans that put Europe first and the rest on a best-effort
-  basis; none named which countries were affected (read through a summary; quote
-  word for word from the page before citing). The ledger answers that question for
+  basis; none named which countries were affected (read directly on 16 December
+  2026; the "Europe first" words are a forum user's, not ESA's). The ledger answers that question for
   the crisis list.
 
 ### 3. A claims ledger: confirmed, likely, unverified
