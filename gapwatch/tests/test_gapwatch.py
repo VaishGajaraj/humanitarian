@@ -393,3 +393,19 @@ def test_world_watchlist_loads_and_leaves_out_the_crisis_list():
     crisis = {a.iso3 for a in load_watchlist(here / "watchlist.csv")}
     assert len(world) == 140 and not world & crisis
     assert {"RUS", "USA"} <= world and "ATA" not in world
+
+
+def test_an_archive_outage_drops_one_area_not_the_run(tmp_path, capsys):
+    import urllib.error
+    working, calls = FakeASF(ledger_table()), []
+    def down_once(url):  # the first search fails (as after all retries), the rest answer
+        calls.append(url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(url, 502, "Bad Gateway", {}, None)
+        return working(url)
+    out = run_ledger(tmp_path, "asf", asf_transport=down_once)
+    provenance = json.loads((out / "provenance.json").read_text())
+    assert provenance["meta"]["search_failed"] == ["AAA"]
+    assert "AAA" in (out / "LEDGER.md").read_text()
+    assert {row["iso3"] for row in __import__("csv").DictReader((out / "ledger.csv").open())} == {"BBB"}
+    assert "search failed after retries" in capsys.readouterr().err
