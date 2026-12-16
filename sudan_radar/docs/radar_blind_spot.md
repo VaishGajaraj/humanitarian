@@ -85,8 +85,15 @@ approximate.
 | Tigray, Ethiopia | 55 | 30 | 0% | 0% |
 | Eastern DR Congo | 73 | 57 | 0% | 0% |
 
+**Correction, 16 December 2026.** The paragraph below compares Sudan with a handful of
+places I picked, and that set could not show the larger picture. A ledger of 173
+countries (`gapwatch/ledger/world/`) shows the gap ran across about 20 countries,
+from southern Africa and the eastern Sahara to central South America and central
+Asia: about a fifth of the land counted. Sudan was one of the darkest pieces, and the
+one with the largest war. The comparison below still holds for the places in it.
+
 **What this shows (confirmed for the archive).** Losing a satellite halved the
-passes almost everywhere, but only one area went dark. The dark area is a band
+passes almost everywhere, but among these places only one area went dark. The dark area is a band
 centred on Sudan's middle longitudes (in 2023 nearly every cell from Darfur's
 eastern edge to the Nile valley had no pass), which spills into the eastern half of
 Chad's northern desert and the western part of South Sudan. The Sahel's other

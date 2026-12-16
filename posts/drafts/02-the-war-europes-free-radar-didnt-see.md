@@ -55,17 +55,27 @@ The western and eastern edges kept their passes, around El Geneina, Nyala and Po
 Sudan. The middle, where the war began, went dark.
 
 It was not the Sahel in general. Over the same years Mali, Burkina Faso and Niger
-kept 25 to 30 passes a year. So did Tigray and eastern Congo. The dark band sat over
-Sudan's middle and spilled into its neighbours: from 2022 to early 2025, nearly half of
-Chad got fewer than three radar passes a quarter, about a third of South Sudan, and
-most of southern Libya, where the city of Sabha got no data at all for three years
-[confirmed for Sabha in two archives; the shares in one].[^12] The same thing happened
-an ocean away, in eastern Colombia, until August 2024 [confirmed].[^12] Wherever the
-dead satellite had been the only one looking, nobody looked.
+kept 25 to 30 passes a year. So did Tigray and eastern Congo. But Sudan was not alone
+either. When I counted every country I could, the hole turned out to be enormous: from
+2022 to early 2025, about a fifth of the land in 173 countries got fewer than three
+radar passes a quarter, against under 2% before the satellite failed [confirmed for
+one archive].[^13] It covered the interior of southern Africa, the eastern Sahara,
+central South America, Kazakhstan and Mongolia. Luanda, a capital of millions, got no
+free radar data at all for three years [confirmed in two archives].[^13] Next door to
+Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of
+southern Libya, where the city of Sabha got no data for three years [confirmed for
+Sabha in two archives; the shares in one].[^12]
 
-I don't think anyone chose this. Nobody took Sudan off a plan; it went dark when the
-one satellite that covered it died, more than a year before the war [likely]. But
-nobody added it once the war started, and the war happened inside the gap.
+Sudan was one of the darkest pieces of that hole, and the only one with a war of
+its size. Being covered only by the dead satellite made a place likely to go dark,
+not certain: Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, and
+the surviving satellite picked them up again [confirmed].[^12][^13] Somebody chose
+which places to pick up; the plans are public, the reasons are not [likely].
+
+I don't think anyone chose to stop watching Sudan. Nobody took it off a plan; it went
+dark when the one satellite that covered it died, more than a year before the war
+[likely]. But nobody added it once the war started, and the war happened inside the
+gap.
 
 ## What it cost
 
@@ -146,5 +156,8 @@ V.
     countries, `gapwatch/ledger/`. Sabha and Puerto Carreño checked in NASA's ASF
     archive, every product type: no data from 2022 to 2024 and from 2022 to 15 August
     2024 respectively.
+[^13]: `gapwatch` world ledger, 173 countries (Russia, the United States, Fiji
+    and Antarctica not counted), `gapwatch/ledger/world/`. Luanda and Astana: no
+    products 2022 to 2024 in Planetary Computer or NASA's ASF.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
