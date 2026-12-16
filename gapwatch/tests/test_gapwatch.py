@@ -443,6 +443,32 @@ def test_exposure_counts_events_in_dark_cells_and_publishes_only_counts(tmp_path
     assert "-39.6" not in published and "-19.1" not in published
 
 
+def test_exposure_edge_range_grows_and_shrinks_the_outlines(tmp_path):
+    import csv as csv_
+    # As above: radar covers only the western half of AAA (west of -19.5). The dark
+    # cell's centre lies about 32 km east of that edge; the covered cell's centre lies
+    # about 11 km inside the footprint's western edge. So at 40 km, grown outlines
+    # reach the dark cell and shrunk outlines drop the covered one.
+    t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19.5, -39))}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv_.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-02-10", "-39.6", "-19.9", "5", "1"])
+        w.writerow(["2022-05-10", "-39.6", "-19.2", "10", "1"])
+    out = local / "exposure"
+    code = main(["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+                 "--local", str(local), "--out", str(out), "--edge-km", "40"],
+                transport=FakeCatalogue(t), fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2023, 1, 5))
+    assert code == 0
+    row = next(csv_.DictReader((out / "exposure.csv").open()))
+    assert (row["weight_dark"], row["weight_dark_wide"], row["weight_dark_narrow"]) == ("10", "0", "15")
+    assert json.loads((out / "meta.json").read_text())["edge_km"] == 40.0
+
+
 def test_exposure_refuses_an_events_file_outside_local(tmp_path):
     events = tmp_path / "events.csv"
     events.write_text("date_start,latitude,longitude\n2022-01-01,0,0\n")

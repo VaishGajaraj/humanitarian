@@ -121,8 +121,11 @@ def countries_for_part(grouped: dict, part: int, parts: int) -> list[str]:
     return sorted(chosen)
 
 
+EDGE_FIELDS = ["events_dark_wide", "weight_dark_wide", "events_dark_narrow", "weight_dark_narrow"]
+
+
 def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, transport, archive: str = "planetary",
-                     today: date) -> tuple[list[dict], list[dict]]:
+                     today: date, edge_km: float = 0.0) -> tuple[list[dict], list[dict]]:
     """Per year: how many of the country's events, and how much of their weight, fell
     in a cell that got fewer looks than the ledger's minimum in the event's quarter.
     Searches only the cells that hold events, so a big country with a small war costs
@@ -142,20 +145,31 @@ def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, tran
         items, records = ledger.year_items(unary_union(list(squares.values())), year, archive=archive,
                                            transport=transport)
         provenance += [{"iso3": iso3, "year": year, **record} for record in records]
-        dark_cells = set()
+        # Margin 0 is the ledger itself; with edge_km, footprints grown ("wide", fewer
+        # dark) and shrunk ("narrow", more dark) give the range that swath-edge
+        # outlines leave open (critique 39).
+        margins = {"": 0.0, "_wide": edge_km, "_narrow": -edge_km} if edge_km else {"": 0.0}
+        dark_cells = {name: set() for name in margins}
         for quarter in ledger.QUARTER_MONTHS:
             start, end = ledger.quarter_bounds(year, quarter)
             in_quarter = [item for item in items if item["day"] and ledger.quarter_of(item["day"]) == quarter]
-            counts = coverage.looks_per_cell(in_quarter, [squares[k] for k in keys])
             minimum = assess.minimum_looks((end - start).days + 1)
-            dark_cells |= {(k, quarter) for k, n in zip(keys, counts) if n < minimum}
-        dark = [e for e in mine if (cell_of(e, cell), ledger.quarter_of(e.day.isoformat())) in dark_cells]
-        weight, weight_dark = sum(e.weight for e in mine), sum(e.weight for e in dark)
-        rows.append({
-            "iso3": iso3, "year": year, "events": len(mine), "events_dark": len(dark),
-            "share_events_dark": round(len(dark) / len(mine), 3), "weight": round(weight),
+            for name, margin in margins.items():
+                counts = coverage.looks_per_cell(in_quarter, [squares[k] for k in keys], margin_km=margin)
+                dark_cells[name] |= {(k, quarter) for k, n in zip(keys, counts) if n < minimum}
+        dark = {name: [e for e in mine if (cell_of(e, cell), ledger.quarter_of(e.day.isoformat())) in cells_]
+                for name, cells_ in dark_cells.items()}
+        weight, weight_dark = sum(e.weight for e in mine), sum(e.weight for e in dark[""])
+        row = {
+            "iso3": iso3, "year": year, "events": len(mine), "events_dark": len(dark[""]),
+            "share_events_dark": round(len(dark[""]) / len(mine), 3), "weight": round(weight),
             "weight_dark": round(weight_dark), "share_weight_dark": round(weight_dark / weight, 3) if weight else None,
-        })
+        }
+        for name in ("_wide", "_narrow"):
+            if name in dark:
+                row[f"events_dark{name}"] = len(dark[name])
+                row[f"weight_dark{name}"] = round(sum(e.weight for e in dark[name]))
+        rows.append(row)
     return rows, provenance
 
 
@@ -185,7 +199,7 @@ def write(rows: list[dict], meta: dict, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     rows = sorted(rows, key=lambda r: (r["iso3"], r["year"]))
     with (out / "exposure.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=FIELDS + (EDGE_FIELDS if rows and "weight_dark_wide" in rows[0] else []))
         writer.writeheader()
         writer.writerows(rows)
     years = totals(rows)
