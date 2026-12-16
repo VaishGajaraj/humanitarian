@@ -81,6 +81,29 @@ the counter-example: it was Sentinel-1B only in 2021, and Sentinel-1A picked it 
 Being covered only by the dead satellite made a place likely to go dark, not certain.
 [confirmed, 16 December 2026; city-level points only]
 
+## The second archive (NASA's ASF), 16 December 2026
+
+The workflow's `world` job ran every one of these countries in NASA's ASF archive too,
+in six parallel parts, with reruns for parts that hit NASA gateway errors. 138
+countries (94 million km², everything here but Russia and North Korea) are now in both.
+
+- **They agree.** Over those 138 countries the area-weighted dark share in the gap
+  quarters averages 18.1% in Planetary Computer and 19.4% in ASF. ASF reads 0.6 to 2
+  points darker in every gap quarter. [confirmed]
+- **The difference is the polar radar mode.** Almost all of it comes from Greenland,
+  Canada and the French Southern and Antarctic Lands, where Planetary Computer's
+  catalogue also holds Extra Wide (EW) images and the ASF search asks only for the
+  Interferometric Wide (IW) mode used for damage mapping. Leave those three out and the
+  two archives are within about a point in every gap quarter. So "nearly a quarter" is,
+  if anything, low for IW. [confirmed]
+- **Fiji and Brazil.** Fiji first read a quarter dark in every quarter in ASF; the cause
+  was footprints that cross the date line, fixed in `catalogue.split_at_date_line`, and
+  Fiji now agrees in every quarter. Brazil first failed on repeated gateway errors; a
+  failing month is now split and asked again, and Brazil agrees in every quarter.
+  [confirmed]
+- **Still missing.** Russia is rerunning. North Korea gets a server error from NASA's
+  search even one day at a time, so it is left out of ASF (0.1% of the land).
+
 ## Why it matters for the Sudan work
 
 Sudan's blind spot (`../../../sudan_radar/docs/radar_blind_spot.md`) was one piece of
@@ -91,8 +114,9 @@ the war started. What was wrong: earlier notes called the gap Sudan-specific. It
 
 ## Limits
 
-- One archive for the country shares; the city table is the only second-archive check
-  here. The 36-country two-archive run is in the quarterly Actions job.
+- The country shares here are Planetary Computer's; the second archive agrees within
+  about a point outside the polar EW places (above). Russia and North Korea are not yet
+  in the second archive.
 - Natural Earth 1:110m outlines are coarse. Small islands get few cells, so a 100%
   share for the Falklands is a handful of cells.
 - Grid cells are 0.25 degrees, so a cell near the poles covers less ground than one at

@@ -207,3 +207,16 @@ counted got fewer than three passes a quarter. Critique:
     single-city checks (Rio de Janeiro, Pyongyang, Harare at zero in 2023) are counts in
     that square; a city whose edge got passes is still called dark. The workflow's
     `people` job repeats the count in the NASA archive.
+
+## The world in two archives, nearly complete (16 December 2026)
+
+29. *Entry 25 checked.* With 138 countries in both archives, the gap-quarter dark share
+    is 0.6 to 2 points higher in ASF, and leaving out Greenland, Canada and the French
+    Southern and Antarctic Lands brings the two within about a point. That is what
+    entry 25 predicted from the EW mode. Fiji's disagreement was the date line in the
+    ASF footprints (fixed; it now agrees). Two further failures found by the run: NASA's
+    gateway kept failing the same month-sized searches for Brazil, Russia and North
+    Korea, so a whole country was dropped (fixed by halving the window); and North Korea
+    fails even one day at a time with a server error, which no client change can fix.
+    One lesson for the tool: the job's results lived only in artifacts that the
+    analysis machine cannot download, so the logs now print the counts too.
