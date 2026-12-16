@@ -36,6 +36,16 @@ def square(lon: float, lat: float, cell: float = 0.25):
     return box(x * cell, y * cell, (x + 1) * cell, (y + 1) * cell)
 
 
+def passes_over(items: list[dict], cell) -> list[tuple[str, str, str]]:
+    """The distinct passes whose footprint covers the square's centre, as text, in
+    date order. Same rule as the quarterly counts, so the two always agree."""
+
+    from shapely.geometry import shape
+    centre = cell.centroid
+    found = {item["pass"] for item in items if item["day"] and shape(item["geometry"]).intersects(centre)}
+    return sorted((str(day), str(platform), str(track)) for day, platform, track in found)
+
+
 def main(argv: list[str] | None = None, *, transport=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("places", type=Path)
@@ -44,20 +54,27 @@ def main(argv: list[str] | None = None, *, transport=None) -> int:
     parser.add_argument("--top", type=int, default=8)
     parser.add_argument("--year", type=int, default=2022)
     parser.add_argument("--archive", choices=["planetary", "asf"], default="planetary")
+    parser.add_argument("--passes", action="store_true",
+                        help="list each pass (date, satellite, orbit track) instead of quarterly counts")
     args = parser.parse_args(argv)
     places = json.loads(args.places.read_text())["features"]
     chosen = pick(places, args.names.split(","), args.country, args.top)
     search = transport or (catalogue.asf_transport if args.archive == "asf" else catalogue.default_transport)
-    print(f"city,country,population,year,archive,q1,q2,q3,q4")
+    print("city,country,year,archive,day,platform,track" if args.passes
+          else "city,country,population,year,archive,q1,q2,q3,q4")
     for place in chosen:
         lon, lat = place["geometry"]["coordinates"][:2]
         cell = square(lon, lat)
         items, _ = ledger.year_items(cell, args.year, archive=args.archive, transport=search)
+        props = place["properties"]
+        if args.passes:
+            for row in passes_over(items, cell):
+                print(f"{props['name']},{props['adm0_a3']},{args.year},{args.archive},{','.join(row)}")
+            continue
         counts = []
         for quarter in ledger.QUARTER_MONTHS:
             in_quarter = [i for i in items if i["day"] and ledger.quarter_of(i["day"]) == quarter]
             counts.append(coverage.looks_per_cell(in_quarter, [cell])[0])
-        props = place["properties"]
         print(f"{props['name']},{props['adm0_a3']},{int(float(props.get('pop_max') or 0))},{args.year},"
               f"{args.archive},{','.join(str(c) for c in counts)}")
     return 0

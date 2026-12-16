@@ -36,6 +36,10 @@ on:
         description: "City-check job: Natural Earth place names, comma-separated"
         required: false
         default: ""
+      city_passes:
+        description: "City-check job: list each pass (date, satellite, track) for this one year instead of counts"
+        required: false
+        default: ""
       parts_from_run:
         description: "World job only: earlier run ids (comma-separated, oldest first) whose finished parts to join with this run's"
         required: false
@@ -379,10 +383,16 @@ jobs:
       - name: Count
         env:
           CITIES: ${{ github.event.inputs.cities }}
+          PASS_YEAR: ${{ github.event.inputs.city_passes }}
         run: |
           echo "=== city check ==="
-          for year in 2021 2022 2023; do
+          if [ -n "$PASS_YEAR" ]; then
             python gapwatch/scripts/city_check.py gapwatch/local/cities/ne_places.geojson \
-              --names "$CITIES" --archive asf --year "$year" | tail -n +2
-          done
+              --names "$CITIES" --archive asf --year "$PASS_YEAR" --passes | tail -n +2
+          else
+            for year in 2021 2022 2023; do
+              python gapwatch/scripts/city_check.py gapwatch/local/cities/ne_places.geojson \
+                --names "$CITIES" --archive asf --year "$year" | tail -n +2
+            done
+          fi
           echo "=== end ==="
