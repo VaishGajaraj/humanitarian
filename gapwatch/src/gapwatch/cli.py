@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import urllib.error
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -188,7 +189,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
     outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
     years = range(args.from_year, (args.to_year or today.year) + 1)
     saved_as = args.archive if source is catalogue.RADAR else f"{args.archive}:{source.key}"
-    rows, provenance, skipped = [], [], []
+    rows, provenance, skipped, failed = [], [], [], []
     for area in areas:
         geometry = outlines.get(area.iso3)
         if geometry is None:
@@ -199,9 +200,15 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
             area_rows, area_provenance = saved
             print(f"{area.iso3}: {len(area_rows)} quarters (saved earlier)", file=sys.stderr)
         else:
-            area_rows, area_provenance = ledger.rows_for_area(
-                area, geometry, years, cell=args.cell, today=today, archive=args.archive, source=source,
-                transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
+            try:
+                area_rows, area_provenance = ledger.rows_for_area(
+                    area, geometry, years, cell=args.cell, today=today, archive=args.archive, source=source,
+                    transport=(asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport)
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                # An archive outage loses this one area, named in the ledger, not the whole run.
+                failed.append(area.iso3)
+                print(f"{area.iso3}: search failed after retries ({type(error).__name__}); left out", file=sys.stderr)
+                continue
             ledger.save_area(args.out, area.iso3, area_rows, area_provenance, archive=saved_as, years=years,
                              cell=args.cell, today=today)
             print(f"{area.iso3}: {len(area_rows)} quarters", file=sys.stderr)
@@ -214,7 +221,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
                                + (f", scenes up to {source.max_cloud:g}% cloud" if source.max_cloud is not None else "")
                                + ")"), "source": source.key, "cell_degrees": args.cell,
             "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
-            "skipped_no_outline": skipped}
+            "skipped_no_outline": skipped, "search_failed": failed}
     print(str(ledger.write(rows, spells, meta, provenance, args.out)))
     return 0
 

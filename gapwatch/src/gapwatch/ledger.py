@@ -198,6 +198,9 @@ def to_markdown(rows: list[dict], spells: list[dict], meta: dict) -> str:
         lines += ["| Country | From | To | Quarters | Worst share dark |", "|---|---|---|---|---|"]
         lines += [f"| {s['name']} ({s['iso3']}) | {s['from']} | {s['to']} | {s['quarters']} | {s['worst_share']:.0%} |"
                   for s in spells]
+    if meta.get("search_failed"):
+        lines += ["", "Left out because the archive's search kept failing during this run: "
+                  + ", ".join(meta["search_failed"]) + "."]
     lines += ["", "Full table: `ledger.csv` (one row per country and quarter).", ""]
     return "\n".join(lines)
 
