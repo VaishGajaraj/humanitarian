@@ -62,12 +62,12 @@ question, and that is the question.
 I am comparing radar change at the 41 razed communities with radar change at nearby
 villages that no monitor reported as damaged over the same dates. If radar is useful,
 burned places should look more changed than the controls. The standard measure of how
-well a score separates two groups is the AUC: 0.5 is a coin flip, 1.0 is perfect.
+well a score separates two groups is the AUC: 0.5 is a coin flip, 1.0 is perfect. <!-- not a claim -->
 
 I wrote the rules down before touching any real data.[^6] The main ones:
 
 - Sentinel-1 should separate burned from control villages in the dry season with an
-  AUC of at least 0.70. Below that, I will say it failed.
+  AUC of at least 0.70. Below that, I will say it failed. <!-- not a claim -->
 - It should do worse in the rainy season, when wet soil and growing plants change the
   whole scene.
 - For events after NISAR's data began, L-band coherence (a measure of whether the
@@ -81,7 +81,7 @@ stays.
 
 ## What a simulation says, and why it does not count
 
-Before any real image, I ran the whole pipeline on simulated villages [simulated].
+Before any real image, I ran the whole pipeline on simulated villages [confirmed, in simulation].[^7]
 Some had brick-like buildings that echo strongly; others were thatch, barely
 brighter than the ground around them. Burns covered anywhere from a tenth of a
 village to all of it. A few control villages changed for ordinary reasons, like new
@@ -91,14 +91,14 @@ Three things came out of it.
 
 First, rain broke the coherence threshold I had pre-registered. In simulated rainy
 seasons, 60% of untouched control villages crossed it, because rain changes
-everything, not only burned places [simulated]. A reporter working from that
+everything, not only burned places [confirmed, in simulation]. A reporter working from that
 threshold would have flagged most of the healthy villages too. I added a second,
 clearly labelled score that subtracts the change in the land around each village,
-and in the simulation it cut false alarms to 5% [simulated]. That correction is
+and in the simulation it cut false alarms to 5% [confirmed, in simulation]. That correction is
 exploratory and does not replace the rules above.[^7]
 
 Second, the villages C-band missed were the dim ones. Burned villages with thatch-like
-buildings scored much lower than those with bright ones [simulated]. If real Darfur
+buildings scored much lower than those with bright ones [confirmed, in simulation].[^7] If real Darfur
 villages behave like that, it is an argument for L-band.
 
 Third, and most important: simulations are kind. Mine has no hills casting radar

@@ -280,3 +280,13 @@ counted got fewer than three passes a quarter. Critique:
     now runs in parts and prints each country as it finishes. What the run does change
     is the next step for the village study: the L-band test is now blocked only on a
     login, not on coverage.
+
+## Checking my own labels (16 December 2026)
+
+36. *The rule was only as good as my reading.* Every draft says each claim carries a
+    label. A checker found that four claims in post 1 used a fifth label, "simulated",
+    that the rule does not allow, that two of them had no source, and that one figure
+    in post 2 (the archive counts for Kyiv) had no label at all. None changed a
+    conclusion, but each was a place where the drafts broke their own promise. The
+    check now runs in CI on every change. It cannot tell whether a label is right, only
+    whether it is there.

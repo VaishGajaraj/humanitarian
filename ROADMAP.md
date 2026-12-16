@@ -286,6 +286,12 @@ Next for 2b, in order:
 - **Why build it anyway.** Not for novelty. It is a small, open schema and checker
   that the other avenues depend on.
 - **Safety.** Locality-level only; no coordinates; sources linked, not copied.
+- **First piece, for my own writing (16 December 2026).** `posts/check_claims.py` fails
+  CI when a draft states a figure without a label, uses a label other than confirmed,
+  likely or unverified, labels something confirmed without a footnote, or cites a
+  footnote it never defines. Its first run found five unlabelled or wrongly labelled
+  figures in the two drafts, all fixed. The ledger for other people's claims comes
+  after it.
 
 ## Considered and dropped
 

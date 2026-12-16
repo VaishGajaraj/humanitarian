@@ -1,0 +1,141 @@
+"""Check a draft post before anyone reads it: every figure carries a label, every label
+is one of the three allowed, and every footnote is both cited and defined.
+
+    python posts/check_claims.py posts/drafts/*.md
+
+Rules, each one a line in the report:
+
+- label:     a paragraph that states a figure (a number that is not a year or a day of
+             the month) must carry a label in square brackets that starts with
+             confirmed, likely or unverified.
+- unknown:   a square-bracketed note in lower case (not a link) that starts with
+             another word, such as [simulated]. Say [confirmed, in simulation].
+- source:    a paragraph labelled confirmed must cite a footnote.
+- footnote:  a footnote cited but never defined, or defined but never cited.
+
+Headings, images, footnote definitions, block quotes, tables, the HTML comment at the
+top and any paragraph marked `<!-- not a claim -->` (a method or a prediction, not a
+finding) are not checked for labels. The exit code is the number of problems (capped at 100),
+so CI fails on any.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+LABELS = ("confirmed", "likely", "unverified")
+MONTHS = ("January|February|March|April|May|June|July|August|September|October|"
+          "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec")
+
+LABEL = re.compile(r"\[(?!\^)([a-z][^\]\n]*)\](?!\()")
+CITE = re.compile(r"\[\^([^\]\s]+)\](?!:)")
+DEFINE = re.compile(r"^\[\^([^\]\s]+)\]:", re.M)
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+LINK_TARGET = re.compile(r"\]\([^)]*\)|`[^`]*`|https?://\S+")
+NUMBER = re.compile(r"(?<![\w.\-])\d[\d,.]*(?:\s?%)?")
+YEAR = re.compile(r"^(1[89]|20)\d\d$")
+DAY = re.compile(rf"^(?:\d{{1,2}})$")
+
+
+@dataclass
+class Problem:
+    path: str
+    line: int
+    rule: str
+    text: str
+
+    def __str__(self) -> str:
+        return f"{self.path}:{self.line}: {self.rule}: {self.text}"
+
+
+def paragraphs(text: str):
+    """(first line number, paragraph text) for each block separated by blank lines."""
+    start, block = None, []
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.strip():
+            if start is None:
+                start = number
+            block.append(line)
+        elif block:
+            yield start, "\n".join(block)
+            start, block = None, []
+    if block:
+        yield start, "\n".join(block)
+
+
+def _blank_comments(text: str) -> str:
+    """Drop HTML comments but keep line numbers."""
+    return COMMENT.sub(lambda m: m.group(0) if m.group(0) == NOT_A_CLAIM
+                       else "\n" * m.group(0).count("\n"), text)
+
+
+def figures(paragraph: str) -> list[str]:
+    """Numbers stated as facts: not years, not days of a named month, not footnote or
+    list markers, not inside links or code."""
+    body = LINK_TARGET.sub(" ", paragraph)
+    body = re.sub(r"\[\^[^\]]*\]", " ", body)
+    body = re.sub(r"^\s*\d+\.\s", " ", body, flags=re.M)  # numbered list markers
+    body = re.sub(rf"\b\d{{1,2}}\s+(?:{MONTHS})\b", " ", body)  # 15 April
+    body = re.sub(rf"\b(?:{MONTHS})\s+\d{{1,2}}\b", " ", body)  # April 15
+    body = re.sub(r"\b(?:no\.|No\.|number|part|step|entry|entries|finding|post|PR|#)\s*\d+", " ", body)
+    found = []
+    for match in NUMBER.finditer(body):
+        token = match.group(0).rstrip(".,")
+        if YEAR.match(token):
+            continue
+        found.append(token)
+    return found
+
+
+NOT_A_CLAIM = "<!-- not a claim -->"
+
+
+def skip(paragraph: str) -> bool:
+    first = paragraph.lstrip()
+    return (NOT_A_CLAIM in paragraph or first.startswith("![") or first.startswith("#") or first.startswith(">") or first.startswith("|")
+            or DEFINE.match(first) is not None or first.startswith("*Field Test"))
+
+
+def check(path: Path) -> list[Problem]:
+    raw = path.read_text(encoding="utf-8")
+    text = _blank_comments(raw)
+    problems: list[Problem] = []
+    body_text = DEFINE.split(text)[0] if DEFINE.search(text) else text
+    for line, paragraph in paragraphs(text):
+        if skip(paragraph):
+            continue
+        labels = [m.group(1).strip() for m in LABEL.finditer(paragraph)]
+        good = [l for l in labels if l.split()[0].strip(",;:").lower() in LABELS]
+        for label in labels:
+            if label.split()[0].strip(",;:").lower() not in LABELS:
+                problems.append(Problem(str(path), line, "unknown", f"[{label}]"))
+        stated = figures(paragraph)
+        if stated and not good:
+            problems.append(Problem(str(path), line, "label",
+                                    f"figures {', '.join(stated[:4])} with no label: {paragraph[:70]!r}"))
+        if any(l.lower().startswith("confirmed") for l in good) and not CITE.search(paragraph):
+            problems.append(Problem(str(path), line, "source",
+                                    f"confirmed with no footnote: {paragraph[:70]!r}"))
+    cited = set(CITE.findall(body_text))
+    defined = set(DEFINE.findall(text))
+    for name in sorted(cited - defined):
+        problems.append(Problem(str(path), 0, "footnote", f"[^{name}] cited, never defined"))
+    for name in sorted(defined - cited):
+        problems.append(Problem(str(path), 0, "footnote", f"[^{name}] defined, never cited"))
+    return problems
+
+
+def main(argv: list[str]) -> int:
+    paths = [Path(a) for a in argv] or sorted(Path(__file__).parent.glob("drafts/*.md"))
+    problems = [p for path in paths for p in check(path)]
+    for problem in problems:
+        print(problem)
+    print(f"{len(problems)} problem(s) in {len(paths)} draft(s)")
+    return min(len(problems), 100)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
