@@ -170,3 +170,48 @@ simulation, not Sudan):
 coherence with a local background would be the signal to use in the rainy season,
 and radar could flag candidate sites for optical review, never confirm a burning on
 its own.
+
+
+## Amendment 5 result: the dry-months step test (16 December 2026)
+
+**Pre-registered test: fails.** Scored 37 of the 41 razed sites and 39 control sites
+in each of 2021 and 2020 (the rest had too few dates). VV `step` AUC was 0.46 against
+2021 and 0.38 against 2020, well under the 0.70 pass mark. VH `step` reached 0.63 and
+0.65, still under it. Year to year (2021 against 2020) the VV AUC was 0.41, so the
+controls themselves differ about as much as burned and unburned do. Comparing each
+village with its own surroundings did not rescue the first result.
+
+**Exploratory, not a finding yet: VH darkening.** The signed `shift` score on VH
+pointed one way. Razed villages got darker relative to the land around them in 23 of
+37 cases in 2024, against 8 of 39 in 2021 and 5 of 39 in 2020. Pairing each site with
+itself, 29 of 37 were darker in 2024 than in 2021 (sign test p about 0.001) and 28 of
+37 than in 2020 (p about 0.003), while 2021 against 2020 split evenly. Flipped, the
+VH `shift` AUC is about 0.80 against 2021 and 0.83 against 2020. VV showed the same
+direction weakly (16 of 37 darker, against 6 and 7) and pairs did not differ.
+
+Why not to believe it yet:
+
+1. *It was found by looking.* The direction was not set before scoring, and I
+   checked two polarisations and two scores. One of four pointing strongly is what
+   chance plus a real effect would both produce.
+2. *It may be the season, not the razing.* The 2024 window starts at the end of the
+   dry season. If 2024's first rains came earlier or later around these sites than in
+   2020 and 2021, the ring of farmland can green up while bare compounds do not, and
+   the contrast falls. The year-to-year check argues against a general seasonal
+   swing but not against one specific to 2024.
+3. *One satellite in 2024, another in 2020 and 2021.* 2024 is Sentinel-1A, the
+   controls Sentinel-1B. Calibration offsets cancel because each date's contrast is
+   inside one image, but the two satellites' noise floors differ, and VH is near the
+   noise floor over dry land. A lower noise floor on one satellite could shrink
+   contrast on its own.
+4. *Shared weather.* The sites cluster, so 37 sites are far fewer than 37
+   independent tests; the p-values overstate the evidence.
+
+**What would make it real.** A new event set, with the direction fixed beforehand.
+That is now amendment 6 in `preregistration.md`. Point 3 can be checked without new
+events: compare VH contrast of the same sites in 2021 between Sentinel-1A and
+Sentinel-1B dates. Not done yet.
+
+**The bigger finding from this round** is not about villages but about the archive:
+Sentinel-1 took almost no images of central Sudan from 2022 until April 2025. It is
+written up in `radar_blind_spot.md`.

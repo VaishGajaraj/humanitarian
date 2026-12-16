@@ -39,7 +39,9 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | Dry-season event table | tried on Kutum, October 2024: no Sentinel-1 coverage there in 2022 to 2024 |
 | Coverage gap, 2022 to 2024 | found and recorded; a coverage check now comes before any new test |
 | Dry-season test on 2025 or later events | blocked: Yale's 2025 North Darfur reports give no locations |
-| Dry-months step test on the first table (amendment 5) | pre-registered; running next |
+| Dry-months step test on the first table (amendment 5) | done 16 Dec: fails (VV AUC 0.46 and 0.38); exploratory hint that VH darkens, now pre-registered as amendment 6 |
+| Radar blind spot, 2022 to 2025 | written up in `sudan_radar/docs/radar_blind_spot.md`, checked against two archives; `scripts/archive_gap.py` reruns it |
+| Satellite check on the VH hint (1A against 1B, same sites, 2021) | next |
 | Coherence | needs an Earthdata login (NISAR) or a reachable Sentinel-1 SLC archive |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 
@@ -96,12 +98,18 @@ published work doing it; that is a claim about my search, so it is labelled like
   agronomy source on field preparation, then a pre-registration, then pre-war seasons
   against FAO's estimates. Critique: `planted_area/docs/critique.md`.
 
-### 2. Where can free radar see at all? A coverage audit
+### 2. Where can free radar see at all? A coverage audit (first version done)
+
+- **Status (16 December 2026).** Done for Sudan with Sentinel-1:
+  `sudan_radar/docs/radar_blind_spot.md`. Next: the same count for other conflict
+  zones in the Sahel (Chad, Mali, Burkina Faso, Niger, South Sudan) and for NISAR once
+  its catalogue is reachable.
+
 
 - **Question.** For each Sudanese state and month since 2023, how many Sentinel-1 and
   NISAR scenes exist, from how many tracks, and how long are the gaps?
-- **Why it matters.** Sentinel-1B failed in December 2021, which halved revisits in
-  many places until Sentinel-1C launched in December 2024, and NISAR's coverage of Sudan is not yet confirmed. Investigators need
+- **Why it matters.** Sentinel-1B failed in December 2021, which left central Sudan with almost
+  no images until Sentinel-1C began delivering data in spring 2025, and NISAR's coverage of Sudan is not yet confirmed. Investigators need
   to know where radar is even an option before they try it.
 - **Why it may be new (likely).** Coverage maps exist per mission, but I found none
   framed around conflict zones and the windows investigators care about.

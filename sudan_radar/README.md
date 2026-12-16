@@ -84,6 +84,9 @@ scripts/fetch_pc_rtc.py   fetch Sentinel-1 RTC clips and write a manifest, no ac
 scripts/score_run.py      scores downloaded scenes; prints only the public summary
 scripts/demo_synthetic.py end-to-end plumbing check on simulated arrays
 scripts/simulate_village_run.py  simulated files on disk, through score_run, with rain
+scripts/fetch_series.py   dated per-site series for the step test (amendment 5)
+scripts/score_series.py   step and shift scores; prints only the public summary
+scripts/archive_gap.py    how much of a region Sentinel-1 imaged each year
 docs/critique.md          running critique of this study, newest first
 tests/                    synthetic-data tests for every module
 local/                    (git-ignored) footprints, downloads, per-site results
@@ -110,6 +113,8 @@ python -m pytest
 - [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 razings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
 - [x] A dry-season table (Yale's 14 Kutum communities, October 2024), pre-registered: could not run, because Sentinel-1 did not image those sites in 2022 or 2023 and once in 2024. See `docs/critique.md`.
 - [x] Per-site coverage counter (`scripts/pc_site_coverage.py`)
+- [x] Dry-months step test (amendment 5): fails; an exploratory VH darkening hint is pre-registered as amendment 6. See `docs/critique.md`.
+- [x] The radar blind spot: Sentinel-1 took almost no images of central Sudan from 2022 to April 2025. See `docs/radar_blind_spot.md` and `scripts/archive_gap.py`.
 - [ ] A dry-season test on events from 2025 or later, and coherence
 - [ ] Events after June 2026 for a NISAR run
 

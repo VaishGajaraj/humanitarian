@@ -52,6 +52,69 @@ Read from Khthon's site and its Suakin piece (December 2026).
   length, no em dashes, signed "V.".
 - Nothing about his other professional work.
 
+## Findings worth a post (running list)
+
+Kept current as the work turns things up. Each entry: the hook, the evidence, and
+what is still unconfirmed. Strongest first. None is drafted or published yet.
+
+### A. Two years without radar: Sudan's war happened in a satellite blind spot
+
+- **Hook.** In 2023 and 2024 Europe's free radar satellites took zero images of
+  Khartoum. Over the same two years they took 243 of Kyiv and 182 of Gaza.
+- **Evidence (confirmed).** Counts from two independent copies of the Sentinel-1
+  archive (Microsoft's Planetary Computer and NASA's ASF); in 2023 to 2024 two thirds
+  of Sudan and three quarters of Darfur had no image at all; Khartoum, Wad Madani, El
+  Obeid and El Fasher had none. `sudan_radar/docs/radar_blind_spot.md`.
+- **Why it is more than a footnote.** The gap began when Sentinel-1B failed in
+  December 2021, more than a year before the war, so nobody chose to stop watching
+  Sudan in wartime; the war simply started inside a hole that already existed. Others
+  have mentioned the gap in passing (CEOBS, Van Den Hoek in MERIP); nobody I found has
+  measured it or set it against Ukraine and Gaza.
+- **Unconfirmed.** Why central Sudan was dropped from the single-satellite plan
+  (likely: whole tracks left out, not a decision about Sudan); whether commercial
+  radar filled the gap, and for whom.
+- **Safety.** City-level counts only.
+
+### B. The satellite came back three days after the war's second anniversary
+
+- **Hook.** The first free radar image of Khartoum since the war began was taken on
+  18 April 2025 by a brand-new satellite, Sentinel-1C. The war began on 15 April
+  2023.
+- **Evidence (confirmed).** ASF's catalogue; Planetary Computer agrees on the year.
+- **Use.** A strong opening scene for post A, or a short standalone note.
+- **Unconfirmed.** Nothing material; check the date once more against ESA's own
+  catalogue before publishing.
+
+### C. El Fasher's siege, seen once
+
+- **Hook.** During the siege of El Fasher, from May 2024, free radar imaged the city
+  once, on 5 October 2024.
+- **Evidence (confirmed).** ASF standard-image count for 2022 to 2024 is one;
+  Planetary Computer shows none.
+- **Unconfirmed.** Whether that single image is usable over the city.
+- **Safety.** City level only; no imagery of the city in the post.
+
+### D. The first faint signal: razed villages may go dark in cross-polarised radar
+
+- **Hook.** After a failed pre-registered test, one exploratory number stood out:
+  in 23 of 37 razed villages the cross-polarised (VH) radar return fell relative to
+  the land around them, against 8 and 5 of 39 in normal years.
+- **Evidence (exploratory).** `sudan_radar/docs/critique.md`, amendment 5 result.
+- **Why it is honest to write about now.** As a story about method: how a researcher
+  stops himself from believing a result he found by looking, and pre-registers the
+  direction (amendment 6) before testing it on new data.
+- **Unconfirmed.** Everything about whether it is real. Could be season, satellite
+  noise floor, or shared weather. Must not be framed as a detection method.
+
+### E. When a pre-registered test fails twice
+
+- **Hook.** Two pre-registered radar tests on 41 villages that Yale confirmed razed,
+  two failures. What that says about free C-band radar on thatched villages.
+- **Evidence (confirmed).** First run (AUC 0.21) and the dry-months step test (VV AUC
+  0.46 and 0.38), both in the critique.
+- **Unconfirmed.** Whether L-band (NISAR) would do better; that needs NISAR passes
+  over Sudan and an Earthdata login.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)
