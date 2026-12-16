@@ -3,9 +3,9 @@
 Built on 16 December 2026 with `gapwatch exposure`, run on Natural Earth's public list
 of 7,342 populated places, each weighted by its population and counted once a quarter.
 A city counts as dark in a quarter when the 0.25 degree square around its centre got
-fewer than three Sentinel-1 passes. One archive (Microsoft Planetary Computer); the
-NASA (ASF) archive is the next check. Country and year totals only: no city's position
-is published.
+fewer than three Sentinel-1 passes. Counted in Microsoft Planetary Computer, and
+checked in NASA's archive (ASF) for 173 of 175 countries (see "The second archive"
+below). Country and year totals only: no city's position is published.
 
 ## What it shows
 
@@ -49,6 +49,37 @@ quarter that year while most of Libya's south was dark. [confirmed for this arch
 So the gap mostly missed the places that made the news. Whether that was luck or
 emergency ordering (the Copernicus emergency service can ask for extra acquisitions
 over a disaster) is not something the archive says. [unverified]
+
+## The second archive (NASA's ASF), 16 December 2026
+
+The same cities, the same squares and the same three-pass rule, searched in NASA's
+copy of the Sentinel-1 archive. For the 173 countries where every city-quarter was
+counted in both (2 billion listed people a quarter):
+
+| Year | Planetary Computer | NASA ASF |
+|---|---|---|
+| 2021 | 0.24% (4.8 million) | 0.05% (1.1 million) |
+| 2022 | 7.5% (153 million) | 7.0% (143 million) |
+| 2023 | 6.8% (137 million) | 6.5% (131 million) |
+
+**The two archives agree that about 7% of listed city-dwellers lost free radar in 2022
+and 2023, against almost none in 2021.** [confirmed in two archives] In 165 of the 173
+countries the two shares are within one point, in each of the two years. The worst-hit countries
+read the same in both: Zimbabwe 98% in 2023 in each, Angola 97%, Mongolia 96% and 95%,
+Sudan 89% and 87%, North Korea 67% and 66%, Russia 42% and 43%, Brazil 25% and 24%.
+[confirmed in two archives]
+
+Where they differ by more than five points, NASA's archive is the less dark one:
+Venezuela (30% against 17% in 2022, 24% against 16% in 2023), Argentina (29% against 21%
+in 2022) and South Sudan (47% against 41% in 2022). Why NASA's copy holds more passes
+there is not known. [unverified cause] Antarctica's few research stations also differ,
+but they hold about 500 people.
+
+Not yet in the second archive: the United States, whose last group is still running,
+and Kazakhstan, whose search NASA's archive refused (HTTP 400; the tool now logs the
+archive's reason and the group is being redone). The single-city checks above (Rio de
+Janeiro, Pyongyang and the rest) are still one archive. Table: `second_archive.csv`
+(per country and year: people per quarter, people dark in each archive, share in each).
 
 ## Counting everyone, not just cities (16 December 2026)
 

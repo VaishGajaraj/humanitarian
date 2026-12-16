@@ -206,7 +206,8 @@ counted got fewer than three passes a quarter. Critique:
     around its listed centre, and only in the Planetary Computer catalogue. The
     single-city checks (Rio de Janeiro, Pyongyang, Harare at zero in 2023) are counts in
     that square; a city whose edge got passes is still called dark. The workflow's
-    `people` job repeats the count in the NASA archive.
+    `people` job repeats the count in the NASA archive. *Done for 173 countries
+    (16 December): 7.0% against 7.5% in 2022, `ledger/people/second_archive.csv`.*
 
 ## The world in two archives, nearly complete (16 December 2026)
 
@@ -301,3 +302,11 @@ counted got fewer than three passes a quarter. Critique:
     data, if code outside the tests runs a fixture, or if a post or post idea mentions
     one. The dated critique entries and pre-registration amendments that describe the
     old runs stay as written, as a record.
+
+38. *I missed a refusal that the tool had reported.* Kazakhstan was absent from the
+    second-archive people count. The run had said why in its metadata
+    (`search_failed: ["KAZ"]`, an HTTP 400), but I compared the countries that came back
+    and did not read the list of those that did not. A search the archive refuses now
+    prints the archive's reason (numbers blanked), and the comparison counts a country
+    only when every one of its city-quarters came back in both archives, so a missing
+    country shows up as missing rather than as agreement.
