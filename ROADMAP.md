@@ -162,7 +162,7 @@ Done the same day: every country but Antarctica (`gapwatch/ledger/world/`, nearl
 quarter of the world's land dark 2022 Q1 to 2025 Q1, Russia a third of it; every
 Copernicus country at 0%), and ASF as a second archive in the quarterly job.
 Next for 2b, in order:
-1. Read the 36-country two-archive comparison and publish it in `gapwatch/ledger/`.
+1. Done: the 36-country two-archive comparison agrees in 1,115 of 1,116 quarters.
 2. Run the ASF ledger on the world list in GitHub's runners, in parallel jobs (one
    job per batch of countries), so the global share is in two archives.
 3. An equal-area grid, so the global share does not lean on country areas.

@@ -32,6 +32,14 @@ Sentinel-1A's plan in spring 2022 (likely; not checked against ESA's plans).
   had 0 Planetary Computer images in 2023; Bogotá, Cúcuta and Leticia kept coverage.
 - Khartoum, Wad Madani, El Obeid (Sudan): 0 in 2023 to 2024; see `../../RETRO.md`.
 
+## Both archives, every quarter (16 December 2026)
+
+The quarterly job counted all 36 countries in both Planetary Computer and NASA's ASF
+(Actions run 49734474119, about 1 hour 45 minutes). Of 1,116 country-quarters, one
+disagrees by more than 10 points: Eritrea in 2023 Q4 (16% dark in Planetary Computer,
+0% in ASF). Both archives give the same seven spells, with the same dates; the worst
+shares differ by at most 10 points (South Sudan 40% against 30%). [confirmed]
+
 ## How to read it
 
 - `ledger.csv`: one row per country and finished quarter: grid cells (0.25 degrees),
@@ -42,8 +50,8 @@ Sentinel-1A's plan in spring 2022 (likely; not checked against ESA's plans).
 
 ## Limits
 
-- Product counts in one archive; the spot checks above are the only second-archive
-  checks.
+- The country shares are confirmed in a second archive for these 36 countries
+  (above); for the rest of the world (`world/`) they are one archive.
 - The list is 36 crisis countries, so the edges of a gap stop at the list. The rest of
   the world is now in `world/`: the gap ran across about 20 countries and nearly a quarter
   of the world's land outside Antarctica, and eastern Colombia's piece continues into Venezuela, Guyana,
