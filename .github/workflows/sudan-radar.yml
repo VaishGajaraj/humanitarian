@@ -39,3 +39,8 @@ jobs:
       - name: gapwatch tests
         run: python -m pytest -q
         working-directory: gapwatch
+      - name: Install geolocate
+        run: python -m pip install -e "./geolocate[test]"
+      - name: geolocate tests
+        run: python -m pytest -q
+        working-directory: geolocate

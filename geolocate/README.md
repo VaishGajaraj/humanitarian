@@ -78,6 +78,23 @@ places in the city would they still have to check?
   directions. Overture's coverage differs a lot between countries, which is part of
   what this measures.
 
-## Results
+## Results (16 Dec 2026)
 
-See [`results/`](results/) once the run is done.
+Full tables and limits: [`results/README.md`](results/README.md).
+
+- With every clue a perfect analyst could name within 100 m (median two), the search
+  left one candidate site for 7% of 374 verified Kharkiv events, 3% of 108 in Kyiv and
+  9% of 45 in Mykolaiv; ten or fewer for 31%, 21% and 50%. It produces a short list to
+  check on imagery, not coordinates.
+- One addition after the plan: `scripts/all_clues.py` (every clue at once), because
+  the planned k = 1 to 4 rows drop events with fewer clues.
+- Open map data is thin in Sudan: 8% of El Fasher, 22% of Nyala and 26% of Khartoum has
+  any clue kind mapped within 100 m, against 49% of Kharkiv and Kyiv.
+
+## Not built yet
+
+- Choosing the search area from the photo with an open image model (GeoCLIP, MIT; or
+  StreetCLIP, non-commercial). Both need CLIP weights from Hugging Face, which this
+  machine cannot reach.
+- A test where the clues are read from the footage itself, not taken from the map.
+- Sun and shadow checks (is the shadow direction right for the claimed place and time?).

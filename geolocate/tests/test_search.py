@@ -1,4 +1,4 @@
-"""Unit tests. Geometries here are hand-placed to check the code, not real map data."""
+"""Unit tests. Geometries here are hand-placed in the open Atlantic to check the code; not real map data."""
 
 import numpy as np
 import pyarrow as pa
@@ -9,7 +9,7 @@ from geolocate.search import Grid, kinds_near, near_masks, search, site_table
 
 
 def frame_and_grid():
-    frame = LocalFrame(30.0, 50.0)
+    frame = LocalFrame(-30.0, 40.0)
     # a 1 km x 1 km box around the frame origin
     lon, lat = frame.to_lonlat([-500, 500], [-500, 500])
     grid = Grid.over(frame, lon[0], lat[0], lon[1], lat[1], cell=50.0)
@@ -17,11 +17,11 @@ def frame_and_grid():
 
 
 def test_frame_round_trip():
-    frame = LocalFrame(36.25, 50.0)
-    x, y = frame.to_xy(36.26, 50.01)
+    frame = LocalFrame(-30.0, 40.0)
+    x, y = frame.to_xy(-29.99, 40.01)
     lon, lat = frame.to_lonlat(x, y)
-    assert abs(lon - 36.26) < 1e-9 and abs(lat - 50.01) < 1e-9
-    assert 700 < x < 720 and 1100 < y < 1110  # ~0.01 deg east and north
+    assert abs(lon + 29.99) < 1e-9 and abs(lat - 40.01) < 1e-9
+    assert 845 < x < 860 and 1100 < y < 1110  # ~0.01 deg east and north
 
 
 def test_two_clues_one_site():
@@ -59,7 +59,7 @@ def test_truth_cell_inside_search_when_radius_has_margin():
 
 
 def test_kind_rules_and_place_confidence():
-    frame = LocalFrame(30.0, 50.0)
+    frame = LocalFrame(-30.0, 40.0)
     wkb = lambda g: shapely.to_wkb(g)
     place = pa.table(
         {
@@ -69,7 +69,7 @@ def test_kind_rules_and_place_confidence():
                 {"primary": "gas_station", "hierarchy": ["travel", "gas_station"], "alternates": None},
             ],
             "confidence": [0.9, 0.2],
-            "geometry": [wkb(shapely.Point(30.0, 50.0)), wkb(shapely.Point(30.001, 50.0))],
+            "geometry": [wkb(shapely.Point(-30.0, 40.0)), wkb(shapely.Point(-29.999, 40.0))],
         }
     )
     water = pa.table(
@@ -77,7 +77,7 @@ def test_kind_rules_and_place_confidence():
             "id": ["w", "p"],
             "subtype": ["river", "human_made"],
             "class": ["river", "swimming_pool"],
-            "geometry": [wkb(shapely.LineString([(30, 50), (30.01, 50)])), wkb(shapely.Point(30, 50))],
+            "geometry": [wkb(shapely.LineString([(-30, 40), (-29.99, 40)])), wkb(shapely.Point(-30, 40))],
         }
     )
     kinds = {"fuel_station": SIGNED["fuel_station"], "water_body": PHYSICAL["water_body"]}

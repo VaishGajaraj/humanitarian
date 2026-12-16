@@ -1,7 +1,7 @@
 """Command line: list clue kinds, or search an area for places where clues occur together.
 
     geolocate kinds
-    geolocate search --bbox 36.10,49.93,36.40,50.06 --clue tram --clue place_of_worship \
+    geolocate search --bbox WEST,SOUTH,EAST,NORTH --clue tram --clue place_of_worship \
         --radius 100 --out sites.csv
 """
 
