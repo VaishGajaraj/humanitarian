@@ -409,3 +409,44 @@ def test_an_archive_outage_drops_one_area_not_the_run(tmp_path, capsys):
     assert "AAA" in (out / "LEDGER.md").read_text()
     assert {row["iso3"] for row in __import__("csv").DictReader((out / "ledger.csv").open())} == {"BBB"}
     assert "search failed after retries" in capsys.readouterr().err
+
+
+def test_exposure_counts_events_in_dark_cells_and_publishes_only_counts(tmp_path):
+    import csv as csv_
+    # Country AAA is the square -20..-19, -40..-39. Radar covers only its western half
+    # (cells west of -19.5) in 2022, every month.
+    west = (-20, -40, -19.5, -39)
+    t = {("sentinel-1-grd", 2022): every_month(2022, west)}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv_.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-02-10", "-39.6", "-19.9", "5", "1"])   # covered cell
+        w.writerow(["2022-05-10", "-39.6", "-19.2", "10", "1"])  # dark cell
+        w.writerow(["2022-08-10", "-39.6", "-19.1", "1", "2"])   # dark cell
+        w.writerow(["2022-08-10", "-39.6", "-19.1", "50", "6"])  # vague location: left out
+        w.writerow(["2022-08-10", "-30.0", "0.0", "3", "1"])     # outside every outline
+    out = local / "exposure"
+    code = main(["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+                 "--local", str(local), "--out", str(out)],
+                transport=FakeCatalogue(t), fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2023, 1, 5))
+    assert code == 0
+    rows = list(csv_.DictReader((out / "exposure.csv").open()))
+    assert rows == [{"iso3": "AAA", "year": "2022", "events": "3", "events_dark": "2", "share_events_dark": "0.667",
+                     "weight": "16", "weight_dark": "11", "share_weight_dark": "0.688"}]
+    meta = json.loads((out / "meta.json").read_text())
+    assert meta["left_out_vague_location"] == 1 and meta["outside_every_outline"] == 1
+    published = "".join(p.read_text() for p in out.iterdir())
+    assert "-39.6" not in published and "-19.1" not in published
+
+
+def test_exposure_refuses_an_events_file_outside_local(tmp_path):
+    events = tmp_path / "events.csv"
+    events.write_text("date_start,latitude,longitude\n2022-01-01,0,0\n")
+    (tmp_path / "local").mkdir()
+    with pytest.raises(SystemExit):
+        main(["exposure", "--events", str(events), "--local", str(tmp_path / "local"), "--out", str(tmp_path / "o")],
+             transport=FakeCatalogue({}))

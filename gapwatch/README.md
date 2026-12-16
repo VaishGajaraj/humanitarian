@@ -105,6 +105,21 @@ the share optical missed and the share both missed: places with no free look of
 either kind. It writes `blind.csv` and `BLIND.md`. Scene cloud cover is a
 whole-scene figure, so the optical side is approximate in both directions.
 
+### Events in the dark
+
+```bash
+gapwatch exposure --events gapwatch/local/events.csv --from-year 2022 --to-year 2024 \
+    --local gapwatch/local --out gapwatch/local/exposure
+```
+
+Given a local CSV of dated, located events (for example UCDP's Georeferenced Event
+Dataset: `date_start`, `latitude`, `longitude`, `best`, `where_prec`), `exposure`
+counts per country and year how many events, and how many deaths, fell in a cell that
+got fewer radar looks than the ledger's minimum in the event's own quarter. Events
+with a vague location are counted and left out. The events file must sit in `local/`;
+only `exposure.csv`, `totals.csv`, `meta.json` and `EXPOSURE.md` are written, with no
+event or place in them.
+
 ## Safety
 
 - Country level only. The report holds country codes, counts, shares, flags and
