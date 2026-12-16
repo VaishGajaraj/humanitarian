@@ -75,7 +75,9 @@ estimates, where the answer is known, before any war season.
    What survives is an exploratory hint: cropland minus unsown land tracked FAO's
    direction in 8 of 10 pairs, with differences of 0.01 to 0.05 and no error bar. That
    is the kind of after-the-fact pattern the village study already warned about (its
-   0.3 dB hint). It gets its own pre-registration on seasons not yet read.
+   0.3 dB hint). Resampling squares then showed only three of the ten differences
+   clear of noise, all 2021 falls: the hint is the year again. Dropped, not
+   pre-registered.
 7. **The ground truth is shakier than it looked.** FAO's 2019 and 2020 mission reports
    give different Darfur figures for 2019/20; the 2020 report's figures equal the 2019
    report's 2018/19 figures exactly. Directions held, so the score did not move, but any
