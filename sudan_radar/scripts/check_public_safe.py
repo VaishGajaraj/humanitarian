@@ -35,6 +35,8 @@ ALLOWED = {
     "sudan_radar/tests/test_archive_gap.py",  # synthetic swaths in open ocean
     "sudan_radar/scripts/simulate_village_run.py",  # synthetic squares in open ocean
     "sudan_radar/scripts/check_public_safe.py",
+    "gapwatch/tests/conftest.py",  # synthetic squares in open ocean
+    "gapwatch/tests/test_gapwatch.py",  # synthetic squares in open ocean
 }
 TEXT_SUFFIXES = {".py", ".md", ".csv", ".json", ".geojson", ".toml", ".txt", ".yaml", ".yml", ".cfg", ""}
 

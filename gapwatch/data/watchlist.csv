@@ -1,0 +1,40 @@
+# Areas to watch: every country rated High or Very High in the INFORM Severity Index,
+# June 2026 release (EU Joint Research Centre and ACAPS), with its score as the stake.
+# Country level only. Refresh from the latest release; keep the source column honest.
+iso3,name,stake,stake_label,stake_source
+MMR,Myanmar,9.5,Very High,INFORM Severity Index June 2026
+SDN,Sudan,9.5,Very High,INFORM Severity Index June 2026
+SSD,South Sudan,9.5,Very High,INFORM Severity Index June 2026
+AFG,Afghanistan,9.2,Very High,INFORM Severity Index June 2026
+COD,DR Congo,9.2,Very High,INFORM Severity Index June 2026
+SYR,Syria,9.0,Very High,INFORM Severity Index June 2026
+HTI,Haiti,8.9,Very High,INFORM Severity Index June 2026
+SOM,Somalia,8.8,Very High,INFORM Severity Index June 2026
+COL,Colombia,8.6,Very High,INFORM Severity Index June 2026
+ETH,Ethiopia,8.6,Very High,INFORM Severity Index June 2026
+IRN,Iran,8.6,Very High,INFORM Severity Index June 2026
+MLI,Mali,8.6,Very High,INFORM Severity Index June 2026
+PSE,Palestine,8.6,Very High,INFORM Severity Index June 2026
+NGA,Nigeria,8.5,Very High,INFORM Severity Index June 2026
+TCD,Chad,8.3,Very High,INFORM Severity Index June 2026
+BFA,Burkina Faso,8.3,Very High,INFORM Severity Index June 2026
+CMR,Cameroon,8.2,Very High,INFORM Severity Index June 2026
+CAF,Central African Republic,8.1,Very High,INFORM Severity Index June 2026
+LBN,Lebanon,8.0,High,INFORM Severity Index June 2026
+PAK,Pakistan,7.9,High,INFORM Severity Index June 2026
+NER,Niger,7.7,High,INFORM Severity Index June 2026
+MOZ,Mozambique,7.5,High,INFORM Severity Index June 2026
+GTM,Guatemala,7.3,High,INFORM Severity Index June 2026
+LBY,Libya,7.3,High,INFORM Severity Index June 2026
+KEN,Kenya,7.1,High,INFORM Severity Index June 2026
+ECU,Ecuador,7.0,High,INFORM Severity Index June 2026
+MWI,Malawi,7.0,High,INFORM Severity Index June 2026
+TUR,Türkiye,7.0,High,INFORM Severity Index June 2026
+CUB,Cuba,6.9,High,INFORM Severity Index June 2026
+IRQ,Iraq,6.9,High,INFORM Severity Index June 2026
+BGD,Bangladesh,6.8,High,INFORM Severity Index June 2026
+HND,Honduras,6.8,High,INFORM Severity Index June 2026
+ERI,Eritrea,6.5,High,INFORM Severity Index June 2026
+DJI,Djibouti,6.3,High,INFORM Severity Index June 2026
+MDG,Madagascar,6.2,High,INFORM Severity Index June 2026
+PHL,Philippines,6.1,High,INFORM Severity Index June 2026

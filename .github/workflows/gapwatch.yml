@@ -1,0 +1,44 @@
+name: gapwatch monthly run
+
+# Counts free satellite coverage over every country on the watchlist and keeps the
+# report as an artifact. Country-level output only; outlines stay on the runner.
+# Each run starts fresh, so "changes since the last run" is empty here; it works
+# when reports accumulate in one folder (locally, or once reports are committed).
+on:
+  schedule:
+    - cron: "0 6 3 * *"  # 06:00 UTC on the 3rd of each month
+  workflow_dispatch:
+    inputs:
+      areas:
+        description: "ISO3 codes, comma-separated (blank for the whole watchlist)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./gapwatch"
+      - name: Run
+        env:
+          AREAS: ${{ github.event.inputs.areas }}
+        run: |
+          gapwatch run --watchlist gapwatch/data/watchlist.csv \
+            ${AREAS:+--areas "$AREAS"} \
+            --also-year 2021 --local gapwatch/local --out gapwatch/local/reports
+      - name: Summary
+        run: cat gapwatch/local/reports/gapwatch_*.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gapwatch-${{ github.run_id }}
+          path: gapwatch/local/reports/gapwatch_*
+          retention-days: 400

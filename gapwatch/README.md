@@ -1,0 +1,108 @@
+# gapwatch: where free satellites stopped looking
+
+`gapwatch` checks every country on a crisis watchlist and asks one question: in the
+last 90 days, how much of it did free satellites actually see, compared with the same
+weeks in earlier years? It flags areas that went dark, ranks them by how severe the
+crisis is, and says what can still be used instead.
+
+It exists because of a finding in this repository: Europe's free Sentinel-1 radar took
+no images of central Sudan from early 2022 until April 2025, through the first two
+years of the war (`sudan_radar/docs/radar_blind_spot.md`, re-checked in `RETRO.md`).
+Nobody was counting. This tool counts.
+
+## What it measures
+
+- **Areas.** The watchlist (`data/watchlist.csv`): every country rated High or Very
+  High in the INFORM Severity Index, June 2026 release (36 countries). The index score
+  is the "stake". Country level only.
+- **Sources.** Sentinel-1 radar (all-weather) and Sentinel-2 optical (scenes under 30%
+  cloud), from Microsoft's Planetary Computer catalogue, which needs no account.
+  Landsat can be added with `--sources sentinel-1,sentinel-2,landsat`.
+- **Looks.** Each country is laid on a 0.25 degree grid (about 28 km). A cell gets one
+  look for each distinct radar pass, or each distinct day with a clear optical scene,
+  whose footprint covers the cell's centre. Using the centre stops a swath that grazes
+  a cell's edge from counting.
+- **Minimum.** One look a month: 3 in a 90-day window.
+- **Flags.**
+  - `RADAR_DARK` / `OPTICAL_DARK`: at least 25% of the country had fewer looks than
+    the minimum.
+  - `RADAR_DROP` / `OPTICAL_DROP`: the median looks per cell fell to half or less of
+    the median in the same weeks of earlier years.
+  - `NO_FREE_VIEW`: at least 25% of the country fell below the minimum on radar and
+    optical at once.
+- **Priority.** Stake times the share of the country with no usable free view, plus a
+  quarter weight for radar-only gaps (optical still sees there, but not through cloud,
+  smoke or at night).
+- **What may still be used.** For each flag, a short list: NISAR, Copernicus EMS and
+  UNOSAT through authorised users, the International Charter (natural disasters only),
+  commercial open-data programmes, and coarse daily fire and night-light data. These
+  are pointers to check, not promises.
+
+## Run it
+
+```bash
+python -m pip install -e "./gapwatch[test]"
+gapwatch run --watchlist gapwatch/data/watchlist.csv \
+    --local gapwatch/local --out gapwatch/local/reports
+```
+
+Options: `--areas SDN,TCD` to run a few countries, `--end 2023-06-30` to look back,
+`--days 90`, `--baseline-years 2`, `--also-year 2021` to add a fixed comparison year.
+The report lands as `gapwatch_<end>.json` and `.md`, and each run lists flags that
+appeared or cleared since the previous report in the same folder.
+
+A full run of 36 countries makes a few hundred catalogue queries and takes on the
+order of two hours. The scheduled workflow (`.github/workflows/gapwatch.yml`) runs it
+monthly and keeps the report as a downloadable artifact.
+
+## Safety
+
+- Country level only. The report holds country codes, counts, shares, flags and
+  provenance, and refuses to write anything named like a shape or coordinate.
+- Country outlines (Natural Earth, public) are cached in the git-ignored `local/`
+  folder and never committed.
+- Satellite acquisition plans are public, and these counts say only where free
+  satellites did not look, not what happened there. They locate no person, village,
+  camp or facility.
+
+## Provenance
+
+Every row of the report records, for each source and window, the catalogue, the
+query (minus the bounding box) and how many items came back. The stake records its
+source. Counts are **confirmed** for the catalogue named; why a gap exists is not
+part of the report.
+
+## Limits (honest)
+
+- One catalogue. If Planetary Computer is missing scenes that ESA holds, the tool
+  will call a covered area dark. The retrospective found small differences between
+  Planetary Computer and NASA's ASF copy (for example 222 against 243 radar products
+  for Kyiv in 2023 to 2024). Adding ASF as a second radar source is the next step.
+- Country-wide shares hide smaller gaps. A dark strip covering 15% of a large country
+  raises no flag. Lower `--cell` and the thresholds for a closer look.
+- Cloud is judged per Sentinel-2 tile (about 110 km), not per cell, so a tile at 29%
+  cloud counts as a clear look at every cell it covers, including the cloudy ones.
+  Optical coverage is overstated, most in the rainy season.
+- A look is not a usable image. Radar geometry, optical haze under the cloud limit,
+  and snow are not checked.
+- The INFORM score measures the severity of a humanitarian crisis, not how much
+  satellites matter for it. It is a reasonable default, not a law.
+- Coverage is not evidence. The tool shows where we are blind, never what happened.
+
+## Design notes
+
+The shape of the report borrows from corporate-intelligence products such as
+WireScreen (`research/2026-12-16-wirescreen-teardown.md`): one profile per area,
+flags with written reasons instead of opaque scores, provenance on every number, a
+watchlist, and changes since the last run.
+
+Choices made without asking, and why:
+
+| Choice | Default | Why |
+|---|---|---|
+| Watchlist | INFORM Severity June 2026, High and Very High | Public, maintained by the EU JRC, covers conflict and disaster |
+| Window | 90 days | About seven 12-day Sentinel-1 repeat cycles, so one missed pass does not flag a country |
+| Minimum | 1 look per 30 days | Below that, "before and after" stops working for most uses |
+| Dark threshold | 25% of the country | Sudan was 67% dark in 2023; Chad, at 39%, should also flag |
+| Optical | Sentinel-2 under 30% cloud | Usable for most mapping; stricter limits would flag the tropics all the time |
+| Baselines | same weeks, 1 and 2 years earlier | Seasonal cloud and acquisition plans repeat by season |

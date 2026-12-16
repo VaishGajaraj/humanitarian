@@ -1,0 +1,5 @@
+# Boundary caches, catalogue footprints and run history stay on the machine that ran them.
+local/
+__pycache__/
+*.egg-info/
+.pytest_cache/

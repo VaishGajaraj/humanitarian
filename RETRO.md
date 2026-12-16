@@ -123,6 +123,7 @@ What I checked and what it showed:
 | UN assessment used only commercial imagery | Wrong product, overstated | See section 4 |
 | "Coverage came back with more passes than before" | False for El Fasher | "came back in 2025; around Khartoum, more often than before" |
 | "has no free radar before and after, and never will" | Overstated: 2021 "before" images exist | "no free radar from the time it happened" |
+| "what the rest of us could check for ourselves stopped at Sudan's edges" | **Wrong.** Found by the gap monitor's 2023 backtest: free Sentinel-2 optical saw 98% of Sudan at least monthly, even July to September | "the free all-weather record stopped at Sudan's edges"; say what optical can and cannot show |
 | Title "The war nobody could see on radar" | Overstated: commercial radar saw parts of it | "The war Europe's free radar didn't see" |
 | CEOBS and MERIP quotes | Checked 16 Dec in an earlier pass | Re-check word for word before publishing |
 
