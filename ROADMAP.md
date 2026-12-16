@@ -23,12 +23,13 @@ went dark. Ranked next directions, with prior art and a reachability log:
   counterfactual done (Iran and the Gulf, March to April 2026). Next rows: Gaza from
   22 October 2023, and Ukraine 7 to 12 March 2025, each against a control area and the
   same weeks a year earlier.
-- **Open flight-tracking coverage (top pick, blocked).** Per-country, per-quarter
-  coverage of crowdsourced ADS-B, the missing denominator under public GPS-jamming
-  maps. Blocked: every ADS-B host returned 403 from this machine. Needs Vaish to allow
-  api.adsb.lol, or GitHub read access to adsb.lol's history repositories, or his own
-  OpenSky account. Safety: grid cells and countries only; no aircraft tracks, no
-  receiver locations, no emitter localisation.
+- **Open flight-tracking coverage (started).** `adsb_ledger/`: per-country,
+  per-quarter share of flown land that adsb.lol's open archive hears well enough to judge
+  GPS interference, 35 sample days 2024 to 2026 (findings K to M). Next: tie it to the
+  satellite ledgers (which crisis countries are dark to both radar and flight tracking),
+  and a pre-registered test of the low-NIC hints outside EASA's regions against published
+  notices. Safety: grid cells and countries only; no aircraft tracks, no receiver
+  locations, no emitter localisation.
 - **Did the fire satellites see the fire? (reachable).** VIIRS active-fire detection
   and clear-view rates against the 41 confirmed North Darfur razings; NOAA's VIIRS
   granules on AWS are reachable and cover 2024. Pre-register the radius and
