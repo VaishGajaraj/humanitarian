@@ -1,11 +1,13 @@
-"""Run both signals on simulated areas: a reference season, then a war season.
+"""MADE-UP DATA FOR TESTING THE CODE ONLY. Never a source for any result, ledger or post.
+
+Run both signals on simulated areas: a reference season, then a war season.
 
 Thresholds are calibrated on the reference season only, at its known planted share,
 as a real run would calibrate on a pre-war year. They are then applied unchanged to
 the war season, where planting fell by a different amount in each area. Prints
 pixel AUCs and how well each signal tracked the change in planted share.
 
-    python planted_area/scripts/simulate_seasons.py --hand-sown-share 0.5
+    python planted_area/tests/fixtures/fake_season_run.py --hand-sown-share 0.5
 
 All numbers describe the simulation, not Sudan.
 """
@@ -19,11 +21,12 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from planted_area.evaluate import auc, calibrate_threshold, change_tracking, planted_share  # noqa: E402
 from planted_area.signals import combined_score, season_cv, sowing_dip  # noqa: E402
-from planted_area.simulate import simulate_area  # noqa: E402
+from fake_seasons import simulate_area  # noqa: E402
 
 EARLY_PAIRS = slice(3, 8)  # pairs starting from about early June to early August
 

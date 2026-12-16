@@ -13,8 +13,7 @@ Status: the first real test has run. On Sentinel-1 radar over the five Darfur st
 right in 7 of 10 state-years, the registered pass mark, but unsown land in the same
 squares moved the same way in all 10. In Darfur this signal measures the season's
 weather, not sowing. Full result: [`results/h2/RESULT.md`](results/h2/RESULT.md). The
-test was pre-registered in [`docs/preregistration.md`](docs/preregistration.md). The
-simulation numbers further down describe simulated seasons only.
+test was pre-registered in [`docs/preregistration.md`](docs/preregistration.md).
 
 ## The two signals
 
@@ -33,19 +32,10 @@ estimated planted share in each area moves the way the true share moved in a lat
 season: direction agreement, correlation and error of the change. Pixel AUC is
 reported beside it.
 
-## Simulated results
+## Tests
 
-`python planted_area/scripts/simulate_seasons.py --within-fields --hand-sown-share 0.5`
-(20 areas, 2,000 pixels each, seed 2026, scored inside a field mask):
-
-| Signal | Pixel AUC | Change direction right | Change correlation |
-|---|---|---|---|
-| Season variation (NISAR algorithm) | 0.88 | 65% of areas | 0.53 |
-| Sowing dip | 0.79 | 65% | 0.71 |
-| Both | 0.89 | 85% | 0.75 |
-
-What the simulation is good for, and where it is too kind, is in
-[`docs/critique.md`](docs/critique.md).
+`python -m pytest planted_area` checks the code. Its made-up seasons live in
+`tests/fixtures/` and never feed a result.
 
 ## Safety
 

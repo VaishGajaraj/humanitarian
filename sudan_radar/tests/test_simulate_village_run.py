@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("rasterio")
 pytest.importorskip("h5py")
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "simulate_village_run.py"
+SCRIPT = Path(__file__).resolve().parent / "fixtures" / "fake_village_run.py"
 
 
 def _load():
