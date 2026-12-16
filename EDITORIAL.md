@@ -55,7 +55,8 @@ Read from Khthon's site and its Suakin piece (December 2026).
 ## Findings worth a post (running list)
 
 Kept current as the work turns things up. Each entry: the hook, the evidence, and
-what is still unconfirmed. Strongest first. None is drafted or published yet.
+what is still unconfirmed. Strongest first. A, B and C are drafted together as
+`posts/drafts/02-the-war-nobody-could-see.md`; nothing is published.
 
 ### A. Two years without radar: Sudan's war happened in a satellite blind spot
 
