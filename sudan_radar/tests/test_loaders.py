@@ -198,3 +198,17 @@ def test_ring_mask_leaves_a_gap_and_stays_outside_the_footprint():
     assert nearest == 11  # 100 m gap at 10 m pixels, then the band starts
     with pytest.raises(ValueError):
         ring_mask(footprint, grid, width_m=0.0)
+
+
+def test_read_geotiff_reads_only_what_covers_the_grid(tmp_path):
+    from sudan_radar.loaders import grid_for, read_geotiff
+
+    grid = grid_for(SQUARE, pixel_size=10.0, buffer_m=100.0)
+    near = tmp_path / "near.tif"
+    _write_geotiff(near, grid, 0.5)
+    assert np.allclose(read_geotiff(near, grid), 0.5)
+
+    far = tmp_path / "far.tif"
+    shifted = Grid(grid.crs, (*grid.transform[:2], grid.transform[2] + 50_000.0, *grid.transform[3:]), grid.shape)
+    _write_geotiff(far, shifted, 0.5)
+    assert np.isnan(read_geotiff(far, grid)).all()

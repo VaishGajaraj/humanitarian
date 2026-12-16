@@ -1,0 +1,114 @@
+"""Planetary Computer RTC search and fetch, with fake transports. Synthetic squares in open ocean."""
+
+import importlib.util
+import json
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from sudan_radar.pc_rtc import RtcScene, fetch_token, search_rtc, sign
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "fetch_pc_rtc.py"
+HEADER = "event_id,kind,source_org,source_url,state,locality,window_start,window_end,label\n"
+SQUARE = {
+    "type": "Polygon",
+    "coordinates": [[[-33.0, 0.0], [-32.998, 0.0], [-32.998, 0.002], [-33.0, 0.002], [-33.0, 0.0]]],
+}
+
+
+def _item(name, when, orbit=1, state="ascending"):
+    return {
+        "id": name,
+        "properties": {"datetime": when, "sat:relative_orbit": orbit, "sat:orbit_state": state},
+        "assets": {"vv": {"href": f"https://example.org/{name}_vv.tif"}, "vh": {"href": f"https://example.org/{name}_vh.tif"}, "rendered_preview": {"href": "x"}},
+        "geometry": {"type": "Polygon", "coordinates": []},
+    }
+
+
+def test_search_follows_pages_and_keeps_no_geometry():
+    pages = [
+        {"features": [_item("b", "2026-05-13T04:00:00Z")], "links": [{"rel": "next", "body": {"token": "next:1"}}]},
+        {"features": [_item("a", "2026-05-01T04:00:00Z")], "links": []},
+    ]
+    bodies = []
+
+    def transport(url, body):
+        bodies.append(json.loads(body))
+        return json.dumps(pages[len(bodies) - 1]).encode()
+
+    scenes = search_rtc((0.0, 0.0, 1.0, 1.0), date(2026, 5, 1), date(2026, 6, 1), transport=transport)
+    assert [scene.scene_id for scene in scenes] == ["a", "b"]
+    assert bodies[0]["collections"] == ["sentinel-1-rtc"]
+    assert bodies[1]["token"] == "next:1"
+    assert scenes[0].track == ("ASCENDING", 1)
+    assert scenes[0].href("VV").endswith("a_vv.tif")
+    assert not hasattr(scenes[0], "geometry")
+    with pytest.raises(KeyError):
+        scenes[0].href("hh")
+
+
+def test_token_and_signing():
+    assert fetch_token(transport=lambda url, body: b'{"token": "st=1&sig=abc"}') == "st=1&sig=abc"
+    with pytest.raises(RuntimeError):
+        fetch_token(transport=lambda url, body: b"{}")
+    assert sign("https://example.org/a.tif", "sig=1") == "https://example.org/a.tif?sig=1"
+    with pytest.raises(ValueError):
+        sign("https://example.org/a.tif?x=1", "sig=1")
+
+
+def test_fetch_script_clips_scenes_and_writes_a_manifest(tmp_path, monkeypatch, capsys):
+    rasterio = pytest.importorskip("rasterio")
+    from affine import Affine
+
+    from sudan_radar.loaders import grid_for
+
+    events = tmp_path / "events.csv"
+    events.write_text(
+        HEADER + "e1,burned,Example Monitor,https://example.org/r,Example State,Example Locality,2026-06-01,2026-06-10,confirmed\n",
+        encoding="utf-8",
+    )
+    local = tmp_path / "local"
+    local.mkdir()
+    aois = local / "aois.geojson"
+    aois.write_text(json.dumps({"features": [{"properties": {"event_id": "e1"}, "geometry": SQUARE}]}), encoding="utf-8")
+
+    grid = grid_for(SQUARE)
+    a, _, left, _, e, top = grid.transform
+    sources = {}
+    for name in ("p1", "p2", "q1", "q2"):
+        path = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            path, "w", driver="GTiff", height=200, width=200, count=1, dtype="float32",
+            crs=grid.crs, transform=Affine(20.0, 0, left - 1000.0, 0, -20.0, top + 1000.0),
+        ) as dst:
+            dst.write(np.full((200, 200), 0.3, dtype="float32"), 1)
+        sources[name] = str(path)
+
+    from datetime import datetime, timezone
+
+    def scene(name, day):
+        return RtcScene(name, datetime(2026, *day, tzinfo=timezone.utc), "ASCENDING", 1, None, None, (("vv", sources[name]),))
+
+    spec = importlib.util.spec_from_file_location("fetch_pc_rtc", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    found = [scene("p1", (5, 1)), scene("p2", (5, 13)), scene("q1", (6, 20)), scene("q2", (7, 2))]
+    monkeypatch.setattr(module, "search_rtc", lambda *args, **kwargs: found)
+    monkeypatch.setattr(module, "fetch_token", lambda: "unused")
+    monkeypatch.setattr(module, "sign", lambda href, token: href)
+
+    manifest = local / "manifest.json"
+    code = module.main(["--events", str(events), "--aois", str(aois), "--scenes", str(local / "scenes"), "--manifest", str(manifest)])
+    assert code == 0
+    entry = json.loads(manifest.read_text())["e1"]
+    assert len(entry["pre"]) == 2 and len(entry["post"]) == 2
+    with rasterio.open(entry["pre"][0]) as clipped:
+        assert (clipped.height, clipped.width) == grid.shape
+        assert np.allclose(clipped.read(1), 0.3)
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["events_with_usable_stacks"] == {"rainy_season": "1 of 1"}
+
+    with pytest.raises(SystemExit):
+        module.main(["--events", str(events), "--aois", str(aois), "--scenes", str(tmp_path / "out"), "--manifest", str(manifest)])

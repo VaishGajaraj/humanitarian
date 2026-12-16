@@ -30,8 +30,8 @@ from typing import Callable, Sequence
 import numpy as np
 
 NISAR_PAD_M = 100.0
-"""Extra margin read around the grid, so the coherence window and resampling have
-real pixels at the grid's edge."""
+"""Extra margin read around the grid, so coherence windows and resampling have real
+pixels at the grid's edge. Used for GeoTIFF windows too."""
 
 
 @dataclass(frozen=True)
@@ -129,10 +129,21 @@ def read_geotiff(path: Path, grid: Grid, *, band: int = 1, resampling: str = "bi
     """Resample one band of a raster onto ``grid``. No-data becomes NaN."""
 
     import rasterio
+    from rasterio.warp import transform_bounds
+    from rasterio.windows import Window, from_bounds
 
     with rasterio.open(path) as src:
-        source = src.read(band, masked=True).astype("float32").filled(np.nan)
-        return _reproject(source, src.transform, src.crs, grid, resampling)
+        # Read only the part that covers the grid: remote scenes are whole swaths.
+        left, bottom, right, top = transform_bounds(grid.crs, src.crs, *_grid_bounds(grid, pad=NISAR_PAD_M))
+        raw = from_bounds(left, bottom, right, top, src.transform)
+        col0, row0 = max(math.floor(raw.col_off), 0), max(math.floor(raw.row_off), 0)
+        col1 = min(math.ceil(raw.col_off + raw.width), src.width)
+        row1 = min(math.ceil(raw.row_off + raw.height), src.height)
+        if col1 <= col0 or row1 <= row0:
+            return np.full(grid.shape, np.nan, dtype="float32")
+        window = Window(col0, row0, col1 - col0, row1 - row0)
+        source = src.read(band, window=window, masked=True).astype("float32").filled(np.nan)
+        return _reproject(source, src.window_transform(window), src.crs, grid, resampling)
 
 
 def read_nisar_gcov(

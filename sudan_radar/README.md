@@ -73,12 +73,14 @@ src/sudan_radar/
   change.py               backscatter t-test, coherence drop, footprint scores
   validate.py             AUC and rates, split by season; public summary
   search.py               ASF SearchAPI client (stdlib only), per-track stack planning
+  pc_rtc.py               Sentinel-1 RTC search on Planetary Computer (no account needed)
   loaders.py              GeoTIFF, NISAR GCOV and GSLC-pair readers onto one grid per footprint
                           (NISAR reading itself comes from understory-core, the Understory repo)
 docs/preregistration.md   hypotheses and settings fixed before any real data
 scripts/check_public_safe.py
 scripts/coverage_probe.py scenes per region and month, from private outlines
 scripts/plan_run.py       which events have usable before/after stacks
+scripts/fetch_pc_rtc.py   fetch Sentinel-1 RTC clips and write a manifest, no account
 scripts/score_run.py      scores downloaded scenes; prints only the public summary
 scripts/demo_synthetic.py end-to-end plumbing check on simulated arrays
 scripts/simulate_village_run.py  simulated files on disk, through score_run, with rain
@@ -110,9 +112,31 @@ python -m pytest
 
 ### First real run, on your own machine
 
-This cloud build could not reach ASF's search service, so the first real search runs
-locally. Nothing in these steps puts a location in the repository; run
-`python sudan_radar/scripts/check_public_safe.py` before every commit anyway.
+The cloud machine this was built on cannot reach any radar archive, so real runs
+happen on your own machine. Nothing in these steps puts a location in the repository;
+run `python sudan_radar/scripts/check_public_safe.py` before every commit anyway.
+
+**The shortest path needs no account at all.** For the Sentinel-1 half of the study
+(the 2024 Yale events), do steps 1, 5 and 6 below, then fetch terrain-corrected
+backscatter from Microsoft's Planetary Computer, which hands out read access without a
+login, and score it:
+
+```
+python sudan_radar/scripts/fetch_pc_rtc.py \
+    --events sudan_radar/data/events_yale_hrl_2024.csv sudan_radar/data/<controls>.csv \
+    --aois sudan_radar/local/aois.geojson \
+    --scenes sudan_radar/local/scenes_s1 \
+    --manifest sudan_radar/local/manifest_s1.json
+```
+
+It sends the catalogue a box about a kilometre around each settlement, never the
+footprint, reads only that box from each scene, and prints only how many events have
+two scenes before and two after. Then run step 10 with that manifest. (Label: the
+Planetary Computer endpoints are written from its documentation and tested here only
+against fakes, because this machine cannot reach them. If the first real run errors,
+the error message is the thing to send back.)
+
+The full path, including NISAR, needs an Earthdata login:
 
 1. **Set up and test.**
    ```
@@ -191,8 +215,9 @@ Notes:
   `"pre": [["a.h5", "b.h5"], ["b.h5", "c.h5"]]`. Coherence is estimated on GSLC's own
   pixels with a 5 by 5 window, then averaged onto the 10 m grid. This assumes the
   GSLCs of one track share a grid with topographic phase already removed (label:
-  likely; to be confirmed on a real pair). The NISAR readers are moving to the
-  Understory repo, which owns NISAR code; this study will call them from there.
+  likely; to be confirmed on a real pair). The NISAR file reading and coherence come
+  from `understory-core` in the Understory repo, which owns NISAR code; the `nisar`
+  extra installs it.
 - **NISAR over Sudan is not yet confirmed.** The mission's reference plan shows global
   ascending and descending passes, but I could not confirm acquisitions over Sudan
   from pages readable here. Step 4 answers it.
@@ -200,4 +225,4 @@ Notes:
   from 20 July 2026), so they can only
   test Sentinel-1. Most windows are the report's overall 31 March to 12 June 2024.
 - Blocked on: a NASA Earthdata account for NISAR downloads. The cloud machine this was
-  built on cannot reach ASF, so searches run locally.
+  built on cannot reach ASF or Planetary Computer, so every real run happens locally.
