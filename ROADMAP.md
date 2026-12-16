@@ -232,6 +232,17 @@ Next for 2b, in order:
   undercounting the dark.
 - **Safety.** No event, place or coordinate leaves `local/`; country-year counts only.
 
+### 2e. People in the dark (first run done)
+
+- **What.** The same exposure count, with cities in place of events: Natural Earth's
+  populated places weighted by population, one row per city per quarter
+  (`gapwatch/ledger/people/`). In 2022 and 2023 about 7% of listed city-dwellers
+  (150 to 170 million in an average quarter) lived where free radar was dark, against
+  0.2% in 2021; Rio de Janeiro, Pyongyang, Luanda and Harare had no passes in 2023.
+- **Next.** The NASA archive (`people` job in the workflow), then a gridded population
+  layer for rural people, if one becomes reachable. Earthquakes (USGS) would test the
+  same tool on disasters; that host is blocked here too.
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,

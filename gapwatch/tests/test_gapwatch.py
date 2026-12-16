@@ -474,3 +474,13 @@ def test_a_footprint_across_the_date_line_covers_cells_on_both_sides():
     assert coverage.looks_per_cell(items, cells) == [1, 1, 0]
     plain = {"type": "Polygon", "coordinates": [[[10, 0], [11, 0], [11, 1], [10, 1], [10, 0]]]}
     assert catalogue.split_at_date_line(plain) is plain
+
+
+def test_exposure_reads_a_plain_weight_column(tmp_path):
+    from gapwatch import exposure
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "places.csv"
+    events.write_text("date,latitude,longitude,weight\n2022-02-15,1,1,2500\n")
+    read, note = exposure.read_events(events)
+    assert note["weight_column"] == "weight" and read[0].weight == 2500

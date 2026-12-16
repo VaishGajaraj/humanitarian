@@ -209,6 +209,24 @@ optical most of the year but was 13 to 23% blind each October to December, likel
 because optical needs daylight and the far north has little then [likely]; inland
 Australia, Mongolia, Kazakhstan and North Korea stayed almost fully seen.
 
+### J. Rio de Janeiro went without free radar for a year: the hole by people, not land
+
+The radar hole covered nearly a quarter of the world's land but only about 7% of its
+listed city-dwellers, because most of it lay over desert, steppe and Siberia. Where it
+covered cities, it covered whole ones: in 2023, 98% of Zimbabwe's listed city
+population, 97% of Angola's, 96% of Mongolia's, 89% of Sudan's and 67% of North
+Korea's lived in squares that got fewer than three passes a quarter. Russia had the
+most people under it (about 34 million), then Brazil (about 31 million). The square
+around central Rio de Janeiro got no Sentinel-1 pass in any quarter of 2023, nor did
+Pyongyang, Luanda, Harare or Novosibirsk; São Paulo got about 20 a quarter. And the
+big disasters of those years (Turkey and Syria, Pakistan, Morocco, Afghanistan, Derna)
+all fell where radar kept looking. Source: `gapwatch/ledger/people/`. Status:
+[confirmed for one archive]; cities only, so rural people under the hole are not
+counted, and Natural Earth's populations are approximate. The angle for a post: the
+gap was decided by where Europe pointed one satellite, and it happened to miss the
+headlines while covering a city of twelve million. Country and city names with counts
+only.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)

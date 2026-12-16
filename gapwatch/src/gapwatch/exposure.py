@@ -23,7 +23,7 @@ from . import assess, boundaries, catalogue, coverage, ledger
 DAY_COLUMNS = ("date_start", "event_date", "day", "date")
 LAT_COLUMNS = ("latitude", "lat")
 LON_COLUMNS = ("longitude", "lon", "lng")
-WEIGHT_COLUMNS = ("best", "fatalities", "deaths")
+WEIGHT_COLUMNS = ("best", "fatalities", "deaths", "weight")
 # Column, and the largest value that still names a place rather than a district or more.
 PRECISION_COLUMNS = (("where_prec", 3), ("geo_precision", 2))
 

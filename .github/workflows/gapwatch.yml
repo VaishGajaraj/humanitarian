@@ -19,7 +19,7 @@ on:
         required: false
         default: "run"
         type: choice
-        options: ["run", "ledger", "world"]
+        options: ["run", "ledger", "world", "people"]
       shards:
         description: "World job only: which of the six parts to run, as a JSON list"
         required: false
@@ -199,3 +199,41 @@ jobs:
           name: gapwatch-world-joined-${{ github.run_id }}
           path: joined
           retention-days: 400
+
+  people:
+    # City-dwellers where free radar was dark, in the NASA (ASF) archive, as a second
+    # archive for gapwatch/ledger/people/. City positions are built on the runner and
+    # never uploaded; logs and the artifact hold country-year counts only.
+    if: github.event.inputs.job == 'people'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./gapwatch"
+      - name: Cities
+        run: |
+          mkdir -p gapwatch/local/cities
+          curl -sSfL -o gapwatch/local/cities/ne_places.geojson \
+            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+          python gapwatch/scripts/city_quarters.py gapwatch/local/cities/ne_places.geojson \
+            gapwatch/local/cities/part.csv 2021,2022,2023 ${{ matrix.part }} 6
+      - name: Exposure (ASF)
+        run: |
+          gapwatch exposure --events gapwatch/local/cities/part.csv --from-year 2021 --to-year 2023 \
+            --archive asf --local gapwatch/local --out gapwatch/local/people/asf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gapwatch-people-${{ matrix.part }}
+          path: |
+            gapwatch/local/people/asf/exposure.csv
+            gapwatch/local/people/asf/meta.json
+          retention-days: 90

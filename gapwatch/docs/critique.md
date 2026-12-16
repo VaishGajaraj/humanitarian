@@ -192,3 +192,18 @@ counted got fewer than three passes a quarter. Critique:
     means for the headline: counting EW can only make the Planetary Computer share of
     dark land lower, so "nearly a quarter" is, if anything, low for IW, the mode that
     damage mapping uses. The full two-archive join will say by how much.
+
+## People in the dark, first run (16 December 2026)
+
+26. *Cities, not people.* The count uses Natural Earth's populated places, about 2.4
+    billion people in cities and towns. The radar hole was widest over rural Darfur,
+    Kordofan, Chad and the Sahel, so the 7% figure undercounts the people under it. A
+    gridded population layer is the fix; none was reachable from the cloud machine.
+27. *Populations of uneven date and overlap.* `pop_max` is a metro figure from
+    different years, and places in one metro area can overlap. The totals are an order
+    of magnitude. The country shares rank places more reliably than they count people.
+28. *One square, one archive.* Each city is checked only in the 0.25 degree square
+    around its listed centre, and only in the Planetary Computer catalogue. The
+    single-city checks (Rio de Janeiro, Pyongyang, Harare at zero in 2023) are counts in
+    that square; a city whose edge got passes is still called dark. The workflow's
+    `people` job repeats the count in the NASA archive.
