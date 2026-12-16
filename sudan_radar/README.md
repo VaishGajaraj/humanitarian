@@ -108,7 +108,9 @@ python -m pytest
 - [ ] Coverage probe and run plan on a machine that can reach ASF
 - [x] Raster loading (GeoTIFF for Sentinel-1 RTC and coherence, NISAR GCOV) and an end-to-end scoring script
 - [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 razings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
-- [ ] A dry-season burned-village table, and coherence
+- [x] A dry-season table (Yale's 14 Kutum communities, October 2024), pre-registered: could not run, because Sentinel-1 did not image those sites in 2022 or 2023 and once in 2024. See `docs/critique.md`.
+- [x] Per-site coverage counter (`scripts/pc_site_coverage.py`)
+- [ ] A dry-season test on events from 2025 or later, and coherence
 - [ ] Events after June 2026 for a NISAR run
 
 ### First real run, on your own machine
