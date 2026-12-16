@@ -170,3 +170,24 @@ def test_read_nisar_gslc_pair_estimates_coherence_on_native_pixels(tmp_path):
         read_nisar_gslc_pair((paths["a"], shifted), grid)
     with pytest.raises(ValueError):
         read_nisar_gslc_pair((paths["a"],), grid)
+
+
+def test_ring_mask_leaves_a_gap_and_stays_outside_the_footprint():
+    from sudan_radar.loaders import footprint_mask, grid_for, ring_mask
+
+    grid = grid_for(SQUARE)
+    footprint = footprint_mask(SQUARE, grid)
+    ring = ring_mask(footprint, grid, gap_m=100.0, width_m=300.0)
+
+    assert ring.any()
+    assert not (ring & footprint).any()
+    rows, cols = np.nonzero(footprint)
+    ring_rows, ring_cols = np.nonzero(ring)
+    # Square distance from the footprint's box to the nearest ring pixel is the gap.
+    nearest = min(
+        max(max(rows.min() - r, r - rows.max(), 0), max(cols.min() - c, c - cols.max(), 0))
+        for r, c in zip(ring_rows, ring_cols)
+    )
+    assert nearest == 11  # 100 m gap at 10 m pixels, then the band starts
+    with pytest.raises(ValueError):
+        ring_mask(footprint, grid, width_m=0.0)

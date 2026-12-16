@@ -19,6 +19,10 @@ window under "pre", pairs spanning or after it under "post".
 
 The threshold only sets the detection and false alarm rates; AUC does not depend on
 it. Choose it before looking at results, and report it.
+
+``--background ring`` is the exploratory score from amendment 1 of
+docs/preregistration.md: the footprint score minus the median change in a band of
+land around the village. The pre-registered hypotheses use ``--background none``.
 """
 
 from __future__ import annotations
@@ -31,21 +35,34 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from sudan_radar.change import amplitude_change, coherence_drop, footprint_score  # noqa: E402
+from sudan_radar.change import (  # noqa: E402
+    amplitude_change,
+    background_corrected_score,
+    coherence_drop,
+    footprint_score,
+)
 from sudan_radar.events import load_events, load_local_aois  # noqa: E402
 from sudan_radar.validate import evaluate_by_season, public_summary  # noqa: E402
 
 SIGNALS = {"backscatter": amplitude_change, "coherence": coherence_drop}
 
 
-def score_event(entry: dict, geometry: dict, *, signal: str, reader, pixel_size: float) -> float:
-    from sudan_radar.loaders import build_stack, footprint_mask, grid_for
+BACKGROUNDS = ("none", "ring")
+
+
+def score_event(
+    entry: dict, geometry: dict, *, signal: str, reader, pixel_size: float, background: str = "none"
+) -> float:
+    from sudan_radar.loaders import build_stack, footprint_mask, grid_for, ring_mask
 
     grid = grid_for(geometry, pixel_size=pixel_size)
     pre = build_stack(entry["pre"], grid, reader)
     post = build_stack(entry["post"], grid, reader)
     change_map = SIGNALS[signal](pre, post)
-    return footprint_score(change_map, footprint_mask(geometry, grid))
+    mask = footprint_mask(geometry, grid)
+    if background == "ring":
+        return background_corrected_score(change_map, mask, ring_mask(mask, grid))
+    return footprint_score(change_map, mask)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,6 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--threshold", type=float, required=True)
     parser.add_argument("--pixel-size", type=float, default=10.0)
     parser.add_argument("--min-group", type=int, default=5)
+    parser.add_argument(
+        "--background", choices=BACKGROUNDS, default="none",
+        help="'ring' subtracts the change around the village (exploratory, amendment 1)",
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
 
@@ -82,7 +103,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         try:
             scores[event.event_id] = score_event(
-                entry, geometry, signal=args.signal, reader=reader, pixel_size=args.pixel_size
+                entry, geometry, signal=args.signal, reader=reader, pixel_size=args.pixel_size,
+                background=args.background,
             )
         except (ValueError, KeyError, OSError) as error:
             problems[event.event_id] = f"{type(error).__name__}: {error}"
@@ -93,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         "reader": args.reader,
         "sensor": args.sensor,
         "threshold": args.threshold,
+        "background": args.background,
         "scores": {key: (None if math.isnan(value) else value) for key, value in scores.items()},
         "problems": problems,
     }
@@ -101,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     results = evaluate_by_season(events, scores, threshold=args.threshold)
     summary = public_summary(results, sensor=f"{args.sensor}, {args.signal}", min_group=args.min_group)
     summary["threshold"] = args.threshold
+    summary["background"] = args.background
     summary["events_scored"] = sum(not math.isnan(value) for value in scores.values())
     summary["events_failed"] = len(problems)
     print(json.dumps(summary, indent=2))
