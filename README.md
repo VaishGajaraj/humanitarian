@@ -1,8 +1,10 @@
 # humanitarian
 
-Open-data work on humanitarian problems.
+Open-data work on what the open instruments of intelligence can and cannot see: free and commercial satellites, and next, open flight tracking. It counts where they went dark, finds out who decided, and tests them against harm that others have already confirmed. Read [`MANIFESTO.md`](MANIFESTO.md) for the purpose, the thesis and the standard of evidence.
 
-- [`research/`](research/) — notes and novelty checks before a project starts.
+- [`MANIFESTO.md`](MANIFESTO.md) — why this exists, what it will and won't do, and the evidence it holds itself to.
+- [`research/`](research/) — notes and novelty checks before a project starts, including how other groups state their purpose and the ranked next directions.
+- [`access_ledger/`](access_ledger/) — who decided what Earth observation could see: 29 dated, sourced restrictions and reprioritisations, and what the free archives still saw.
 - [`sudan_radar/`](sudan_radar/) — can free radar see a burned village in rural Sudan? A validation study against burnings that established monitors have already published.
 - [`planted_area/`](planted_area/) — can free radar tell whether rain-fed fields were planted, as an early famine signal? First real test done: the signal tracked the season's weather, not sowing.
 - [`gapwatch/`](gapwatch/) — which crisis countries have free satellites stopped looking at? Monthly coverage counts for 36 countries, with flags, a severity ranking and what can still be used.

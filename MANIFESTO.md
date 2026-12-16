@@ -1,0 +1,82 @@
+# Count what could be seen
+
+*Why this project exists, what it claims, what it will and won't do, and the evidence it holds itself to. Every factual sentence below carries a label (confirmed, likely, unverified) and a footnote to a public source or to a file in this repository. Written 16 December 2026.*
+
+## The war that started in the dark
+
+Sudan's war began on 15 April 2023. Over the next two years, Europe's free radar satellites took no images of Khartoum at all. Over the same two years they took 243 of Kyiv and 182 of Gaza. [confirmed in two archives][^1] The first free radar image of Khartoum after the war began was taken on 18 April 2025, three days after its second anniversary, by a new satellite, Sentinel-1C. [confirmed][^1]
+
+Nobody decided to stop watching Sudan. One satellite, Sentinel-1B, failed in December 2021. [confirmed][^2] The one left was pointed, in ESA's words, "giving priority to Copernicus Services and Participating States to the Copernicus programme". [confirmed][^3] Everyone else had always been served "on a best effort basis and with lower priority". [confirmed][^4] Sudan was not a participating state. Neither was most of the world: from 2022 to early 2025, nearly a quarter of the world's land outside Antarctica got fewer than three free radar passes a quarter, against 1 to 3% before the failure. Every EU country stayed fully covered. [confirmed for one archive; the land-imaging mode in two][^5]
+
+The war was still seen. Free optical satellites kept passing over Sudan's deserts, and commercial companies sold pictures to those who could pay. [confirmed for the optical counts; likely for the commercial sales][^6] But the gap was real, it lasted three years, and as far as I could find, nobody counted it until this repository did. [likely; a claim about my search][^1]
+
+## The thesis
+
+Open sources are now how the public learns what happens in wars: free satellite archives, commercial imagery released to the press, open flight and ship tracking, maps of GPS jamming built from aircraft broadcasts. When those sources show nothing, people read the silence as absence.
+
+The silence is often an artefact. Open instruments go dark in four ways, and each one leaves a trace that can be measured:
+
+1. **Failure.** A satellite dies and its orbit is not covered. (Sentinel-1B, above.)
+2. **Priority.** A shared instrument is pointed at its owners first. (ESA's allocation after 2021, above.)
+3. **Law and contract.** US-licensed imagery of Israel was capped at 2 m detail until July 2020, then 0.4 m. [confirmed][^7] On 7 March 2025 the US suspended Ukrainian accounts in the government-paid commercial imagery portal; Maxar's statement read "The U.S. government has decided to temporarily suspend Ukrainian accounts in GEGD." [confirmed][^8]
+4. **Request.** In April 2026 Planet told customers that "the U.S. government has requested all satellite imagery providers voluntarily implement an indefinite withhold" of Middle East imagery, back-dated to early March. [confirmed as Planet's words, quoted by several outlets; the request itself is known only through Planet][^9] The formal US power to order such a limit is known as shutter control, and the Columbia Journalism Review reported that "The government has never formally invoked that authority". [confirmed that CJR reports it][^9]
+
+So the thesis is simple. **Before you trust what open sources show, count what they could have seen.** And when an instrument went dark, find out who decided, and say so with the document in hand.
+
+Nobody keeps these books. In the restrictions on record, governments kept their own access while the public and the press lost theirs or got it late. [likely, from the record][^10] Companies publish their decisions in customer emails and press statements, not in registers. Open-source investigators use the instruments every day and rarely publish what the instruments missed. This project keeps the books in public.
+
+## Why it matters beyond one war
+
+For people documenting harm to civilians, a blind spot decides which atrocities can be shown and which can only be asserted. For famine early warning, it decides whether a failed planting season is seen in June or discovered at harvest. For security, it decides what the public, journalists and parliaments can check for themselves, as opposed to what they are told. And restrictions leak: when US companies withheld Middle East imagery in 2026, outlets reported that Iran received imagery from China, and the US sanctioned Chinese firms for supplying it. [likely, as reported by CJR][^9] A restriction that only blinds the public is not a security measure; it is a change in who gets to know.
+
+The same question applies outside satellites. Public GPS-jamming maps colour only the places where open receivers hear aircraft; a Stanford survey of spoofing in 2024 and 2025 says that in sparse regions "many events are likely undetected". [likely; quoted from the paper in the research note, to be re-read before citing elsewhere][^11] A quiet map over a war zone may mean no jamming, or no listeners.
+
+## What this project does
+
+- **Ledgers of coverage.** For each country and quarter since 2019, how much of it free radar and free optical actually imaged, checked in two independent archives where possible. [^5][^6]
+- **A ledger of access decisions.** Every documented restriction, delay or reprioritisation of Earth observation, dated, sourced and labelled, each paired with a measurement of what the free archives still saw over the same place and period. [^10] The first pairing: over a box around Iran and the Gulf in March and April 2026, while Planet withheld the region, Europe's free archives held 1,439 Sentinel-1 radar items and 10,117 Sentinel-2 optical items, with images on all 61 days, against 1,176 and 10,014 a year earlier. [confirmed for this archive and box; item counts, not area covered][^12]
+- **Tests of the instruments against confirmed harm.** Free C-band radar was tested on 41 North Darfur villages that Yale's Humanitarian Research Lab confirmed razed in 2024. It failed (AUC 0.21 against a pre-registered test), and that failure is published as plainly as a success would have been. [confirmed][^13]
+- **Next, the radio spectrum.** The same counting applied to open flight tracking: where crowdsourced ADS-B receivers actually hear aircraft, country by country and quarter by quarter, so that a jamming map's silence can be read honestly. [planned; the data hosts are not yet reachable from this project's machines][^11]
+
+## What this project will not do
+
+- **No locations of people.** No precise location of a person, village, camp or facility appears here. Per-site work stays in private, git-ignored folders; only aggregates and methods are published.
+- **No targeting.** No new detections of harm, no localisation of radar or jamming emitters, no tracks of individual military aircraft or vessels, and no lists of scenes over named bases in a live war.
+- **Nothing synthetic in results.** Every number comes from real public data or primary documents. Made-up values appear only inside unit tests, and simulated material is never presented as a finding.
+- **Nothing taken.** No classified, leaked or hacked material, and no scraping past access controls. A leaked document that others report is cited as unverified, never as fact.
+- **No contact with the people in the data.** No contact with people on the ground, armed groups or officials. This is research from public records.
+- **No withheld methods.** If a number is published here, the code and the inputs that produced it are here too, so anyone can rerun it and prove it wrong.
+
+## The standard of evidence
+
+1. **Every claim carries a label.** *Confirmed* means read in a primary source or measured here from public data. *Likely* means consistent sources, or a novelty claim that rests on a search. *Unverified* means asserted somewhere and not checked. Labels sit in the sentence, not in an appendix.
+2. **Two archives before a headline.** A coverage count from one catalogue is reported as one catalogue's count until a second agrees.
+3. **Pre-register, then look.** Thresholds and pass marks are written down before real data is examined, and amendments are dated.
+4. **Re-check in public.** `RETRO.md` re-tests every headline claim and records what was wrong. Corrections are dated and kept, not overwritten.
+5. **Novelty is never better than likely.** "Nobody has done this" always means "I did not find it".
+6. **Say who decided, with the document.** A restriction is attributed to an actor only when that actor's own words, or a primary text, say so. Otherwise it is labelled for what it is.
+
+## How this was shaped
+
+Before writing this, I read how defense-technology companies and open-source investigators state their purpose. [^14] The companies are good at form: an opening scene, a line you can quote alone, a named problem, proof of progress. They are weak on evidence: unsourced numbers, product claims stated as settled, and in at least one case a headline finding whose method was withheld. The investigators, Bellingcat and Khthon in particular, publish their methods, label their confidence, correct in public and say what they refuse to do. This document tries to take the form of the first and the discipline of the second.
+
+V.
+
+---
+
+## Sources
+
+[^1]: `sudan_radar/docs/radar_blind_spot.md` (counts from NASA's Alaska Satellite Facility and Microsoft Planetary Computer catalogues, read 16 December 2026); re-checked in `RETRO.md`. Novelty search: `research/2026-12-15-sudan-radar-novelty-check.md` and `EDITORIAL.md`, finding A.
+[^2]: ESA, "Mission ends for Copernicus Sentinel-1B satellite", 3 August 2022. https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Mission_ends_for_Copernicus_Sentinel-1B_satellite
+[^3]: ESA, "Sentinel-1 mission status and evolution", Living Planet / EO4Society training, November 2022, slide text. https://eo4society.esa.int/training_uploads/LTC2022/1_Monday/MissionStatus/Sentinel-1_mission_status_and_evolution-S1-NG.pdf
+[^4]: Copernicus Sentinel-1 observation scenario page. https://sentinels.copernicus.eu/copernicus/sentinel-1/observation-scenario
+[^5]: `gapwatch/ledger/world/README.md` and `gapwatch/ledger/world/global.csv` (176 countries; 25.5% of land dark in 2022 Q1, 21.2% in 2025 Q1, 0.7% in 2021 Q4); `gapwatch/ledger/README.md` for the 36 crisis countries.
+[^6]: `gapwatch/ledger/blind/README.md` (where neither free radar nor clear optical looked); `EDITORIAL.md`, finding A, on commercial imagery of Sudan.
+[^7]: US Department of Commerce, NOAA, "Notice of findings regarding commercial availability of non-U.S. satellite imagery with respect to Israel", Federal Register 2020-15770, 21 July 2020; statute: National Defense Authorization Act for FY1997, Public Law 104-201, section 1064. Entries 1 to 3 in `access_ledger/README.md`.
+[^8]: Breaking Defense, "NGA suspends Ukraine's access to commercial satellite imagery", 7 March 2025. https://breakingdefense.com/2025/03/nga-suspends-ukraines-access-to-commercial-satellite-imagery
+[^9]: Alex Pasternack, "Blind Spots", Columbia Journalism Review, 11 May 2026. https://cjr.org/feature/blind-spots-satellite-osint-open-source-middle-east-iran-blackout-planet-labs-vantor-maxar.php ; also Al Jazeera, 5 April 2026. Entries 4a, 11 to 15 in `access_ledger/README.md`.
+[^10]: `access_ledger/README.md`, section 2, "What the record shows" (29 dated entries with sources and labels).
+[^11]: Lo et al., Stanford, ION ITM 2026, as read and summarised in `research/2026-12-16-next-directions.md`, direction 1, with the reachability log for the ADS-B data hosts.
+[^12]: `access_ledger/results/middle_east_box_mar_apr_2025_2026.jsonl`, produced by `access_ledger/scripts/stac_count.py` against Microsoft Planetary Computer's STAC API on 16 December 2026; box 44 to 63.5 E, 25 to 39.8 N; 1 March to 30 April inclusive.
+[^13]: `sudan_radar/docs/critique.md` (pre-registered result, VV against 2021: AUC 0.21); `ROADMAP.md`.
+[^14]: `research/2026-12-16-manifestos-compared.md` (American Intelligence Corporation, Palantir, Anduril, Helsing, Bellingcat, Khthon; sources and quotes listed there).
