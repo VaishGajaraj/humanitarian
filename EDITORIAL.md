@@ -229,8 +229,10 @@ around central Rio de Janeiro got no Sentinel-1 pass in any quarter of 2023, nor
 Pyongyang, Luanda, Harare or Novosibirsk; São Paulo got about 20 a quarter. And the
 big disasters of those years (Turkey and Syria, Pakistan, Morocco, Afghanistan, Derna)
 all fell where radar kept looking. Source: `gapwatch/ledger/people/`. Status:
-[confirmed for one archive]; cities only, so rural people under the hole are not
-counted, and Natural Earth's populations are approximate. The angle for a post: the
+[confirmed for one archive]. Counting everyone with Meta's settlement map (16 Dec):
+at least 230 million people a quarter in 2023 and 270 million in 2022, a floor because
+the map leaves out Sudan, Russia, China and other conflict countries, where only
+city-dwellers are counted. The angle for a post: the
 gap was decided by where Europe pointed one satellite, and it happened to miss the
 headlines while covering a city of twelve million. Country and city names with counts
 only.
