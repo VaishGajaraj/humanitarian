@@ -61,11 +61,15 @@ published work doing it; that is a claim about my search, so it is labelled like
   Khartoum working paper (2025). They centre on irrigated schemes in the east and
   centre. FAO published a remote-sensing estimate of summer cultivated area whose
   sensors I could not read.
-- **Why it may be new (likely).** The rain-fed west is cloudy exactly when it is
-  planted, which limits optical sensors. Radar sees through cloud, and ploughing and
-  crop emergence change backscatter and coherence. I found no published radar
-  estimate of planted area in conflict-affected Darfur or Kordofan. Check FAO's
-  method before building.
+- **What is new, narrowed (likely).** FAO already estimates cultivated area for the
+  whole country each summer (down 14.6% in 2023, above baseline in 2024), with
+  sensors its summary page does not name. No radar estimate for Darfur or Kordofan
+  was found. So the new part is a pre-registered check of whether radar agrees with
+  those estimates in conflict areas, where cloud and grass greening are hardest on
+  optical methods, and dating planting from the coherence drop that ploughing
+  causes. Details: `research/2026-12-16-planted-area-novelty.md`.
+- **Before building.** Read FAO's full report (its site is blocked from this
+  machine) and reuse published Sentinel-1 cropland work from the Sahel.
 - **Data.** Sentinel-1 since 2017 (a pre-war baseline), NISAR from mid-2026, crop
   masks from public products.
 - **Who it helps.** Famine early warning (FEWS NET, WFP, FAO), aid planners, and
