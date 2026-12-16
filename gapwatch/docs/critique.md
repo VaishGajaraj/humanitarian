@@ -310,3 +310,20 @@ counted got fewer than three passes a quarter. Critique:
     prints the archive's reason (numbers blanked), and the comparison counts a country
     only when every one of its city-quarters came back in both archives, so a missing
     country shows up as missing rather than as agreement.
+
+39. *I called a difference between archives "unknown" when it was an outline.* NASA's
+    archive showed Venezuela's and Argentina's cities less dark than Microsoft's. The
+    cause was not missing scenes: both archives hold the same scenes, and they draw
+    each scene's edge differently by up to about 15 km. Reading the image itself showed
+    Microsoft's outline too tight at two cities and NASA's too wide at two others. Every
+    count in this repo uses outlines, never pixels, so a square near a swath's edge is
+    uncertain in both archives. A count that checks the image at the edge, or reports a
+    range with outlines grown and shrunk by 15 km, would settle it; ROADMAP item 2j.
+
+40. *One city figure mixed two modes.* The editorial plan said São Paulo got about 20
+    passes a quarter in 2023. That is Microsoft's count over all modes; two of its three
+    tracks there are stripmap, a narrow mode taken on special order. In the standard
+    land mode São Paulo got 7 or 8 a quarter, the same in both archives. The people
+    ledger in Microsoft's archive counts every mode, NASA's counts the land mode only,
+    so special orders are one more reason the two can differ city by city.
+

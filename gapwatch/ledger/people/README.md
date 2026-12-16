@@ -71,14 +71,35 @@ Sudan 89% and 87%, North Korea 67% and 66%, Russia 42% and 43%, Brazil 25% and 2
 
 Where they differ by more than five points, NASA's archive is the less dark one:
 Venezuela (30% against 17% in 2022, 24% against 16% in 2023), Argentina (29% against 21%
-in 2022) and South Sudan (47% against 41% in 2022). Why NASA's copy holds more passes
-there is not known. [unverified cause] Antarctica's few research stations also differ,
-but they hold about 500 people.
+in 2022) and South Sudan (47% against 41% in 2022). Antarctica's few research stations
+also differ, but they hold about 500 people.
+
+**The difference is how each archive draws a scene's outline at the edge of a swath,
+not missing scenes.** [confirmed] Listing every 2022 pass over five cities in both
+archives (`scripts/city_check.py --passes`): Caracas has the same 53 passes in each.
+Valencia, Maracay, Córdoba and Rosario each gain exactly one orbit track in NASA's copy,
+every 12 days (27, 22, 25 and 12 extra passes). Microsoft's copy holds those same scenes,
+but its outlines, traced from the image with 20 to 26 corners, stop 3 to 15 km short of
+the city's square; NASA's four-corner outlines reach it. Reading the radar image itself
+(Microsoft's terrain-corrected copy of the same scenes) at the centre of each city's
+square on four dates per city settles which is right, and the answer differs by city:
+
+- **Valencia and Maracay:** the image has data at the centre on every date checked, so
+  Microsoft's outline is too tight there and NASA's count is right.
+- **Córdoba and Rosario:** the image has no data at the centre on any date checked, so
+  NASA's outline is too wide there and Microsoft's count is right.
+
+So a square within about 15 km of a swath's edge can be counted either way, and neither
+archive's outlines are right everywhere. This moves single cities, not the headline: the
+two archives still agree within a point for 165 of 173 countries. Whether South Sudan's
+gap has the same cause has not been checked. [unverified]
 
 Not yet in the second archive: the United States, whose last group is still running,
 and Kazakhstan, whose search NASA's archive refused (HTTP 400; the tool now logs the
-archive's reason and the group is being redone). The single-city checks above (Rio de
-Janeiro, Pyongyang and the rest) are still one archive. Table: `second_archive.csv`
+archive's reason and the group is being redone). The single-city checks above now hold in NASA's
+archive too: no passes at all over Pyongyang, Harare, Luanda and Novosibirsk in 2022 or
+2023, and none over Rio de Janeiro in 2023 (two in each of its first two quarters of
+2022). [confirmed in two archives] Table: `second_archive.csv`
 (per country and year: people per quarter, people dark in each archive, share in each).
 
 ## Counting everyone, not just cities (16 December 2026)

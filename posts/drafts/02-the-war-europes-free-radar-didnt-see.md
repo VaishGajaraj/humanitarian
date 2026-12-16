@@ -74,7 +74,8 @@ went dark, against a few million in 2021 [confirmed for one archive; a floor, be
 the best open population map leaves out Sudan, Russia and China, where only
 city-dwellers could be counted].[^15] Most of the hole lay over desert and steppe, but
 where it reached cities it took whole ones: the centre of Rio de Janeiro got no pass
-in any quarter of 2023, and neither did Pyongyang or Harare. The big disasters of those
+in any quarter of 2023, and neither did Pyongyang or Harare [confirmed in two
+archives].[^15] The big disasters of those
 years, the Turkey and Syria earthquakes and the flood in Derna among them, all fell
 where radar kept looking [confirmed for one archive].[^15]
 
