@@ -94,6 +94,7 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
                      help="which catalogue to count: Microsoft Planetary Computer (default) or NASA's ASF")
     led.add_argument("--source", choices=sorted(catalogue.SOURCES), default="sentinel-1",
                      help="what to count: Sentinel-1 radar (default), or cloud-free Sentinel-2 or Landsat")
+    led.add_argument("--shard", default="", help="K/N: run only every Nth country, starting with the Kth (for parallel jobs)")
     led.add_argument("--out", type=Path, required=True)
     bl = sub.add_parser("blind", help="per country and quarter: where neither free radar nor cloud-free optical saw")
     bl.add_argument("--watchlist", type=Path, required=True)
@@ -161,6 +162,20 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     return 0
 
 
+def pick_shard(areas: list, shard: str) -> list:
+    """'K/N' keeps every Nth area starting with the Kth (1-based); blank keeps all."""
+
+    if not shard:
+        return areas
+    try:
+        k, n = (int(part) for part in shard.split("/"))
+    except ValueError:
+        raise SystemExit(f"--shard must look like 2/6, not {shard!r}")
+    if not 1 <= k <= n:
+        raise SystemExit(f"--shard {shard}: K must be between 1 and N")
+    return areas[k - 1::n]
+
+
 def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) -> int:
     source = catalogue.SOURCES[args.source]
     if args.archive == "asf" and source.kind != "radar":
@@ -169,6 +184,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
     wanted = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
     if wanted:
         areas = [a for a in areas if a.iso3 in wanted]
+    areas = pick_shard(areas, args.shard)
     outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
     years = range(args.from_year, (args.to_year or today.year) + 1)
     saved_as = args.archive if source is catalogue.RADAR else f"{args.archive}:{source.key}"

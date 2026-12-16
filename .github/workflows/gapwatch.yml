@@ -15,11 +15,11 @@ on:
         required: false
         default: ""
       job:
-        description: "Which to run by hand: the monthly monitor or the ledger"
+        description: "Which to run by hand: the monthly monitor, the crisis ledger, or the world ledger in both archives"
         required: false
         default: "run"
         type: choice
-        options: ["run", "ledger"]
+        options: ["run", "ledger", "world"]
 
 permissions:
   contents: read
@@ -92,4 +92,81 @@ jobs:
         with:
           name: gapwatch-ledger-${{ github.run_id }}
           path: gapwatch/local/ledger
+          retention-days: 400
+
+  world:
+    # By hand only: the world ledger (140 countries off the crisis list) in both archives,
+    # split across six parallel jobs. Each job prints its spell tables to the log.
+    if: github.event.inputs.job == 'world'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./gapwatch"
+      - name: Ledger, both archives
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          for archive in planetary asf; do
+            gapwatch ledger --archive "$archive" --watchlist gapwatch/data/world_watchlist.csv --from-year 2019 \
+              --shard "$SHARD" --local gapwatch/local --out "gapwatch/local/world/$archive"
+          done
+      - name: Name the artifact
+        id: name
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: echo "part=${SHARD%%/*}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gapwatch-world-${{ steps.name.outputs.part }}
+          path: |
+            gapwatch/local/world/*/ledger.csv
+            gapwatch/local/world/*/LEDGER.md
+          retention-days: 400
+
+  world-compare:
+    needs: world
+    if: always() && github.event.inputs.job == 'world'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./gapwatch"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gapwatch-world-*
+          path: parts
+      - name: Join the parts and compare the archives
+        run: |
+          python - <<'PY'
+          import csv, glob, os
+          for archive in ("planetary", "asf"):
+              rows, header = [], None
+              for path in sorted(glob.glob(f"parts/*/{archive}/ledger.csv")):
+                  with open(path) as h:
+                      reader = csv.DictReader(h)
+                      header = reader.fieldnames
+                      rows += list(reader)
+              os.makedirs(f"joined/{archive}", exist_ok=True)
+              with open(f"joined/{archive}/ledger.csv", "w", newline="") as h:
+                  w = csv.DictWriter(h, fieldnames=header); w.writeheader(); w.writerows(rows)
+              print(archive, len(rows), "country-quarters,", len({r["iso3"] for r in rows}), "countries")
+          PY
+          gapwatch compare joined/planetary/ledger.csv joined/asf/ledger.csv | tee joined/disagreements.txt
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat joined/disagreements.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gapwatch-world-joined-${{ github.run_id }}
+          path: joined
           retention-days: 400
