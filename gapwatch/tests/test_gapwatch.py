@@ -306,3 +306,68 @@ def test_ledger_counts_a_scene_once_when_two_search_pieces_return_it(tmp_path):
     assert len({tuple(call["bbox"]) for call in fake.calls}) >= 2
     assert rows[0]["passes"] == 3
     assert rows[0]["share_below_minimum"] == 0.0
+
+
+def test_ledger_can_count_cloud_free_optical_instead_of_radar(tmp_path):
+    t = {
+        ("sentinel-2-l2a", 2021): every_month(2021, AAA) + every_month(2021, BBB),
+        ("sentinel-1-grd", 2021): [],
+    }
+    local = tmp_path / "local"
+    out = local / "optical"
+    fake = FakeCatalogue(t)
+    code = main(["ledger", "--source", "sentinel-2", "--watchlist", str(watchlist(tmp_path)), "--from-year", "2021",
+                 "--to-year", "2021", "--local", str(local), "--out", str(out)],
+                transport=fake, fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2022, 1, 5))
+    assert code == 0
+    assert {call["collections"][0] for call in fake.calls} == {"sentinel-2-l2a"}
+    assert all(call["query"]["eo:cloud_cover"]["lte"] == 30.0 for call in fake.calls)
+    rows = list(__import__("csv").DictReader((out / "ledger.csv").open()))
+    assert rows and all(float(r["share_below_minimum"]) == 0.0 for r in rows)
+    assert "Free optical coverage ledger" in (out / "LEDGER.md").read_text()
+
+
+def test_asf_counts_radar_only(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit):
+        main(["ledger", "--archive", "asf", "--source", "sentinel-2", "--watchlist", str(watchlist(tmp_path)),
+              "--local", str(tmp_path), "--out", str(tmp_path / "o")], transport=FakeCatalogue({}))
+
+
+def test_a_search_too_long_for_its_pages_is_split_in_halves():
+    from gapwatch import catalogue
+    rows = [(f"2021-{m:02d}-{d:02d}", (-20, -40, -19, -39)) for m in range(1, 13) for d in (3, 13, 23)]
+    fake = FakeCatalogue({("sentinel-1-grd", 2021): rows})
+
+    def dated(url, body):
+        query = json.loads(body)
+        start, end = query["datetime"][:10], query["datetime"].split("/")[1][:10]
+        keep = [r for r in rows if start <= r[0] <= end]
+        return FakeCatalogue({("sentinel-1-grd", 2021): keep})(url, body)
+
+    items, record = catalogue.search_split(catalogue.RADAR, (-21, -41, -18, -38), date(2021, 1, 1),
+                                           date(2021, 12, 31), transport=dated, max_pages=4)
+    assert len(items) == 36
+    assert record["windows"] > 1
+
+
+def test_blind_counts_cells_neither_radar_nor_clear_optical_saw(tmp_path):
+    # Alpha: radar dark all year, optical dark in Q1 only -> blind in Q1 only.
+    t = {
+        ("sentinel-1-grd", 2021): every_month(2021, BBB),
+        ("sentinel-2-l2a", 2021): every_month(2021, AAA, range(4, 13)) + every_month(2021, BBB),
+    }
+    local = tmp_path / "local"
+    out = local / "blind"
+    code = main(["blind", "--watchlist", str(watchlist(tmp_path)), "--from-year", "2021", "--to-year", "2021",
+                 "--local", str(local), "--out", str(out)],
+                transport=FakeCatalogue(t), fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2022, 1, 5))
+    assert code == 0
+    rows = {(r["iso3"], r["quarter"]): r for r in __import__("csv").DictReader((out / "blind.csv").open())}
+    assert float(rows[("AAA", "1")]["radar_dark"]) == 1.0
+    assert float(rows[("AAA", "1")]["blind"]) == 1.0
+    assert float(rows[("AAA", "2")]["blind"]) == 0.0
+    assert float(rows[("BBB", "1")]["blind"]) == 0.0
+    assert "neither" in (out / "BLIND.md").read_text()

@@ -82,6 +82,23 @@ ASF is not reachable from every machine, so it runs there.
 The published ledger is in [`ledger/`](ledger/). It holds country codes, counts,
 shares and satellite names only.
 
+`--source sentinel-2` (or `landsat`) counts days with a mostly cloud-free optical
+scene instead of radar passes. Big countries can return more scenes than one search
+allows; long searches are split in halves until they fit.
+
+### Blind spots: where nothing free saw
+
+```bash
+gapwatch blind --watchlist gapwatch/data/watchlist.csv --from-year 2022 --to-year 2024 \
+    --local gapwatch/local --out gapwatch/local/blind
+```
+
+A radar gap matters less where cloud-free optical still looks, as it did over Sudan's
+deserts. `blind` counts, per country and quarter, the share of cells radar missed,
+the share optical missed and the share both missed: places with no free look of
+either kind. It writes `blind.csv` and `BLIND.md`. Scene cloud cover is a
+whole-scene figure, so the optical side is approximate in both directions.
+
 ## Safety
 
 - Country level only. The report holds country codes, counts, shares, flags and
