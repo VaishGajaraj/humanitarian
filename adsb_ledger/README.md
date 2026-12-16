@@ -8,8 +8,9 @@ jamming. This ledger counts, per country per quarter, how much of the land that 
 actually fly over is heard well enough to be judged at all. It is the denominator under
 the jamming maps.
 
-Status: pre-registered 16 December 2026, before any sample day was counted. Results go
-in `results/` and are not to change these rules.
+Status: pre-registered 16 December 2026 (commit ea1f4b0) before any sample day was
+counted; all 35 days counted the same evening. Findings K to M are in
+[`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
 
 ## Data
 
@@ -61,7 +62,7 @@ measurable squares.
 - H2. In the Copernicus countries (EU 27, Norway, Iceland), every country-quarter has at
   least 0.90 of its flown land measurable.
 
-Anything else in `results/` is descriptive.
+Anything else in `results/` is descriptive, and `results/jamming_check.md` is exploratory.
 
 ## What this will not do
 
@@ -75,3 +76,4 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/country_squares.py cache/squares.csv
     scripts/run_sample.sh          # about 2.5 minutes a day on 4 cores
     python scripts/aggregate.py
+    python scripts/jamming_check.py   # exploratory

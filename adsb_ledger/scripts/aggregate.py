@@ -95,7 +95,7 @@ def tests(rows) -> None:
     below = sum(1 for x in s if x < 0.5)
     med = statistics.median(s) if s else float("nan")
     lines += ["## H1. Crisis countries: is most flown land unmeasurable?", "",
-              f"Country-quarters with any flown land: {len(s)} (of {len(watch)} INFORM High or Very High countries).",
+              f"Country-quarters with any flown land: {len(s)}, across the {len(watch)} INFORM High or Very High countries and {len({r["quarter"] for r in rows})} quarters.",
               f"Median share of flown land that is measurable: {med:.2f}.",
               f"Country-quarters below half: {below} of {len(s)}.",
               f"Result: {'supported' if med < 0.5 else 'not supported'} (supported if the median is below 0.50).", ""]

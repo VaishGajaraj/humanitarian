@@ -1,0 +1,9 @@
+{
+ "day": "2025.02.15",
+ "release": "v2025.02.15-planes-readsb-prod-0",
+ "files": [
+  "https://github.com/adsblol/globe_history_2025/releases/download/v2025.02.15-planes-readsb-prod-0/v2025.02.15-planes-readsb-prod-0.tar.aa",
+  "https://github.com/adsblol/globe_history_2025/releases/download/v2025.02.15-planes-readsb-prod-0/v2025.02.15-planes-readsb-prod-0.tar.ab"
+ ],
+ "trace_files": 49856
+}
