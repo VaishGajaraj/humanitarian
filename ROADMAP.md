@@ -150,6 +150,22 @@ Inspired by how WireScreen and The Wire China pair a dataset with a publication
 - **Not taken from WireScreen.** Sales to defence or intelligence buyers, per-person
   dossiers, and paywalled data.
 
+### 2c. Forecast the next gap from ESA's published plans (next)
+
+- **What.** ESA publishes Sentinel-1 acquisition plans as KML files, each covering
+  about the next 20 days, per satellite (now Sentinel-1C and 1D; Sentinel-1A's plans
+  end on 30 June 2026). Each data take has its mode, times, orbit and footprint.
+  Overlaying them on the watchlist would show a coming gap *before* it opens, instead
+  of counting it afterwards.
+- **Why it may matter.** Sudan's gap was visible in ESA's plans from January 2022 on,
+  if anyone had looked at them against a list of crises (likely; the plans archive I
+  could see starts in 2025, and yearly zips are said to exist).
+- **Practical.** The plans host is not reachable from this cloud machine; GitHub's
+  runners can reach it, so the parser would run in the scheduled workflow. The field
+  names inside each data take need checking against a real file before the parser is
+  trusted.
+- **Safety.** Plans are public and global; output stays country level.
+
 ### 3. A claims ledger: confirmed, likely, unverified
 
 - **Question.** For each reported attack on a settlement, which sources report it,
