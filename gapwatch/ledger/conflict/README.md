@@ -161,6 +161,24 @@ low. Exact places hold about seven in ten of 2024's recorded deaths and one in s
     el-Fasher", 27 October 2025,
     https://www.aljazeera.com/news/2025/10/27/concerns-for-civilians-high-after-rsf-claims-control-of-sudans-el-fasher
 
+## 2026 so far: UCDP's monthly early data (17 December 2026)
+
+UCDP's Candidate Events Dataset releases events each month before the yearly dataset
+checks them (file `GEDEvent_v26_01_26_09.csv`, January to September 2026, 16,633 events,
+downloaded 17 December 2026 from `ucdp.uu.se/downloads`). Counted the same way, at each
+event's own point, in the Planetary Computer archive:
+
+**From January to September 2026, 5 of 13,644 located events and 10 of 50,738 recorded
+deaths fell where free radar was dark, all of them in Chad in the first quarter.**
+[confirmed for this archive] Sudan had 372 located events and 2,838 deaths in those
+months, none in the dark. With Sentinel-1C delivering since April 2025, the hole that
+held 90% of Sudan's 2024 deaths had closed by 2026.
+
+- These are early data. UCDP's candidate events can be revised, merged or dropped before
+  the yearly release, and the ledger above should be rerun on that release.
+- 2,207 events with a vague location were left out, as above.
+- Files: `candidate_2026/` (country and year only).
+
 ## Caveats
 
 - UCDP records what reached its sources. A place nobody reported from has no events, so this
