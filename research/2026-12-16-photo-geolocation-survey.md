@@ -14,7 +14,7 @@ surveys what exists before anything is built.
 | GeoCLIP (UCF, NeurIPS 2023) | yes, MIT; heads on PyPI, backbone is OpenAI CLIP ViT-L/14 | 14.1 / 34.5 / 50.7 / 69.7 | [paper](https://arxiv.org/pdf/2309.16020) |
 | StreetCLIP (2023) | yes, CC BY-NC 4.0, Hugging Face | — / 22.4 / 37.4 / 61.3 (zero-shot) | card: geolocating private images is out of scope; trained on street-level images biased to Western countries, no India or China. [model card](https://huggingface.co/geolocal/StreetCLIP) |
 | General vision-language models (GPT-4.1, o3, Gemini, Qwen, LLaMA) | mixed | best ~41% at city level averaged over sets; ~61% within 1 km on social-media-style photos | [Assessing the Geolocation Capabilities ... of Generative VLMs](https://arxiv.org/html/2508.19967v1) |
-| GeoSpy (Graylark) | commercial, closed | not published | public access closed in early 2025 after 404 Media's tests and EFF warnings; sold to authorities. [heise](https://heise.de/-10252293), [Malwarebytes](https://www.malwarebytes.com/blog/news/2025/01/ai-tool-geospy-analyzes-images-and-identifies-locations-in-seconds) |
+| GeoSpy (Graylark) | commercial, closed | not published | public access closed in January 2025 after 404 Media asked the company for comment; the maker says it was built for government and law enforcement, and an EFF technologist warned of wrongful arrests. [heise](https://heise.de/-10252293), [Malwarebytes](https://www.malwarebytes.com/blog/news/2025/01/ai-tool-geospy-analyzes-images-and-identifies-locations-in-seconds) |
 
 At 1 km, the scale that matters for verifying a strike or a burning, the best open
 models are right about one time in seven on these benchmarks. They are good at the
@@ -24,15 +24,15 @@ street, where the verification question is.
 **Clue search over map data (an analyst names features, the map is searched).**
 
 - Bellingcat's [OpenStreetMap search tool](https://bellingcat.com/resources/how-tos/2023/05/08/finding-geolocation-leads-with-bellingcats-openstreetmap-search-tool):
-  pick features (presets or any OSM tag), a maximum distance between them (100 to
-  500 m) and an area; it returns up to 100 matches. Self-hosting needs a full OSM
+  pick features (presets or any OSM tag), a maximum distance between them (default
+  100 m, at most 500 m) and an area; it returns up to 100 matches. Self-hosting needs a full OSM
   planet import (about 700 GB). Worked examples in the guide: 15 results for a Brussels
   intersection, 100 (the cap) for a Xinjiang wind farm. [code](https://www.github.com/bellingcat/osm-search)
 - Overpass turbo: the raw query language behind such searches; powerful, hard to write.
 - Deutsche Welle's SPOT ([paper](https://arxiv.org/html/2506.13188v1)): a fine-tuned
   LLaMA 3 turns a typed scene description into an OSM query. Evaluated on how well it
-  parses 195 journalists' queries; the authors say end-to-end geolocation accuracy is
-  future work.
+  parses 195 queries gathered from DW journalists, fact-checkers and verification
+  staff; the authors leave end-to-end evaluation with users to future work.
 
 ## The gap
 
@@ -54,14 +54,18 @@ shows, and where does it fail?
    Bellingcat already geolocated in Ukraine, plus the same measure on random cells in
    Khartoum, El Fasher, Nyala and Gaza City, where no event table was at hand.
 
-Not built yet: the image-model step that would choose the search area from the photo
-itself. GeoCLIP and StreetCLIP both need CLIP weights from Hugging Face, which this
-machine cannot reach (blocked hosts: huggingface.co and its file hosts).
+The image-model step (17 Dec 2026, after Hugging Face was allowed): see
+`geolocate/results/README.md`, section 5.
 
 ## Use and misuse
 
 Image geolocation is dual use. The same capability that places footage of a strike
-places a private person's holiday photo; GeoSpy's public version was closed for that
-reason, and PIGEON's authors withheld weights. The tool here is a clue search an analyst
+places a private person's holiday photo; GeoSpy's public version was closed after
+press reporting on that risk, and PIGEON's authors withheld weights. The tool here is a clue search an analyst
 drives by hand, published with its capabilities stated plainly in its README, with no
 person or face matching and no bulk processing of other people's photos.
+
+
+Citations re-read on 17 Dec 2026 (validation pass, see RETRO.md): PIGEOTTO, GeoCLIP,
+StreetCLIP and the VLM figures match their sources; the GeoSpy, Bellingcat distance and
+SPOT lines were corrected to say only what the sources say.

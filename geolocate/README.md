@@ -106,7 +106,8 @@ Full tables and limits: [`results/README.md`](results/README.md).
 - With every clue a perfect analyst could name within 100 m (median two), the search
   left one candidate site for 7% of 374 verified Kharkiv events, 3% of 108 in Kyiv and
   9% of 45 in Mykolaiv; ten or fewer for 31%, 21% and 50%. It produces a short list to
-  check on imagery, not coordinates.
+  check on imagery, not coordinates. Rechecked 17 Dec: the numbers reproduce exactly;
+  with the eight clue kinds added later they rise to 38%, 28% and 71% within ten sites.
 - One addition after the plan: `scripts/all_clues.py` (every clue at once), because
   the planned k = 1 to 4 rows drop events with fewer clues.
 - Open map data is thin in Sudan: 8% of El Fasher, 22% of Nyala and 26% of Khartoum has

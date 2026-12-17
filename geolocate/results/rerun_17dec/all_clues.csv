@@ -1,0 +1,21 @@
+city,source,vocab,points,with_a_clue,median_clues,median_sites,share_1,share_le10,share_le100,truth_missed
+Kharkiv,event,physical,374,337,2.0,44.0,0.083,0.166,0.772,0
+Kharkiv,event,all,374,351,3.0,21.0,0.103,0.382,0.832,0
+Kharkiv,cell,physical,300,294,1.0,49.0,0.061,0.282,0.878,0
+Kharkiv,cell,all,300,300,1.0,47.0,0.063,0.31,0.903,0
+Kyiv,event,physical,108,99,2.0,77.0,0.051,0.071,0.556,0
+Kyiv,event,all,108,103,3.0,46.0,0.078,0.282,0.65,0
+Kyiv,cell,physical,300,297,1.0,236.0,0.051,0.091,0.37,0
+Kyiv,cell,all,300,300,1.0,176.5,0.043,0.11,0.413,0
+Mykolaiv,event,physical,45,42,2.0,19.0,0.048,0.381,1.0,0
+Mykolaiv,event,all,45,45,3.0,6.0,0.222,0.711,1.0,0
+Mykolaiv,cell,physical,300,296,1.0,16.0,0.051,0.301,1.0,0
+Mykolaiv,cell,all,300,300,1.0,16.0,0.07,0.33,1.0,0
+Khartoum,cell,physical,300,279,1.0,33.0,0.093,0.337,0.957,0
+Khartoum,cell,all,300,300,1.0,36.0,0.08,0.317,0.93,0
+El Fasher,cell,physical,300,282,1.0,4.0,0.387,1.0,1.0,0
+El Fasher,cell,all,300,300,1.0,4.0,0.383,1.0,1.0,0
+Nyala,cell,physical,300,298,1.0,3.0,0.235,1.0,1.0,0
+Nyala,cell,all,300,300,1.0,3.0,0.237,1.0,1.0,0
+Gaza City,cell,physical,300,268,1.0,18.0,0.007,0.362,1.0,0
+Gaza City,cell,all,300,300,1.0,18.0,0.013,0.31,1.0,0

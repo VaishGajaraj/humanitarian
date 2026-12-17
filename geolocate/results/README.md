@@ -25,12 +25,30 @@ to 21% within 10 sites and Kyiv to 10%.
 
 **Confirmed, for these three cities:** a clue search over open map data rarely places
 footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of
-verified events and ten or fewer for a fifth to a half. It is a way to turn a city
+verified events and ten or fewer for a fifth to a half (8 to 22% and 28 to 71% with
+the 33 clue kinds of the current version; see the recheck below). It is a way to turn a city
 into a short list to check on imagery, which is how Bellingcat's guide presents its
 own tool, not a way to get coordinates.
 
 The true location was inside a candidate site in every search (0 misses), as the
 search radius guarantees; a miss would have been a bug.
+
+**Rechecked 17 Dec 2026.** Run again from fresh downloads of the events table and the
+map, with the code that made this table (#88), every number above came out the same.
+The second version (#104) added eight clue kinds (park, university, post office,
+market, government office, police station, museum, theatre), so the current code gives
+different numbers for the same events. With all 33 kinds, a median of three clues per
+event instead of two:
+
+| City | One site | 10 or fewer | 100 or fewer |
+|---|---|---|---|
+| Kharkiv | 10% | 38% | 83% |
+| Kyiv | 8% | 28% | 65% |
+| Mykolaiv | 22% (10 of 45) | 71% | 100% |
+
+Physical clues alone barely move (Kharkiv 17%, Kyiv 7% within 10 sites). The finding
+stands: a short list to check, rarely a single site. The rerun's tables are in
+[`rerun_17dec/`](rerun_17dec/).
 
 ## 2. More clues help, but few places have many
 
