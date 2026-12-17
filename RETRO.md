@@ -468,3 +468,21 @@ citation, confirm nothing rests on made-up data.
   problems; made-up values appear only in tests.
 - **Lesson.** When a later change widens a shared vocabulary, rerun the tables that
   depend on it in the same pull request, or say plainly which version made them.
+
+## Work session on the climate and extremism study, 17 December 2026 (evening)
+
+- **What worked last session.** Refetching every sampled input and reproducing every
+  table byte for byte caught one real bug (permutation p-values depended on Python's
+  string-hash order) and one overstated headline (5 of 5 areas became 1 of 5).
+- **Weakest point.** That corrected headline, the one clear link along the Euphrates and
+  Tigris, rested on an unplanned check whose interval still counted neighbouring cells
+  as independent evidence.
+- **Fix.** Wrote Amendment 1 with a pass mark before running anything, added block
+  resampling to the shared `hcommon.stats.two_way_bootstrap` (tested on made-up data in
+  the test file), and ran it on the real data with 1 x 1 degree blocks, the previous
+  season's rain and event counts. The pass mark was met: the link holds for PERSIANN and
+  CHIRPS (CHIRPS only just) and not CMORPH. The other four areas stay without a clear
+  link. Earlier tables in tests.json are unchanged.
+- **Still weak.** Years were resampled one at a time, so a run of bad years (the Islamic
+  State's 2014-17 campaign) is not resampled as a block, and the result is about one
+  event dataset. Next: GDELT against UCDP, and a placebo-year check.

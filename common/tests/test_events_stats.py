@@ -76,3 +76,27 @@ def test_two_way_bootstrap_periods_runs_and_keeps_estimate():
     b = stats.two_way_bootstrap(y, x, draws=100, seed=0, periods=True)
     assert a[0] == b[0]
     assert b[1] < a[0] < b[2]
+
+
+def test_two_way_bootstrap_blocks_widen_when_neighbours_copy_each_other():
+    """MADE-UP DATA FOR TESTING THE CODE ONLY (inline numbers below).
+
+    Ten independent units, each copied four times as if four neighbouring cells shared
+    one weather: resampling single rows pretends there are 40 units, resampling the
+    blocks knows there are 10, so its interval must be wider."""
+
+    import numpy as np
+    import pytest
+
+    from hcommon import stats
+
+    rng = np.random.default_rng(2)
+    x = np.repeat(rng.normal(size=(10, 12)), 4, axis=0)
+    y = 0.3 * x + np.repeat(rng.normal(size=(10, 12)), 4, axis=0)
+    blocks = [k // 4 for k in range(40)]
+    single = stats.two_way_bootstrap(y, x, draws=300, seed=0)
+    blocked = stats.two_way_bootstrap(y, x, draws=300, seed=0, blocks=blocks)
+    assert single[0] == blocked[0]
+    assert (blocked[2] - blocked[1]) > 1.5 * (single[2] - single[1])
+    with pytest.raises(ValueError):
+        stats.two_way_bootstrap(y, x, blocks=[0, 1])

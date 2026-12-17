@@ -184,20 +184,34 @@ def two_way_slope(y, x) -> float:
 
 
 def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 0.95,
-                      periods: bool = False) -> tuple[float, float, float]:
+                      periods: bool = False, blocks=None) -> tuple[float, float, float]:
     """two_way_slope with an interval from resampling whole units (rows). With
     ``periods=True`` whole periods (columns) are resampled too, in the same draw, which
     allows for shocks shared by all units in a period (a wider, more honest interval
-    when periods are few and units move together)."""
+    when periods are few and units move together).
+
+    ``blocks`` gives one label per unit (for example a 1 x 1 degree square for each grid
+    cell). Whole blocks are then drawn with replacement, and every unit of a drawn block
+    comes along, so neighbouring units that move together are not counted as
+    independent evidence."""
 
     import numpy as np
 
     y, x = np.asarray(y, dtype=float), np.asarray(x, dtype=float)
     rng = np.random.default_rng(seed)
     estimate = two_way_slope(y, x)
+    members = None
+    if blocks is not None:
+        if len(blocks) != y.shape[0]:
+            raise ValueError("blocks needs one label per unit (row)")
+        labels = sorted(set(blocks))
+        members = [np.flatnonzero(np.asarray([b == label for b in blocks])) for label in labels]
     found = []
     for _ in range(draws):
-        rows = rng.integers(0, y.shape[0], y.shape[0])
+        if members is None:
+            rows = rng.integers(0, y.shape[0], y.shape[0])
+        else:
+            rows = np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))])
         if periods:
             cols = rng.integers(0, y.shape[1], y.shape[1])
             value = two_way_slope(y[np.ix_(rows, cols)], x[np.ix_(rows, cols)])

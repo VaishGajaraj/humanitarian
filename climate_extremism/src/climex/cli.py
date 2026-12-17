@@ -166,12 +166,14 @@ def cmd_events(args) -> None:
     rows, q4 = ev.question4(by_season, ev.rain_z_from_results(RESULTS / "area_years.csv"))
     q5_rows, q5 = ev.question5(found, shapes, LOCAL)
     q5x_rows, q5x = ev.question5(found, shapes, LOCAL, periods=True)
+    amendment1 = ev.amendment1(found, shapes, LOCAL)
     out = RESULTS / "events"
     out.mkdir(parents=True, exist_ok=True)
     ledger_io.write_table(rows, out / "area_seasons.csv", EVENT_FIELDS, sort_key=lambda r: (r["area"], r["season_year"]))
     ledger_io.atomic_write_json(out / "tests.json", {"Q4": q4, "Q5": q5, "Q5_by_area": q5_rows,
                                                       "exploratory_Q5_cells_and_seasons_resampled": {
-                                                          **q5x, "by_area": q5x_rows}})
+                                                          **q5x, "by_area": q5x_rows},
+                                                      "amendment1_Q5_robustness": amendment1})
     chirps_bytes = 0
     import numpy as np
 
