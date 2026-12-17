@@ -639,3 +639,22 @@ def test_city_check_picks_by_name_or_by_size_and_ignores_a_blank_list():
              {"day": "2022-01-02", "pass": ("2022-01-02", "sentinel-1a", 5), "geometry": over},
              {"day": "2022-01-03", "pass": ("2022-01-03", "sentinel-1a", 9), "geometry": beside}]
     assert module.passes_over(items, cell) == [("2022-01-02", "sentinel-1a", "5")]
+
+
+def test_one_satellite_compare_needs_every_quarter_and_ranks_ties():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "one_satellite", Path(__file__).resolve().parents[1] / "scripts" / "one_satellite.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    rows = {}
+    for (y, q) in m.PERIODS["one_2016h1"] + m.PERIODS["two_2019_2021"] + m.PERIODS["one_2023"]:
+        rows[("AAA", y, q)] = ("Testland", 0.5 if y in (2016, 2023) else 0.0)
+    rows[("BBB", 2016, 1)] = ("Partland", 1.0)  # incomplete: left out
+    table = m.compare(rows, {"AAA": 100.0, "BBB": 50.0})
+    assert [r["iso3"] for r in table] == ["AAA"]
+    assert table[0]["one_2016h1"] == 0.5 and table[0]["two_2019_2021"] == 0.0
+    assert m.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
+    assert m.spearman([1, 1, 2], [2, 2, 1]) == -1.0

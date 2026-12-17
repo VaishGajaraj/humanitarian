@@ -65,6 +65,51 @@ country-quarters at 0%. Europe's neighbours stayed covered too: Ukraine, Belarus
 Turkey, the Balkans, the Caucasus, Israel and Tunisia at 0%, Morocco at most 3.5%.
 [confirmed for this archive]
 
+## The one-satellite map, before and after (17 December 2026)
+
+Sentinel-1 has flown alone twice: Sentinel-1A before Sentinel-1B's data opened on 26
+September 2016, and Sentinel-1A again from Sentinel-1B's failure (23 December 2021)
+until Sentinel-1C in spring 2025. ESA's mission manager described the second plan as
+"tuned to preserve time series worldwide", "compared to 2016" (FRINGE 2023, slide 8;
+access ledger entry 18c). So the same ledger was run for the first half of 2016 and set
+beside 2023 (`scripts/one_satellite.py`, table `one_satellite.csv`).
+
+**Most of the 2022–2025 hole was the one-satellite map coming back, and the 2023 plan
+was wider than 2016's.** [confirmed for this archive] With one satellite in the first
+half of 2016, 37% of the land of 175 countries got fewer than three passes a quarter;
+with two, in 2019 to 2021, 1.5%; with one again in 2023, 24%. Countries dark in 2023 were
+mostly dark in early 2016 too (rank correlation 0.66 across countries).
+
+| Country | First half of 2016 (one satellite) | 2019 to 2021 (two) | 2023 (one) |
+|---|---|---|---|
+| Sudan | 89% | 1% | 83% |
+| Angola | 92% | 3% | 86% |
+| Libya | 87% | 1% | 71% |
+| Chad | 80% | 0% | 46% |
+| Niger | 57% | 0% | 0% |
+| Mali | 54% | 0% | 0% |
+| Mauritania | 68% | 1% | 3% |
+| Somalia | 81% | 1% | 0% |
+| DR Congo | 85% | 1% | 1% |
+| India | 42% | 1% | 0% |
+| North Korea | 0% | 0% | 58% |
+
+- **Between the two one-satellite periods, the plan grew.** Twelve countries more than a
+  quarter dark in early 2016 were under 10% dark in 2023, among them India, DR Congo,
+  Mali, Niger, Mauritania and Somalia. Sudan, Angola and Libya stayed dark. In the Sahel,
+  the plan was widened up to Sudan's western neighbours and stopped there. Who decided
+  each addition, and why, is not in anything I have read. [unverified]
+- **North Korea is the only country newly dark:** covered in early 2016 and in 2019 to
+  2021, 58% dark in 2023.
+- **What this changes.** The hole over Sudan was not cut from a plan in 2022: Sudan was
+  outside the one-satellite plan in 2016 too, and was covered only while two satellites
+  flew. It was also not added when the plan was widened, before or after the war began
+  in April 2023. [likely]
+- **Limits.** One archive (Microsoft's); the 2016 numbers have not been checked in NASA's
+  copy. Early 2016 was Sentinel-1A's second year, so its plan may still have been
+  growing; that would make 2016 look darker than the settled one-satellite plan, not
+  change which countries were left out. Country shares, not maps.
+
 ## Capitals that went dark, checked in two archives
 
 Planetary Computer counts standard (GRD) images; NASA's ASF counts every product type,
@@ -159,4 +204,5 @@ the war started. What was wrong: earlier notes called the gap Sudan-specific. It
 - `ledger.csv`: one row per country and finished quarter, the same columns as `../ledger.csv`.
 - `spells.csv`, `LEDGER.md`: dark spells for these 140 countries.
 - `global.csv`: all 176 countries together, one row per quarter.
+- `one_satellite.csv`: per country, the mean dark share in the first half of 2016, 2019 to 2021 and 2023, with its area.
 - `provenance.json`: every catalogue search, without its search box.

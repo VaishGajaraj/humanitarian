@@ -90,6 +90,12 @@ dark when the one satellite that covered it died, more than a year before the wa
 [likely]. But nobody added it once the war started, and the war happened inside the
 gap.
 
+The last time Sentinel-1 flew alone, in early 2016, Sudan was 89% dark; in 2023 it was
+83% [confirmed for one archive].[^18] In between, Europe widened the one-satellite plan:
+India, DR Congo, Somalia, Mali, Niger and Mauritania went from mostly dark in 2016 to
+almost fully covered in 2023 [confirmed for one archive].[^18] The widening stopped at
+Sudan's western border.
+
 ## What it cost
 
 The people who rely on free radar noticed. The Conflict and Environment Observatory
@@ -202,3 +208,6 @@ V.
     Read on 16 December 2026.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
+[^18]: `gapwatch` one-satellite comparison, `gapwatch/ledger/world/one_satellite.csv`:
+    share of each country's 0.25 degree squares with fewer than three Sentinel-1 passes a
+    quarter, first half of 2016 against 2023, Microsoft Planetary Computer catalogue.
