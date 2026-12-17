@@ -34,8 +34,9 @@ went dark. Ranked next directions, with prior art and a reachability log:
   pre-registered and not supported: the typical square is heard as fully on jammed days,
   but a quarter lose 5 points or more, mostly inside EASA's regions, and the worst days
   could not enter the test. Next: a pre-registered test of the low-NIC hints outside
-  EASA's regions against published notices, and a version of the self-blinding test that
-  counts aircraft entering a square instead of judged positions, so silent days can enter. Safety: countries only in public; no aircraft tracks,
+  EASA's regions against published notices. The version where each day is judged from
+  the eight neighbouring squares, so a square's quiet days can enter (finding P, 17 Dec),
+  was pre-registered and not supported either (median 0, p 0.94). Safety: countries only in public; no aircraft tracks,
   no receiver locations, no emitter localisation.
 - **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product:

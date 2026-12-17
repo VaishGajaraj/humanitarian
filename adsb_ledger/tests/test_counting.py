@@ -74,3 +74,20 @@ def test_self_blinding_entry_and_labels(tmp_path):
     days = sb.square_days(tmp_path)
     assert list(days) == [(10, 20)]
     assert sb.label(days[(10, 20)]) == [(True, 0.8), (False, 1.0)]
+
+
+def test_self_blinding_ring_labels_from_neighbours(tmp_path):
+    import self_blinding_ring as sr
+
+    # Made-up counts for the test only: centre square (0, 0) has traffic but no judged
+    # positions of its own; its ring carries them. Square (5, 5) has no ring at all.
+    head = "lat0,lon0,heard,unheard,aircraft,nic_n,nic_low\n"
+    rows = ["0,0,40,20,5,0,0", "1,0,10,0,2,150,30", "0,1,10,0,2,100,0",
+            "5,5,60,0,5,500,0"]
+    (tmp_path / "2025-01-15.csv").write_text(head + "\n".join(rows) + "\n")
+    days = sr.ring_days(tmp_path)
+    assert set(days) == {(0, 0)}  # the neighbours have too little traffic to enter
+    day, heard, flown, low, own = days[(0, 0)][0]
+    assert (heard, flown, own) == (40, 60, 0)
+    assert abs(low - 30 / 250) < 1e-9
+    assert sr.label(days[(0, 0)]) == [(True, 40 / 60)]
