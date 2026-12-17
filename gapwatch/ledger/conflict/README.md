@@ -2,7 +2,7 @@
 
 **Worldwide, only 1 to 3% of recorded conflict events, and 1 to 7% of their deaths (1 to 6%
 once events the coarse country map left out are counted), happened where free radar was dark, while nearly a quarter of the world's land was dark by the same
-rule. Sudan is the exception: 91% of its recorded conflict deaths in 2024 fell where free
+rule. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free
 radar took fewer than three looks that quarter, and Sudan alone holds 85% of all dark deaths
 from 2022 to 2024.** [confirmed for this event list and this archive]
 
@@ -138,7 +138,8 @@ deaths where free radar was dark.** [confirmed for this archive]
 
 - The war's first quarter (2023 Q2, the war began on 15 April 2023) was mostly seen: 6% of
   its deaths were dark, in line with West Darfur getting passes that year.
-- 2025 Q2 is split because coverage came back during it, on 18 April 2025.
+- 2025 Q2 is split because coverage came back during it, in April 2025 (Khartoum's first
+  image in this archive was on 6 April).
 - 97% of the deaths UCDP recorded in 2025 Q4 were in El Fasher district, almost all in
   October [confirmed in UCDP's file], the month the Rapid Support Forces claimed control of
   El Fasher, North Darfur's capital.[^fasher] Free radar was looking by then: none of that

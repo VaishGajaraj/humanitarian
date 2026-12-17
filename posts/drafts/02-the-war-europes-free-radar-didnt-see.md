@@ -20,9 +20,9 @@ Not a few. None. The same is true of Wad Madani, El Obeid and El Fasher, a city
 that spent most of 2024 under siege and appears once in NASA's copy of the archive,
 on 5 October [confirmed].[^1]
 The war in Sudan began on 15 April 2023. The first free radar image of Khartoum
-after that was taken on 18 April 2025, three days after the war's second
+after that was taken on 6 April 2025, nine days before the war's second
 anniversary, by a satellite that had been in orbit for less than five months
-[confirmed].[^1][^2]
+[confirmed for one archive].[^1][^2]
 
 I found this by accident. I was testing whether free radar could confirm the burning
 of villages in Darfur that Yale's Humanitarian Research Lab had already documented,
@@ -41,12 +41,13 @@ used them to estimate building damage across Gaza week by week [confirmed].[^8]
 
 ## What happened
 
-In December 2021, one of the two satellites, Sentinel-1B, failed and could not be
-recovered [confirmed].[^2] Here is the detail that explains everything after it: every
+In December 2021, one of the two satellites, Sentinel-1B, stopped working, and ESA
+declared its mission over in July 2022 [confirmed].[^2][^14] Here is the detail that explains everything after it: every
 image of Khartoum, Wad Madani, El Obeid and El Fasher in 2021 came from Sentinel-1B
 [confirmed].[^1] Central Sudan was never on the surviving satellite's plan. ESA said
 Sentinel-1A was already running close to its limit, and used what room it had to add
-earthquake zones, volcanoes and Antarctic ice [confirmed].[^2] Sudan is not mentioned.
+earthquake zones (some in Africa), volcanoes, Antarctic ice and some small targets
+[confirmed].[^2] Sudan is not mentioned.
 
 The archive shows what that meant. Across a grid laid over the country, two thirds of
 Sudan had no radar image at all in 2023, and three quarters of Darfur [confirmed].[^1]
@@ -114,15 +115,15 @@ unavailable" [confirmed].[^3] A geographer who maps conflict damage told an inte
 there were "very clear gaps over a stretch of Africa, which included Sudan"
 [confirmed].[^4] A graduate poster on wartime Khartoum this autumn says its radar
 "was limited by a gap of more than two years in image coverage" [confirmed].[^10] And
-on Europe's own data forum, users asked in February 2026 why the free monthly radar
-mosaics had holes from 2022 to 2025, and noticed that the holes followed national borders.
+on Europe's own data forum, a user asked in February 2026 why the free monthly radar
+mosaics had holes from 2022 to 2025, and noted that the holes followed national borders.
 The answer came from another user: "First priority has always been for European cover
 (hey, we're paying for this stuff!) and the rest is more or less on a best effort
 basis, with extra focus on 'seismically active' regions" [confirmed that it was
 said].[^11] ESA's own slides from November 2022 put it more formally: Sentinel-1A's
 plan was adjusted "to some extent only", "giving priority to Copernicus Services and
 Participating States to the Copernicus programme" [confirmed].[^14] Six months earlier,
-ESA's mission manager had listed what the single satellite would add outside Europe:
+an ESA talk led by Pierre Potin had listed what the single satellite would add outside Europe:
 "Tectonic areas and priority volcanoes", Antarctic ice sheets and some small targets
 [confirmed].[^17] Earthquakes and ice made the list. No war, conflict or humanitarian
 crisis is named anywhere in the talk. The archive shows
@@ -133,8 +134,9 @@ I can tell, had counted it across countries or named where it fell [likely].
 
 What filled the hole was money. The UN's assessment of damage to Sudan's museums and
 heritage sites, published in December 2025, names only commercial optical
-satellites [confirmed].[^5] A commercial radar company
-imaged Khartoum's airport for its customers from April 2023 [confirmed].[^6] That is
+satellites [confirmed].[^5] A commercial radar company,
+Capella Space, published a case study in September 2023 that tracked damage at Khartoum's
+airport with its own radar images from before the war and from May 2023 [confirmed].[^6] That is
 good work. It is also work that depends on who can pay, or who can persuade a company
 to point a satellite. Free optical imagery never stopped: Europe's Sentinel-2
 saw almost all of Sudan through 2023, even in the rainy season [confirmed].[^9] But
@@ -171,16 +173,24 @@ V.
 
 [^1]: Archive counts from Microsoft Planetary Computer (Sentinel-1 GRD) and NASA's
     Alaska Satellite Facility search API, 16 December 2026. Method and tables:
-    `sudan_radar/docs/radar_blind_spot.md`.
-[^2]: ESA, Sentinel-1B anomaly and single-satellite observation plan, Living Planet
-    Symposium 2022; Sentinel-1C user data release, 26 March 2025.
+    `sudan_radar/docs/radar_blind_spot.md`. The 6 April 2025 date is from Planetary
+    Computer, rechecked 17 December 2026; NASA's copy, searched on 16 December, listed
+    18 April 2025 as its first image, and could not be rechecked (`gapwatch/VALIDATION.md`).
+[^2]: ESA, Sentinel-1 mission status talk (Potin and others), Living Planet Symposium,
+    25 May 2022: Sentinel-1B unavailable from 23 December 2021, recovery attempts
+    unsuccessful (slides 4 and 5), Sentinel-1A "close to its max. capacity" (slide 7).
+    ESA, "Sentinel-1C captures first radar images", 10 December 2024: launched on
+    5 December 2024. Copernicus, Sentinel-1C user data opening: data access from
+    26 March 2025. Rechecked 17 December 2026.
 [^3]: CEOBS, "The environmental costs of the war in Sudan", 21 May 2025.
 [^4]: Jamon Van Den Hoek, interview with MERIP, February 2026.
 [^5]: UNOSAT, damage assessment of cultural heritage sites in Sudan, product
     CE20231504SDN, 10 December 2025. Sensors named: GeoEye-1, WorldView-1/2/3,
     Pléiades, Pléiades Neo. It also says UNOSAT uses open imagery "when possible".
 [^6]: Capella Space, "Case Study: Measuring the Impact of the Battle of Khartoum",
-    2023.
+    28 September 2023: archive images of the airport from before 15 April 2023, and
+    change between images of 20 and 29 May 2023.
+    https://www.capellaspace.com/resources/case-study-measuring-the-impact-of-the-battle-of-khartoum
 [^7]: `sudan_radar/docs/critique.md`.
 [^9]: `gapwatch` backtest, April to June and July to September 2023: Sentinel-2
     scenes under 30% cloud reached at least 3 clear days in 98% of Sudan's 0.25 degree
@@ -198,8 +208,11 @@ V.
     2024 respectively.
 [^13]: `gapwatch` world ledger, 176 countries (Antarctica not counted), `gapwatch/ledger/world/`. Luanda and Astana: no
     products 2022 to 2024 in Planetary Computer or NASA's ASF.
-[^14]: ESA, "Sentinel-1 mission status and evolution", Living Planet
-    Fellowship / Land Training Course 2022, November 2022, slide 5.
+[^14]: N. Miranda, P. Potin and L. Martino (ESA), "Sentinel-1 Mission Status -
+    Overview of Future Copernicus SAR missions (S1 NG & ROSE-L)", 11th ESA Advanced
+    Training Course on Land Remote Sensing, November 2022: slide 3, "premature end of
+    mission was declared end July 2022"; slide 5, the two quotes.
+    https://eo4society.esa.int/training_uploads/LTC2022/1_Monday/MissionStatus/Sentinel-1_mission_status_and_evolution-S1-NG.pdf
 [^15]: `gapwatch` people ledger, `gapwatch/ledger/people/`: Natural Earth's populated
     places weighted by population, each checked in the 0.25 degree square around its
     centre, Planetary Computer archive. The 228 to 265 million is the same count on
@@ -212,8 +225,8 @@ V.
     bands, 20 m and 60 m for the others.
     https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures
     Accessed 16 December 2026.
-[^17]: ESA, Sentinel-1 mission status talk (Potin), Living Planet Symposium, 25 May
-    2022, slides 7 and 8. https://earth.esa.int/living-planet-symposium-2022-presentations/25.05.Wednesday/Bangkok/1330-1510/01_Potin.pdf
+[^17]: ESA, Sentinel-1 mission status talk (Potin first of nine ESA authors), Living
+    Planet Symposium, 25 May 2022, slides 7 and 8. https://earth.esa.int/living-planet-symposium-2022-presentations/25.05.Wednesday/Bangkok/1330-1510/01_Potin.pdf
     Read on 16 December 2026.
 [^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
     damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
