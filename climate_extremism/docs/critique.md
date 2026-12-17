@@ -7,7 +7,9 @@ Written after the results were in, to say where they are weakest and what would 
 1. **Shared gauges can hide a shared loss.** D and F measure disagreement between two
    records. Both records are pulled toward gauge-based products (CMORPH-CDR toward NOAA
    CPC's gauge analysis over land, PERSIANN-CDR toward GPCP's monthly totals, which use
-   GPCC gauges); **likely**, from the products' documentation. When gauges vanish from
+   GPCC gauges). The CMORPH-CDR and PERSIANN-CDR adjustments are **confirmed** from
+   NOAA's product pages and the UCAR Climate Data Guide; that GPCP's gauge part is
+   GPCC is **likely** (NOAA's GPCP page says only "gauge analyses"). When gauges vanish from
    an area, both records may fall back on satellites alone and get worse in the same
    direction. The null result says the records did not drift apart, not that both stayed
    right. Fix: compare each record with an independent field such as soil moisture or

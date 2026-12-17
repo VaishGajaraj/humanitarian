@@ -60,6 +60,18 @@ profile, the Council on Foreign Relations' al-Shabaab backgrounder] The onset ye
 left out of both periods. Before = seasons up to onset minus 1; after = seasons from
 onset plus 1.
 
+> **Validation note, 17 December 2026 (added after the results; the test is unchanged).**
+> The CTC Sentinel profile of Ansaroul Islam (Nsaibia and Weiss, March 2018), read in
+> full, dates the group's first attack to Nassoumbou on 16 December 2016 and calls
+> that the start of the insurgency in northern Burkina Faso. The 2015 events it lists
+> are a kidnapping at the Tambao mine (April 2015) and an attack at Samorogouan in the
+> west (October 2015) by a predecessor group. So 2015 is weakly supported as the
+> Liptako onset and Ansaroul Islam did not exist until 2016. An unplanned recheck
+> with onset 2016 left every part 1 test and Question 4 unchanged (VALIDATION.md).
+> Raqqa (January 2014), Mosul (June 2014) and the southern Mauritania AQIM attacks of
+> 2005 to 2011 have no source cited here; they are widely reported but unverified in
+> this file.
+
 Controls were chosen for a similar climate and no sustained insurgency in the period,
 not for being peaceful: southern Mauritania saw AQIM attacks between 2005 and 2011,
 mostly outside these regions, and southern Iraq saw violence that was not territorial

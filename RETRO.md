@@ -546,3 +546,13 @@ unless the source prints Y's own words in quotation marks.
 - **Lesson kept.** Cell-level climate-conflict slopes need cell trends and a
   next-season placebo in the first pre-registration. Fixed effects alone let a slow
   drying trend pass as a seasonal effect.
+
+## Claims check on the climate project, 17 December 2026 (late)
+
+Every number sampled from the real sources reproduced (21 of 21 checks, fresh years),
+and no made-up data sits outside tests. Of 14 cited sources, 4 lines were fixed: Adams
+2018 ("English-speaking" dropped), Eck 2012 (cited for what it shows), Selby 2017
+(civil-war onset), and a note that the source behind the 2015 Liptako onset dates
+Ansaroul Islam to December 2016 (a recheck with 2016 changed no result). Log:
+`climate_extremism/VALIDATION.md`. Lesson kept: read the source in full before giving
+an onset year, not a search result.

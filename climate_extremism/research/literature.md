@@ -23,7 +23,8 @@ Lines now read in the full text are marked confirmed.
   intergroup conflict per standard deviation of adverse change in climate (median about
   5%), with wide spread between settings. (Corrected Dec 17: this line first gave the
   venue as a review article and the shock as warmer temperature only.)
-- **likely**: Effects show up mostly where livelihoods depend on rain-fed farming or
+- **unverified** (no source checked; was labelled likely until the Dec 17 validation):
+  Effects show up mostly where livelihoods depend on rain-fed farming or
   herding and where the state is already weak, which is why the Sahel, Somalia and
   north-east Syria and Iraq recur in the literature (and in this study's areas).
 
@@ -32,7 +33,8 @@ Lines now read in the full text are marked confirmed.
 - **confirmed**: Syria. Kelley et al. (2015, *PNAS* 112:3241-3246,
   doi:10.1073/pnas.1421533112) linked the 2007 to 2010 drought (from winter 2006/07) to
   migration and unrest; Selby et al. (2017, *Political Geography*) found the evidence
-  for drought-driven migration and for its role in the uprising thin.
+  for drought-driven migration, and for drought as a cause of the civil war's onset,
+  thin. (Wording tightened Dec 17 validation: the paper's own framing is civil-war onset.)
 - **confirmed**: Lake Chad. Pham-Duc et al. (2020, *Scientific Reports* 10:5498,
   doi:10.1038/s41598-020-62417-w) found the lake's surface extent stable over about two
   decades and its groundwater rising since the 2000s, so total storage is not shrinking; adelphi's
@@ -42,13 +44,17 @@ Lines now read in the full text are marked confirmed.
 ## The data behind the field are not neutral
 
 - **likely**: Adams et al. (2018, *Nature Climate Change*, "Sampling bias in
-  climate-conflict research") found studies cluster in a few accessible, English-speaking
-  places ("streetlight" bias).
+  climate-conflict research") found studies cluster in a few accessible places (a "streetlight"
+  effect) and, by sampling on conflict, tend to find links. (Corrected Dec 17 validation:
+  an earlier line said "English-speaking", which the abstract does not say and the full
+  text could not be read to check.)
 - **likely**: Conflict event data under-record where reporters and phones are scarce
   (Weidmann 2016, *American Journal of Political Science*, "A closer look at reporting
   bias in conflict event data", which found media-based data record more violence where
-  there is cellphone coverage; Eck 2012, *Cooperation and
-  Conflict*).
+  there is cellphone coverage). Eck (2012, *Cooperation and Conflict*, "In data we
+  trust?") compares UCDP GED with ACLED and shows how much both lean on media reports;
+  it does not itself show under-recording where reporters are scarce. (Corrected Dec 17
+  validation: Eck was first cited as if it did.)
 - **likely**: Cell-level studies such as Harari and La Ferrara (2018, *Review of
   Economics and Statistics*) assume that how events are reported does not depend on the
   weather; the survey found no test of that assumption.

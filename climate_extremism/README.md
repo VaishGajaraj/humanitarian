@@ -64,7 +64,8 @@ publishers and checks the committed results against it (see RETRO.md, Dec 17).
 - CMORPH-CDR daily 0.25 degree, NOAA climate data record (`noaa-cdr-precip-cmorph-pds`).
 - GHCN-Daily station records, NOAA NCEI (`noaa-ghcn-pds`).
 - Natural Earth admin-1 outlines (public domain).
-- UCDP Georeferenced Event Dataset 26.1 (ucdp.uu.se, CC BY 4.0).
+- UCDP Georeferenced Event Dataset 26.1 (ucdp.uu.se, CC BY 4.0, as stated on UCDP's
+  download page).
 - CHIRPS v3.0 monthly (Climate Hazards Center, UC Santa Barbara).
 
 ## Running it

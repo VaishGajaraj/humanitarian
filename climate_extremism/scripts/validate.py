@@ -10,12 +10,12 @@ Checks, each printed as PASS or FAIL with numbers:
 1. Georeferencing. For one PERSIANN, one CMORPH and one CHIRPS file, the value the
    reader puts in a cell is compared with the value found by looking the cell's
    centre up in the file's own latitude and longitude variables (an independent path).
-2. Refetch. Two sample years of PERSIANN and CMORPH and one year of CHIRPS are
-   downloaded again into a fresh folder and compared with the cached monthly sums.
+2. Refetch. Sample years of PERSIANN and CMORPH (``--years``) and one year of CHIRPS
+   (``--chirps-year``) are downloaded again into a fresh folder and compared with the cached monthly sums.
 3. UCDP. The GED download is fetched again; its SHA-256 and row count are compared
    with the cache, and the treated-area event count is recomputed with plain csv and
    shapely (not hcommon.ucdp) and compared with results/events/area_seasons.csv.
-4. Gauges. Station files for one area are fetched again and the station-days per
+4. Gauges. Station files for the ``--gauge-areas`` are fetched again and the station-days per
    season compared with results/area_years.csv.
 5. Reproduction. The results are recomputed from the caches into a temporary copy and
    compared with the committed tables.
@@ -230,16 +230,22 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true", help="skip the large refetches")
     parser.add_argument("--only-refetch", action="store_true", help="run only the large refetches")
+    parser.add_argument("--years", type=int, nargs="+", default=[2005, 2019],
+                        help="PERSIANN and CMORPH years to refetch (default 2005 2019)")
+    parser.add_argument("--chirps-year", type=int, default=2012, help="CHIRPS year to refetch (default 2012)")
+    parser.add_argument("--gauge-areas", nargs="+", default=["mali_north_centre"],
+                        help="areas whose gauge files are refetched (default mali_north_centre)")
     args = parser.parse_args()
     tmp = Path(tempfile.mkdtemp(prefix="climex-validate-", dir=LOCAL))
     try:
         if not args.only_refetch:
             check_georef(tmp)
             check_ucdp(tmp)
-            check_gauges(tmp, "mali_north_centre")
+            for key in args.gauge_areas:
+                check_gauges(tmp, key)
             check_reproduction(tmp)
         if not args.quick:
-            check_refetch(tmp, [2005, 2019], 2012)
+            check_refetch(tmp, args.years, args.chirps_year)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"\n{len(FAILS)} check(s) failed" + (": " + ", ".join(FAILS) if FAILS else ""))
