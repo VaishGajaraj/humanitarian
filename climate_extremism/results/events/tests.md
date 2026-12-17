@@ -56,7 +56,68 @@ The intervals above resample cells only. Resampling season-years too, in the sam
   and 0.88 after a fix that made them repeatable (they had depended on Python's random
   string-hash order; see RETRO.md). Verdicts unchanged.
 
+## Amendment 1, 17 December 2026: the Euphrates link under tougher checks (pre-registered)
+
+The validation pass left one clear link, along the Euphrates and Tigris, resting on an
+unplanned check whose interval still treated neighbouring cells as independent.
+Amendment 1 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) fixed three
+further checks and a pass mark before they were run (`amendment1_Q5_robustness` in
+tests.json). All three resample season-years as well.
+
+Euphrates and Tigris (39 one-degree blocks of 422 cells):
+
+| Check | PERSIANN | CMORPH | CHIRPS |
+|---|---|---|---|
+| 1. Whole 1 x 1 degree blocks resampled | -0.0677 (-0.1027 to -0.0241) | -0.0030 (-0.0204 to +0.0150) | -0.0355 (-0.0712 to -0.0033) |
+| 2. Previous season's rain | -0.0538 (-0.0869 to -0.0116) | -0.0042 (-0.0227 to +0.0136) | -0.0275 (-0.0587 to +0.0029) |
+| 3. log(1 + precise events) | -0.0993 (-0.1640 to -0.0426) | -0.0153 (-0.0459 to +0.0145) | -0.0561 (-0.1108 to -0.0069) |
+
+- **Pass mark met** (check 1: PERSIANN and CHIRPS exclude zero, CMORPH includes it).
+  The finding stood as "likely" until Amendment 2's placebo check (below) downgraded it
+  to unverified: along the Euphrates and Tigris, drier seasons by
+  PERSIANN or CHIRPS had more precisely located fighting in a cell, and by CMORPH they
+  did not. The CHIRPS interval only just clears zero.
+- With the previous season's rain the sign is the same in all three records, but only
+  PERSIANN's interval excludes zero, so the link is mostly within the same season.
+- Counting events instead of any/none gives the same pattern, slightly stronger.
+- In the other four areas no record's interval excludes zero under any of the three
+  checks (tests.json has every number), so nothing changes there.
+- What it is not: evidence that drought drove fighting. Both are measured in the same
+  places and seasons; the Islamic State's 2014 to 2017 campaign along the rivers and
+  any seasonal rhythm in fighting or reporting that the season-year effects miss could
+  produce it. It is evidence that a study's rainfall record can decide whether it finds
+  this link at all.
+
+## Amendment 2, 17 December 2026: placebo checks (pre-registered). The Euphrates link is downgraded to unverified
+
+Amendment 2 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) fixed two
+placebo checks and a pass mark before they ran (`amendment2_Q5_placebo` in tests.json).
+
+Euphrates and Tigris:
+
+| Check | PERSIANN | CMORPH | CHIRPS |
+|---|---|---|---|
+| 1. Next season's rain (cannot cause this season's fighting) | -0.0685 (-0.0980 to -0.0417) | -0.0016 (-0.0182 to +0.0157) | -0.0449 (-0.0723 to -0.0189) |
+| 2. Years of rain shuffled as whole maps, two-sided p | 0.000 (none of 1,000 draws as far from zero) | 0.678 | 0.015 |
+
+- **Pass mark not met.** Check 2 passes (the link is not something any reordering of
+  years would give), but check 1 fails: next season's rain "predicts" this season's
+  fighting as strongly as this season's rain does, for both PERSIANN and CHIRPS. Rain
+  cannot act backwards in time, so what the slope picks up is something that varies
+  across cells and years along with the rainfall record (for example a stretch of dry
+  years by that record coinciding with the 2014 to 2017 campaign, which the season-year
+  effects do not remove because it differs between cells), not a season-by-season
+  effect of rain.
+- **The finding is now unverified**, as Amendment 2 said it would be: along the
+  Euphrates and Tigris, PERSIANN and CHIRPS line up with where and when fighting was
+  precisely recorded, CMORPH does not, and none of this can be read as rain affecting
+  fighting.
+- What still stands: which open rainfall record a study uses changes what it finds
+  there, and in the other four areas no record shows a link under any check (lead-rain
+  intervals and shuffled-year p-values for all areas are in tests.json; smallest
+  shuffled p outside the Euphrates is 0.12).
+
 ## What this does and does not say
 
 - It does not say whether climate drives armed groups. It says the answer a cell-level study gets in these places depends on which open rainfall record it uses, which studies rarely report.
-- Rainfall from one record, one event dataset, one simple model. Other choices (lags, temperature, event counts rather than any event) could move the result either way.
+- One event dataset and one simple model. Lags and event counts were checked in Amendment 1 and did not change the picture; temperature was not tried.

@@ -45,8 +45,12 @@ answer changed with the record in all five areas), but a validation pass on Dec 
 that result rests partly on intervals that were too narrow. With season-years resampled
 too (an unplanned check), only the Euphrates and Tigris area shows a clear link, and
 there the record decides it: PERSIANN and CHIRPS find more fighting in drier seasons,
-CMORPH finds none. In the other four areas no record finds a clear link and the records
-disagree on its direction.
+CMORPH finds none. That link survived three tougher checks fixed in advance (Amendment
+1: whole one-degree blocks of cells resampled, previous season's rain, event counts), but
+failed a placebo fixed in advance (Amendment 2): next season's rain shows the same link,
+so it is not an effect of rain on fighting. It is now marked unverified. In
+the other four areas no record finds a clear link and the records disagree on its
+direction.
 
 `python scripts/validate.py` refetches a sample of every input from the original
 publishers and checks the committed results against it (see RETRO.md, Dec 17).

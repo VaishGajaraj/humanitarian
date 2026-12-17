@@ -88,9 +88,15 @@ def _z_cells(product: str, area: study.Area, rows, cols, local: Path):
     return agreement.standardise(totals, ok)
 
 
-def question5(events, shapes: dict, local: Path, *, periods: bool = False) -> tuple[list[dict], dict]:
-    """Question 5 as pre-registered (cells resampled). ``periods=True`` is an unplanned
-    robustness check that resamples season-years too (see docs/critique.md)."""
+def question5(events, shapes: dict, local: Path, *, periods: bool = False, block_degrees: float | None = None,
+              lag: bool = False, counts: bool = False, lead: bool = False,
+              shuffle: bool = False) -> tuple[list[dict], dict]:
+    """Question 5 as pre-registered (cells resampled). ``periods=True`` also resamples
+    season-years (validation check). Amendment 1 adds ``block_degrees`` (resample whole
+    squares of cells), ``lag`` (season k outcome on season k-1 rain) and ``counts``
+    (log(1 + precise events) instead of any/none). Amendment 2 adds two placebos:
+    ``lead`` (season k outcome on season k+1 rain) and ``shuffle`` (season-years of rain
+    reordered as whole maps; adds p_<record> from stats.period_permutation)."""
     import numpy as np
 
     precise = [e for e in events if e.where_prec in PRECISE]
@@ -105,17 +111,34 @@ def question5(events, shapes: dict, local: Path, *, periods: bool = False) -> tu
                       for n, (r, c) in enumerate(zip(rows, cols))}
         lookup = season_of(area)
         hit = np.zeros((len(seasons), rows.size))
+        count = np.zeros((len(seasons), rows.size))
         for e in precise:
             n = cell_index.get((math.floor(e.lon / 0.25), math.floor(e.lat / 0.25)))
             s = lookup.get((e.day.year, e.day.month))
             if n is not None and s is not None:
                 hit[seasons.index(s), n] = 1
-        y = hit[:, complete].T
+                count[seasons.index(s), n] += 1
+        y = (np.log1p(count) if counts else hit)[:, complete].T
+        blocks = None
+        if block_degrees:
+            per = round(block_degrees / 0.25)
+            blocks = [((rain.STUDY_BOX.i0 + int(c)) // per, (rain.STUDY_BOX.j0 + int(r)) // per)
+                      for r, c in zip(rows[complete], cols[complete])]
         record = {"area": pair.treated, "cells": int(complete.sum()), "seasons": len(seasons),
                   "share_cell_seasons_with_event": round(float(y.mean()), 4)}
         signs, excludes = set(), set()
+        if blocks is not None:
+            record["blocks"] = len(set(blocks))
         for p, values in z.items():
-            est, lo, hi = stats.two_way_bootstrap(y, values[:, complete].T, draws=1000, seed=0, periods=periods)
+            x = values[:, complete].T
+            yy = y
+            if lag:
+                x, yy = x[:, :-1], y[:, 1:]
+            if lead:
+                x, yy = x[:, 1:], y[:, :-1]
+            if shuffle:
+                record[f"p_{p}"] = stats.period_permutation(yy, x, draws=1000, seed=0)[1]
+            est, lo, hi = stats.two_way_bootstrap(yy, x, draws=1000, seed=0, periods=periods, blocks=blocks)
             record[f"slope_{p}"], record[f"lo_{p}"], record[f"hi_{p}"] = est, lo, hi
             signs.add(est > 0)
             excludes.add(lo > 0 or hi < 0)
@@ -123,6 +146,39 @@ def question5(events, shapes: dict, local: Path, *, periods: bool = False) -> tu
         changed += record["changes_with_record"]
         out.append(record)
     return out, {"H5": {"areas_where_conclusion_changes": changed, "passes": changed >= 2}}
+
+
+def _excludes_zero(record: dict, product: str) -> bool:
+    return record[f"lo_{product}"] > 0 or record[f"hi_{product}"] < 0
+
+
+def amendment1(events, shapes: dict, local: Path) -> dict:
+    """The three Question 5 robustness checks of Amendment 1, with its pass mark."""
+
+    out = {}
+    for name, options in (("blocks_1deg_and_seasons", {"periods": True, "block_degrees": 1.0}),
+                          ("lag1_cells_and_seasons", {"periods": True, "lag": True}),
+                          ("counts_cells_and_seasons", {"periods": True, "counts": True})):
+        rows, h5 = question5(events, shapes, local, **options)
+        out[name] = {**h5, "by_area": rows}
+    euphrates = next(r for r in out["blocks_1deg_and_seasons"]["by_area"] if r["area"] == "euphrates_tigris")
+    out["euphrates_link_holds"] = (_excludes_zero(euphrates, "persiann") and _excludes_zero(euphrates, "chirps")
+                                   and not _excludes_zero(euphrates, "cmorph"))
+    return out
+
+
+def amendment2(events, shapes: dict, local: Path) -> dict:
+    """The two placebo checks of Amendment 2, with its pass mark."""
+
+    lead_rows, lead_h5 = question5(events, shapes, local, periods=True, lead=True)
+    shuffle_rows, _ = question5(events, shapes, local, shuffle=True)
+    shuffled = [{k: r[k] for k in r if k == "area" or k.startswith("slope_") or k.startswith("p_")}
+                for r in shuffle_rows]
+    lead_e = next(r for r in lead_rows if r["area"] == "euphrates_tigris")
+    shuf_e = next(r for r in shuffled if r["area"] == "euphrates_tigris")
+    holds = all(not _excludes_zero(lead_e, p) and shuf_e[f"p_{p}"] < 0.05 for p in ("persiann", "chirps"))
+    return {"next_season_rain_cells_and_seasons": {**lead_h5, "by_area": lead_rows},
+            "shuffled_years": shuffled, "euphrates_link_not_placebo": holds}
 
 
 def rain_z_from_results(path: Path) -> dict[tuple[str, int], float]:

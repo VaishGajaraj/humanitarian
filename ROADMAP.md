@@ -439,9 +439,12 @@ Next for 2b, in order:
   link, found by PERSIANN and CHIRPS and not CMORPH; the other four show no clear link in
   any record (`climate_extremism/results/events/tests.md`).
 - **Next, in order.**
-  0. Question 5 with cells and years resampled together is done (validation pass, Dec
-     17). Still to do: a spatial block bootstrap, lags and event counts, and add GDELT (now reachable) to compare a curated and an automated event
-     record.
+  0. Question 5 robustness is done: cells and years resampled together (validation
+     pass), then a spatial block bootstrap, lags and event counts (Amendment 1, Dec 17,
+     pre-registered; the Euphrates link held, `hcommon.stats.two_way_bootstrap` now takes
+     `blocks`). Placebo checks (Amendment 2, pre-registered) downgraded the Euphrates
+     link to unverified: next season's rain shows the same link. Next: add GDELT (now
+     reachable) to compare a curated and an automated event record, pre-registered first.
   1. A check both records cannot share: compare each with NOAA's vegetation record
      (NDVI, reachable open bucket) season by season, before and after onset, so a loss
      both records share would show.

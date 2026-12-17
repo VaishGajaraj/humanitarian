@@ -74,4 +74,47 @@ treated area, keeping cell-seasons where all three records have a z.
 
 ## Amendments
 
-None yet.
+### Amendment 1 (17 December 2026, written before any of these checks was run)
+
+The validation pass found that Question 5's intervals were too narrow when only cells
+were resampled; with season-years resampled too, a clear link remained only in the
+Euphrates/Tigris area (PERSIANN and CHIRPS, not CMORPH). That claim now rests on an
+unplanned check, and its interval still treats neighbouring cells as independent. Three
+robustness checks, fixed here before running, decide whether it stands:
+
+1. **Spatial blocks:** resample 1 x 1 degree blocks of cells (16 cells of 0.25 degree,
+   blocks aligned to whole degrees) together with season-years, 1,000 draws, seed 0.
+2. **Lag:** the same slope with the previous season's z (each cell's season k outcome on
+   its season k-1 z), cells and season-years resampled, so a link from dry seasons to
+   later fighting is not missed.
+3. **Counts:** outcome log(1 + number of precise events) in the cell-season instead of
+   any/none, cells and season-years resampled.
+
+**Pass mark for "the record decides the link along the Euphrates/Tigris":** under check
+1, the PERSIANN and CHIRPS intervals both exclude zero and the CMORPH interval includes
+it. If not, the headline becomes "no record shows a clear link in any area". Checks 2 and
+3 are reported for all five areas but do not change the pass mark; they only say whether
+the sign holds. H5 as written (Question 5 above) is not changed.
+
+### Amendment 2 (17 December 2026, written before either check was run)
+
+Amendment 1's checks all resample season-years one at a time and use rain from the same
+or the previous season. A link could still come from a few bad years that line up with
+the 2014 to 2017 campaign along the rivers by chance, or from a slow trend shared by rain
+and fighting. Two placebo checks, using rain that cannot have caused the fighting, are
+fixed here before running, for all five areas and all three records:
+
+1. **Next season's rain:** each cell's season k outcome on its season k+1 z (cells and
+   season-years resampled, 1,000 draws, seed 0, as in Amendment 1). Next season's rain
+   cannot cause this season's fighting.
+2. **Shuffled years:** 1,000 draws (seed 0) that reorder the season-years of the rain
+   while keeping each year's map whole (the same reordering for every cell), then refit
+   the two-way slope. p is the share of draws with a slope at least as far from zero as
+   the observed one (two-sided).
+
+**Pass mark for "the Euphrates/Tigris link is not a placebo artefact":** for both
+PERSIANN and CHIRPS, check 1's interval includes zero and check 2's p is below 0.05. If
+either fails for either record, the headline adds "it does not survive a placebo check"
+and the finding is downgraded from likely to unverified. Results for the other four
+areas are reported but change nothing.
+
