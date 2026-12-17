@@ -125,11 +125,13 @@ EDGE_FIELDS = ["events_dark_wide", "weight_dark_wide", "events_dark_narrow", "we
 
 
 def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, transport, archive: str = "planetary",
-                     today: date, edge_km: float = 0.0, at: str = "square") -> tuple[list[dict], list[dict]]:
+                     today: date, edge_km: float = 0.0, at: str = "square",
+                     minimum: int | None = None) -> tuple[list[dict], list[dict]]:
     """Per year: how many of the country's events, and how much of their weight, fell
     in a cell that got fewer looks than the ledger's minimum in the event's quarter.
     Searches only the cells that hold events, so a big country with a small war costs
-    little. Quarters not yet ended are skipped, as in the ledger."""
+    little. Quarters not yet ended are skipped, as in the ledger. ``minimum`` overrides
+    the ledger's line (1 asks for squares or points with no pass at all; critique 44)."""
 
     from shapely.geometry import Point, box
     from shapely.ops import unary_union
@@ -153,7 +155,7 @@ def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, tran
         for quarter in ledger.QUARTER_MONTHS:
             start, end = ledger.quarter_bounds(year, quarter)
             in_quarter = [item for item in items if item["day"] and ledger.quarter_of(item["day"]) == quarter]
-            minimum = assess.minimum_looks((end - start).days + 1)
+            line = minimum if minimum is not None else assess.minimum_looks((end - start).days + 1)
             if at == "point":
                 # Judge each event at its own position, not at its square's centre: a
                 # coastal city's square can be centred on water the radar never images
@@ -162,11 +164,11 @@ def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, tran
                 probes = [Point(x, y).buffer(1e-7) for x, y in spots]
                 for name, margin in margins.items():
                     counts = coverage.looks_per_cell(in_quarter, probes, margin_km=margin)
-                    dark_cells[name] |= {(spot, quarter) for spot, n in zip(spots, counts) if n < minimum}
+                    dark_cells[name] |= {(spot, quarter) for spot, n in zip(spots, counts) if n < line}
             else:
                 for name, margin in margins.items():
                     counts = coverage.looks_per_cell(in_quarter, [squares[k] for k in keys], margin_km=margin)
-                    dark_cells[name] |= {(k, quarter) for k, n in zip(keys, counts) if n < minimum}
+                    dark_cells[name] |= {(k, quarter) for k, n in zip(keys, counts) if n < line}
         where = (lambda e: (e.lon, e.lat)) if at == "point" else (lambda e: cell_of(e, cell))
         dark = {name: [e for e in mine if (where(e), ledger.quarter_of(e.day.isoformat())) in cells_]
                 for name, cells_ in dark_cells.items()}

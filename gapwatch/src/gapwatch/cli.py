@@ -119,6 +119,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
                     help="also count with scene outlines grown and shrunk by this many km (swath-edge range)")
     ex.add_argument("--at", choices=["square", "point"], default="square",
                     help="judge each event at its square's centre (the ledgers so far) or at its own position")
+    ex.add_argument("--minimum", type=int, default=None,
+                    help="call a place dark below this many passes a quarter; 1 means no pass at all "
+                         "(default: the ledger's minimum, one a month)")
     ch = sub.add_parser("chart", help="draw the one-page chart of the dark share by quarter from global.csv")
     ch.add_argument("global_csv", type=Path)
     ch.add_argument("--out", type=Path, required=True, help="the SVG to write")
@@ -254,7 +257,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
                                + (f", scenes up to {source.max_cloud:g}% cloud" if source.max_cloud is not None else "")
                                + (f", {source.mode} mode only" if source.mode is not None else "")
                                + ")"), "source": source.key, "cell_degrees": args.cell,
-            "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
+            "minimum": getattr(args, "minimum", None) or assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "skipped_no_outline": skipped, "search_failed": failed}
     print(str(ledger.write(rows, spells, meta, provenance, args.out)))
     return 0
@@ -279,7 +282,8 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
             country_rows, _ = exposure.rows_for_country(iso3, grouped[iso3], years, cell=args.cell, transport=search,
                                                         archive=args.archive, today=today,
                                                         edge_km=getattr(args, "edge_km", 0.0),
-                                                        at=getattr(args, "at", "square"))
+                                                        at=getattr(args, "at", "square"),
+                                                        minimum=getattr(args, "minimum", None))
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             failed.append(iso3)
             print(f"{iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
@@ -287,7 +291,7 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
         rows += country_rows
         print(f"{iso3}: {sum(r['events'] for r in country_rows)} events", file=sys.stderr)
     meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "archive": args.archive,
-            "cell_degrees": args.cell, "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1],
+            "cell_degrees": args.cell, "minimum": getattr(args, "minimum", None) or assess.minimum_looks(91), "years": [years.start, years.stop - 1],
             "events_file": args.events.name, "read": note["read"], "left_out_vague_location": note["vague_location"],
             "left_out_unreadable": note["unreadable"], "outside_every_outline": outside,
             "weight_column": note["weight_column"], "search_failed": failed,
@@ -319,7 +323,7 @@ def run_blind(args, *, transport, fetch_boundaries, today) -> int:
         provenance += saved[1]
     meta = {"ran_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd, sentinel-2-l2a)",
-            "cell_degrees": args.cell, "minimum": assess.minimum_looks(91), "years": [years.start, years.stop - 1]}
+            "cell_degrees": args.cell, "minimum": getattr(args, "minimum", None) or assess.minimum_looks(91), "years": [years.start, years.stop - 1]}
     print(str(ledger.write_blind(rows, meta, provenance, args.out)))
     return 0
 
