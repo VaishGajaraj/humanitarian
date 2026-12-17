@@ -91,11 +91,17 @@ class Result:
 EIGHT = np.ones((3, 3), dtype=int)
 
 
-def search(masks: dict[str, np.ndarray], clues: list[str], grid: Grid) -> Result:
-    """Candidate sites where every clue in `clues` is near."""
-    combined = np.ones(grid.size, dtype=bool)
+def search(masks: dict[str, np.ndarray], clues: list[str], grid: Grid, min_match: int | None = None) -> Result:
+    """Candidate sites where every clue in `clues` is near.
+
+    With `min_match`, a cell needs only that many of the clues, which allows for one
+    clue that was misread or is missing from the map.
+    """
+    need = len(clues) if min_match is None else max(1, min(min_match, len(clues)))
+    score = np.zeros(grid.size, dtype=int)
     for kind in clues:
-        combined &= masks[kind]
+        score += masks[kind]
+    combined = score >= need
     labels, n = ndimage.label(combined.reshape(grid.ny, grid.nx), structure=EIGHT)
     return Result(labels=labels, n_sites=int(n), n_cells=int(combined.sum()))
 

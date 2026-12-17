@@ -84,3 +84,24 @@ so compare the coverage column across cities, not the site counts.
 - The map is from December 2026 and the footage from 2022. Destroyed, rebuilt and
   newly mapped features are wrong in both directions.
 - Three Ukrainian cities, one archive of events, one map provider.
+
+## 4. Second test, planned before running (17 Dec 2026): clues from the captions
+
+The first test cannot miss, because its clues come from the map around the true
+point. This one takes clues from what people wrote about the footage.
+
+- **Events:** the same 527 (Kharkiv, Kyiv, Mykolaiv).
+- **Clues:** each event's "brief description" in the CIR/Bellingcat table, read by
+  `geolocate.textclues.parse` as committed with this plan: clue kinds from a fixed word
+  list, plus names (a mall, a street, a numbered school). I read about a hundred of the
+  470 captions while writing the word list, so the parser has seen part of the test.
+- **Search:** the whole city box, 50 m cells, clues within 150 m (captions say "near"
+  and "at", not "within 100 m"), every clue required. Second run: one clue may be
+  missing (n − 1 of n, for two or more clues).
+- **Measures:** share of events whose caption gives any clue; share where the true
+  point falls inside a candidate site ("found"); for found events, median sites and
+  share with 10 or fewer. Reported for kinds only, names only, and both.
+- **Known leak:** captions were written by the people who placed the footage, so a
+  street or shop name may come from the geolocation, not from what the footage shows.
+  Names are reported apart for that reason; read the names rows as the best case for a
+  sign or street name visible in the footage.
