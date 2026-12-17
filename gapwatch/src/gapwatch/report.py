@@ -6,18 +6,8 @@ import json
 from pathlib import Path
 
 # The report is public. It may name countries and give aggregate counts, never shapes.
-FORBIDDEN_KEYS = {"geometry", "coordinates", "bbox", "lat", "lon", "latitude", "longitude", "cells_geojson"}
-
-
-def assert_no_shapes(value, path: str = "report") -> None:
-    if isinstance(value, dict):
-        for key, inner in value.items():
-            if str(key).lower() in FORBIDDEN_KEYS:
-                raise ValueError(f"{path}.{key} would put a shape or coordinate in the report")
-            assert_no_shapes(inner, f"{path}.{key}")
-    elif isinstance(value, list):
-        for index, inner in enumerate(value):
-            assert_no_shapes(inner, f"{path}[{index}]")
+# The guard is shared with the other studies; see common/src/hcommon/safety.py.
+from hcommon.safety import FORBIDDEN_KEYS, assert_no_shapes  # noqa: E402,F401
 
 
 def changes(current: list[dict], previous: dict | None) -> dict:

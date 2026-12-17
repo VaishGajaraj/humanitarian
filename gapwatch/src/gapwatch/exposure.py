@@ -12,96 +12,21 @@ left out of the shares, because their cell would be a guess.
 from __future__ import annotations
 
 import csv
-import math
 from collections import defaultdict
-from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
 from . import assess, boundaries, catalogue, coverage, ledger
 
-DAY_COLUMNS = ("date_start", "event_date", "day", "date")
-LAT_COLUMNS = ("latitude", "lat")
-LON_COLUMNS = ("longitude", "lon", "lng")
-WEIGHT_COLUMNS = ("best", "fatalities", "deaths", "weight")
-# Column, and the largest value that still names a place rather than a district or more.
-PRECISION_COLUMNS = (("where_prec", 3), ("geo_precision", 2))
+# Reading and placing events is shared with the other studies; see
+# common/src/hcommon/events.py.
+from hcommon.events import (  # noqa: E402,F401
+    DAY_COLUMNS, LAT_COLUMNS, LON_COLUMNS, PRECISION_COLUMNS, WEIGHT_COLUMNS, Event, _pick, cell_of,
+    place_in_countries, read_events,
+)
 
 FIELDS = ["iso3", "year", "events", "events_dark", "share_events_dark", "weight", "weight_dark",
           "share_weight_dark"]
-
-
-@dataclass(frozen=True)
-class Event:
-    day: date
-    lat: float
-    lon: float
-    weight: float
-
-
-def _pick(header: list[str], names: tuple[str, ...]) -> str | None:
-    lowered = {h.lower(): h for h in header}
-    for name in names:
-        if name in lowered:
-            return lowered[name]
-    return None
-
-
-def read_events(path: Path) -> tuple[list[Event], dict]:
-    """Events with a day, a point and a weight (deaths where the file has them, else 1).
-    Returns the events and a note of what was left out and why."""
-
-    with path.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
-        header = reader.fieldnames or []
-        day_col, lat_col, lon_col = _pick(header, DAY_COLUMNS), _pick(header, LAT_COLUMNS), _pick(header, LON_COLUMNS)
-        if not (day_col and lat_col and lon_col):
-            raise SystemExit(f"{path.name}: needs a date, a latitude and a longitude column")
-        weight_col = _pick(header, WEIGHT_COLUMNS)
-        precision = next(((col, limit) for col, limit in PRECISION_COLUMNS if _pick(header, (col,))), None)
-        events, note = [], {"read": 0, "vague_location": 0, "unreadable": 0, "weight_column": weight_col}
-        for row in reader:
-            note["read"] += 1
-            try:
-                if precision and row[_pick(header, (precision[0],))] and \
-                        float(row[_pick(header, (precision[0],))]) > precision[1]:
-                    note["vague_location"] += 1
-                    continue
-                day = date.fromisoformat(row[day_col].strip()[:10])
-                lat, lon = float(row[lat_col]), float(row[lon_col])
-                weight = float(row[weight_col]) if weight_col and row[weight_col] not in ("", None) else 1.0
-            except (ValueError, KeyError):
-                note["unreadable"] += 1
-                continue
-            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-                note["unreadable"] += 1
-                continue
-            events.append(Event(day, lat, lon, weight))
-    return events, note
-
-
-def cell_of(event: Event, cell: float) -> tuple[int, int]:
-    """The ledger's grid cell (same origin and size) that holds the event."""
-
-    return math.floor(event.lon / cell), math.floor(event.lat / cell)
-
-
-def place_in_countries(events: list[Event], outlines: dict) -> tuple[dict, int]:
-    """Events grouped by the country whose outline holds them; the count outside all."""
-
-    from shapely.geometry import Point
-    from shapely.strtree import STRtree
-
-    codes = list(outlines)
-    tree = STRtree([outlines[c] for c in codes])
-    grouped, outside = defaultdict(list), 0
-    for event in events:
-        hits = tree.query(Point(event.lon, event.lat), predicate="intersects")
-        if len(hits):
-            grouped[codes[min(hits)]].append(event)
-        else:
-            outside += 1
-    return grouped, outside
 
 
 def countries_for_part(grouped: dict, part: int, parts: int) -> list[str]:

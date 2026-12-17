@@ -139,6 +139,11 @@ copying it.
 | `gapwatch.weigh` | Read ledger tables and average any column over any quarters, by country or weighted by land area. |
 | `gapwatch.chart` | One-page SVG of a share by quarter. |
 
+Parts that are not about radar coverage (quarters and seasons, grid cells, outlines,
+downloading, S3 listing, reading gridded files, event CSVs, ledger writing, safety checks
+and statistics) now live in the shared package [`common/`](../common/) (`hcommon`), which
+gapwatch and [`climate_extremism/`](../climate_extremism/) both import.
+
 ## Safety
 
 - Country level only. The report holds country codes, counts, shares, flags and

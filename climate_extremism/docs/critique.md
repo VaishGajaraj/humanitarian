@@ -1,0 +1,42 @@
+# Self-critique of the first run (17 December 2026)
+
+Written after the results were in, to say where they are weakest and what would fix it.
+
+## The study
+
+1. **Shared gauges can hide a shared loss.** D and F measure disagreement between two
+   records. Both records are pulled toward gauge-based products (CMORPH-CDR toward NOAA
+   CPC's gauge analysis over land, PERSIANN-CDR toward GPCP's monthly totals, which use
+   GPCC gauges); **likely**, from the products' documentation. When gauges vanish from
+   an area, both records may fall back on satellites alone and get worse in the same
+   direction. The null result says the records did not drift apart, not that both stayed
+   right. Fix: compare each record with an independent field such as soil moisture or
+   vegetation greenness (NOAA's NDVI record is in a reachable open bucket), or with the
+   few gauges that keep reporting.
+2. **Five pairs is few.** Each pass mark counts pairs, so one pair moves the verdict.
+   The bootstrap resamples years, not areas, so the interval is narrower than the true
+   uncertainty across places.
+3. **Onset years are labelled likely**, from encyclopaedia and research-centre
+   summaries, and armed groups rarely take hold in one year. A spread of onsets would
+   blur any effect toward zero.
+4. **Controls are imperfect.** Senegal and Mauritania stand in for three different
+   Sahel areas; Somaliland and Djibouti have no open daily gauges at all, nor does
+   southern Iraq, which makes H2 for those pairs a comparison with zero.
+5. **The areas are large.** A first-level region is far bigger than where a group
+   actually operates, which dilutes any local effect.
+6. **H2 counts what NOAA holds, not what exists.** National weather services keep
+   gauges that never reach the open archive. A fall in GHCN-Daily days can be a change
+   in what a country sends, not a gauge that stopped.
+
+## The code
+
+- The shared package (`common/`, `hcommon`) now holds periods, grids, safety checks,
+  downloading, S3 listing, outlines, gridded reading, event reading, ledger writing and
+  statistics. gapwatch imports it and its 47 tests pass unchanged.
+- Not yet moved: gapwatch's catalogue transports, adsb_ledger's own grid and quarter
+  code, sudan_radar's downloaders. Each still has a private copy of something `hcommon`
+  now offers. Moving them is in the roadmap, one project at a time, each with its tests
+  run before and after.
+- A dropped connection mid-download made six of 56 product-years fail on the first pass.
+  `hcommon.http.fetch` now retries that case; the second pass completed every day of
+  every year.

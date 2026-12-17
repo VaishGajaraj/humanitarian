@@ -1,0 +1,45 @@
+{
+  "code_commit": "0855515758fe0739777694b13db4bb81b74897f4",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-17T02:36:27+00:00",
+  "settings": {
+    "bootstrap_draws": 2000,
+    "dry_z": -0.84,
+    "first_year": 1998,
+    "last_year": 2025,
+    "min_valid_share": 0.9,
+    "min_years_for_z": 10,
+    "seed": 0
+  },
+  "sources": [
+    {
+      "bytes": 12481444636,
+      "files": 10227,
+      "licence": "NOAA open data (public domain in the US)",
+      "name": "PERSIANN-CDR v01r01, NOAA Climate Data Record",
+      "url": "https://noaa-cdr-precip-persiann-pds.s3.amazonaws.com"
+    },
+    {
+      "bytes": 4175132643,
+      "files": 10227,
+      "licence": "NOAA open data (public domain in the US)",
+      "name": "CMORPH-CDR V1.0 daily 0.25 degree, NOAA Climate Data Record",
+      "url": "https://noaa-cdr-precip-cmorph-pds.s3.amazonaws.com"
+    },
+    {
+      "licence": "NOAA open data",
+      "name": "GHCN-Daily (PRCP), NOAA NCEI",
+      "station_files_read": 27,
+      "stations_listed": 133041,
+      "stations_with_prcp_since_first_year": 90410,
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com"
+    },
+    {
+      "licence": "public domain",
+      "name": "Natural Earth 10m admin-1",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson"
+    }
+  ],
+  "tool": "climex run"
+}

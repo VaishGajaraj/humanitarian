@@ -39,54 +39,5 @@ def load_countries(cache: Path, *, fetch=None) -> dict:
     return countries
 
 
-def parts(geometry) -> list:
-    """The polygons of a geometry, one by one."""
-
-    return list(getattr(geometry, "geoms", [geometry]))
-
-
-def search_boxes(geometry, *, max_width: float = 60.0) -> list[tuple]:
-    """Search boxes that together cover the geometry, none wider than ``max_width``
-    degrees. A country whose parts sit on both sides of the date line (Russia, Fiji)
-    would otherwise get one box around the whole globe."""
-
-    import math
-
-    boxes = []
-    for part in parts(geometry):
-        west, south, east, north = part.bounds
-        pieces = max(1, math.ceil((east - west) / max_width))
-        step = (east - west) / pieces
-        for i in range(pieces):
-            box_ = (west + i * step, south, east if i == pieces - 1 else west + (i + 1) * step, north)
-            if box_ not in boxes:
-                boxes.append(box_)
-    return boxes
-
-
-def grid_cells(geometry, cell: float) -> list:
-    """Square cells of ``cell`` degrees on a global grid that share some area with the
-    geometry (a cell that only touches the border is left out). Each part of the
-    geometry is gridded on its own, so a country across the date line is not gridded
-    around the whole globe."""
-
-    import math
-
-    from shapely.geometry import box
-
-    seen, cells = set(), []
-    for part in parts(geometry):
-        west, south, east, north = part.bounds
-        i0, j0 = math.floor(west / cell), math.floor(south / cell)
-        j = j0
-        while j * cell < north:
-            i = i0
-            while i * cell < east:
-                if (i, j) not in seen:
-                    square = box(i * cell, j * cell, (i + 1) * cell, (j + 1) * cell)
-                    if square.intersects(geometry) and square.intersection(geometry).area > 0:
-                        seen.add((i, j))
-                        cells.append(square)
-                i += 1
-            j += 1
-    return cells
+# The grid is shared with the other studies; see common/src/hcommon/grid.py.
+from hcommon.grid import grid_cells, parts, search_boxes  # noqa: E402,F401

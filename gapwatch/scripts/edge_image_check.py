@@ -43,6 +43,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common" / "src"))
 
 from gapwatch import assess, catalogue, coverage, ledger  # noqa: E402
 
