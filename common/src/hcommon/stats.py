@@ -76,3 +76,74 @@ def spearman(x, y) -> float:
         return (sums / counts)[inverse]
 
     return float(np.corrcoef(ranks(x), ranks(y))[0, 1])
+
+
+def _demean_by(values, groups):
+    import numpy as np
+
+    values = np.asarray(values, dtype=float)
+    out = values.copy()
+    for g in set(groups):
+        mask = np.array([x == g for x in groups])
+        out[mask] -= values[mask].mean()
+    return out
+
+
+def within_slope(y, x, groups) -> float:
+    """Least-squares slope of y on x with a fixed effect per group."""
+
+    import numpy as np
+
+    yd, xd = _demean_by(y, groups), _demean_by(x, groups)
+    return float(np.dot(xd, yd) / np.dot(xd, xd))
+
+
+def permutation_within(y, x, groups, *, draws: int = 5000, seed: int = 0) -> tuple[float, float]:
+    """The within-group slope and a one-sided p-value: the share of draws, shuffling x
+    within each group, whose slope is at least the observed one."""
+
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    x = np.asarray(x, dtype=float)
+    groups = list(groups)
+    observed = within_slope(y, x, groups)
+    index = {g: np.flatnonzero(np.array([h == g for h in groups])) for g in set(groups)}
+    hits = 0
+    for _ in range(draws):
+        shuffled = x.copy()
+        for members in index.values():
+            shuffled[members] = rng.permutation(x[members])
+        hits += within_slope(y, shuffled, groups) >= observed
+    return observed, hits / draws
+
+
+def two_way_slope(y, x) -> float:
+    """Slope of y on x with unit and period fixed effects, for balanced arrays
+    shaped [unit, period]."""
+
+    import numpy as np
+
+    def demean(a):
+        return a - a.mean(axis=1, keepdims=True) - a.mean(axis=0, keepdims=True) + a.mean()
+
+    yd, xd = demean(np.asarray(y, dtype=float)), demean(np.asarray(x, dtype=float))
+    return float((xd * yd).sum() / (xd * xd).sum())
+
+
+def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 0.95) -> tuple[float, float, float]:
+    """two_way_slope with an interval from resampling whole units (rows)."""
+
+    import numpy as np
+
+    y, x = np.asarray(y, dtype=float), np.asarray(x, dtype=float)
+    rng = np.random.default_rng(seed)
+    estimate = two_way_slope(y, x)
+    found = []
+    for _ in range(draws):
+        rows = rng.integers(0, y.shape[0], y.shape[0])
+        value = two_way_slope(y[rows], x[rows])
+        if np.isfinite(value):
+            found.append(value)
+    lo, hi = np.quantile(found, [(1 - level) / 2, 1 - (1 - level) / 2])
+    return estimate, float(lo), float(hi)

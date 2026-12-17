@@ -40,3 +40,18 @@ Written after the results were in, to say where they are weakest and what would 
 - A dropped connection mid-download made six of 56 product-years fail on the first pass.
   `hcommon.http.fetch` now retries that case; the second pass completed every day of
   every year.
+
+## Part 2, the conflict-event tests
+
+1. **Intervals in Question 5 are too narrow.** The bootstrap resamples cells, but
+   neighbouring cells share weather and fighting, and years follow each other. Some
+   "clear" slopes would lose that status under a spatial or block bootstrap. The sign
+   changes (four of five areas) do not depend on the intervals and are the sturdier part.
+2. **One model.** Any precisely located event in a cell-season, regressed linearly on
+   same-season rain. No lags, no temperature, no event counts. The point was to show that
+   the record matters under the simplest common design, not to find the best design.
+3. **Question 4 can only see recorded events.** It found no fall in location precision or
+   source counts in dry seasons, but an event that was never reported cannot show up.
+   Comparing UCDP with an automated source (GDELT, now reachable) would get closer.
+4. **CHIRPS was read at monthly resolution** and averaged from 0.05 degree; a 0.25 degree
+   cell counts only when all 25 small cells have data, which drops coastal cells.

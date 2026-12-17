@@ -33,3 +33,20 @@ def cmorph_like(path, values):
         d = f.create_dataset("cmorph", data=stored[None, :, :])
         d.attrs["scale_factor"] = np.float32(0.1)
         d.attrs["_FillValue"] = np.int16(-999)
+
+
+def chirps_like(path, values):
+    """values: [month, lat, lon] on a 0.05 degree grid starting at 60 S, 180 W."""
+
+    values = np.asarray(values, dtype="float32")
+    with h5py.File(path, "w") as f:
+        f["latitude"] = (-60 + 0.025 + 0.05 * np.arange(values.shape[1])).astype("float32")
+        f["longitude"] = (-180 + 0.025 + 0.05 * np.arange(values.shape[2])).astype("float32")
+        d = f.create_dataset("precip", data=np.where(np.isnan(values), -9999, values).astype("float32"))
+        d.attrs["_FillValue"] = np.array([-9999], dtype="float32")
+
+
+GED_HEADER = ("id,date_start,latitude,longitude,where_prec,number_of_sources,type_of_violence,best,country\n")
+GED_ROWS = GED_HEADER + ("1,2010-07-02,1,2,1,3,1,4,Nowhere\n"
+                         "2,2010-07-03,1,2,6,-1,2,0,Nowhere\n"
+                         "3,not-a-date,1,2,1,1,1,1,Nowhere\n")

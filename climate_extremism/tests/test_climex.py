@@ -62,3 +62,11 @@ def test_gauge_parsers():
             b"XX000000001,20100604,PRCP,-9999,,,G,\n"
             b"XX000000001,20090601,PRCP,0,,,G,\n")
     assert gauges.station_days(rows, 2010, 2010) == {(2010, 6): 1}
+
+
+def test_events_land_in_the_season_named_by_its_last_month():
+    from climex import events
+
+    lookup = events.season_of(study.AREAS["euphrates_tigris"])  # November to April
+    assert lookup[(2013, 11)] == 2014 and lookup[(2014, 4)] == 2014
+    assert (2014, 7) not in lookup
