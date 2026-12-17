@@ -6,8 +6,10 @@ EASA's Safety Information Bulletin 2022-02R4 (3 July 2026) says GNSS interferenc
 "particularly affects ... the south and eastern Mediterranean, Black Sea, Middle East,
 Baltic Sea, and Arctic area". It names regions, not countries. The country lists below
 are this project's reading of those regions (coastal and bordering countries), chosen
-before looking at the ranking. Ranks countries by the share of direct ADS-B positions with
-NIC below 7, in measurable squares only, per year, for countries with at least 2,000
+before looking at the ranking, with one later correction: Natural Earth maps Northern
+Cyprus as its own unit (CYN), which the first list left out of the Mediterranean; a review
+caught it and it was added (see results/FINDINGS.md). Ranks countries by the share of direct ADS-B positions with
+NIC below 7, airborne only and shared out by area, in measurable squares only, per year, for countries with at least 2,000
 such positions in that year. Writes results/jamming_check.md.
 """
 from __future__ import annotations
@@ -22,7 +24,7 @@ TOP = 15
 REGIONS = {
     "Baltic Sea": "EST LVA LTU POL FIN SWE DNK DEU RUS",
     "Black Sea": "UKR ROU BGR TUR GEO RUS MDA",
-    "south and eastern Mediterranean": "CYP ISR LBN SYR EGY LBY TUR GRC MLT TUN DZA MAR PSE",
+    "south and eastern Mediterranean": "CYP CYN ISR LBN SYR EGY LBY TUR GRC MLT TUN DZA MAR PSE",
     "Middle East": "IRQ IRN JOR SAU KWT ARE QAT BHR OMN YEM SYR ISR LBN PSE",
     "Arctic": "NOR FIN SWE RUS ISL",
 }

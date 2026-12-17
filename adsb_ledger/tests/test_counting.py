@@ -1,0 +1,61 @@
+"""Checks that the counting code runs as described. The traces and tables here are
+made-up values written for the test; no result in this repository comes from them."""
+import gzip
+import json
+
+from coverage_ledger import join_dark, load_squares, quarter_of
+from day_cells import parse
+
+
+def test_quarter_of():
+    assert quarter_of("2024-05-15") == "2024Q2"
+    assert quarter_of("2026.11.15") == "2026Q4"
+    assert quarter_of("2025-01-01") == "2025Q1"
+
+
+def test_load_squares(tmp_path):
+    p = tmp_path / "squares.csv"
+    p.write_text("lat0,lon0,iso3,frac,area_km2\n0,0,AAA,0.75,9000\n0,0,BBB,0.25,3000\n1,0,AAA,1.0,12000\n")
+    squares, land = load_squares(p)
+    assert squares[(0, 0)] == [("AAA", 9000.0, 0.75), ("BBB", 3000.0, 0.25)]
+    assert land == {"AAA": 21000.0, "BBB": 3000.0}
+
+
+def test_join_dark_needs_both():
+    a = [{"iso3": "AAA", "quarter": "2024Q1", "x": 0.5}, {"iso3": "BBB", "quarter": "2024Q1", "x": 0.5},
+         {"iso3": "CCC", "quarter": "2024Q1", "x": 0.9}]
+    b = [{"iso3": "AAA", "quarter": "2024Q1", "y": 0.3}, {"iso3": "BBB", "quarter": "2024Q1", "y": 0.1}]
+    out = join_dark(a, b, lambda r: r["x"], lambda r: r["y"], threshold=0.25)
+    assert [(r["iso3"], r["dark_both"]) for r in out] == [("AAA", 1), ("BBB", 0)]
+
+
+def _trace(points):
+    return gzip.compress(json.dumps({"timestamp": 0, "trace": points}).encode())
+
+
+def test_parse_counts_ground_types_skips_adsc_and_ground_nic():
+    nic_low = {"nic": 0}
+    pts = [
+        [0, 10.5, 20.5, 35000, 450, 90, 0, 0, nic_low, "adsb_icao"],
+        [60, 10.5, 20.5, "ground", 0, 0, 0, 0, nic_low, "adsb_icao"],
+        [120, 10.5, 20.5, 35000, 450, 90, 0, 0, None, "mlat"],
+        [180, 30.5, 40.5, 35000, 450, 90, 0, 0, nic_low, "adsc"],
+    ]
+    out, types = parse(_trace(pts))
+    assert types == {"adsb_icao": 2, "mlat": 1, "adsc": 1}
+    assert (30, 40) not in out
+    heard, unheard, aircraft, nic_n, nic_l = out[(10, 20)]
+    assert heard == 1 and aircraft == 1
+    assert nic_n == 1 and nic_l == 1  # the ground position's NIC is left out
+
+
+def test_parse_infers_unheard_path():
+    # Two airborne positions 30 minutes apart, about 3.7 degrees of longitude apart on
+    # the equator: roughly 445 knots, so the path between them counts as flown.
+    pts = [
+        [0, 0.5, 10.1, 35000, 450, 90, 0, 0, None, "adsb_icao"],
+        [1800, 0.5, 13.8, 35000, 450, 90, 0, 0, None, "adsb_icao"],
+    ]
+    out, _ = parse(_trace(pts))
+    unheard_squares = {k for k, v in out.items() if v[1] > 0}
+    assert {(0, 11), (0, 12)} <= unheard_squares

@@ -9,15 +9,22 @@ actually fly over is heard well enough to be judged at all. It is the denominato
 the jamming maps.
 
 Status: pre-registered 16 December 2026 (commit ea1f4b0) before any sample day was
-counted; all 35 days counted the same evening. Findings K to M are in
-[`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
+counted; all 35 days counted the same evening. That commit is kept on the `adsb-ledger`
+branch of this repository, which is not to be deleted; the squash merge into main
+(pull request 89) carries the same rules but not the separate commit. Findings K to N
+are in [`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
+
+Revised 17 December 2026 after a review (see "Changes after review" below): the NIC
+counts were tightened and the 35 days recounted. The heard and unheard counts, and so
+H1 and H2, did not change.
 
 ## Data
 
 - Positions: the daily public archive of [adsb.lol](https://adsb.lol), published under
   the Open Database License at github.com/adsblol/globe_history_2024, _2025 and _2026.
-  It holds everything adsb.lol's ground receivers and partners heard. It has no
-  satellite positions.
+  It holds what adsb.lol's ground receivers and partners heard. Each day's tally of
+  position types is written beside its counts; in all 35 days there were no satellite
+  (ADS-C) positions, and any that appear would be skipped.
 - Country outlines: Natural Earth 1:50m, downloaded each run, never stored here.
 - Crisis countries: `../gapwatch/data/watchlist.csv` (INFORM Severity Index, High or
   Very High, June 2026).
@@ -32,12 +39,15 @@ day is recorded beside its counts.
 
 Per 1-degree square per day, counts only, never an aircraft id:
 
-- heard: distinct (aircraft, 15-minute slot) pairs with a position in the square.
+- heard: distinct (aircraft, 15-minute slot) pairs with a position in the square, of
+  any ground-received type: direct ADS-B, multilateration (MLAT) or relayed (TIS-B,
+  ADS-R).
 - unheard: pairs inferred flown through the square but not heard there. An aircraft's
   trace has a gap of more than 5 minutes and at most 4 hours, both ends at 10,000 ft or
   higher, implied speed 150 to 600 knots; the great circle across the gap is walked in
   steps of 20 km or less.
-- NIC: direct ADS-B positions with a NIC value, and how many of them had NIC below 7.
+- NIC: airborne direct ADS-B positions with a NIC value, and how many of them had NIC
+  below 7. Positions on the ground are left out.
 
 The unheard count only sees aircraft that were heard on both sides of a gap. A flight
 that is never heard (a domestic flight inside a country with no receivers) leaves no
@@ -52,8 +62,8 @@ Per square per quarter, summing that quarter's sample days:
   slots heard.
 
 Per country per quarter, by land area (a square split between countries is shared by
-area): flown km2, measurable km2, heard and unheard slots, and the low-NIC share in its
-measurable squares.
+area): flown km2, measurable km2, heard and unheard slots, and the NIC counts in its
+measurable squares, each shared out by the share of the square's area the country holds.
 
 ## Pre-registered tests
 
@@ -66,8 +76,11 @@ Anything else in `results/` is descriptive, and `results/jamming_check.md` is ex
 
 ## What this will not do
 
-No aircraft tracks, ids, callsigns or receiver locations are written anywhere: only
-counts per 1-degree square and per country. It does not locate jammers or any other
+No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
+country-quarter rows are published: the per-square day counts stay in the git-ignored
+`cache/cells/`, because heard counts in a sparse square can hint at where a receiver
+sits. (The first run's per-square files were committed in pull request 89 and removed
+from the tree on 17 December 2026; they remain in that commit's history.) It does not locate jammers or any other
 emitter. Low-NIC shares are reported only for squares that are measurable, and a low
 NIC can also come from old equipment or a faulty unit, so it is a hint, not a finding.
 
@@ -77,3 +90,28 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     scripts/run_sample.sh          # about 2.5 minutes a day on 4 cores
     python scripts/aggregate.py
     python scripts/jamming_check.py   # exploratory
+    python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
+    python -m pytest -q tests
+
+`scripts/coverage_ledger.py` holds the parts that are not about flights (the square to
+country table, quarters, the crisis watchlist, and a join of any two country-quarter
+ledgers on how dark each is), so other studies in this repository can reuse them.
+
+## Changes after review (17 December 2026)
+
+An independent review of this ledger found these problems; each is fixed or disclosed.
+
+- The NIC counts included positions on the ground and were given in full to every
+  country touching a square. Now airborne only and shared by area; all 35 days
+  recounted. Sharing by area corrects the counts but not a country's low-NIC share,
+  which is still its squares' share, so Liechtenstein's high figure is still its
+  neighbours'. The recount changed finding M from 13, 8 and 8 of the top 15 in EASA's
+  regions to 12, 10 and 8. Heard and unheard counts were identical in all 35 days.
+- Northern Cyprus, which Natural Earth maps as its own unit, was missing from the
+  Mediterranean list in the jamming check. Added.
+- The counter's description said only direct ADS-B counted as heard; the code counted
+  every ground-received type, which is the intended rule. The description now matches,
+  and position types are tallied per day.
+- Heavy jamming can itself make a square look unmeasurable, and small countries inherit
+  their neighbours' squares. Both are now in the Limits of FINDINGS.md.
+- Per-square day counts are no longer published (above).
