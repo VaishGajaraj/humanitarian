@@ -6,6 +6,7 @@ resource will not appear on the second try, and hammering a host that said no is
 
 from __future__ import annotations
 
+import http.client
 import time
 import urllib.error
 import urllib.request
@@ -27,7 +28,8 @@ def fetch(url: str, *, body: bytes | None = None, headers: dict | None = None, r
             if 400 <= error.code < 500:
                 raise
             last = error
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as error:
+            # IncompleteRead: the connection dropped mid-body; a fresh request usually succeeds
             last = error
         if attempt < retries:
             sleep(backoff_base ** (attempt + 1))

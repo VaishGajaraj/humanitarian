@@ -1,60 +1,57 @@
 """Small statistics shared by the studies: difference in differences, bootstrap
-intervals, and rank correlation. numpy only."""
+intervals, and rank correlation. numpy only.
+
+A difference in differences here is computed on yearly values of a treated and a
+control area: the gap (treated minus control) after an onset, minus the gap before it.
+The periods are given as explicit lists of years, so a study can leave a transition
+year out of both.
+"""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+
+def gap_series(treated: dict[int, float], control: dict[int, float]) -> dict[int, float]:
+    """Treated minus control, for years both have a finite value."""
+
+    import math
+
+    return {y: treated[y] - control[y] for y in sorted(set(treated) & set(control))
+            if not (math.isnan(treated[y]) or math.isnan(control[y]))}
 
 
-@dataclass(frozen=True)
-class DiD:
-    treated_before: float
-    treated_after: float
-    control_before: float
-    control_after: float
+def did(gap: dict[int, float], before: list[int], after: list[int]) -> float:
+    """Mean gap over ``after`` minus mean gap over ``before`` (years missing from the
+    gap are skipped)."""
 
-    @property
-    def estimate(self) -> float:
-        return (self.treated_after - self.treated_before) - (self.control_after - self.control_before)
-
-
-def did(treated: dict[int, float], control: dict[int, float], onset: int, *,
-        before: range | None = None, after: range | None = None) -> DiD:
-    """Difference in differences of yearly values around an onset year.
-
-    ``treated`` and ``control`` map year to value. Only years present in both count.
-    ``before`` defaults to every shared year before the onset, ``after`` to every
-    shared year from the onset on."""
-
-    import numpy as np
-
-    years = sorted(set(treated) & set(control))
-    pre = [y for y in years if y < onset and (before is None or y in before)]
-    post = [y for y in years if y >= onset and (after is None or y in after)]
+    pre = [gap[y] for y in before if y in gap]
+    post = [gap[y] for y in after if y in gap]
     if not pre or not post:
-        raise ValueError("need shared years both before and after the onset")
-    mean = lambda d, ys: float(np.nanmean([d[y] for y in ys]))  # noqa: E731
-    return DiD(mean(treated, pre), mean(treated, post), mean(control, pre), mean(control, post))
+        raise ValueError("need values both before and after")
+    return sum(post) / len(post) - sum(pre) / len(pre)
 
 
-def bootstrap_did(treated: dict[int, float], control: dict[int, float], onset: int, *, draws: int = 2000,
-                  seed: int = 0, level: float = 0.95) -> tuple[float, float, float]:
-    """Estimate and percentile interval, resampling years within each period (the pair
-    of treated and control values for a year is kept together)."""
+def bootstrap_mean_did(pairs: list[tuple[dict[int, float], list[int], list[int]]], *, draws: int = 2000,
+                       seed: int = 0, level: float = 0.95) -> tuple[float, float, float]:
+    """Mean of several pairs' DiDs, with a percentile interval from resampling years
+    with replacement within each period of each pair, independently per pair.
+
+    Each item of ``pairs`` is (gap series, years before, years after)."""
 
     import numpy as np
 
     rng = np.random.default_rng(seed)
-    years = sorted(set(treated) & set(control))
-    pre = np.array([y for y in years if y < onset])
-    post = np.array([y for y in years if y >= onset])
-    gap = {y: treated[y] - control[y] for y in years}
-    estimate = float(np.mean([gap[y] for y in post]) - np.mean([gap[y] for y in pre]))
+    prepared = []
+    for gap, before, after in pairs:
+        pre = np.array([gap[y] for y in before if y in gap], dtype=float)
+        post = np.array([gap[y] for y in after if y in gap], dtype=float)
+        if pre.size == 0 or post.size == 0:
+            raise ValueError("need values both before and after in every pair")
+        prepared.append((pre, post))
+    estimate = float(np.mean([post.mean() - pre.mean() for pre, post in prepared]))
     values = np.empty(draws)
     for d in range(draws):
-        a = rng.choice(post, size=post.size, replace=True)
-        b = rng.choice(pre, size=pre.size, replace=True)
-        values[d] = np.mean([gap[y] for y in a]) - np.mean([gap[y] for y in b])
+        values[d] = np.mean([rng.choice(post, post.size).mean() - rng.choice(pre, pre.size).mean()
+                             for pre, post in prepared])
     tail = (1 - level) / 2
     return estimate, float(np.quantile(values, tail)), float(np.quantile(values, 1 - tail))
 
@@ -72,12 +69,10 @@ def spearman(x, y) -> float:
 
     def ranks(v):
         order = v.argsort(kind="mergesort")
-        r = np.empty_like(order, dtype=float)
+        r = np.empty(v.size, dtype=float)
         r[order] = np.arange(v.size)
-        # average ranks for ties
         _, inverse, counts = np.unique(v, return_inverse=True, return_counts=True)
         sums = np.bincount(inverse, weights=r)
         return (sums / counts)[inverse]
 
-    rx, ry = ranks(x), ranks(y)
-    return float(np.corrcoef(rx, ry)[0, 1])
+    return float(np.corrcoef(ranks(x), ranks(y))[0, 1])

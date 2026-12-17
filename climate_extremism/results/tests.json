@@ -1,0 +1,122 @@
+{
+  "H1": {
+    "interval_95": [
+      -0.07313661307178201,
+      0.0782468825634315
+    ],
+    "mean_did": 0.0003034747522128761,
+    "measure": "D",
+    "pairs_above_zero": 3,
+    "passes": false
+  },
+  "H2": {
+    "measure": "log(1 + gauge-days)",
+    "pairs_below_zero": 3,
+    "passes": false
+  },
+  "H3": {
+    "interval_95": [
+      -0.11524593983723985,
+      0.028293600798748077
+    ],
+    "mean_did": -0.043317102848670144,
+    "measure": "F",
+    "pairs_above_zero": 1,
+    "passes": false
+  },
+  "exploratory": {
+    "spearman_gauge_days_vs_D": -0.16330280369481076
+  },
+  "pairs": [
+    {
+      "control": "sahel_control",
+      "control_D_after": 0.6848319861356474,
+      "control_D_before": 0.6809277924408567,
+      "control_gauge_days_after": 187.875,
+      "control_gauge_days_before": 177.9090909090909,
+      "did_D": 0.04554823934120823,
+      "did_F": -0.009925951992333155,
+      "did_log_gauge_days": 0.19017243010161594,
+      "onset": 2009,
+      "treated": "lake_chad",
+      "treated_D_after": 0.7164172710307999,
+      "treated_D_before": 0.6669648379948009,
+      "treated_gauge_days_after": 120.1875,
+      "treated_gauge_days_before": 96.54545454545455,
+      "years_after": "2010-2025",
+      "years_before": "1998-2008"
+    },
+    {
+      "control": "sahel_control",
+      "control_D_after": 0.6999826101880985,
+      "control_D_before": 0.664952898385051,
+      "control_gauge_days_after": 177.3846153846154,
+      "control_gauge_days_before": 194.71428571428572,
+      "did_D": -0.019863079058220913,
+      "did_F": -0.13238482246823305,
+      "did_log_gauge_days": -1.8144132841624645,
+      "onset": 2012,
+      "treated": "mali_north_centre",
+      "treated_D_after": 0.676714445210374,
+      "treated_D_before": 0.6615478124655475,
+      "treated_gauge_days_after": 37.84615384615385,
+      "treated_gauge_days_before": 165.14285714285714,
+      "years_after": "2013-2025",
+      "years_before": "1998-2011"
+    },
+    {
+      "control": "sahel_control",
+      "control_D_after": 0.727971465078682,
+      "control_D_before": 0.6609547851546288,
+      "control_gauge_days_after": 171.0,
+      "control_gauge_days_before": 196.0,
+      "did_D": -0.08318728079473701,
+      "did_F": -0.12474418076852153,
+      "did_log_gauge_days": 0.2523672042674432,
+      "onset": 2015,
+      "treated": "liptako_east",
+      "treated_D_after": 0.6731562492554279,
+      "treated_D_before": 0.689326850126112,
+      "treated_gauge_days_after": 194.2,
+      "treated_gauge_days_before": 175.35294117647058,
+      "years_after": "2016-2025",
+      "years_before": "1998-2014"
+    },
+    {
+      "control": "horn_control",
+      "control_D_after": 0.8689857938488397,
+      "control_D_before": 0.8066433183751461,
+      "control_gauge_days_after": 0.0,
+      "control_gauge_days_before": 0.0,
+      "did_D": 0.009262015006493152,
+      "did_F": 0.1185187661301277,
+      "did_log_gauge_days": -1.2809586403920339,
+      "onset": 2007,
+      "treated": "somalia_south",
+      "treated_D_after": 0.5946337678359703,
+      "treated_D_before": 0.5230292773557835,
+      "treated_gauge_days_after": 7.5,
+      "treated_gauge_days_before": 17.666666666666668,
+      "years_after": "2008-2025",
+      "years_before": "1998-2006"
+    },
+    {
+      "control": "south_iraq_control",
+      "control_D_after": 0.7421989473826336,
+      "control_D_before": 0.7112918461714883,
+      "control_gauge_days_after": 0.0,
+      "control_gauge_days_before": 0.0,
+      "did_D": 0.049757479266320945,
+      "did_F": -0.06804932514439065,
+      "did_log_gauge_days": -1.962234573969201,
+      "onset": 2014,
+      "treated": "euphrates_tigris",
+      "treated_D_after": 0.8020872514825693,
+      "treated_D_before": 0.721422671005103,
+      "treated_gauge_days_after": 4.909090909090909,
+      "treated_gauge_days_before": 68.53333333333333,
+      "years_after": "2015-2025",
+      "years_before": "1999-2013"
+    }
+  ]
+}
