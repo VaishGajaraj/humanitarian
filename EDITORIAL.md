@@ -272,8 +272,10 @@ confirmed burnings left no trace in the open fire data even at a 2 km reach, in 
 weather, and the confirmed lists are partly built from that same data, so "no fire
 detected" is not a finding and fire flags alone cannot be how burnings are found.
 (Corrected 17 Dec: an earlier version said the most-used check misses "close to half";
-that figure is NOAA's at 1 km, not NASA's at 2 km.) Aggregate rates
-only; no sites.
+that figure is NOAA's at 1 km, not NASA's at 2 km.) Added 17 Dec (exploratory): NASA's
+MODIS daily fire mask, the only open fire record back to 2000, flagged 5 of the 55 within
+1 km and none that VIIRS missed [confirmed for these villages]; so a check of the 2003-04
+Darfur burnings against MODIS would see about one in ten. Aggregate rates only; no sites.
 
 ### L. In 2016 one satellite still glanced at Sudan; in 2023 it left four fifths of it with nothing
 
@@ -289,6 +291,18 @@ for the shares (17 Dec); [unverified] for who chose and why. A first version of 
 finding, merged the same day, compared only the fewer-than-three measure and missed the
 difference (gapwatch critique item 45). The angle for a post: the plan that was meant to
 preserve the 2016 time series did not preserve Sudan's. Country shares only.
+
+### M. Where war met the radar gap, it was almost only Sudan
+
+Of all conflict events UCDP recorded worldwide from 2021 to 2025, 1 to 3% fell where free
+radar took fewer than three looks that quarter, and 1 to 7% of the deaths, while nearly a
+quarter of the world's land was dark by the same rule. Sudan holds 85% of the dark deaths
+of 2022 to 2024; 90% of its own recorded deaths in 2024 were dark. Without Sudan, the dark
+share of deaths was under 1% every year. Ukraine, Gaza, Syria, Somalia, Mali, Ethiopia and
+Afghanistan had no dark events. Source: `gapwatch/ledger/conflict/`. Status: [confirmed for
+UCDP GED 26.1 and the Planetary Computer archive] (17 Dec). The angle for a post: the gap
+was huge by land but narrow by war, and the one war it swallowed was Sudan's, in the year
+of the worst killing outside Darfur's west. Country-year counts only.
 
 ## Post ideas, soonest first
 

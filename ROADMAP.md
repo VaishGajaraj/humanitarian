@@ -280,7 +280,7 @@ Next for 2b, in order:
   (`gapwatch/ledger/world/one_satellite.csv`). Next: the same in NASA's copy, and the
   archived plans if the host is allowed, to date each addition.
 
-### 2d. How much of the fighting happened in the dark? (tool built; waiting on data)
+### 2d. How much of the fighting happened in the dark? (first run done, 17 Dec 2026)
 
 - **Question.** Of the conflict events recorded from 2022 to early 2025, and of the
   deaths in them, what share happened in a place and quarter that free radar did not
@@ -291,9 +291,14 @@ Next for 2b, in order:
   in its own quarter. Writes counts per country and year only. Events with a vague
   location (UCDP `where_prec` above 3, ACLED `geo_precision` above 2) are counted and
   left out. The events file must sit in `local/`.
-- **Data.** The open choice is UCDP's Georeferenced Event Dataset (free, no account).
-  Its host is not reachable from this machine; it needs Vaish to allow it. ACLED needs
-  an account and its terms limit redistribution, so it comes second.
+- **Data.** UCDP's Georeferenced Event Dataset 26.1 (free, no account), now reachable.
+  ACLED needs an account and its terms limit redistribution, so it comes second.
+- **Result (17 Dec 2026, `gapwatch/ledger/conflict/`).** 1 to 3% of events and 1 to 7%
+  of deaths, 2021 to 2025, fell where free radar was dark, against 23.5% of land. Sudan
+  holds 85% of the dark deaths of 2022 to 2024 (90% of its own 2024 deaths dark).
+  Without Sudan the dark share of deaths is under 1% every year.
+- **Next.** Repeat in the NASA archive (ASF); check Argentina 2022 (132 events, all
+  dark) against UCDP's own notes; a cut by violence type.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and
   recording itself may have dropped where nobody could see; that bias runs toward

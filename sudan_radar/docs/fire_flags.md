@@ -112,6 +112,45 @@ names burned or razed communities with positions [confirmed for the reports read
   independent test needs burnings found from imagery or ground reports alone; I have
   not found such a list in the open.
 
+## The older archive: MODIS (exploratory, 17 December)
+
+Not pre-registered. `scripts/fire_modis.py` runs the same discs through NASA's MODIS daily
+fire mask (MOD14A1 from Terra and MYD14A1 from Aqua, collection 6.1, read from Microsoft's
+Planetary Computer). MODIS matters because it is the only open fire record that reaches
+back to 2000, so it is what anyone checking older burnings, such as Darfur in 2003 and
+2004, would lean on.
+
+**MODIS flagged 5 of the 55 confirmed burned villages within 1 km, about one in eleven,
+against 31 for the NOAA VIIRS product, and it never flagged a village that VIIRS missed.**
+[confirmed for these products and these 55 villages]
+
+| Set | Burned villages flagged | Discs 5 km away flagged | Same places a year later | Burned vs shifted, one-sided Fisher | Clear satellite-days, median |
+|---|---|---|---|---|---|
+| North Darfur (41) | 4 (10%) | 1 of 164 (1%) | 1 of 41 (2%) | p = 0.006 | 151 |
+| Kutum (14) | 1 (7%) | 0 of 56 | withheld (see below) | p = 0.20 | 21 |
+
+- Against the VIIRS run, pooled: 5 flagged by both, 26 by VIIRS only, 0 by MODIS only,
+  24 by neither. Against Yale's own thermal check: 5 both, 34 Yale only, 0 MODIS only, 16
+  neither.
+- At 2 km the burned villages stay at 5 of 55, but the shifted discs rise (North Darfur
+  6 of 164, Kutum 5 of 56) and neither test is significant any more (p = 0.12 and 0.75).
+- The likely reason is resolution, not cloud: the MODIS mask is a 1 km grid, so a 1 km
+  disc holds only 3 to 5 cells, while the VIIRS product reads 375 m pixels along the
+  swath. A village fire is small against a 1 km cell. [likely; not tested separately]
+- The 2025 placebo for Kutum is withheld: the Planetary Computer catalogue has no MODIS
+  fire-mask items for this tile from about 4 July to 17 November 2025, though it has them
+  before and after. [confirmed for this catalogue on 17 December; whether NASA's own
+  archive has the gap is unverified]
+- 128 eight-day items read, none failed.
+
+The practical reading: a check of older burnings against MODIS would see roughly one in ten
+of them. "No MODIS fire" for a village in 2003 or 2004 says almost nothing. Aggregate rates
+only; the village outlines stay in `local/`.
+
+Rerun: `python3 sudan_radar/scripts/fire_modis.py scan --out sudan_radar/local/fire_modis`,
+then `summary` with the same `--out` (add `--viirs-records` and `--source-thermal` for the
+cross-checks).
+
 ## What this does and does not show
 
 - It measures NOAA's Enterprise Active Fire product (v1r2). NASA FIRMS, which

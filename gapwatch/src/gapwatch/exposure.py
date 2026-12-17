@@ -129,6 +129,57 @@ def totals(rows: list[dict]) -> list[dict]:
     return out
 
 
+SETTINGS = ("archive", "at", "cell_degrees", "minimum", "events_file", "weight_column", "years", "edge_km")
+
+
+def merge_parts(folders: list[Path]) -> tuple[list[dict], dict]:
+    """Join the outputs of a run split with --part into one set of rows and one meta.
+
+    Refuses parts run with different settings, and a country that two parts both counted,
+    so a merged ledger can't quietly mix two methods or count a country twice."""
+
+    import json
+
+    rows, metas, seen = [], [], {}
+    for folder in folders:
+        meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+        if metas:
+            for key in SETTINGS:
+                if meta.get(key) != metas[0].get(key):
+                    raise ValueError(f"{folder}: {key} is {meta.get(key)!r}, but the first part has {metas[0].get(key)!r}")
+        metas.append(meta)
+        with (folder / "exposure.csv").open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                iso3 = row["iso3"]
+                if seen.setdefault(iso3, folder) != folder:
+                    raise ValueError(f"{iso3} is in both {seen[iso3]} and {folder}")
+                for key in row:
+                    if key == "iso3":
+                        continue
+                    if row[key] in ("", None):
+                        row[key] = None
+                    elif key.startswith("share_"):
+                        row[key] = float(row[key])
+                    else:
+                        row[key] = int(row[key])
+                rows.append(row)
+    if not metas:
+        raise ValueError("no parts given")
+    merged = {key: metas[0].get(key) for key in SETTINGS}
+    merged.update({
+        "parts": [m.get("part") for m in metas],
+        "ran_at": max(m.get("ran_at", "") for m in metas),
+        "countries": sorted(seen),
+        "search_failed": sorted({iso3 for m in metas for iso3 in m.get("search_failed", [])}),
+        # These describe the whole events file, so every part reports the same numbers.
+        "read": metas[0].get("read"),
+        "left_out_vague_location": metas[0].get("left_out_vague_location"),
+        "left_out_unreadable": metas[0].get("left_out_unreadable"),
+        "outside_every_outline": metas[0].get("outside_every_outline"),
+    })
+    return rows, merged
+
+
 def write(rows: list[dict], meta: dict, out: Path) -> Path:
     """Counts per country and year, totals per year, and a short markdown summary."""
 
@@ -153,8 +204,8 @@ def write(rows: list[dict], meta: dict, out: Path) -> Path:
              "| Year | Countries | Events | In the dark | Weight | Weight in the dark |",
              "|---|---|---|---|---|---|"]
     for t in years:
-        lines.append(f"| {t['year']} | {t['countries']} | {t['events']} | {t['share_events_dark']:.0%} | "
-                     f"{t['weight']} | {t['share_weight_dark']:.0%} |" if t["share_weight_dark"] is not None else
-                     f"| {t['year']} | {t['countries']} | {t['events']} | {t['share_events_dark']:.0%} | 0 | - |")
+        lines.append(f"| {t['year']} | {t['countries']} | {t['events']} | {t['events_dark'] / t['events']:.1%} | "
+                     f"{t['weight']} | {t['weight_dark'] / t['weight']:.1%} |" if t["weight"] else
+                     f"| {t['year']} | {t['countries']} | {t['events']} | {t['events_dark'] / t['events']:.1%} | 0 | - |")
     (out / "EXPOSURE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out / "EXPOSURE.md"
