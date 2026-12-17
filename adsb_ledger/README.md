@@ -74,6 +74,36 @@ measurable squares, each shared out by the share of the square's area the countr
 
 Anything else in `results/` is descriptive, and `results/jamming_check.md` is exploratory.
 
+## Pre-registered test: does jamming hide aircraft? (17 December 2026)
+
+Written and committed before any square was compared on these terms. The question:
+when satellite positioning is jammed, do aircraft go quiet on open flight tracking, so
+that the tool used to map jamming is blindest where jamming is strongest?
+
+- Unit: one 1 degree square on one sample day, kept if it had at least 50 flown slots
+  and at least 200 airborne direct ADS-B positions with a NIC value.
+- A jammed day: at least 10% of those positions had NIC below 7. A clean day: at most 2%.
+  Days in between are left out.
+- A square qualifies with at least 3 jammed and 3 clean days. For each, the difference is
+  its mean heard share of flown slots on jammed days minus on clean days.
+- H3. The median difference across qualifying squares is below zero. Tested one-sided by
+  shuffling the jammed and clean labels among each square's own days (5,000 draws,
+  seed 20261217). Supported if p is below 0.05 and the median difference is at most
+  -0.02 (two points of heard share). With fewer than 20 qualifying squares the test is
+  inconclusive.
+- Described, not tested: the same comparison using only days from one calendar year;
+  how often jammed and clean square-days are measurable; squares inside and outside
+  EASA's named regions (by the country holding most of the square).
+- Known bias, stated now: a square-day needs 200 heard positions to enter, so a day when
+  jamming silenced aircraft completely drops out. That pushes the test toward no effect.
+  The square's own receivers stay the same across its days, which is the point of the
+  design, but receivers are added or lost over the three years, which the same-year
+  comparison partly checks.
+- Output: totals and medians only, in `results/self_blinding.md`. No square, coordinate
+  or list of jammed places is written, because where integrity drops is where emitters
+  are. Code: `scripts/self_blinding.py`, using `hcommon.stats.within_unit_permutation`.
+
+
 ## What this will not do
 
 No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
@@ -91,6 +121,7 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/aggregate.py
     python scripts/jamming_check.py   # exploratory
     python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
+    python scripts/self_blinding.py   # pre-registered: does jamming hide aircraft?
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).
