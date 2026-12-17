@@ -30,9 +30,12 @@ went dark. Ranked next directions, with prior art and a reachability log:
   ledger on 17 Dec (finding N): Sudan, Chad, Libya and South Sudan were dark to both in
   every quarter of 2024 to early 2025, Colombia in early 2024. Reviewed the same day and
   the NIC counts fixed (README, "Changes after review"). The ledger join now lives in the
-  shared package as `hcommon.compare`, for any two country-quarter ledgers. Next: a pre-registered test of the low-NIC hints outside EASA's regions against
-  published notices, and the self-blinding test (does coverage fall where interference is
-  strongest, as in Kaliningrad?). Safety: countries only in public; no aircraft tracks,
+  shared package as `hcommon.compare`, for any two country-quarter ledgers. The self-blinding test (finding O, 17 Dec) was
+  pre-registered and not supported: the typical square is heard as fully on jammed days,
+  but a quarter lose 5 points or more, mostly inside EASA's regions, and the worst days
+  could not enter the test. Next: a pre-registered test of the low-NIC hints outside
+  EASA's regions against published notices, and a version of the self-blinding test that
+  counts aircraft entering a square instead of judged positions, so silent days can enter. Safety: countries only in public; no aircraft tracks,
   no receiver locations, no emitter localisation.
 - **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product:

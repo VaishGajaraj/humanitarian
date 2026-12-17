@@ -59,3 +59,18 @@ def test_parse_infers_unheard_path():
     out, _ = parse(_trace(pts))
     unheard_squares = {k for k, v in out.items() if v[1] > 0}
     assert {(0, 11), (0, 12)} <= unheard_squares
+
+
+def test_self_blinding_entry_and_labels(tmp_path):
+    import self_blinding as sb
+    (tmp_path / "2024-01-15.csv").write_text(
+        "lat0,lon0,heard,unheard,aircraft,nic_n,nic_low\n"
+        "10,20,80,20,5,400,80\n"     # jammed (20% low), heard share 0.8
+        "10,21,100,0,5,100,0\n"      # too few NIC positions: left out
+        "10,22,30,10,5,300,15\n")    # 5% low: neither jammed nor clean, flown 40: left out
+    (tmp_path / "2024-02-15.csv").write_text(
+        "lat0,lon0,heard,unheard,aircraft,nic_n,nic_low\n"
+        "10,20,100,0,5,500,5\n")     # clean (1% low), heard share 1.0
+    days = sb.square_days(tmp_path)
+    assert list(days) == [(10, 20)]
+    assert sb.label(days[(10, 20)]) == [(True, 0.8), (False, 1.0)]
