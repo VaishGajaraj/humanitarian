@@ -118,3 +118,41 @@ def test_period_permutation_finds_a_real_link_and_not_a_fake_one():
     _, p_null = stats.period_permutation(unlinked, x, draws=200, seed=0)
     assert p_null > 0.05
     assert stats.period_permutation(linked, x, draws=50, seed=1) == stats.period_permutation(linked, x, draws=50, seed=1)
+
+
+def test_unit_trends_remove_a_fake_link_that_plain_fixed_effects_keep():
+    """MADE-UP DATA FOR TESTING THE CODE ONLY (inline numbers below).
+
+    Each unit's rain and outcome share a unit-specific trend but no season-by-season
+    link: plain two-way effects find a slope, unit trends remove it."""
+
+    import numpy as np
+
+    from hcommon import stats
+
+    rng = np.random.default_rng(4)
+    units, periods = 60, 20
+    t = np.arange(periods)
+    drift = rng.normal(size=(units, 1)) * t / periods
+    x = drift + rng.normal(scale=0.3, size=(units, periods))
+    y = -drift + rng.normal(scale=0.3, size=(units, periods))
+    plain = stats.panel_slopes(y, [x])[0]
+    trended = stats.panel_slopes(y, [x], unit_trends=True)[0]
+    assert plain < -0.3 and abs(trended) < 0.1
+    r = stats.residualize_panel(x, unit_trends=True)
+    assert np.allclose(r.mean(axis=0), 0, atol=1e-8) and np.allclose(r.mean(axis=1), 0, atol=1e-8)
+
+
+def test_panel_bootstrap_recovers_a_real_slope_with_several_regressors():
+    """MADE-UP DATA FOR TESTING THE CODE ONLY (inline numbers below)."""
+
+    import numpy as np
+
+    from hcommon import stats
+
+    rng = np.random.default_rng(5)
+    a, b = rng.normal(size=(40, 15)), rng.normal(size=(40, 15))
+    y = 0.8 * a + rng.normal(scale=0.5, size=(40, 15))
+    (ea, la, ha), (eb, lb, hb) = stats.panel_bootstrap(y, [a, b], unit_trends=True,
+                                                       blocks=[k // 4 for k in range(40)], draws=200)
+    assert la > 0.5 and lb < 0 < hb
