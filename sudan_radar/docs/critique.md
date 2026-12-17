@@ -172,6 +172,14 @@ and radar could flag candidate sites for optical review, never confirm a burning
 its own.
 
 
+**Checked 17 December against Yale's report.** The report finds all 41 razed between 31
+March and 12 June 2024 and 28 of them with no visible life afterwards; it gives no
+per-village dates. The test above compares scenes before 31 March with scenes after 12
+June, so the dating cannot explain the 0.21. Rebuilding at the 13 sites with some life
+back could blur their after-scenes [unverified]. The amendment 5 step test below uses
+dates only up to 31 May, so a village razed between 1 and 12 June has no after-date
+there; how many is unknown [unverified]. See `gapwatch/VALIDATION.md`.
+
 ## Amendment 5 result: the dry-months step test (16 December 2026)
 
 **Pre-registered test: fails.** Scored 37 of the 41 razed sites and 39 control sites

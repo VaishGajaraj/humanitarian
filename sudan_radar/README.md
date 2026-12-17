@@ -66,7 +66,8 @@ These are enforced in code, not just written down.
 ```
 data/sources.csv          published reports used as ground truth (no coordinates)
 data/events_yale_hrl_2024.csv
-                          41 burned communities from Yale HRL's Mar 2026 report, by id only
+                          41 communities Yale HRL's Mar 2026 report found razed
+                          31 Mar to 12 Jun 2024 (burned structures), by id only
 src/sudan_radar/
   guardrails.py           location scanner, claim labels, safe wording
   events.py               ground-truth event schema; private footprint loader

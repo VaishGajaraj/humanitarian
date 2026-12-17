@@ -21,26 +21,32 @@ Labels follow the repository's rule: confirmed, likely, unverified.
 3. There are **four real disagreements or tensions** to resolve (below): our reversed AUC,
    Wagner et al.'s zero African flood misses, Bellingcat's free-radar AUC of 0.87 versus our
    0.21, and the Yale/NASA Harvest crop-loss figure on the same 41 communities.
-4. One **correction to our own wording**: the Yale set is not "41 villages razed between
-   31 March and 12 June 2024". It is 41 communities depopulated or razed, of which at least
-   28 were depopulated after arson in that window.
+4. One **correction to our own wording**: the report's word is "razed", not "burned". It
+   finds all 41 communities razed between 31 March and 12 June 2024, and 28 of them with no
+   sign of life afterwards. (An earlier version of this note said only 28 were razed in the
+   window; that came from the news page and was wrong. See the correction below.)
 
 ## A correction first: what the Yale set says
 
-The Yale Humanitarian Research Lab's page for its March 2026 report (with NASA Harvest)
-describes 41 agricultural communities around El Fasher that were depopulated or razed, "at
-least 28" of them depopulated after arson between 31 March and 12 June 2024, and 10 razed
-more than once [likely; read from the news page, the report PDF is on a blocked host]
-(https://ysph.yale.edu/hrl/news-article/hrl-report-rsf-intentionally-targeted-agricultural-communities-el-fasher/).
-Our `sudan_radar/README.md` calls them "41 burned communities", and
-`sudan_radar/docs/fire_flags.md` says "the 41 villages Yale HRL confirmed burned between 31
-March and 12 June 2024". Both overstate the window for up to 13 of the 41.
+The Yale Humanitarian Research Lab's news page for its March 2026 report (with NASA
+Harvest) says the attacks "depopulated 41 critical agricultural communities" and that "at
+least 28 of 41 communities north-northwest of El-Fasher were depopulated following arson
+attacks allegedly perpetrated by RSF between 31 March and 12 June 2024", with 10 razed more
+than once (https://ysph.yale.edu/hrl/news-article/hrl-report-rsf-intentionally-targeted-agricultural-communities-el-fasher/).
 
-What changes: the Sentinel-1 test scored all 41 against one window. If a third of them
-burned outside it, part of the null could be a dating problem rather than a radar problem.
-The fix is cheap and is ranked third in the roadmap: rescore the in-window subset, if the
-report's per-community dates allow it, and reword both files. The fire check's own set (55
-villages, with its "upper bound" caveat) is unaffected by this wording.
+**Corrected 17 Dec after reading the report itself** [confirmed; read from the report PDF
+linked on that page]. The report's own executive summary says RSF "razed at least 41 rural
+farming communities north and west of El-Fasher, Sudan between 31 March to 12 June 2024",
+and that "28 (68 percent) of these communities appear to have no visible pattern of life"
+since. So the 28 on the news page is the count with no sign of life afterwards, not the
+count razed in the window: the report places all 41 razings in the window. Its appendix
+table gives no per-community dates. The report says "razed", with burned and discoloured
+structures as the indicators; it does not count burn scars per community.
+
+What changes: only wording. Our files said "41 burned communities"; they now say razed.
+The Sentinel-1 test compares scenes before 31 March with scenes after 12 June, so where
+in the window each village was razed does not matter to it, and there is no in-window
+subset to rescore. Two smaller caveats are logged in `gapwatch/VALIDATION.md`.
 
 ## Free radar and burned villages (sudan_radar)
 
@@ -285,7 +291,7 @@ was itself found with that sensor. That makes us complementary, not a smaller Kh
 
 | Project | Change | Why |
 |---|---|---|
-| sudan_radar | Reword "41 burned communities" and the fire_flags window line; rescore the in-window subset | Yale's page says at least 28 of 41 burned in the window |
+| sudan_radar | Say "razed" for the 41 communities (done 17 Dec) | The report says razed; all 41 in the window, 28 with no sign of life afterwards |
 | sudan_radar | Report precision at the area's base rate beside AUC | Mueller et al. 2021 |
 | adsb_ledger | Say "judgeable for jamming"; check position-less messages before citing finding O | Park, Lee and Son 2026; Aireon |
 | geolocate | Report recall and candidate count separately; state that open-only is not competitive | Bianco et al.; Bellingcat Oct 2026 |
