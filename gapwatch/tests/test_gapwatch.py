@@ -1,9 +1,10 @@
+import csv
 import json
 from datetime import date
 
 import pytest
 
-from gapwatch import assess, coverage, report
+from gapwatch import assess, coverage, exposure, report
 from gapwatch.cli import main
 from gapwatch.watchlist import load_watchlist
 
@@ -737,3 +738,44 @@ def test_plans_read_combine_and_count():
     rows = plans.count_by_country(window, {"AAA": box(0, 0, 2, 2)}, cell=1.0)
     assert rows == [{"iso3": "AAA", "cells": 4, "share_with_none": 0.5, "share_below_minimum": 0.5,
                      "minimum": 1, "passes": 1}]
+
+
+def _part(folder, part, rows, **meta):
+    import json
+    folder.mkdir()
+    with (folder / "exposure.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=exposure.FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    base = {"archive": "planetary", "at": "point", "cell_degrees": 0.25, "minimum": 3, "events_file": "e.csv",
+            "weight_column": "best", "years": [2021, 2022], "edge_km": 0.0, "part": part, "ran_at": "2026-12-17T00:00:00Z",
+            "search_failed": [], "read": 10, "left_out_vague_location": 1, "left_out_unreadable": 0,
+            "outside_every_outline": 2}
+    base.update(meta)
+    (folder / "meta.json").write_text(json.dumps(base))
+
+
+def _row(iso3, year, events, dark, weight, weight_dark):
+    return {"iso3": iso3, "year": year, "events": events, "events_dark": dark,
+            "share_events_dark": round(dark / events, 3), "weight": weight, "weight_dark": weight_dark,
+            "share_weight_dark": round(weight_dark / weight, 3) if weight else ""}
+
+
+def test_exposure_merge_joins_parts_and_refuses_mixed_settings(tmp_path):
+    _part(tmp_path / "p1", "1/2", [_row("AAA", 2021, 4, 1, 10, 5)])
+    _part(tmp_path / "p2", "2/2", [_row("BBB", 2021, 6, 0, 0, 0)], search_failed=["CCC"])
+    rows, meta = exposure.merge_parts([tmp_path / "p1", tmp_path / "p2"])
+    assert [r["iso3"] for r in rows] == ["AAA", "BBB"]
+    assert meta["countries"] == ["AAA", "BBB"] and meta["search_failed"] == ["CCC"]
+    assert meta["parts"] == ["1/2", "2/2"] and meta["read"] == 10
+    total = exposure.totals(rows)[0]
+    assert (total["events"], total["events_dark"], total["weight"], total["weight_dark"]) == (10, 1, 10, 5)
+    exposure.write(rows, meta, tmp_path / "out")
+    assert "10.0%" in (tmp_path / "out" / "EXPOSURE.md").read_text()
+
+    _part(tmp_path / "p3", "2/2", [_row("BBB", 2021, 6, 0, 0, 0)], minimum=1)
+    with pytest.raises(ValueError, match="minimum"):
+        exposure.merge_parts([tmp_path / "p1", tmp_path / "p3"])
+    _part(tmp_path / "p4", "2/2", [_row("AAA", 2022, 6, 0, 0, 0)])
+    with pytest.raises(ValueError, match="AAA"):
+        exposure.merge_parts([tmp_path / "p1", tmp_path / "p4"])

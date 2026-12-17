@@ -381,3 +381,10 @@ counted got fewer than three passes a quarter. Critique:
     14 January to 3 February 2022, after Sentinel-1B had stopped, and the archive holds
     no Sentinel-1B scene in that quarter. A planned pass is a forecast of intent, so the
     plan README labels the coming-weeks figure [likely] and says this.
+47. *The exposure summary printed whole percentages, and every world share would have read
+    0% to 3%.* The tool's markdown table now prints one decimal. The first full run
+    (UCDP 26.1, 95 countries, six parts) also showed a trap in my own headline habit:
+    Sudan's 2023 events were 63% dark but its deaths only 17%, which looked like a bug.
+    A state-level breakdown (kept local) showed it is real: West Darfur's deadliest
+    quarters got looks while Khartoum, Gezira and Kordofan did not. Lesson: when events
+    and deaths disagree, break the country down before believing either.

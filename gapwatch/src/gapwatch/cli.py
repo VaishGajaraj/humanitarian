@@ -122,6 +122,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     ex.add_argument("--minimum", type=int, default=None,
                     help="call a place dark below this many passes a quarter; 1 means no pass at all "
                          "(default: the ledger's minimum, one a month)")
+    em = sub.add_parser("exposure-merge", help="join the folders of an exposure run split with --part")
+    em.add_argument("parts", type=Path, nargs="+", help="the --out folders of the parts")
+    em.add_argument("--out", type=Path, required=True)
     pl = sub.add_parser("plan", help="count passes in ESA's published acquisition plans per country, "
                                      "optionally beside what the archive imaged in the same window")
     pl.add_argument("--plans", type=Path, required=True, help="folder of plan KML files; must sit in the local folder")
@@ -158,6 +161,10 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
         for row in disagreements:
             print(f"{row['iso3']} {row['year']} Q{row['quarter']}: {row['first']} vs {row['second']} ({row['reason']})")
         print(f"{len(disagreements)} quarters disagree", file=sys.stderr)
+        return 0
+    if args.command == "exposure-merge":
+        rows, meta = exposure.merge_parts(args.parts)
+        print(str(exposure.write(rows, meta, args.out)))
         return 0
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
