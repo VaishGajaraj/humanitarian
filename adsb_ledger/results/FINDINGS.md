@@ -62,6 +62,33 @@ was dark in 370 of the 396 crisis country-quarters, so the overlap itself is exp
 What it adds is the list: for five quarters, the two largest open, free views of Sudan,
 Chad, Libya and South Sudan from above were both missing at once. Paid views existed.
 
+## O. Jamming trims open flight tracking at the edges; the pre-registered test was not supported
+
+Pre-registered (README, "Pre-registered test: does jamming hide aircraft?", commit
+9c43659, before any comparison), results in `self_blinding.md`. Each 1 degree square is
+compared with itself: its share of flown slots heard on days when at least 10% of its
+airborne positions had low integrity, against days when at most 2% did. 284 squares
+qualify. The typical square is heard just as fully on jammed days (median difference
+-0.000), mostly because many squares are heard in full every day, so the test's rule of a
+median drop of at least two points fails. More squares dip than rise (142 against 108;
+permutation p 0.002, which here measures that tilt, not its size).
+
+The dips are concentrated. A quarter of squares lose 5 points of heard share or more on
+jammed days and a tenth lose 12 or more; the mean is -3.2 points. Inside EASA's named
+regions the mean is -4.8 points (median -1.1), elsewhere about zero. That split was
+described, not tested, and it suggests that the low-integrity days outside those regions
+are mostly old or faulty equipment rather than jamming.
+
+Three things narrow this. Part of the drop sits on a few sample days with conflict-time
+airspace changes, when traffic itself fell (an independent check found flown slots down
+about 15% on the worst squares' jammed days); leaving out the four busiest such days
+moves the mean to -2.1 points. Gap paths can run thousands of kilometres, so a square's
+unheard slots can come from silence elsewhere. And the entry rule needs 200 judged
+positions, so 324 square-days with traffic but too few positions were left out, 255 of
+them with under 90% heard: the days jamming may have silenced most never entered. So this
+shows that jamming costs open tracking some coverage where EASA says it is strong. It
+cannot rule out open tracking going blind exactly where jamming is worst.
+
 ## Limits
 
 - This measures adsb.lol, the one network whose full history is open. Other trackers have

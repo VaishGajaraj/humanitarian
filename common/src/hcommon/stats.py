@@ -1,5 +1,7 @@
 """Small statistics shared by the studies: difference in differences, bootstrap
-intervals, and rank correlation. numpy only.
+intervals, rank correlation, within-group and two-way slopes, and a within-unit
+permutation test. numpy only (the
+permutation test needs only the standard library).
 
 A difference in differences here is computed on yearly values of a treated and a
 control area: the gap (treated minus control) after an onset, minus the gap before it.
@@ -76,6 +78,56 @@ def spearman(x, y) -> float:
         return (sums / counts)[inverse]
 
     return float(np.corrcoef(ranks(x), ranks(y))[0, 1])
+
+
+def unit_differences(units: dict, *, min_each: int = 1) -> dict:
+    """For each unit, mean value on treated days minus mean value on control days.
+
+    ``units`` maps a unit key to a list of (treated: bool, value: float). Units with
+    fewer than ``min_each`` treated or control values are left out."""
+
+    out = {}
+    for key, obs in units.items():
+        t = [v for flag, v in obs if flag]
+        c = [v for flag, v in obs if not flag]
+        if len(t) >= min_each and len(c) >= min_each:
+            out[key] = sum(t) / len(t) - sum(c) / len(c)
+    return out
+
+
+def median(values) -> float:
+    v = sorted(values)
+    if not v:
+        return float("nan")
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+
+def within_unit_permutation(units: dict, *, draws: int = 5000, seed: int = 0,
+                            min_each: int = 1) -> tuple[float, float, int]:
+    """One-sided test that treated days run lower than control days within units.
+
+    The statistic is the median over units of (treated mean minus control mean). Each
+    draw shuffles the treated/control labels among each unit's own days, keeping how
+    many of each it has, so anything fixed about a unit (where it is, what watches it)
+    cancels. Returns (observed median, p value for a median this low or lower, units)."""
+
+    import random
+
+    diffs = unit_differences(units, min_each=min_each)
+    keep = {k: units[k] for k in diffs}
+    observed = median(diffs.values())
+    rng = random.Random(seed)
+    lower = 0
+    for _ in range(draws):
+        shuffled = {}
+        for key, obs in keep.items():
+            flags = [f for f, _ in obs]
+            rng.shuffle(flags)
+            shuffled[key] = [(f, v) for f, (_, v) in zip(flags, obs)]
+        if median(unit_differences(shuffled, min_each=min_each).values()) <= observed:
+            lower += 1
+    return observed, (lower + 1) / (draws + 1), len(diffs)
 
 
 def _demean_by(values, groups):
