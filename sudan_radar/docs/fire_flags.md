@@ -87,6 +87,31 @@ Appendix F of the razing report gives a count of VIIRS detections within 2 km (3
 The per-village comparison stays in `sudan_radar/local/fire/`; only the pooled table is
 published.
 
+### Do the open lists all lean on fire data? (survey, 17 December)
+
+I read the methods of every Yale HRL report on Sudan listed on its reports page that
+names burned or razed communities with positions [confirmed for the reports read]:
+
+| Report | Communities with positions | Per-village fire check | Used fire data to find or date |
+|---|---|---|---|
+| Razing around El-Fasher (Mar 2026), 31 Mar to 12 Jun 2024 | 41 | VIIRS count within 2 km: 30 of 41 above zero | yes |
+| Fourteen arson attacks, Kutum (Oct 2024) | 14 | VIIRS yes or no: 9 of 14 yes | yes |
+| Twenty-six arson attacks, Kutum (Nov 2024), 12 Oct to 6 Nov 2024 | 22 rows | a VIIRS date on every row: 22 of 22 | yes |
+| Dar Zaghawa (Jul 2026), 12 Jun to 7 Jul 2026 | 5 sites | VIIRS named at 1 of 5; the rest dated with Sentinel-2 | partly |
+
+- The share of listed villages with a fire detection rises with how much the report
+  leaned on fire data to find them: every row of the November 2024 list has a VIIRS
+  date. That is what a search that starts from fire alerts would produce, and it is why a
+  hit rate on these lists cannot be read as a hit rate on burnings [likely].
+- The only sites found without fire data are four in Dar Zaghawa in 2026, too few to
+  test. No other open list with positions and imagery-only confirmation was found
+  (Yale's "Kill Box" report gives no positions; CIR's Sudan Witness map uses NASA fire
+  data).
+- So the one honest number from these lists is the floor already given: at least 29% of
+  confirmed burnings (16 of 55) left no detection in NASA's data within 2 km. A truly
+  independent test needs burnings found from imagery or ground reports alone; I have
+  not found such a list in the open.
+
 ## What this does and does not show
 
 - It measures NOAA's Enterprise Active Fire product (v1r2). NASA FIRMS, which
