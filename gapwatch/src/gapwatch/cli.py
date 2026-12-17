@@ -119,6 +119,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
                     help="also count with scene outlines grown and shrunk by this many km (swath-edge range)")
     ex.add_argument("--at", choices=["square", "point"], default="square",
                     help="judge each event at its square's centre (the ledgers so far) or at its own position")
+    ex.add_argument("--areas", default="", help="comma-separated ISO3 codes; default every country with events")
+    ex.add_argument("--verdicts", type=Path, default=None,
+                    help="with --at point: also write each spot's looks and verdict here (must be under local/)")
     ex.add_argument("--minimum", type=int, default=None,
                     help="call a place dark below this many passes a quarter; 1 means no pass at all "
                          "(default: the ledger's minimum, one a month)")
@@ -294,6 +297,14 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
     if parts > 1:
         keep = set(exposure.countries_for_part(grouped, part, parts))
         grouped = {iso3: rows for iso3, rows in grouped.items() if iso3 in keep}
+    if getattr(args, "areas", ""):
+        keep = {code.strip().upper() for code in args.areas.split(",") if code.strip()}
+        grouped = {iso3: rows for iso3, rows in grouped.items() if iso3 in keep}
+    verdicts = [] if getattr(args, "verdicts", None) else None
+    if verdicts is not None and getattr(args, "at", "square") != "point":
+        raise SystemExit("--verdicts needs --at point")
+    if verdicts is not None and "local" not in args.verdicts.resolve().parts:
+        raise SystemExit("--verdicts must sit in a folder named local: positions never go into git")
     years = range(args.from_year, (args.to_year or today.year) + 1)
     search = (asf_transport or catalogue.asf_transport) if args.archive == "asf" else transport
     rows, failed = [], []
@@ -303,7 +314,8 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
                                                         archive=args.archive, today=today,
                                                         edge_km=getattr(args, "edge_km", 0.0),
                                                         at=getattr(args, "at", "square"),
-                                                        minimum=getattr(args, "minimum", None))
+                                                        minimum=getattr(args, "minimum", None),
+                                                        verdicts=verdicts)
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             failed.append(iso3)
             print(f"{iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
@@ -317,6 +329,8 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
             "weight_column": note["weight_column"], "search_failed": failed,
             "part": f"{part + 1}/{parts}", "countries": sorted(grouped),
             "edge_km": getattr(args, "edge_km", 0.0), "at": getattr(args, "at", "square")}
+    if verdicts is not None:
+        exposure.write_verdicts(verdicts, args.verdicts)
     print(str(exposure.write(rows, meta, args.out)))
     return 0
 

@@ -51,12 +51,16 @@ EDGE_FIELDS = ["events_dark_wide", "weight_dark_wide", "events_dark_narrow", "we
 
 def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, transport, archive: str = "planetary",
                      today: date, edge_km: float = 0.0, at: str = "square",
-                     minimum: int | None = None) -> tuple[list[dict], list[dict]]:
+                     minimum: int | None = None, verdicts: list | None = None) -> tuple[list[dict], list[dict]]:
     """Per year: how many of the country's events, and how much of their weight, fell
     in a cell that got fewer looks than the ledger's minimum in the event's quarter.
     Searches only the cells that hold events, so a big country with a small war costs
     little. Quarters not yet ended are skipped, as in the ledger. ``minimum`` overrides
-    the ledger's line (1 asks for squares or points with no pass at all; critique 44)."""
+    the ledger's line (1 asks for squares or points with no pass at all; critique 44).
+
+    ``verdicts``, if given, gets one dict per judged spot and quarter (position, looks,
+    dark or not). Positions are sensitive: callers write them only under local/, so any
+    later split (by actor, type of violence, month) needs no new search."""
 
     from shapely.geometry import Point, box
     from shapely.ops import unary_union
@@ -90,6 +94,9 @@ def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, tran
                 for name, margin in margins.items():
                     counts = coverage.looks_per_cell(in_quarter, probes, margin_km=margin)
                     dark_cells[name] |= {(spot, quarter) for spot, n in zip(spots, counts) if n < line}
+                    if verdicts is not None and name == "":
+                        verdicts += [{"iso3": iso3, "year": year, "quarter": quarter, "lon": x, "lat": y,
+                                      "looks": n, "dark": int(n < line)} for (x, y), n in zip(spots, counts)]
             else:
                 for name, margin in margins.items():
                     counts = coverage.looks_per_cell(in_quarter, [squares[k] for k in keys], margin_km=margin)
@@ -130,6 +137,21 @@ def totals(rows: list[dict]) -> list[dict]:
 
 
 SETTINGS = ("archive", "at", "cell_degrees", "minimum", "events_file", "weight_column", "years", "edge_km")
+
+
+VERDICT_FIELDS = ["iso3", "year", "quarter", "lon", "lat", "looks", "dark"]
+
+
+def write_verdicts(verdicts: list[dict], path: Path) -> None:
+    """Per spot and quarter verdicts; refuses any path outside a local/ folder."""
+
+    if "local" not in path.resolve().parts:
+        raise SystemExit("--verdicts must sit in a folder named local: positions never go into git")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=VERDICT_FIELDS)
+        writer.writeheader()
+        writer.writerows(verdicts)
 
 
 def merge_parts(folders: list[Path]) -> tuple[list[dict], dict]:
