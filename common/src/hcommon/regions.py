@@ -1,0 +1,75 @@
+"""Countries and first-level regions from Natural Earth, and the grid cells inside them.
+
+Outlines are public, but they are kept in a local cache and never written to a public
+folder: only names, codes and aggregate numbers are.
+"""
+
+from __future__ import annotations
+
+import json
+import unicodedata
+from pathlib import Path
+
+from .http import fetch_cached
+
+_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+COUNTRIES_URL = {"110m": _BASE + "ne_110m_admin_0_countries.geojson",
+                 "50m": _BASE + "ne_50m_admin_0_countries.geojson",
+                 "10m": _BASE + "ne_10m_admin_0_countries.geojson"}
+ADMIN1_URL = _BASE + "ne_10m_admin_1_states_provinces.geojson"
+
+
+def _features(cache: Path, url: str, fetch=None) -> list[dict]:
+    if fetch is None:
+        fetch_cached(url, cache)
+    elif not cache.exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(fetch(url))
+    return json.loads(cache.read_text(encoding="utf-8"))["features"]
+
+
+def load_countries(cache: Path, *, resolution: str = "110m", fetch=None) -> dict:
+    """Map of ISO3 code to a shapely geometry (ISO_A3, falling back to ADM0_A3)."""
+
+    from shapely.geometry import shape
+
+    countries = {}
+    for feature in _features(cache, COUNTRIES_URL[resolution], fetch):
+        props = feature["properties"]
+        for key in ("ISO_A3", "ADM0_A3"):
+            code = str(props.get(key) or "").upper()
+            if len(code) == 3 and code != "-99" and code not in countries:
+                countries[code] = shape(feature["geometry"])
+    return countries
+
+
+def normalise(name: str) -> str:
+    """Lower case, accents dropped, so "Tillabéri" and "Tillaberi" match."""
+
+    text = unicodedata.normalize("NFKD", name)
+    return "".join(c for c in text if not unicodedata.combining(c)).lower().strip()
+
+
+def load_admin1(cache: Path, *, fetch=None) -> dict[tuple[str, str], object]:
+    """Map of (ADM0_A3, normalised region name) to a shapely geometry."""
+
+    from shapely.geometry import shape
+
+    regions = {}
+    for feature in _features(cache, ADMIN1_URL, fetch):
+        props = feature["properties"]
+        key = (str(props.get("adm0_a3") or "").upper(), normalise(str(props.get("name") or "")))
+        geometry = shape(feature["geometry"])
+        regions[key] = regions[key].union(geometry) if key in regions else geometry
+    return regions
+
+
+def union_of(admin1: dict, members: list[tuple[str, str]]):
+    """One geometry for a list of (ADM0_A3, region name) pairs; fails loudly on a typo."""
+
+    from shapely.ops import unary_union
+
+    missing = [m for m in members if (m[0].upper(), normalise(m[1])) not in admin1]
+    if missing:
+        raise KeyError(f"not in Natural Earth admin-1: {missing}")
+    return unary_union([admin1[(a.upper(), normalise(n))] for a, n in members])

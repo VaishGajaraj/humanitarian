@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "climex"
+version = "0.1.0"
+description = "Climate stress and armed-group violence: measuring whether the open climate record can see drought where extremist groups fight."
+requires-python = ">=3.10"
+# hcommon (common/ in this repository) is installed from the local folder in CI, never
+# from a package index: there is no hcommon on PyPI and a name lookup there must not happen.
+dependencies = ["numpy>=1.24", "h5py>=3", "shapely>=2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+climex = "climex.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../common/src"]
+testpaths = ["tests"]

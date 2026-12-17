@@ -20,19 +20,11 @@ from pathlib import Path
 
 from . import assess, boundaries, catalogue, coverage, report
 
-QUARTER_MONTHS = {1: (1, 3), 2: (4, 6), 3: (7, 9), 4: (10, 12)}
+# Shared with the other studies; see common/src/hcommon/periods.py.
+from hcommon.periods import QUARTER_MONTHS, quarter_bounds, quarter_of  # noqa: E402,F401
+
 FIELDS = ["iso3", "name", "year", "quarter", "cells", "median", "share_below_minimum",
           "share_with_none", "minimum", "passes", "platforms"]
-
-
-def quarter_of(day: str) -> int:
-    return (int(day[5:7]) - 1) // 3 + 1
-
-
-def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
-    first, last = QUARTER_MONTHS[quarter]
-    end = date(year + 1, 1, 1) if last == 12 else date(year, last + 1, 1)
-    return date(year, first, 1), date.fromordinal(end.toordinal() - 1)
 
 
 def year_items(geometry, year: int, *, archive: str = "planetary", source=catalogue.RADAR,

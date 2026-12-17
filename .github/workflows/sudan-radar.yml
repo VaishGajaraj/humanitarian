@@ -36,8 +36,13 @@ jobs:
         run: python posts/check_claims.py --findings EDITORIAL.md $(git ls-files '*README.md' '*RESULT.md' | grep -v -E '^posts/|/tests/')
       - name: Claim checker tests
         run: python -m pytest -q posts/tests
+      - name: Install shared parts (hcommon)
+        run: python -m pip install -e "./common[test,gridded]"
+      - name: Shared parts tests
+        run: python -m pytest -q
+        working-directory: common
       - name: Install gapwatch
-        run: python -m pip install -e "./gapwatch[test]"
+        run: python -m pip install -e "./common" -e "./gapwatch[test]"
       - name: gapwatch tests
         run: python -m pytest -q
         working-directory: gapwatch
@@ -46,3 +51,8 @@ jobs:
       - name: geolocate tests
         run: python -m pytest -q
         working-directory: geolocate
+      - name: Install climate_extremism
+        run: python -m pip install -e "./common" -e "./climate_extremism[test]"
+      - name: climate_extremism tests
+        run: python -m pytest -q
+        working-directory: climate_extremism

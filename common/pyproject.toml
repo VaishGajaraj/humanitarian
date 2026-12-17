@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcommon"
+version = "0.1.0"
+description = "Shared parts for the humanitarian repo's research tools: grids, periods, regions, open-data fetchers, gridded readers, ledgers, safety checks and simple statistics."
+requires-python = ">=3.10"
+# Kept light on purpose. shapely, numpy and h5py are imported lazily by the modules that
+# need them, so a tool that only uses periods or ledgers installs nothing extra.
+dependencies = []
+
+[project.optional-dependencies]
+geo = ["shapely>=2"]
+gridded = ["numpy>=1.24", "h5py>=3"]
+test = ["pytest>=7", "shapely>=2", "numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
