@@ -40,7 +40,8 @@ def read_verdicts(path: Path) -> dict:
     return out
 
 
-def split(events_path: Path, verdicts: dict, column: str, labels: dict | None = None) -> tuple[list[dict], dict]:
+def split(events_path: Path, verdicts: dict, column: str, labels: dict | None = None,
+          max_precision: float | None = None) -> tuple[list[dict], dict]:
     """Counts per (iso3, year, group). Events with a vague location are skipped the same way
     the exposure count skips them; events with no verdict (other countries, years not run)
     are counted in the note, not in the rows."""
@@ -57,6 +58,9 @@ def split(events_path: Path, verdicts: dict, column: str, labels: dict | None = 
         day_c, lat_c, lon_c = _pick(header, DAY_COLUMNS), _pick(header, LAT_COLUMNS), _pick(header, LON_COLUMNS)
         weight_c = _pick(header, WEIGHT_COLUMNS)
         precision = next(((c, limit) for c, limit in PRECISION_COLUMNS if _pick(header, (c,))), None)
+        if precision and max_precision is not None:
+            # A stricter limit than the count used, for checking whether vague places move it.
+            precision = (precision[0], min(precision[1], max_precision))
         for row in reader:
             try:
                 if precision and row[_pick(header, (precision[0],))] and \
@@ -92,6 +96,8 @@ def main(argv=None) -> int:
     ap.add_argument("--column", required=True)
     ap.add_argument("--labels", default="", help="value=label pairs, comma-separated, e.g. 1=state,2=non-state")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--max-precision", type=float, default=None,
+                    help="keep only events at least this precise (UCDP where_prec 1 = the place itself)")
     args = ap.parse_args(argv)
     for path in [args.events, *args.verdicts]:
         if "local" not in path.resolve().parts:
@@ -100,7 +106,7 @@ def main(argv=None) -> int:
     for path in args.verdicts:
         verdicts.update(read_verdicts(path))
     labels = dict(pair.split("=", 1) for pair in args.labels.split(",") if "=" in pair)
-    rows, note = split(args.events, verdicts, args.column, labels)
+    rows, note = split(args.events, verdicts, args.column, labels, args.max_precision)
     small = [r for r in rows if r["events"] < MIN_EVENTS]
     kept = [r for r in rows if r["events"] >= MIN_EVENTS]
     args.out.parent.mkdir(parents=True, exist_ok=True)

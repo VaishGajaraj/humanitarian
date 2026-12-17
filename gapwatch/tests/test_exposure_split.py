@@ -76,3 +76,22 @@ def test_split_by_quarter_uses_the_event_date_when_the_file_has_no_quarter_colum
     ])
     rows, _ = m.split(local / "events.csv", m.read_verdicts(local / "v.csv"), "quarter")
     assert [(r["group"], r["events_dark"], r["weight_dark"]) for r in rows] == [("Q1", 1, 7), ("Q2", 0, 0)]
+
+
+def test_split_can_keep_only_the_most_precise_events(tmp_path):
+    m = _load()
+    local = tmp_path / "local"
+    local.mkdir()
+    # Test points in the open South Atlantic.
+    _write(local / "events.csv", ["date_start", "latitude", "longitude", "best", "where_prec"], [
+        ["2022-02-10", "-39.6", "-19.65", "7", "1"],
+        ["2022-02-11", "-39.6", "-19.65", "3", "2"],
+    ])
+    _write(local / "v.csv", ["iso3", "year", "quarter", "lon", "lat", "looks", "dark"],
+           [["XXX", "2022", "1", "-19.65", "-39.6", "0", "1"]])
+    verdicts = m.read_verdicts(local / "v.csv")
+    rows, note = m.split(local / "events.csv", verdicts, "quarter", max_precision=1)
+    assert [(r["events"], r["weight"]) for r in rows] == [(1, 7)]
+    assert note["vague_location"] == 1
+    rows, _ = m.split(local / "events.csv", verdicts, "quarter")
+    assert [(r["events"], r["weight"]) for r in rows] == [(2, 10)]

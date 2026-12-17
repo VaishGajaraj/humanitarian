@@ -312,6 +312,9 @@ Next for 2b, in order:
 - **Split by quarter (17 Dec 2026, `sudan_by_quarter.csv`).** Every Sudan quarter from
   2024 Q1 to 2025 Q1 had 84 to 97% of its recorded deaths dark; 2025 Q2 51% (coverage
   back mid-quarter); 2025 Q3 and Q4 none, including the North Darfur deaths of 2025 Q4.
+- **Exact places only (17 Dec 2026).** Keeping only events UCDP places at the spot
+  itself, Sudan 2024 Q1 to 2025 Q1 stay 89 to 98% dark; 2023 quarters rise (Q2 6% to
+  17%), so vague placement pulled the early shares down, not up.
 - **Next.** Repeat in the NASA archive (ASF) once that host is reachable from here.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and
