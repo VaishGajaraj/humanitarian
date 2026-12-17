@@ -444,3 +444,27 @@ What did not hold, and what changed:
   adverse climate, not of warmer temperature). Kelley et al. call it the 2007 to 2010
   drought, not 2006 to 2010. Mach et al., Pham-Duc et al. and Weidmann were reworded to
   match the papers. A stale line saying the event half was blocked was replaced.
+
+## Validation pass, 17 December 2026 (geolocate)
+
+Asked to check that the work holds up: rerun headline numbers from scratch, check every
+citation, confirm nothing rests on made-up data.
+
+- **Reruns.** Fresh copies of the events table (mauforonda/ukraine, same file hash) and
+  of the Overture map (release 2026-12-16.0). The caption test (#104) reproduces every
+  row. The first test (#88) reproduces every row when run with its own code. With the
+  current code it does not, because #104 added eight clue kinds and the committed
+  tables were never rerun. Fixed: both versions are now stated in
+  `geolocate/results/README.md`, the current-code tables are in
+  `geolocate/results/rerun_17dec/`, and the summaries name both. Within ten sites rises
+  from 31/21/50% to 38/28/71% (Kharkiv, Kyiv, Mykolaiv); the conclusion does not change.
+- **Citations.** Every paper and tool figure in the geolocation survey was read again at
+  its source. Model accuracies (PIGEON, GeoCLIP, StreetCLIP, the vision-language model
+  study) and the StreetCLIP licence matched. Three were wrong and are corrected: GeoSpy
+  closed public access after 404 Media asked for comment, not "for that reason"; the
+  Bellingcat tool's search distance is 100 m by default and at most 500 m; SPOT's 195 is
+  queries from journalists, not 195 journalists.
+- **Made-up data.** `tools/check_real_data.py` and `posts/check_claims.py` find no
+  problems; made-up values appear only in tests.
+- **Lesson.** When a later change widens a shared vocabulary, rerun the tables that
+  depend on it in the same pull request, or say plainly which version made them.

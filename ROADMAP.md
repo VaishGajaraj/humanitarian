@@ -57,8 +57,11 @@ went dark. Ranked next directions, with prior art and a reachability log:
   17 Dec: names (signs, streets) and clues read from captions; with the captions' own
   clues, 6% of events end within 10 sites (31% in the best case). `OpenMap` is the
   reusable part for other projects (label event points with what is around them).
-  Next: choose the search area with an open image model (needs Hugging Face allowed),
-  a test with clues read from the footage itself, and sun and shadow checks.
+  17 Dec, third test: an open image model (CLIP) read clue kinds from 110 street
+  photos with known GPS; 4.5% ended within 10 sites of a 12 km box, against 24.5% for
+  a perfect reader and 0% for guessing. Railways, water and factories read well; signed
+  places never. Validation rerun the same day: both earlier tests reproduce exactly.
+  Next: read signs in the photo (text recognition), sun and shadow checks.
 
 - **Plan reader (started 17 Dec).** `gapwatch/ledger/plans/`: ESA's published
   acquisition plans read per country; matched the archive in 50 countries in November

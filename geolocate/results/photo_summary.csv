@@ -1,0 +1,38 @@
+clues,rule,photos,with_clues,share_with_clues,found,share_found,median_sites_when_found,found_within_10_sites,share_of_all_photos_found_within_10,base_rate_all_photos
+photo,all,110,37,0.336,6,0.162,4.0,5,0.045,
+photo,n-1 of n,110,29,0.264,3,0.103,1,3,0.027,
+top1,all,110,110,1.0,32,0.291,2.0,24,0.218,
+best_case,all,110,35,0.318,34,0.971,3.0,27,0.245,
+best_case,n-1 of n,110,15,0.136,15,1.0,10,8,0.073,
+chance,all,110,37,0.336,2,0.054,16.0,0,0.0,
+chance,n-1 of n,110,29,0.264,1,0.034,7,1,0.009,
+country:clip,top1,110,,,40,0.364,,,,
+country:clip,top3,110,,,78,0.709,,,,
+country:streetclip,top1,110,,,51,0.464,,,,
+country:streetclip,top3,110,,,82,0.745,,,,
+kind:railway,said,7,,,5,0.714,,,,0.127
+kind:tram,said,1,,,0,0.0,,,,0.0
+kind:major_road,said,4,,,4,1.0,,,,0.7
+kind:secondary_road,said,2,,,0,0.0,,,,0.136
+kind:water_body,said,12,,,4,0.333,,,,0.109
+kind:bridge,said,1,,,1,1.0,,,,0.064
+kind:power_line,said,2,,,1,0.5,,,,0.145
+kind:substation,said,4,,,0,0.0,,,,0.009
+kind:comm_tower,said,3,,,0,0.0,,,,0.018
+kind:cemetery,said,7,,,1,0.143,,,,0.009
+kind:sports_pitch,said,1,,,0,0.0,,,,0.009
+kind:playground,said,3,,,0,0.0,,,,0.0
+kind:industrial,said,2,,,2,1.0,,,,0.155
+kind:park,said,1,,,0,0.0,,,,0.0
+kind:school,said,1,,,0,0.0,,,,0.0
+kind:pharmacy,said,2,,,0,0.0,,,,0.0
+kind:supermarket,said,4,,,0,0.0,,,,0.0
+kind:hotel,said,6,,,0,0.0,,,,0.0
+kind:station,said,5,,,0,0.0,,,,0.0
+kind:monument,said,4,,,0,0.0,,,,0.0
+kind:university,said,13,,,0,0.0,,,,0.0
+kind:post_office,said,1,,,0,0.0,,,,0.0
+kind:market,said,1,,,0,0.0,,,,0.0
+kind:government,said,1,,,0,0.0,,,,0.0
+kind:museum,said,1,,,0,0.0,,,,0.0
+kind:theatre,said,1,,,0,0.0,,,,0.0

@@ -6,10 +6,13 @@ Reusable parts, each usable on its own:
 - `parse`: clue kinds and names from a written description (textclues.py)
 - `name_matches`: does a Latin-letter name match a map name in Cyrillic (names.py)
 - `ALL_KINDS`: the clue kinds and the Overture rule behind each (features.py)
+- `ClipReader`, `Calibration`: clue kinds and a likely country read from a photo
+  with an open CLIP model (imageclues.py; torch and transformers are optional extras)
 """
 
 from .api import OpenMap
 from .features import ALL_KINDS, PHYSICAL, SIGNED
+from .imageclues import KIND_PROMPTS, Calibration, ClipReader
 from .names import matches as _matches
 from .names import tokens as _tokens
 from .textclues import Clues, parse
@@ -22,4 +25,15 @@ def name_matches(query: str, name: str) -> bool:
     return _matches(_tokens(query), _tokens(name))
 
 
-__all__ = ["OpenMap", "ALL_KINDS", "PHYSICAL", "SIGNED", "Clues", "parse", "name_matches"]
+__all__ = [
+    "OpenMap",
+    "ALL_KINDS",
+    "PHYSICAL",
+    "SIGNED",
+    "Clues",
+    "parse",
+    "name_matches",
+    "ClipReader",
+    "Calibration",
+    "KIND_PROMPTS",
+]

@@ -25,12 +25,30 @@ to 21% within 10 sites and Kyiv to 10%.
 
 **Confirmed, for these three cities:** a clue search over open map data rarely places
 footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of
-verified events and ten or fewer for a fifth to a half. It is a way to turn a city
+verified events and ten or fewer for a fifth to a half (8 to 22% and 28 to 71% with
+the 33 clue kinds of the current version; see the recheck below). It is a way to turn a city
 into a short list to check on imagery, which is how Bellingcat's guide presents its
 own tool, not a way to get coordinates.
 
 The true location was inside a candidate site in every search (0 misses), as the
 search radius guarantees; a miss would have been a bug.
+
+**Rechecked 17 Dec 2026.** Run again from fresh downloads of the events table and the
+map, with the code that made this table (#88), every number above came out the same.
+The second version (#104) added eight clue kinds (park, university, post office,
+market, government office, police station, museum, theatre), so the current code gives
+different numbers for the same events. With all 33 kinds, a median of three clues per
+event instead of two:
+
+| City | One site | 10 or fewer | 100 or fewer |
+|---|---|---|---|
+| Kharkiv | 10% | 38% | 83% |
+| Kyiv | 8% | 28% | 65% |
+| Mykolaiv | 22% (10 of 45) | 71% | 100% |
+
+Physical clues alone barely move (Kharkiv 17%, Kyiv 7% within 10 sites). The finding
+stands: a short list to check, rarely a single site. The rerun's tables are in
+[`rerun_17dec/`](rerun_17dec/).
 
 ## 2. More clues help, but few places have many
 
@@ -140,3 +158,104 @@ rather than within 150 m, explain some other misses; this was not checked case b
 **Not shown:** how well clues read from the footage itself would do. Captions are a
 sentence long and were written after placing the footage, so a street or shop name in
 them may come from the geolocation rather than the image.
+
+## 5. Third test, planned before running (17 Dec 2026): clues read from photos
+
+The second test read clues from captions written after the footage was placed. This
+one reads them from photos with an open image model, on photos whose place is known
+from the camera's GPS, not from anyone's geolocation.
+
+- **Photos:** OpenStreetView-5M test split (Astruc et al., CVPR 2024; CC BY-SA 4.0;
+  Mapillary street photos with GPS, faces blurred by Mapillary), from 17 countries:
+  Ukraine, Russia, Belarus, Poland, Moldova, Romania, Lithuania, Latvia, Estonia,
+  Slovakia, Czechia, Hungary, Bulgaria, Serbia, Georgia, Armenia, Kazakhstan. The war
+  footage itself sits on social sites and is not used. The split has only 48 photos
+  from Ukraine, none in Kharkiv, Kyiv or Mykolaiv, so this is a test of the method on
+  similar streets, not on the events.
+- **Sample:** photos grouped by the dataset's city field; groups with at least 5
+  photos; 40 groups drawn at random (seed 2026), at most 12 from one country; 5 photos
+  drawn from each, 200 in all. A further 300 photos from the same countries but outside
+  the chosen groups set each kind's usual score (calibration). No test photo is looked
+  at before the run.
+- **Search area:** one 12 km by 12 km box per group, centred on the group's mean point
+  moved by up to 1.5 km in each direction at random (same seed), so the true points are
+  not at the centre. A photo outside its box (less than 200 m inside the edge) is
+  dropped and counted. Overture release 2026-12-16.0, as before.
+- **Clues from the photo:** CLIP ViT-L/14 (openai/clip-vit-large-patch14), one fixed
+  prompt per clue kind (`geolocate/imageclues.py`, committed with this plan). A kind
+  counts as seen when its score is at least 1.5 standard deviations above its mean on
+  the calibration photos; at most 3 kinds, highest first. Second reading: the single
+  highest-scoring kind, with no threshold. Thresholds are not tuned on the test.
+- **Search:** 50 m cells, clues within 150 m, every clue required; second run with one
+  clue allowed missing (n − 1 of n, for two or more clues). Same code as the earlier tests.
+- **Two comparisons on the same photos and boxes,** with the same number of kinds as
+  the photo gave: best case, kinds drawn at random from those the map shows within
+  150 m of the true point (the first test's setting); and chance, kinds drawn at random
+  from those mapped anywhere in the box.
+- **Measures:** share of photos giving any kind; share whose true point falls inside a
+  candidate site ("found"); median sites when found; share within 10 sites. For each
+  kind the model reports, how often the map shows it within 150 m of the true point,
+  against how often it does for all test photos (does the model beat guessing?).
+- **Choosing the country:** StreetCLIP (geolocal/StreetCLIP, CC BY-NC 4.0, research
+  use) and plain CLIP ViT-L/14, prompt "A street view photo in {country}.", choosing
+  among the 17 countries: share right first time and within the top 3.
+- **Stored:** counts and group numbers only (`photo_clues.csv`, `photo_summary.csv`,
+  `PHOTO_RUN.md`); no photo ids, file names or coordinates. Anyone can redraw the same
+  sample from the public test list with the seed.
+- **Known limits:** most photos are taken from cars on roads, many outside towns, and
+  Russia and Kazakhstan supply most groups. Rural map data is thinner, which hurts the
+  best case and the photo alike. One prompt per kind, never tried before the run.
+
+### Results of the third test (run 17 Dec 2026)
+
+Run as planned; the files are `photo_clues.csv`, `photo_summary.csv` and `PHOTO_RUN.md`.
+Three code fixes came after the plan was committed and before any score was seen: an
+adapter for the newer `transformers` output type, saving the boxes, and reusing saved
+map grids. None changes how anything is scored.
+
+**Sample.** 90 of the 200 photos were outside their 12 km box and dropped, as the plan
+says, because the dataset's "city" is often a district far wider than 12 km. That
+leaves 110 photos in 33 of the 40 groups, from Russia 39, Belarus 23, Kazakhstan 22,
+Latvia 7, Bulgaria 5, Romania 5, Poland 4, Georgia 3 and Moldova 2. No Ukrainian group
+was drawn.
+
+| Clues from | Photos with a clue | True spot in a candidate site | Within 10 sites, share of all 110 |
+|---|---|---|---|
+| The photo (CLIP, score at least 1.5 above usual) | 37 (34%) | 6 of 37 (16%) | 5 (4.5%) |
+| Same, one clue allowed missing | 29 | 3 of 29 | 3 (2.7%) |
+| Chance (same number of kinds, any in the box) | 37 | 2 of 37 (5%) | 0 |
+| Best case (kinds the map shows at the true spot) | 35 | 34 of 35 | 27 (24.5%) |
+
+**Likely, for photos like these:** reading clue kinds from a street photo with an
+off-the-shelf image model narrows a 12 km box far less than a perfect reader would
+(4.5% of photos within ten sites, against 24.5%), though more than guessing (0%). The
+sample is small and the gap between the photo and chance rests on six photos.
+
+**Which kinds the model gets right.** For each kind the model reported, how often the
+map shows it within 150 m of the true spot, against how often it does for all 110:
+
+- Railway: 5 of 7, against 13% of all photos.
+- Water: 4 of 12, against 11%. Industrial land: 2 of 2, against 16%.
+- Major road: 4 of 4, against 70%, so this tells almost nothing.
+- Every signed kind (university 13 times, hotel 6, station 5, supermarket 4,
+  monument 4, pharmacy 2 and others): never right. Cemetery: 1 of 7.
+
+Physical things the eye can see (tracks, water, factories) carry the signal. Signed
+kinds need the sign read, and a general model guessing "university" from a façade is
+noise.
+
+**The single highest kind, every photo.** The true spot had that kind within 150 m for
+32 of 110 photos (29%), median 2 sites when found. This flatters the method: the top
+pick was a major road 19 times, and one site can be a whole road network. Where it was
+found, the candidate cells covered a median 4% of the box (about 6 km2), so it is a
+narrower area, not a place.
+
+**Choosing the country,** among the 17 candidates: StreetCLIP right first time for 46%
+of photos and within its top three for 75%; plain CLIP 36% and 71%. Most photos are
+from Russia, Belarus and Kazakhstan, so these shares mostly measure telling those three
+apart.
+
+**Limits found in the run.** The best case missed one photo it should not: the true
+point is checked at its own position but the map grid at cell centres up to 35 m away.
+The first test avoided this with a 135 m search for 100 m clues; this one did not.
+Most photos are from cars on main roads, which is why major roads dominate.
