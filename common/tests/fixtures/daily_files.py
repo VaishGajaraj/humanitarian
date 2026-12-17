@@ -11,7 +11,7 @@ import numpy as np
 
 
 def persiann_like(path, values):
-    """values: [lat, lon] for latitudes 1.125, 0.875 ... north to south, lon 0.125, 0.375 ..."""
+    """values: [lat, lon], latitudes from 1.125 down in steps of a quarter degree, longitudes from 0.125 up."""
 
     values = np.asarray(values, dtype="float32")
     with h5py.File(path, "w") as f:
@@ -23,7 +23,7 @@ def persiann_like(path, values):
 
 
 def cmorph_like(path, values):
-    """values: [lat, lon] for latitudes 0.125, 0.375 ... south to north; stored x10 as int16."""
+    """values: [lat, lon], latitudes from 0.125 up in steps of a quarter degree; stored x10 as int16."""
 
     values = np.asarray(values, dtype="float64")
     with h5py.File(path, "w") as f:

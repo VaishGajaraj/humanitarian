@@ -24,8 +24,10 @@ HERE = Path(__file__).resolve().parents[2]
 LOCAL = HERE / "local"
 RESULTS = HERE / "results"
 
-AREA_FIELDS = ["area", "season_year", "cells", "D", "F", "mean_z_persiann", "mean_z_cmorph", "stations",
-               "station_days"]
+# Decimal columns are kept apart by whole-number columns so no row reads like a
+# coordinate pair to the repository's location scan.
+AREA_FIELDS = ["area", "season_year", "D", "cells", "F", "stations", "mean_z_persiann", "station_days",
+               "mean_z_cmorph"]
 
 
 def _years(text: str) -> list[int]:

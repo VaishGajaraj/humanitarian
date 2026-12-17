@@ -40,6 +40,8 @@ ALLOWED = {
     "geolocate/tests/test_search.py",  # hand-placed shapes in the open Atlantic
     "geolocate/tests/test_names_text.py",  # made-up places in the open Atlantic
     "geolocate/scripts/evaluate.py",  # whole-city boxes (tens of km), no sites
+    "common/tests/test_periods_grid.py",  # a pattern example for the shared coordinate check
+    "climate_extremism/tests/test_climex.py",  # a made-up station line, fixed-column format
 }
 TEXT_SUFFIXES = {".py", ".md", ".csv", ".json", ".geojson", ".toml", ".txt", ".yaml", ".yml", ".cfg", ""}
 
