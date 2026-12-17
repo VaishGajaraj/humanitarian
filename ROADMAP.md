@@ -383,6 +383,37 @@ Next for 2b, in order:
   and results' READMEs and the editorial plan to the same rule for their bold findings,
   in CI.
 
+### 4. Climate and extremism: is the rainfall record broken where armed groups rule? (first run done, 17 Dec 2026)
+
+- **Question.** After an armed group takes hold of an area, do the two open satellite
+  rainfall records that climate-conflict studies use (NOAA's PERSIANN-CDR and
+  CMORPH-CDR) disagree more, and does the open rain-gauge record (GHCN-Daily) thin out?
+  A measurement question; it does not test whether climate causes extremism, which the
+  literature disputes (`climate_extremism/research/literature.md`).
+- **First run (17 Dec 2026).** Pre-registered before counting
+  (`climate_extremism/PREREGISTRATION.md`); five treated and control pairs, 1998 to
+  2025, every day of both records. All three tests failed: the records did not drift
+  apart (mean change in disagreement +0.000, 95% interval -0.073 to +0.078, against a
+  level of about 0.7), and gauge days fell in only three of five pairs. Exploratory:
+  open gauge days in central and northern Mali and the Euphrates and Tigris area fell
+  close to zero after the onset years (`climate_extremism/results/tests.md`).
+- **Next, in order.**
+  1. A check both records cannot share: compare each with NOAA's vegetation record
+     (NDVI, reachable open bucket) season by season, before and after onset, so a loss
+     both records share would show.
+  2. Where open gauges stopped: a per-country ledger of GHCN-Daily rain-gauge days per
+     year since 1990, worldwide, using `hcommon` (it is a coverage ledger, like
+     gapwatch's, for a different instrument).
+  3. The event half, when the hosts are allowed (data.gdeltproject.org, ucdp.uu.se and
+     ucdpapi.pcr.uu.se, data.chc.ucsb.edu for CHIRPS): does event recording thin out
+     where drought is worst, and how much do climate-conflict results move with the
+     rainfall source? `hcommon.events` already reads the event CSVs.
+  4. Lake Chad's open-water extent from open optical and radar records, against the
+     "shrinking lake" story.
+- **Shared parts.** `common/` (`hcommon`) now holds what gapwatch and this project share.
+  Still to move, one project at a time with tests before and after: gapwatch's
+  catalogue transports, adsb_ledger's grid and quarter code, sudan_radar's downloaders.
+
 ## Considered and dropped
 
 - **Displacement camp growth.** Already documented closely with optical imagery by
