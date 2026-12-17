@@ -39,13 +39,18 @@ went dark. Ranked next directions, with prior art and a reachability log:
   The sites were partly found with VIIRS, and Yale's own per-village checks match these
   flags exactly (16 of 55 had no thermal detection in either), so the rate is an upper
   bound. CIR's Sudan Witness fire map also uses NASA fire data, and no imagery-only list
-  with positions was found (17 Dec), so the open lists share this tilt [likely]. The tool
+  with positions was found (17 Dec), so the open lists share this tilt [likely]. A survey
+  of Yale's reports (fire_flags.md) found every listed village in the November 2024
+  Kutum report had a VIIRS date, and only four 2026 sites found without fire data. The tool
   now prints the independence table when given the source's own fire check
   (`--source-thermal`). Next: the same test on NASA's own product if a reachable copy
   exists.
 
 - **Photo geolocation (started 16 Dec).** `geolocate/`: clue search over open Overture
   Maps data, tested on 527 pieces of footage Bellingcat and CIR geolocated in Ukraine.
+  17 Dec: names (signs, streets) and clues read from captions; with the captions' own
+  clues, 6% of events end within 10 sites (31% in the best case). `OpenMap` is the
+  reusable part for other projects (label event points with what is around them).
   Next: choose the search area with an open image model (needs Hugging Face allowed),
   a test with clues read from the footage itself, and sun and shadow checks.
 

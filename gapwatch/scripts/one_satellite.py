@@ -24,9 +24,11 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 PERIODS = {
     "one_2016h1": [(2016, 1), (2016, 2)],
@@ -45,18 +47,9 @@ def read(paths) -> dict:
 
 
 def areas(outlines: Path) -> dict:
-    from pyproj import Geod
-    from shapely.geometry import shape
+    from gapwatch.weigh import country_areas  # shared with other projects
 
-    geod = Geod(ellps="WGS84")
-    found: dict = {}
-    for f in json.loads(outlines.read_text())["features"]:
-        p = f["properties"]
-        for key in ("ISO_A3", "ADM0_A3"):
-            code = str(p.get(key) or "").upper()
-            if len(code) == 3 and code != "-99" and code not in found:
-                found[code] = abs(geod.geometry_area_perimeter(shape(f["geometry"]))[0]) / 1e6
-    return found
+    return country_areas(outlines)
 
 
 def spearman(x: list, y: list) -> float:

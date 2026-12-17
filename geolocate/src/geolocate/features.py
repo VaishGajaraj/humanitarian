@@ -20,6 +20,8 @@ from collections.abc import Callable
 import numpy as np
 import shapely
 
+from .names import all_names, matches, tokens
+
 Row = dict
 Rule = tuple[str, Callable[[Row], bool]]
 
@@ -60,6 +62,7 @@ PHYSICAL: dict[str, Rule] = {
     "playground": ("land_use", _cls({"playground"})),
     "garage_rows": ("land_use", _cls({"garages"})),
     "industrial": ("land_use", _cls({"industrial"})),
+    "park": ("land_use", _cls({"park"})),
 }
 
 SIGNED: dict[str, Rule] = {
@@ -74,6 +77,13 @@ SIGNED: dict[str, Rule] = {
     "shopping_mall": ("place", _place({"shopping_mall"})),
     "station": ("place", _place({"train_station", "bus_station", "metro_station"})),
     "monument": ("place", _place({"monument"})),
+    "university": ("place", _place({"college_university"})),
+    "post_office": ("place", _place({"post_office"})),
+    "market": ("place", _place({"farmers_market", "market", "flea_market", "public_market"})),
+    "government": ("place", _place({"government_office", "town_hall", "community_and_government"})),
+    "police_station": ("place", _place({"police_station"})),
+    "museum": ("place", _place({"museum"})),
+    "theatre": ("place", _place({"theatre_venue", "theatre"})),
 }
 
 ALL_KINDS: dict[str, Rule] = {**PHYSICAL, **SIGNED}
@@ -123,3 +133,56 @@ def kind_geometries(tables: dict, frame: LocalFrame, kinds: dict[str, Rule] = AL
         ]
         out[kind] = frame.geom(geoms[keep]) if keep else np.array([], dtype=object)
     return out
+
+
+_TOKEN_CACHE: dict[int, tuple[object, list[list[list[str]]]]] = {}
+
+
+def _name_tokens(table) -> list[list[list[str]]]:
+    """Name words of every spelling of every row, computed once per table."""
+    hit = _TOKEN_CACHE.get(id(table))
+    if hit is None or hit[0] is not table:
+        rows = [[tokens(v) for v in all_names(n)] for n in table.column("names").to_pylist()]
+        hit = _TOKEN_CACHE[id(table)] = (table, rows)
+    return hit[1]
+
+
+def named_geometries(
+    tables: dict, frame: LocalFrame, query: str, kind: str | None = None, layers: tuple[str, ...] = ("place", "segment")
+) -> np.ndarray:
+    """Geometries (local metres) of places and streets whose name matches `query`.
+
+    `query` is a name as read in footage or a caption, such as a shop sign or a street
+    name ("Volodymyrska Street", "Nikolsky"). Kind words like "street" or "school"
+    are dropped; numbers must match exactly. A name that is only a number ("School
+    No. 42") is searched among places of `kind` alone, because a bare number matches
+    too much.
+    """
+    q = tokens(query)
+    if not q:
+        return np.array([], dtype=object)
+    number_only = all(t.isdigit() for t in q)
+    if number_only and not (kind and ALL_KINDS[kind][0] == "place"):
+        return np.array([], dtype=object)
+    found = []
+    for layer in layers:
+        if number_only and layer != "place":
+            continue
+        table = tables.get(layer)
+        if table is None or table.num_rows == 0 or "names" not in table.column_names:
+            continue
+        names = _name_tokens(table)
+        conf = table.column("confidence").to_pylist() if "confidence" in table.column_names else None
+        rows = table.select([c for c in table.column_names if c != "geometry"]).to_pylist() if number_only else None
+        keep = [
+            i
+            for i, n in enumerate(names)
+            if n
+            and (not number_only or ALL_KINDS[kind][1](rows[i]))
+            and (conf is None or (conf[i] or 0) >= MIN_PLACE_CONFIDENCE)
+            and any(matches(q, t) for t in n)
+        ]
+        if keep:
+            geoms = shapely.from_wkb(table.column("geometry").take(keep).to_numpy(zero_copy_only=False))
+            found.append(frame.geom(geoms))
+    return np.concatenate(found) if found else np.array([], dtype=object)

@@ -1,8 +1,10 @@
-"""Command line: list clue kinds, or search an area for places where clues occur together.
+"""Command line: list clue kinds, read clues from a caption, search an area, or check a claimed spot.
 
     geolocate kinds
-    geolocate search --bbox WEST,SOUTH,EAST,NORTH --clue tram --clue place_of_worship \
-        --radius 100 --out sites.csv
+    geolocate parse "Damage at the tram depot near School No. 12"
+    geolocate search --bbox WEST,SOUTH,EAST,NORTH --clue tram --name "School No. 12" \
+        --radius 150 --out sites.csv
+    geolocate check --bbox WEST,SOUTH,EAST,NORTH --at LON,LAT --clue tram --name "..."
 """
 
 from __future__ import annotations
@@ -12,43 +14,71 @@ import csv
 import sys
 from pathlib import Path
 
-from .features import ALL_KINDS, PHYSICAL, SIGNED, LocalFrame, kind_geometries
-from .overture import BBox, fetch_area
-from .search import Grid, near_masks, search, site_table
+import numpy as np
+
+from .api import OpenMap
+from .features import ALL_KINDS, PHYSICAL, SIGNED
+from .textclues import parse
+
+
+def _name_label(name: str, kind: str | None) -> str:
+    return f"name:{name}" + (f" ({kind})" if kind else "")
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="geolocate")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("kinds", help="list clue kinds")
-    s = sub.add_parser("search", help="find every place where all the clues occur together")
-    s.add_argument("--bbox", required=True, help="west,south,east,north in degrees")
-    s.add_argument("--clue", action="append", required=True, choices=sorted(ALL_KINDS))
+    pp = sub.add_parser("parse", help="read clue kinds and names from a written description")
+    pp.add_argument("text")
+
+    def area_args(s):
+        s.add_argument("--bbox", required=True, help="west,south,east,north in degrees")
+        s.add_argument("--clue", action="append", default=[], choices=sorted(ALL_KINDS))
+        s.add_argument("--name", action="append", default=[], help="a name read in the footage (sign, street)")
+        s.add_argument("--cache", default=".cache/overture", help="local cache folder")
+
+    s = sub.add_parser("search", help="find every place where the clues occur together")
+    area_args(s)
     s.add_argument("--radius", type=float, default=100.0, help="metres from the scene (default 100)")
     s.add_argument("--cell", type=float, default=50.0, help="grid cell in metres (default 50)")
-    s.add_argument("--cache", default=".cache/overture", help="local cache folder")
+    s.add_argument("--min-match", type=int, help="clues a place needs (default: all)")
     s.add_argument("--out", help="CSV of candidate sites (default: print a summary only)")
+
+    c = sub.add_parser("check", help="distance from a claimed spot to the nearest feature of each clue")
+    area_args(c)
+    c.add_argument("--at", required=True, help="lon,lat of the claimed spot")
     a = p.parse_args(argv)
 
     if a.cmd == "kinds":
         print("physical:", ", ".join(PHYSICAL))
         print("signed:  ", ", ".join(SIGNED))
         return 0
+    if a.cmd == "parse":
+        clues = parse(a.text)
+        print("kinds:", ", ".join(clues.kinds) or "-")
+        print("names:", "; ".join(_name_label(n, k) for n, k in clues.names) or "-")
+        return 0
 
+    if not a.clue and not a.name:
+        p.error("give at least one --clue or --name")
     west, south, east, north = (float(v) for v in a.bbox.split(","))
-    bbox = BBox(west, south, east, north)
-    frame = LocalFrame(*bbox.centre)
-    tables = fetch_area(bbox, Path(a.cache))
-    kinds = {k: ALL_KINDS[k] for k in a.clue}
-    geoms = kind_geometries(tables, frame, kinds)
-    grid = Grid.over(frame, west, south, east, north, a.cell)
-    result = search(near_masks(geoms, grid, a.radius), a.clue, grid)
-    area_km2 = grid.size * a.cell**2 / 1e6
-    print(f"{result.n_sites} candidate sites ({result.n_cells * a.cell**2 / 1e6:.2f} km2 of {area_km2:.0f} km2)")
+    m = OpenMap.fetch(west, south, east, north, a.cache)
+
+    if a.cmd == "check":
+        lon, lat = (float(v) for v in a.at.split(","))
+        for label, kw in [(k, {"kind": k}) for k in a.clue] + [(f"name:{n}", {"name": n}) for n in a.name]:
+            d = m.distance(lon, lat, **kw)
+            print(f"  {label}: {'not on the map here' if np.isnan(d) else f'{d:.0f} m'}")
+        return 0
+
+    rows = m.search(a.clue, a.name, a.radius, a.cell, a.min_match)
+    print(f"{len(rows)} candidate sites ({sum(r['area_m2'] for r in rows) / 1e6:.2f} km2)")
     for k in a.clue:
-        print(f"  {k}: {len(geoms[k])} features in the area")
+        print(f"  {k}: {len(m.geometries(k))} features in the area")
+    for n in a.name:
+        print(f"  name:{n}: {len(m.geometries(name=n))} features match")
     if a.out:
-        rows = site_table(result, grid, frame)
         with open(a.out, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=["site", "lon", "lat", "area_m2"])
             w.writeheader()

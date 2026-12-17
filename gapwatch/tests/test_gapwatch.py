@@ -686,3 +686,15 @@ def test_one_satellite_compare_needs_every_quarter_and_ranks_ties():
     assert table[0]["none_one_2016h1"] == 0.0 and table[0]["none_one_2023"] == 0.25
     assert m.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
     assert m.spearman([1, 1, 2], [2, 2, 1]) == -1.0
+
+
+def test_weigh_quarters_means_and_land_share():
+    from gapwatch import weigh
+    assert weigh.quarters(2024, 3, 2025, 2) == [(2024, 3), (2024, 4), (2025, 1), (2025, 2)]
+    rows = {("AAA", 2023, q): {"share_with_none": "0.5"} for q in (1, 2)}
+    rows.update({("BBB", 2023, q): {"share_with_none": "0.0"} for q in (1, 2)})
+    rows[("CCC", 2023, 1)] = {"share_with_none": "1.0"}  # incomplete: left out
+    period = weigh.quarters(2023, 1, 2023, 2)
+    assert weigh.country_mean(rows, "CCC", period, "share_with_none") is None
+    share, land = weigh.land_share(rows, {"AAA": 300.0, "BBB": 100.0, "CCC": 1e6}, period, "share_with_none")
+    assert share == 0.375 and land == 400.0
