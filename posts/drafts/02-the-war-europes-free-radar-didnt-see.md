@@ -69,7 +69,7 @@ Sabha in two archives; the shares in one].[^12]
 ![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
 
 Counted by people instead of land, the hole was smaller and sharper. In 2022 and
-2023 at least 230 to 270 million people in an average quarter lived where free radar
+2023 at least 228 to 265 million people in an average quarter lived where free radar
 went dark, against a few million in 2021 [confirmed for one archive; a floor, because
 the best open population map leaves out Sudan, Russia and China, where only
 city-dwellers could be counted].[^15] Most of the hole lay over desert and steppe, but
@@ -187,10 +187,12 @@ V.
     Fellowship / Land Training Course 2022, November 2022, slide 5.
 [^15]: `gapwatch` people ledger, `gapwatch/ledger/people/`: Natural Earth's populated
     places weighted by population, each checked in the 0.25 degree square around its
-    centre, Planetary Computer archive. The 230 to 270 million is the same count on
-    Meta and CIESIN's High Resolution Settlement Layer, plus city-dwellers in the
-    countries that map leaves out: `gapwatch/ledger/people/gridded_global.csv`
-    (2022: 188.7 million plus 80.6 million; 2023: 150.0 million plus 80.4 million).
+    centre, Planetary Computer archive. The 228 to 265 million is the same count on
+    Meta and CIESIN's High Resolution Settlement Layer, each square judged at its
+    population-weighted centre, plus city-dwellers in the countries that map leaves
+    out, each judged at its own position:
+    `gapwatch/ledger/people/gridded_weighted_global.csv` (2022: 186.4 million plus 78.4
+    million; 2023: 149.6 million plus 78.5 million).
 [^16]: ESA, "Sentinel-2: Facts and figures": 10 m for four visible and near-infrared
     bands, 20 m and 60 m for the others.
     https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures
