@@ -25,8 +25,10 @@ the columns it names, and refuses to build when:
 - a column is named like a coordinate, or a cell holds a coordinate pair;
 - a cell mentions made-up data;
 - the finding has no label (`confirmed`, `likely` or `unverified`, as in `MANIFESTO.md`);
-- a number in the title, question, finding, caveats, captions or stat labels is not in a
-  document the view cites (`finding.from` and the `method` paths);
+- a number in the title, question, finding, caveats, captions, stat labels or notices is
+  not in a document the view cites (`finding.from`, the `method` paths and each notice's
+  `from`);
+- a notice has no kind, date, text or record, or its kind is not `corrected` or `retired`;
 - a file is not tracked by git.
 
 If a file the view names does not exist yet, the page says what it is waiting for
@@ -41,6 +43,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 | `title`, `question` | The page heading and the question the tool answers |
 | `finding` | `text`, `short` (for the index card), `label`, `scope` (for example "in two archives"), `from` (the document that states it) |
 | `caveats` | Plain sentences shown beside the finding |
+| `notices` | Changes made after a check: `kind` (`corrected` or `retired`), `date` (YYYY-MM-DD), `text`, and `from`, the validation log or retest that records it. Shown above the finding, newest first, and as a tag on the index card, so a reader of an old link sees the change first |
 | `datasets` | Files to read, see below |
 | `stats` | Up to three headline numbers |
 | `charts`, `tables` | See below |
@@ -92,6 +95,19 @@ the like.
 
 `{"dataset": ..., "title": ..., "columns": [{"col": ..., "label": ..., "format": ...}],
 "sort": ..., "max_rows": ...}`. Tables can be sorted by any column and filtered.
+
+## Browser check
+
+CI opens every built page in Chromium at phone and desktop width, light and dark, and
+fails on serious accessibility findings (axe), script errors, a page wider than a phone,
+or a sort or map control that does not respond. Screenshots and `report.md` are kept as
+the `browser-check` artifact. To run it locally where a browser can be installed:
+
+```
+python site/build.py --out site/_build
+cd site/tests/browser && npm install && npx playwright install chromium
+node check.mjs ../../_build ../../_browser
+```
 
 ## Pages built now
 

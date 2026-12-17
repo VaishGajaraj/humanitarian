@@ -1,0 +1,10 @@
+{
+  "name": "site-browser-check",
+  "private": true,
+  "description": "Opens every built page in a real browser: accessibility (axe), phone-width overflow, script errors, and the sort and map controls.",
+  "type": "module",
+  "dependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "playwright": "1.49.1"
+  }
+}

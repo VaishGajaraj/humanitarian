@@ -46,6 +46,9 @@ sys.path.insert(0, str(ROOT / "common" / "src"))
 from hcommon.safety import FORBIDDEN_KEYS, assert_no_coordinates_in_text  # noqa: E402
 
 LABELS = ("confirmed", "likely", "unverified")
+# A notice tells a reader of an old link that the page changed after a check.
+NOTICE_KINDS = {"corrected": "Corrected", "retired": "Part retired"}
+DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)")
 NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/"
@@ -748,6 +751,7 @@ def check_prose(view: dict, docs_text: str) -> None:
     fields += [c.get("title", "") + " " + c.get("caption", "") for c in view.get("charts", [])]
     fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
     fields += [s["label"] for s in view.get("stats", [])]
+    fields += [n["text"] for n in view.get("notices", [])]
     for text in fields:
         assert_no_coordinates_in_text(text, f"view {view['id']}")
         for number in numbers_in(text):
@@ -758,7 +762,38 @@ def check_prose(view: dict, docs_text: str) -> None:
 
 def cited_docs(view: dict) -> list[str]:
     docs = [view["finding"]["from"]] + [m["path"] for m in view.get("method", [])]
+    docs += [n["from"] for n in view.get("notices", []) if "from" in n]
     return list(dict.fromkeys(docs))
+
+
+def check_notices(view: dict) -> None:
+    for n in view.get("notices", []):
+        for key in ("kind", "date", "text", "from"):
+            if not n.get(key):
+                raise ViewError(f"view {view['id']}: a notice needs {key!r}")
+        if n["kind"] not in NOTICE_KINDS:
+            raise ViewError(f"view {view['id']}: notice kind must be one of {', '.join(NOTICE_KINDS)}")
+        if not DAY.match(n["date"]):
+            raise ViewError(f"view {view['id']}: notice date must be YYYY-MM-DD, not {n['date']!r}")
+
+
+def render_notices(view: dict, repo: str, commit: str) -> str:
+    """Newest first, above the finding, so a reader of an old link sees the change before anything else."""
+
+    out = []
+    for n in sorted(view.get("notices", []), key=lambda n: n["date"], reverse=True):
+        out.append(f'<aside class="notice {esc(n["kind"])}" role="note">'
+                   f'<p class="notice-head"><strong>{esc(NOTICE_KINDS[n["kind"]])}</strong> '
+                   f'<time datetime="{esc(n["date"])}">{esc(human_date(n["date"]))}</time></p>'
+                   f'<p>{esc(n["text"])}</p>'
+                   f'<p class="notice-from">Recorded in <a href="{repo}/blob/{commit}/{esc(n["from"])}"><code>{esc(n["from"])}</code></a>.</p>'
+                   f'</aside>')
+    return "".join(out)
+
+
+def latest_notice(view: dict) -> dict | None:
+    notices = view.get("notices", [])
+    return max(notices, key=lambda n: n["date"]) if notices else None
 
 
 # ---------------------------------------------------------------- pages
@@ -798,6 +833,28 @@ No position of a person, village or site is published here.</p>
 """
 
 
+def render_downloads(vid: str, datasets: list, repo: str) -> str:
+    """One line per table on the page; a committed file read by two tables is linked once."""
+
+    seen: set[str] = set()
+    items = []
+    for d in datasets:
+        links = []
+        fresh = [st for st in d.stamps if st.path not in seen]
+        for k, st in enumerate(d.stamps):
+            if st.path in seen:
+                continue
+            seen.add(st.path)
+            name = "full file" if len(fresh) == 1 else f"full file {k + 1}"
+            links.append(f'<a href="{repo}/blob/{st.commit}/{esc(st.path)}">{name}</a> '
+                         f'<span class="hash" title="SHA-256 of the full file">sha256 {esc(st.sha256[:12])}</span>')
+        if not links:
+            links.append("full file linked above")
+        items.append(f'<li><a href="../data/{esc(vid)}/{esc(d.id)}.csv" download>{esc(d.id)}.csv</a> '
+                     f'({d.stamp.rows} rows, the columns shown here) · ' + " · ".join(links) + '</li>')
+    return "".join(items)
+
+
 def badge(label: str, scope: str = "") -> str:
     scope_html = f' <span class="scope">{esc(scope)}</span>' if scope else ""
     return f'<span class="badge {esc(label)}"><span class="badge-mark" aria-hidden="true"></span>{esc(label)}</span>{scope_html}'
@@ -819,6 +876,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             raise ViewError(f"view {vid}: missing {key!r}")
     if view["finding"].get("label") not in LABELS:
         raise ViewError(f"view {vid}: the finding needs a label, one of {', '.join(LABELS)}")
+    check_notices(view)
     docs = cited_docs(view)
     docs_text = ""
     for rel in docs:
@@ -875,13 +933,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
     sources = "".join(f'<li>{esc(s["name"])}' + (f' (<a href="{esc(s["url"])}">{esc(s.get("link_text", "source"))}</a>)'
                                                    if s.get("url") else "") + "</li>"
                       for s in view.get("sources", []))
-    downloads = "".join(
-        f'<li><a href="../data/{esc(vid)}/{esc(d.id)}.csv" download>{esc(d.id)}.csv</a> '
-        f'({d.stamp.rows} rows, the columns shown here) · '
-        + " · ".join(f'<a href="{repo}/blob/{st.commit}/{esc(st.path)}">full file{"" if len(d.stamps) == 1 else " " + str(k + 1)}</a> '
-                     f'<span class="hash" title="SHA-256 of the full file">sha256 {esc(st.sha256[:12])}</span>'
-                     for k, st in enumerate(d.stamps)) + '</li>'
-        for d in datasets.values())
+    downloads = render_downloads(vid, list(datasets.values()), repo)
     changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
                         f'<a href="{repo}/commit/{esc(c["commit"])}">{esc(c["subject"])}</a></li>' for c in changes)
     status = "waiting" if missing else "live"
@@ -893,6 +945,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 <h1>{esc(view["title"])}</h1>
 <p class="question">{esc(view["question"])}</p>
 </header>
+{render_notices(view, repo, config["commit"])}
 <div class="view-grid">
 <section class="finding" aria-labelledby="finding-h">
 <h2 id="finding-h" class="kicker">What the data shows</h2>
@@ -939,6 +992,10 @@ def index_page(built: list[BuiltView], config: dict) -> str:
         for b in sorted(groups.get(group, []), key=lambda b: (b.view.get("order", 99), b.view["id"])):
             v = b.view
             state = ('<span class="state waiting">waiting for data</span>' if b.status == "waiting" else "")
+            note = latest_notice(v)
+            if note:
+                state += (f'<span class="state {esc(note["kind"])}">{esc(NOTICE_KINDS[note["kind"]].lower())} '
+                          f'{esc(human_date(note["date"]))}</span>')
             cards.append(f"""<li class="card"><a href="views/{esc(v["id"])}.html">
 <p class="eyebrow">{esc(v["tool"])}</p>
 <h3>{esc(v["title"])}</h3>

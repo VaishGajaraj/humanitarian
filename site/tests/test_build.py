@@ -125,3 +125,39 @@ def test_share_bins_match_the_script():
 def test_view_ids_match_file_names():
     for path in (SITE / "views").glob("*.json"):
         assert json.loads(path.read_text(encoding="utf-8"))["id"] == path.stem
+
+
+NOTICE = {"kind": "corrected", "date": "2026-01-02", "text": "Share was 40% before a check.", "from": "doc.md"}
+
+
+def test_notice_shows_above_the_finding(repo):
+    html = make(view(notices=[NOTICE])).html
+    assert 'class="notice corrected"' in html and "2 Jan 2026" in html
+    assert html.index('class="notice') < html.index('class="finding"')
+
+
+def test_notice_marks_the_index_card(repo):
+    b = make(view(notices=[NOTICE], group=CONFIG["groups"][0]))
+    assert 'class="state corrected"' in build.index_page([b], CONFIG)
+
+
+def test_refuses_notice_with_bad_kind(repo):
+    with pytest.raises(build.ViewError, match="kind"):
+        make(view(notices=[{**NOTICE, "kind": "updated"}]))
+
+
+def test_refuses_notice_without_a_record(repo):
+    with pytest.raises(build.ViewError, match="from"):
+        make(view(notices=[{k: val for k, val in NOTICE.items() if k != "from"}]))
+
+
+def test_refuses_notice_number_not_in_its_record(repo):
+    with pytest.raises(build.ViewError, match="not in the"):
+        make(view(notices=[{**NOTICE, "text": "Share was 55% before a check."}]))
+
+
+def test_full_file_linked_once_when_two_tables_read_it(repo):
+    v = view(datasets=[{"id": "d", "path": "a.csv", "columns": ["iso3", "share"]},
+                       {"id": "e", "path": "a.csv", "columns": ["iso3"]}])
+    html = make(v).html
+    assert html.count(">full file</a>") == 1 and "full file linked above" in html
