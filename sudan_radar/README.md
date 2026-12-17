@@ -100,6 +100,10 @@ python -m pytest
 
 ## Status
 
+Fire flags (17 December 2026): NOAA's VIIRS fire product flagged 56 to 57% of the 55
+confirmed burned villages within 1 km, against about one in ten nearby or a year later;
+the misses were not cloud. See `docs/fire_flags.md`.
+
 - [x] Novelty check
 - [x] Guardrails, event schema, change detection, scoring, with tests
 - [x] Scene search for Sentinel-1 and NISAR per event window
