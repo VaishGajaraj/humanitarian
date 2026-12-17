@@ -137,6 +137,7 @@ copying it.
 | `gapwatch.ledger` | Build a country-by-quarter coverage table; quarter helpers. |
 | `gapwatch.exposure` | Count dated, located items (any CSV of date, latitude, longitude, weight) that fell where the sensor was dark, by country and year. Counts only. `--minimum 1` asks for places with no pass at all. |
 | `gapwatch.weigh` | Read ledger tables and average any column over any quarters, by country or weighted by land area. |
+| `gapwatch.plans` | Read ESA's published Sentinel-1 acquisition plans (KML), combine overlapping files, and count planned passes per country on the ledger's grid; `gapwatch plan --check` sets them beside the archive. See `ledger/plans/`. |
 | `gapwatch.chart` | One-page SVG of a share by quarter. |
 
 Parts that are not about radar coverage (quarters and seasons, grid cells, outlines,
