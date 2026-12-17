@@ -64,7 +64,7 @@ sources against our findings (`research/2026-12-17-reading-list/`,
   17 Dec, third test: an open image model (CLIP) read clue kinds from 110 street
   photos with known GPS; 4.5% ended within 10 sites of a 12 km box, against 24.5% for
   a perfect reader and 0% for guessing. Railways, water and factories read well; signed
-  places never. Validation rerun the same day: both earlier tests reproduce exactly.
+  places never. Validation reruns the same day: the caption test and the photo test reproduce exactly; the first test reproduces with its own code and rises with the later clue kinds (both stated).
   Next: read signs in the photo (text recognition), sun and shadow checks.
 
 - **Plan reader (started 17 Dec).** `gapwatch/ledger/plans/`: ESA's published
