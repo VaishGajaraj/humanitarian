@@ -265,3 +265,48 @@ carrying.
 - **Lesson.** Twice today a conclusion rested on one measure when the data held a
   second that disagreed (the threshold, and the fire reach). Before writing a
   comparison up, run it on every measure the data already has.
+
+## Review of the manifesto, the flight ledger and the access ledger, 17 December 2026
+
+Vaish asked for another hard look. An independent reviewer read the manifesto, the
+flight-tracking ledger and the access ledger against their sources, without my
+conclusions. What it found, and what changed:
+
+- **The manifesto said more than one archive shows.** The Kyiv (243) and Gaza (182)
+  counts are NASA's copy only and cover calendar 2023 and 2024, not "the two years after
+  15 April 2023". "Nearly a quarter" of the world's land is one archive; it is now "a
+  fifth to a quarter" (21 to 26%), against 1 to 3% in 2019 and 2020 and under 1% in 2021,
+  with the two-archive figure (about 28% of 139 countries, land mode) beside it.
+  [confirmed against `gapwatch/ledger/world/global.csv` and `radar_blind_spot.md`]
+- **A quote I could not find.** The manifesto quoted Lo et al. (Stanford, 2026) as saying
+  "many events are likely undetected". Read in the paper itself today, that sentence is
+  not there. Replaced with two sentences that are (coverage "is limited to locations
+  where there are ground stations"; "the lack of detection is more likely due to lack of
+  information"), cited to the PDF. [confirmed, read in the paper]
+- **The manifesto's flight bullet was stale** ("planned; hosts not reachable") after the
+  ledger was merged. Now it gives the result and the radar overlap.
+- **Over-general and unsourced lines.** "In the restrictions on record, governments kept
+  their own access" is now limited to Gaza 2023 and the Middle East 2026. The Chinese
+  sanctions claim now has its own access-ledger row (30, May 2026, via CJR; the notice
+  itself not read). "A company whose biggest customer is the government" had no source;
+  CJR says defense and intelligence is Planet's fastest-growing business, and that is
+  what the ledger now says.
+- **Access ledger labels.** Rows 2 and 21 showed fetch summaries inside quote marks; they
+  are now marked as paraphrases, and row 2 is likely, not confirmed. Row 4a ("shutter
+  control never invoked") is likely: an absence cannot be confirmed from outside. The
+  Iran comparison is confounded by Sentinel-1C and 1D entering service between the two
+  windows; it now says so and claims only that free coverage did not fall.
+- **The flight ledger.** NIC counts included ground positions and were not shared by
+  area; fixed and recounted (finding M moved from 13, 8, 8 to 12, 10, 8 of the top 15).
+  Northern Cyprus was missing from the Mediterranean list. Heavy jamming can itself
+  remove positions, so "not measurable" can be interference as well as no receiver; and
+  Lebanon and the Palestinian territories look measurable only because they share
+  squares with Israel and Cyprus. Both now in the findings. Per-square day files are no
+  longer published. The reviewer also suspected the area-sharing explained Liechtenstein
+  and Switzerland's high low-NIC shares; it does not (sharing scales counts, not shares),
+  and that is now written down.
+- **What holds:** H1 and H2 as published; heard and unheard counts were identical in all
+  35 recounted days; no satellite (ADS-C) positions in the archive; the radar ledger.
+- **Still weak:** the flight ledger is one network (adsb.lol); its 1 degree grid cannot
+  speak for small countries; the low-NIC ranking is exploratory and unchecked against
+  NOTAMs; the pre-registration commit lives on a branch, because tags could not be pushed.

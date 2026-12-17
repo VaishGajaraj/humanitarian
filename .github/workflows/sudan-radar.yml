@@ -41,6 +41,8 @@ jobs:
       - name: Shared parts tests
         run: python -m pytest -q
         working-directory: common
+      - name: Flight-tracking ledger tests
+        run: python -m pytest -q adsb_ledger/tests
       - name: Install gapwatch
         run: python -m pip install -e "./common" -e "./gapwatch[test]"
       - name: gapwatch tests

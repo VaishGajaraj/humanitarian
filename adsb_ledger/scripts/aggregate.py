@@ -2,7 +2,7 @@
 
     python aggregate.py
 
-Reads results/cells/*.csv and cache/squares.csv (from country_squares.py) and writes
+Reads cache/cells/*.csv (git-ignored: per-square counts are not published) and cache/squares.csv (from country_squares.py) and writes
 results/ledger.csv and results/tests.md. The rules below were written down in
 ../README.md before any sample day was counted, and are not to be tuned to the result.
 """
@@ -13,31 +13,22 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from coverage_ledger import load_squares, load_watchlist, quarter_of
+
 HERE = Path(__file__).resolve().parent.parent
 PER_DAY = 8          # heard aircraft-slots per sample day a square needs to be measurable
 HEARD_SHARE = 0.5    # and at least this share of its flown slots must be heard
-NIC_MIN = 100        # positions with a NIC value before a low-NIC share is reported
 EU27 = set("AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT "
            "NLD POL PRT ROU SVK SVN ESP SWE".split())
 COPERNICUS = EU27 | {"NOR", "ISL"}
 
 
-def quarter(name: str) -> str:
-    y, m, _ = name.split("-")
-    return f"{y}Q{(int(m) - 1) // 3 + 1}"
-
-
 def main() -> None:
-    squares = defaultdict(list)
-    land = defaultdict(float)
-    for r in csv.DictReader(open(HERE / "cache/squares.csv")):
-        a = float(r["area_km2"])
-        squares[(int(r["lat0"]), int(r["lon0"]))].append((r["iso3"], a))
-        land[r["iso3"]] += a
+    squares, land = load_squares(HERE / "cache/squares.csv")
     per_q = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))
     days = defaultdict(int)
-    for f in sorted((HERE / "results/cells").glob("*.csv")):
-        q = quarter(f.stem)
+    for f in sorted((HERE / "cache/cells").glob("*.csv")):
+        q = quarter_of(f.stem)
         days[q] += 1
         for r in csv.DictReader(open(f)):
             acc = per_q[q][(int(r["lat0"]), int(r["lon0"]))]
@@ -52,13 +43,15 @@ def main() -> None:
             if key not in squares or h + u == 0:
                 continue
             measurable = h >= PER_DAY * days[q] and h / (h + u) >= HEARD_SHARE
-            for iso, a in squares[key]:
+            # NIC counts are shared out by the share of the square's area each country
+            # holds, so a country touching a corner of a busy square does not get all of it.
+            for iso, a, frac in squares[key]:
                 t = tot[iso]
                 t[0] += a
                 if measurable:
                     t[1] += a
-                    t[4] += nn
-                    t[5] += nl
+                    t[4] += nn * frac
+                    t[5] += nl * frac
                 t[2] += h
                 t[3] += u
         for iso in sorted(land):
@@ -67,7 +60,7 @@ def main() -> None:
                 "iso3": iso, "quarter": q, "days": days[q], "land_km2": round(land[iso]),
                 "flown_km2": round(t[0]), "measurable_km2": round(t[1]),
                 "heard_slots": t[2], "unheard_slots": t[3],
-                "nic_n_measurable": t[4], "nic_low_measurable": t[5],
+                "nic_n_measurable": round(t[4]), "nic_low_measurable": round(t[5]),
             })
     out = HERE / "results/ledger.csv"
     with open(out, "w", newline="") as fh:
@@ -82,12 +75,7 @@ def share(r):
 
 
 def tests(rows) -> None:
-    watch = {}
-    for line in open(HERE.parent / "gapwatch/data/watchlist.csv"):
-        if line.startswith("#") or line.startswith("iso3"):
-            continue
-        iso, name = line.split(",")[:2]
-        watch[iso] = name
+    watch = load_watchlist()
     lines = ["# Pre-registered tests", "", "Computed by scripts/aggregate.py from results/ledger.csv. "
              "Rules and thresholds are in ../README.md and were fixed before counting.", ""]
     crisis = [r for r in rows if r["iso3"] in watch and r["flown_km2"] > 0]

@@ -26,11 +26,14 @@ went dark. Ranked next directions, with prior art and a reachability log:
   which needs an account.
 - **Open flight-tracking coverage (started).** `adsb_ledger/`: per-country,
   per-quarter share of flown land that adsb.lol's open archive hears well enough to judge
-  GPS interference, 35 sample days 2024 to 2026 (findings K to M). Next: tie it to the
-  satellite ledgers (which crisis countries are dark to both radar and flight tracking),
-  and a pre-registered test of the low-NIC hints outside EASA's regions against published
-  notices. Safety: grid cells and countries only; no aircraft tracks, no receiver
-  locations, no emitter localisation.
+  GPS interference, 35 sample days 2024 to 2026 (findings K to M). Tied to the radar
+  ledger on 17 Dec (finding N): Sudan, Chad, Libya and South Sudan were dark to both in
+  every quarter of 2024 to early 2025, Colombia in early 2024. Reviewed the same day and
+  the NIC counts fixed (README, "Changes after review"). The ledger join now lives in the
+  shared package as `hcommon.compare`, for any two country-quarter ledgers. Next: a pre-registered test of the low-NIC hints outside EASA's regions against
+  published notices, and the self-blinding test (does coverage fall where interference is
+  strongest, as in Kaliningrad?). Safety: countries only in public; no aircraft tracks,
+  no receiver locations, no emitter localisation.
 - **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product:
   56 to 57% of the 55 confirmed burned villages had a flag within 1 km, against 10 to
