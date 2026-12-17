@@ -103,6 +103,8 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | Bootstrap intervals on the VH hint | done 16 Dec: AUC 0.75 (0.61 to 0.86) and 0.78 (0.65 to 0.89); still exploratory |
 | Coherence | needs an Earthdata login (NISAR) or a reachable Sentinel-1 SLC archive |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
+| Fire flags, VIIRS and MODIS, on the 55 villages of 2024 | done 17 Dec: VIIRS 31 of 55, MODIS 5 of 55 (`docs/fire_flags.md`) |
+| MODIS on the 2003-04 Darfur burnings | blocked: the US State Department's list of villages confirmed damaged or destroyed, 2003 to 2010, is a CSV on the Humanitarian Data Exchange (data.humdata.org), which this machine can't reach. Whether that list leaned on fire data is unverified; check its notes first |
 
 **Blocks only Vaish can lift:** a NASA Earthdata login, and either running the
 search and download steps on his own machine or allowing this cloud machine to reach
