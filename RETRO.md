@@ -522,3 +522,12 @@ not keep.
   Lesson kept for every future link test: run a lead (future-value) placebo as part of
   the first pre-registration, not after.
 
+
+## Second validation pass on the manifesto and flight work, 17 December 2026 (evening)
+
+Numbers held: a second archive day recounted byte-identical, every flight output rebuilt
+unchanged, and the manifesto's 7 to 15% and 84 to 93% recomputed from the ledger. Two
+citation fixes: footnote 10 presented Bloomberg's reported speech as a spokesperson's
+quote, and ESA's observation scenario page now returns 404 (noted where cited). The log
+is `adsb_ledger/VALIDATION.md`. Lesson kept: write "X reports that Y said", not "Y said",
+unless the source prints Y's own words in quotation marks.
