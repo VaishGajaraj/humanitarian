@@ -92,6 +92,12 @@ class Calibration:
         return [kinds[i] for i in order[:top]]
 
 
+def _embedding(out):
+    """The projected embedding: older transformers return a tensor, newer ones an
+    output object whose pooler_output holds it."""
+    return out if hasattr(out, "norm") else out.pooler_output
+
+
 class ClipReader:
     """Scores photos against the clue prompts and against place names with a CLIP model."""
 
@@ -110,7 +116,7 @@ class ClipReader:
         if key not in self._text_cache:
             with self._torch.no_grad():
                 t = self.proc(text=list(prompts), return_tensors="pt", padding=True).to(self.device)
-                f = self.model.get_text_features(**t)
+                f = _embedding(self.model.get_text_features(**t))
                 self._text_cache[key] = f / f.norm(dim=-1, keepdim=True)
         return self._text_cache[key]
 
@@ -122,7 +128,7 @@ class ClipReader:
             ims = [Image.open(p).convert("RGB") if isinstance(p, (str, Path)) else p for p in images[i : i + batch]]
             with self._torch.no_grad():
                 px = self.proc(images=ims, return_tensors="pt").to(self.device)
-                f = self.model.get_image_features(**px)
+                f = _embedding(self.model.get_image_features(**px))
             out.append(f / f.norm(dim=-1, keepdim=True))
         return self._torch.cat(out)
 

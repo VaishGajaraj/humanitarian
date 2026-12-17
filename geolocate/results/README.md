@@ -205,3 +205,57 @@ from the camera's GPS, not from anyone's geolocation.
 - **Known limits:** most photos are taken from cars on roads, many outside towns, and
   Russia and Kazakhstan supply most groups. Rural map data is thinner, which hurts the
   best case and the photo alike. One prompt per kind, never tried before the run.
+
+### Results of the third test (run 17 Dec 2026)
+
+Run as planned; the files are `photo_clues.csv`, `photo_summary.csv` and `PHOTO_RUN.md`.
+Three code fixes came after the plan was committed and before any score was seen: an
+adapter for the newer `transformers` output type, saving the boxes, and reusing saved
+map grids. None changes how anything is scored.
+
+**Sample.** 90 of the 200 photos were outside their 12 km box and dropped, as the plan
+says, because the dataset's "city" is often a district far wider than 12 km. That
+leaves 110 photos in 33 of the 40 groups, from Russia 39, Belarus 23, Kazakhstan 22,
+Latvia 7, Bulgaria 5, Romania 5, Poland 4, Georgia 3 and Moldova 2. No Ukrainian group
+was drawn.
+
+| Clues from | Photos with a clue | True spot in a candidate site | Within 10 sites, share of all 110 |
+|---|---|---|---|
+| The photo (CLIP, score at least 1.5 above usual) | 37 (34%) | 6 of 37 (16%) | 5 (4.5%) |
+| Same, one clue allowed missing | 29 | 3 of 29 | 3 (2.7%) |
+| Chance (same number of kinds, any in the box) | 37 | 2 of 37 (5%) | 0 |
+| Best case (kinds the map shows at the true spot) | 35 | 34 of 35 | 27 (24.5%) |
+
+**Likely, for photos like these:** reading clue kinds from a street photo with an
+off-the-shelf image model narrows a 12 km box far less than a perfect reader would
+(4.5% of photos within ten sites, against 24.5%), though more than guessing (0%). The
+sample is small and the gap between the photo and chance rests on six photos.
+
+**Which kinds the model gets right.** For each kind the model reported, how often the
+map shows it within 150 m of the true spot, against how often it does for all 110:
+
+- Railway: 5 of 7, against 13% of all photos.
+- Water: 4 of 12, against 11%. Industrial land: 2 of 2, against 16%.
+- Major road: 4 of 4, against 70%, so this tells almost nothing.
+- Every signed kind (university 13 times, hotel 6, station 5, supermarket 4,
+  monument 4, pharmacy 2 and others): never right. Cemetery: 1 of 7.
+
+Physical things the eye can see (tracks, water, factories) carry the signal. Signed
+kinds need the sign read, and a general model guessing "university" from a façade is
+noise.
+
+**The single highest kind, every photo.** The true spot had that kind within 150 m for
+32 of 110 photos (29%), median 2 sites when found. This flatters the method: the top
+pick was a major road 19 times, and one site can be a whole road network. Where it was
+found, the candidate cells covered a median 4% of the box (about 6 km2), so it is a
+narrower area, not a place.
+
+**Choosing the country,** among the 17 candidates: StreetCLIP right first time for 46%
+of photos and within its top three for 75%; plain CLIP 36% and 71%. Most photos are
+from Russia, Belarus and Kazakhstan, so these shares mostly measure telling those three
+apart.
+
+**Limits found in the run.** The best case missed one photo it should not: the true
+point is checked at its own position but the map grid at cell centres up to 35 m away.
+The first test avoided this with a 135 m search for 100 m clues; this one did not.
+Most photos are from cars on main roads, which is why major roads dominate.

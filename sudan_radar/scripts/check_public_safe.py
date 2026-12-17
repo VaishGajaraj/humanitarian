@@ -38,6 +38,8 @@ ALLOWED = {
     "gapwatch/tests/conftest.py",  # synthetic squares in open ocean
     "gapwatch/tests/test_gapwatch.py",  # synthetic squares in open ocean
     "geolocate/tests/test_search.py",  # hand-placed shapes in the open Atlantic
+    "geolocate/results/rerun_17dec/coverage.csv",  # shares and counts per city, no coordinates
+    "geolocate/results/rerun_17dec/narrowing.csv",  # shares and counts per city, no coordinates
     "geolocate/tests/test_names_text.py",  # made-up places in the open Atlantic
     "geolocate/scripts/evaluate.py",  # whole-city boxes (tens of km), no sites
     "common/tests/test_periods_grid.py",  # a pattern example for the shared coordinate check

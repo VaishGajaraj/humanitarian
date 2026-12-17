@@ -128,12 +128,29 @@ before the run, [`results/README.md`](results/README.md) section 4).
   Kharkiv in the best-case test. Names (a mall, a street, a numbered school) did most
   of that work: median 15 sites when found, against 75 for kinds alone.
 
+## Third test (17 Dec 2026): clues read from street photos by an image model
+
+`geolocate.imageclues` reads clue kinds and the likely country from a photo with an
+open CLIP model (optional extra: `pip install -e '.[image]'`). Tested on 110 street
+photos with known GPS from OpenStreetView-5M (plan committed before the run,
+[`results/README.md`](results/README.md) section 5):
+
+- 4.5% of photos ended within ten candidate sites of a 12 km box, against 24.5% with
+  the clues a perfect reader would name and 0% for guessed clues.
+- Railways, water and industrial land were read far better than guessing; shops,
+  hotels, stations and other signed places were never right.
+- StreetCLIP named the right country first for 46% of photos and in its top three for
+  75%, among 17 countries.
+
+```python
+from geolocate import ClipReader, Calibration
+reader = ClipReader("openai/clip-vit-large-patch14")
+cal = Calibration.fit(reader.kind_scores(calibration_photos))
+kinds = [cal.pick(row) for row in reader.kind_scores(photos)]   # kinds seen in each photo
+```
+
 ## Not built yet
 
-- Choosing the search area from the photo with an open image model (GeoCLIP, MIT; or
-  StreetCLIP, non-commercial). Both need CLIP weights from Hugging Face, which this
-  machine cannot reach.
-- A test where the clues are read from the footage itself. Captions are short and were
-  written after the footage was placed, so they are neither the footage nor a fair
-  stand-in for it.
+- Reading signs in the photo (text recognition), since signed places were the clue
+  kind the image model could not guess.
 - Sun and shadow checks (is the shadow direction right for the claimed place and time?).
