@@ -77,8 +77,11 @@ different things (share of events against share of land), so read the gap betwee
 Ukraine, Gaza and Israel, Syria, Somalia, Mali, Ethiopia and Afghanistan had no dark events at
 all. Nigeria, Burkina Faso and Myanmar had a handful, all in 2024. Russia had 10 of 3,508.
 
-Argentina's 132 events in 2022 are all dark; why UCDP records that many events there that year
-is unverified and worth checking before anyone quotes it.
+Argentina's 132 events in 2022 are all dark, and they are one case: UCDP records them as
+one-sided violence by the Los Monos gang against civilians, all in Rosario department of
+Santa Fe province. Rosario is a city the people ledger already found dark in 2022, and there
+the radar image itself had no data at the city on every date checked, so the dark count is
+right and not an outline error (`../people/README.md`, "The second archive"). [confirmed]
 
 ## Caveats
 

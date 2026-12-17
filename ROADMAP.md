@@ -300,8 +300,9 @@ Next for 2b, in order:
   of deaths, 2021 to 2025, fell where free radar was dark, against 23.5% of land. Sudan
   holds 85% of the dark deaths of 2022 to 2024 (90% of its own 2024 deaths dark).
   Without Sudan the dark share of deaths is under 1% every year.
-- **Next.** Repeat in the NASA archive (ASF); check Argentina 2022 (132 events, all
-  dark) against UCDP's own notes; a cut by violence type.
+- **Checked.** Argentina 2022 (132 events, all dark) is one gang's violence in Rosario,
+  a city the image itself shows was off the swath in 2022.
+- **Next.** Repeat in the NASA archive (ASF); a cut by violence type.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and
   recording itself may have dropped where nobody could see; that bias runs toward
