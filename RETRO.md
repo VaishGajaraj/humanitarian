@@ -221,3 +221,47 @@ What went badly:
   Russia, the United States and Fiji and said "about a fifth". With them counted the
   answer is nearly a quarter of the world's land outside Antarctica; Russia alone is
   about a third of the dark area.
+
+## Retrospective, 17 December 2026 (after the fire and one-satellite work)
+
+Vaish asked for another hard look at everything so far. I re-ran each headline against
+the measures the repo already holds, looking for a claim that one choice of mine was
+carrying.
+
+- **The three-pass line holds, and the headline gets plainer.** Every "dark" figure in
+  gapwatch used one line I drew: fewer than three passes a quarter. I had never tested
+  it. The ledger also records squares with no pass at all: 21.9% of the world's land had
+  none in a typical quarter of 2022 Q1 to 2025 Q1, against 23.5% under three, and 0.7%
+  in 2019 to 2021. Sudan 82% against 83%. So the hole was not thin coverage; it was no
+  images at all. [confirmed for this archive] (gapwatch critique 44)
+- **The one-satellite comparison, merged hours earlier, was overstated.** It said Sudan
+  was about as dark when one satellite flew in early 2016 (89%) as in 2023 (83%), so the
+  2022 plan simply brought the 2016 map back. On the no-pass line, 22% of Sudan got no
+  image in early 2016 and 82% in 2023; Chad 2% and 46%, Angola 40% and 86%. Globally,
+  land under three passes fell from 37% to 24% while land with no pass rose from 20% to
+  23%. The 2023 plan widened regular coverage and stopped the occasional passes that
+  had still reached Sudan. Corrected in the world README, editorial finding L, the
+  ROADMAP and draft post 2. [confirmed for this archive] (critique 45)
+- **The fire miss rate was quoted at the wrong reach.** The editorial plan said the
+  most-used open fire check "misses close to half" of confirmed burnings. Close to half
+  (43 to 44%) is NOAA's product within 1 km. The most-used check, NASA's within 2 km,
+  missed 29% of the same villages in Yale's own records. Both are floors, because the
+  confirmed lists were partly found with fire data. Corrected in `fire_flags.md` and
+  editorial finding K. [confirmed for these 55 villages]
+- **What holds after this pass:** the 2022 to 2025 gap and its size in two archives; the
+  zero-image counts for Sudan's cities; the people counts (being recounted on the
+  no-pass line now); the swath-edge check; Europe's 0% dark; the negative village
+  results and the failed planted-area signal.
+- **What is still weak, in order of how much it could move a headline:**
+  1. Every coverage count is one mission. "Dark" means dark to free Sentinel-1, not to
+     every radar; Canada's RADARSAT Constellation, Japan's ALOS-2 and commercial radars
+     are not counted, and their archives are not open.
+  2. Counts use catalogue outlines, not pixels. The edge check settled this for people
+     at 150 cities, not for the land shares.
+  3. The 2016 comparison and the fire test are in one archive or one product each.
+  4. The village radar test used one track and early-rains windows only; coherence and
+     L-band are untested.
+  5. Who chose the 2022 plan's additions is not in anything I have read.
+- **Lesson.** Twice today a conclusion rested on one measure when the data held a
+  second that disagreed (the threshold, and the fire reach). Before writing a
+  comparison up, run it on every measure the data already has.

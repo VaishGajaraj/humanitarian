@@ -122,6 +122,23 @@ event or place in them. A plain `weight` column is read too: `scripts/city_quart
 turns Natural Earth's populated places into city-quarters weighted by population, which
 is how `ledger/people/` counts city-dwellers in the dark.
 
+
+## Reusable parts
+
+Each module works on its own and takes its network access as an argument, so other
+projects in this repository can import it (`pip install -e ./gapwatch`) instead of
+copying it.
+
+| Module | What it does |
+|---|---|
+| `gapwatch.catalogue` | Search Sentinel-1 scenes in Microsoft Planetary Computer or NASA ASF for any outline and dates, with retries. |
+| `gapwatch.boundaries` | Natural Earth country outlines, cached in a local folder. |
+| `gapwatch.coverage` | Count passes over grid cells or points from scene outlines, with a swath-edge margin. |
+| `gapwatch.ledger` | Build a country-by-quarter coverage table; quarter helpers. |
+| `gapwatch.exposure` | Count dated, located items (any CSV of date, latitude, longitude, weight) that fell where the sensor was dark, by country and year. Counts only. `--minimum 1` asks for places with no pass at all. |
+| `gapwatch.weigh` | Read ledger tables and average any column over any quarters, by country or weighted by land area. |
+| `gapwatch.chart` | One-page SVG of a share by quarter. |
+
 ## Safety
 
 - Country level only. The report holds country codes, counts, shares, flags and

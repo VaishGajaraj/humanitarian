@@ -265,11 +265,30 @@ here. Added the same day (exploratory, not pre-registered): Yale's own reports s
 used VIIRS to help find and date these villages, and their per-village VIIRS checks agree
 with this run (every village flagged here had a detection in Yale's check; 16 of 55 had a
 detection in neither). So the set leans toward burnings the fire satellites saw, and the
-true miss rate is likely higher than 43 to 44% [likely]. The angle for a post: the
-most-used open check for burnings misses close to half of confirmed ones in clear weather,
-and the confirmed lists are partly built from that same check, so "no fire detected" is
-not a finding and fire flags alone cannot be how burnings are found. Aggregate rates
+true miss rate is likely higher [likely]. How high depends on the check: 43 to 44% had
+no NOAA flag within 1 km; 29% had no detection in Yale's own check of NASA's data within
+2 km (a floor, for the same reason). The angle for a post: at least three in ten
+confirmed burnings left no trace in the open fire data even at a 2 km reach, in clear
+weather, and the confirmed lists are partly built from that same data, so "no fire
+detected" is not a finding and fire flags alone cannot be how burnings are found.
+(Corrected 17 Dec: an earlier version said the most-used check misses "close to half";
+that figure is NOAA's at 1 km, not NASA's at 2 km.) Aggregate rates
 only; no sites.
+
+### L. In 2016 one satellite still glanced at Sudan; in 2023 it left four fifths of it with nothing
+
+When Sentinel-1 last flew alone, in the first half of 2016, about four fifths of Sudan
+got at least one radar image a quarter, though most of it fewer than three. In 2023, also
+one satellite, 82% of Sudan got none (Chad 2% to 46%, Angola 40% to 86%). Meanwhile the
+regular plan was widened to India, DR Congo, Somalia, Mali, Niger and Mauritania. Globally,
+land with fewer than three passes fell from 37% to 24% between the two periods, while land
+with no pass rose from 20% to 23%. ESA's mission manager said the 2022 plan was tuned
+"compared to 2016". Source: `gapwatch/ledger/world/one_satellite.csv` and the world ledger
+README; ESA FRINGE 2023 slides (access ledger 18c). Status: [confirmed for this archive]
+for the shares (17 Dec); [unverified] for who chose and why. A first version of this
+finding, merged the same day, compared only the fewer-than-three measure and missed the
+difference (gapwatch critique item 45). The angle for a post: the plan that was meant to
+preserve the 2016 time series did not preserve Sudan's. Country shares only.
 
 ## Post ideas, soonest first
 
