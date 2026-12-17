@@ -135,6 +135,18 @@ def kind_geometries(tables: dict, frame: LocalFrame, kinds: dict[str, Rule] = AL
     return out
 
 
+_TOKEN_CACHE: dict[int, tuple[object, list[list[list[str]]]]] = {}
+
+
+def _name_tokens(table) -> list[list[list[str]]]:
+    """Name words of every spelling of every row, computed once per table."""
+    hit = _TOKEN_CACHE.get(id(table))
+    if hit is None or hit[0] is not table:
+        rows = [[tokens(v) for v in all_names(n)] for n in table.column("names").to_pylist()]
+        hit = _TOKEN_CACHE[id(table)] = (table, rows)
+    return hit[1]
+
+
 def named_geometries(
     tables: dict, frame: LocalFrame, query: str, kind: str | None = None, layers: tuple[str, ...] = ("place", "segment")
 ) -> np.ndarray:
@@ -159,7 +171,7 @@ def named_geometries(
         table = tables.get(layer)
         if table is None or table.num_rows == 0 or "names" not in table.column_names:
             continue
-        names = table.column("names").to_pylist()
+        names = _name_tokens(table)
         conf = table.column("confidence").to_pylist() if "confidence" in table.column_names else None
         rows = table.select([c for c in table.column_names if c != "geometry"]).to_pylist() if number_only else None
         keep = [
@@ -168,7 +180,7 @@ def named_geometries(
             if n
             and (not number_only or ALL_KINDS[kind][1](rows[i]))
             and (conf is None or (conf[i] or 0) >= MIN_PLACE_CONFIDENCE)
-            and any(matches(q, tokens(v)) for v in all_names(n))
+            and any(matches(q, t) for t in n)
         ]
         if keep:
             geoms = shapely.from_wkb(table.column("geometry").take(keep).to_numpy(zero_copy_only=False))

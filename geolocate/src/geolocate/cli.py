@@ -15,25 +15,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import shapely
 
-from .features import ALL_KINDS, PHYSICAL, SIGNED, LocalFrame, kind_geometries, named_geometries
-from .overture import BBox, fetch_area
-from .search import Grid, near_masks, search, site_table
+from .api import OpenMap
+from .features import ALL_KINDS, PHYSICAL, SIGNED
 from .textclues import parse
 
 
 def _name_label(name: str, kind: str | None) -> str:
     return f"name:{name}" + (f" ({kind})" if kind else "")
-
-
-def _clue_geoms(tables, frame, kinds: list[str], names: list[str]) -> dict[str, np.ndarray]:
-    geoms = kind_geometries(tables, frame, {k: ALL_KINDS[k] for k in kinds})
-    for n in names:
-        numbered = [k for name, k in parse(n).names if name.isdigit() and k]
-        kind = numbered[0] if numbered else None
-        geoms[_name_label(n, kind)] = named_geometries(tables, frame, n, kind)
-    return geoms
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,30 +63,22 @@ def main(argv: list[str] | None = None) -> int:
     if not a.clue and not a.name:
         p.error("give at least one --clue or --name")
     west, south, east, north = (float(v) for v in a.bbox.split(","))
-    bbox = BBox(west, south, east, north)
-    frame = LocalFrame(*bbox.centre)
-    tables = fetch_area(bbox, Path(a.cache))
-    geoms = _clue_geoms(tables, frame, a.clue, a.name)
-    labels = list(geoms)
+    m = OpenMap.fetch(west, south, east, north, a.cache)
 
     if a.cmd == "check":
         lon, lat = (float(v) for v in a.at.split(","))
-        x, y = frame.to_xy(lon, lat)
-        point = shapely.Point(float(x), float(y))
-        for label in labels:
-            g = geoms[label]
-            d = float(np.min(shapely.distance(g, point))) if len(g) else float("nan")
-            print(f"  {label}: {'not on the map here' if np.isnan(d) else f'{d:.0f} m'} ({len(g)} features)")
+        for label, kw in [(k, {"kind": k}) for k in a.clue] + [(f"name:{n}", {"name": n}) for n in a.name]:
+            d = m.distance(lon, lat, **kw)
+            print(f"  {label}: {'not on the map here' if np.isnan(d) else f'{d:.0f} m'}")
         return 0
 
-    grid = Grid.over(frame, west, south, east, north, a.cell)
-    result = search(near_masks(geoms, grid, a.radius), labels, grid, a.min_match)
-    area_km2 = grid.size * a.cell**2 / 1e6
-    print(f"{result.n_sites} candidate sites ({result.n_cells * a.cell**2 / 1e6:.2f} km2 of {area_km2:.0f} km2)")
-    for label in labels:
-        print(f"  {label}: {len(geoms[label])} features in the area")
+    rows = m.search(a.clue, a.name, a.radius, a.cell, a.min_match)
+    print(f"{len(rows)} candidate sites ({sum(r['area_m2'] for r in rows) / 1e6:.2f} km2)")
+    for k in a.clue:
+        print(f"  {k}: {len(m.geometries(k))} features in the area")
+    for n in a.name:
+        print(f"  name:{n}: {len(m.geometries(name=n))} features match")
     if a.out:
-        rows = site_table(result, grid, frame)
         with open(a.out, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=["site", "lon", "lat", "area_m2"])
             w.writeheader()

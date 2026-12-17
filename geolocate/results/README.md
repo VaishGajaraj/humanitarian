@@ -105,3 +105,38 @@ point. This one takes clues from what people wrote about the footage.
   street or shop name may come from the geolocation, not from what the footage shows.
   Names are reported apart for that reason; read the names rows as the best case for a
   sign or street name visible in the footage.
+
+### Results of the second test (run 17 Dec 2026)
+
+Files: `text_summary.csv`, `text_clues.csv` (event ids and counts, no coordinates or
+captions), `TEXT_RUN.md`. All 527 events:
+
+| Clues used | Events whose caption gives them | True spot inside a candidate | Median sites when found | Placed within 10 sites (of all 527) |
+|---|---|---|---|---|
+| Kinds only | 166 (31%) | 113 (68%) | 75 | 10 (2%) |
+| Names only | 124 (24%) | 62 (50%) | 15 | 25 (5%) |
+| Both | 221 (42%) | 121 (55%) | 57 | 32 (6%) |
+
+By city, both: Kharkiv 148 captions with clues, 47% found, 23 events (6%) within 10
+sites; Kyiv 50, 66%, 4 (4%); Mykolaiv 23, 83%, 5 (11%).
+
+Allowing one clue to be missing (78 events with two or more clues): the true spot was
+found for 54 instead of 28, but the median rose to 58 sites and only 6 were within 10.
+
+Which caption clues were mapped within 150 m of the true point: government building
+9 of 9, tram 7 of 7, university 16 of 20, school 31 of 45, shopping mall 9 of 14,
+park 6 of 10, market 2 of 15, memorial or monument 1 of 5. Of 150 names read, 126
+matched something on the map somewhere in the city.
+
+**Confirmed, for these captions:** the clues people actually wrote place far fewer
+events than the best case. 58% of captions give nothing to search; where they do, the
+true spot is missed 45% of the time; 6% of all events end within 10 sites, against 31%
+in Kharkiv in the first test. Names did most of the useful work.
+
+**Likely:** markets miss because open map data lists few of them (about ten in all of
+Kharkiv). Changes in the city since 2022, and captions describing what is in view
+rather than within 150 m, explain some other misses; this was not checked case by case.
+
+**Not shown:** how well clues read from the footage itself would do. Captions are a
+sentence long and were written after placing the footage, so a street or shop name in
+them may come from the geolocation rather than the image.
