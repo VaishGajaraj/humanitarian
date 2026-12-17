@@ -55,6 +55,10 @@ Written after the results were in, to say where they are weakest and what would 
    CHIRPS still exclude zero, CHIRPS only just). Amendment 2's placebo then failed: next
    season's rain gives the same slope, so the link comes from something shared across
    cells and years, not from rain acting season by season. Downgraded to unverified.
+   Amendment 3 (pre-registered) added a straight-line trend for every cell and entered
+   last, this and next season's rain together: no record keeps a this-season link, so
+   the link is retired. Lesson for any cell-level climate-conflict study here: remove
+   cell trends and run a next-season placebo before reading a slope.
 2. **One model.** Any precisely located event in a cell-season, regressed linearly on
    same-season rain. Lags and event counts were added in Amendment 1 and changed nothing
    material; temperature is still untried. The point was to show that

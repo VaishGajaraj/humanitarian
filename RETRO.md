@@ -522,3 +522,19 @@ not keep.
   Lesson kept for every future link test: run a lead (future-value) placebo as part of
   the first pre-registration, not after.
 
+
+## Decisive retest of the Euphrates link, 17 December 2026 (late)
+
+- **What worked.** The cause was looked for in the rainfall alone before touching the
+  events again: season-to-season persistence was too weak (lag-1 correlation 0.07 to
+  0.17) to explain the placebo, while per-cell trends carried 23% of PERSIANN's remaining
+  variation there. That pointed to one test, written down with its pass mark first.
+- **Result.** With a trend for every cell and last, this and next season's rain entered
+  together, no record keeps a this-season link (PERSIANN -0.022, -0.059 to +0.018;
+  CHIRPS -0.002, -0.031 to +0.023). The link is **retired**; no area holds one.
+- **Reusable.** `hcommon.stats.residualize_panel`, `panel_slopes` and `panel_bootstrap`
+  (fixed effects with optional per-unit trends, several regressors, block bootstrap)
+  serve any panel study in the repo.
+- **Lesson kept.** Cell-level climate-conflict slopes need cell trends and a
+  next-season placebo in the first pre-registration. Fixed effects alone let a slow
+  drying trend pass as a seasonal effect.

@@ -13,7 +13,7 @@ Tests as written in [../../PREREGISTRATION_events.md](../../PREREGISTRATION_even
 
 Both slopes point the other way, weakly: if anything, wetter seasons had slightly less precise, less sourced events. **likely**: in UCDP's curated data, how well an event is located and sourced does not get worse in dry seasons in these five areas. This says nothing about events that were never recorded at all.
 
-## Question 5: does the choice of rainfall record change the answer? Yes as pre-registered (5 of 5 areas); after a validation check, clearly in 1 of 5.
+## Question 5: does the choice of rainfall record change the answer? Yes as pre-registered (5 of 5 areas); after a validation check, clearly in 1 of 5; that one link was retired by Amendment 3 (below).
 
 Slope of "any precisely located event in a 0.25 degree cell that season" on the cell's rain z, with cell and season-year fixed effects, 95% interval from resampling cells. A negative slope means drier seasons had more fighting.
 
@@ -88,7 +88,7 @@ Euphrates and Tigris (39 one-degree blocks of 422 cells):
   produce it. It is evidence that a study's rainfall record can decide whether it finds
   this link at all.
 
-## Amendment 2, 17 December 2026: placebo checks (pre-registered). The Euphrates link is downgraded to unverified
+## Amendment 2, 17 December 2026: placebo checks (pre-registered). The Euphrates link is downgraded to unverified (retired by Amendment 3)
 
 Amendment 2 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) fixed two
 placebo checks and a pass mark before they ran (`amendment2_Q5_placebo` in tests.json).
@@ -116,6 +116,40 @@ Euphrates and Tigris:
   there, and in the other four areas no record shows a link under any check (lead-rain
   intervals and shuffled-year p-values for all areas are in tests.json; smallest
   shuffled p outside the Euphrates is 0.12).
+
+## Amendment 3, 17 December 2026: one decisive retest (pre-registered). The Euphrates link is retired
+
+Amendment 3 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) was written
+after looking only at the rainfall (no event data) and fixed one test and its pass mark
+before it ran (`amendment3_Q5_decisive` in tests.json). This season's, last season's and
+next season's rain enter together; every cell also gets its own straight-line trend;
+1 x 1 degree blocks of cells and season-years are resampled (1,000 draws, seed 0).
+
+Euphrates and Tigris, 422 cells in 39 blocks:
+
+| Record | This season | Previous season | Next season |
+|---|---|---|---|
+| PERSIANN | -0.0220 (-0.0589 to +0.0182) | -0.0088 (-0.0434 to +0.0379) | -0.0187 (-0.0558 to +0.0155) |
+| CMORPH | -0.0026 (-0.0167 to +0.0106) | -0.0087 (-0.0242 to +0.0053) | -0.0012 (-0.0163 to +0.0105) |
+| CHIRPS | -0.0023 (-0.0313 to +0.0229) | -0.0004 (-0.0215 to +0.0232) | -0.0078 (-0.0384 to +0.0129) |
+
+- **Pass mark not met, so the link is retired.** Once each cell's own long-run trend is
+  removed, this season's rain no longer shows a link in any record (every interval
+  includes zero), and it is no larger than next season's. The earlier Euphrates result
+  came from cells whose rainfall trended down over 1998 to 2025 by PERSIANN and CHIRPS
+  also being where fighting was recorded, not from rain varying season by season.
+- **The study now reports no rain-fighting link that survives in any of the five
+  areas.** As fixed in advance, no other specification will be tried to rescue it.
+- The other four areas change nothing, as fixed in advance. None shows a this-season
+  link in any record. One next-season interval clears zero (Lake Chad, CHIRPS, +0.0115,
+  +0.0007 to +0.0262), a placebo hit of the size expected by chance among 15 such
+  intervals.
+- One detail differs from the wording: the amendment said seasons 1999 to 2024 "so all
+  three exist". The Euphrates area's season-years run 1999 to 2025, so its first usable
+  season is 2000; the other four areas use 1999 to 2024 exactly.
+- What still stands: the choice of open rainfall record changes what a simple
+  cell-level study finds (Question 5 as written), and that is a reason to report more
+  than one record and to remove cell trends before reading any such link.
 
 ## What this does and does not say
 
