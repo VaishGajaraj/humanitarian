@@ -88,12 +88,14 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
   commercial radar covered.
 - **Safety.** City-level counts only.
 
-### B. The satellite came back three days after the war's second anniversary
+### B. The satellite came back just before the war's second anniversary
 
 - **Hook.** The first free radar image of Khartoum since the war began was taken on
-  18 April 2025 by a brand-new satellite, Sentinel-1C. The war began on 15 April
+  6 April 2025 by a brand-new satellite, Sentinel-1C. The war began on 15 April
   2023.
-- **Evidence (confirmed).** ASF's catalogue; Planetary Computer agrees on the year.
+- **Evidence (confirmed, one archive).** Planetary Computer, rechecked 17 December 2026.
+  ASF's catalogue, searched on 16 December, gave 18 April 2025 as its first; that earlier
+  date in this file was wrong for Planetary Computer (`gapwatch/VALIDATION.md`).
 - **Use.** A strong opening scene for post A, or a short standalone note.
 - **Unconfirmed.** Nothing material; check the date once more against ESA's own
   catalogue before publishing.

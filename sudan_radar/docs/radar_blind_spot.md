@@ -13,8 +13,11 @@ the archive, and NASA's independent copy (ASF) agrees: zero for Khartoum and Wad
 Madani in 2023 to 2024 across every product type, and a single standard image of El
 Fasher during its siege. Over the same two years ASF holds 243 standard images of
 Kyiv and 182 of Gaza. The war began on 15 April 2023, inside the gap. Sentinel-1
-returned to Khartoum on 18 April 2025, with the new Sentinel-1C, three days after the
-war's second anniversary. **Confirmed** for both archives; the reason Sudan was left
+returned to Khartoum on 6 April 2025 in Planetary Computer (18 April in NASA's copy,
+searched 16 December 2026), with the new Sentinel-1C, just before the war's second
+anniversary. **Confirmed** for both archives that the gap ran from 2023 into April
+2025; the earlier text gave 18 April for both, which Planetary Computer does not bear
+out (rechecked 17 December 2026, `gapwatch/VALIDATION.md`). The reason Sudan was left
 out is **likely** (see "Why").
 
 ## Counts
@@ -57,7 +60,7 @@ the Sudan figures are approximate; the Darfur box is almost all Sudan.
 
 | Place | 2021 | 2022 | 2023 to 2024 | First image after the gap |
 |---|---|---|---|---|
-| Khartoum | 29 | 1 | 0 (0 of any product type) | 18 April 2025, Sentinel-1C |
+| Khartoum | 29 | 1 | 0 (0 of any product type) | 18 April 2025, Sentinel-1C (Planetary Computer: 6 April 2025) |
 | Wad Madani | 39 | | 0 (0 of any product type) | 2025 |
 | El Fasher | 27 | | 1 (5 October 2024, Sentinel-1A) | 2025 |
 | Kyiv, for comparison | | | 243 | |

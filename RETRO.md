@@ -115,7 +115,7 @@ What I checked and what it showed:
 | "243 images of Kyiv and 182 of Gaza" | Confirmed in ASF (GRD products) | Say "image products", name ASF |
 | "Of Khartoum, none" | Confirmed, both archives, all product types | Keep. Strongest line in the piece |
 | El Fasher "imaged once, on 5 October" | Confirmed in ASF only | Say "once in NASA's copy of the archive" |
-| First Khartoum image 18 April 2025 by a satellite < 5 months in orbit | Confirmed (Sentinel-1C launched 5 Dec 2024) | Keep |
+| First Khartoum image 18 April 2025 by a satellite < 5 months in orbit | Corrected 17 Dec: 6 April 2025 in Planetary Computer (18 April was NASA's copy); Sentinel-1C launched 5 Dec 2024 | Fixed |
 | "for the whole planet, every six to twelve days" | Overstated | "most of the world's land, every 6 to 12 days" |
 | Gaza damage estimates "newsrooms relied on" built on Sentinel-1 | The paper is confirmed; newsroom reliance is not sourced | Cite a newsroom that used it, or drop "newsrooms relied on" |
 | ESA "adjusted the rest of the world around priorities such as earthquake zones and volcanoes" | Confirmed, but it also implies cuts the slides don't list | "added earthquake zones and volcanoes; Sudan was not among them" |
