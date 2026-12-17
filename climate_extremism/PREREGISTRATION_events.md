@@ -118,3 +118,37 @@ either fails for either record, the headline adds "it does not survive a placebo
 and the finding is downgraded from likely to unverified. Results for the other four
 areas are reported but change nothing.
 
+### Amendment 3 (17 December 2026, written before the event data was read for it)
+
+Amendment 2 found that next season's rain shows the Euphrates/Tigris link as strongly as
+this season's rain, so the link was marked unverified. Before writing this amendment,
+only the rainfall was examined (no event data), to see why:
+
+- **Persistence is too weak to explain it.** After removing cell and season-year means,
+  a cell's z in one season correlates with its z in the next at only +0.09 (PERSIANN),
+  +0.17 (CMORPH) and +0.07 (CHIRPS) along the Euphrates and Tigris. With correlations
+  that small, this season's rain cannot make next season's rain look as strong as itself.
+- **Slow, cell-by-cell trends are large in PERSIANN.** Straight-line trends that differ
+  between cells explain 23% of PERSIANN's remaining variation there (CHIRPS 9%, CMORPH
+  5%). If cells that dried by that record over 1998 to 2025 are also where fighting was
+  recorded in the 2014 to 2017 years, any season's rain, past or future, would show the
+  link. That is the leading explanation and is what this test is built to remove.
+
+One decisive test, fixed here, for the Euphrates/Tigris area and all three records (the
+other four areas are reported but change nothing):
+
+- Outcome as in Question 5 (any precisely located event in the cell-season).
+- Regressors entered together: this season's z, the previous season's z and the next
+  season's z, for seasons 1999 to 2024 (so all three exist).
+- Fixed effects: cell, season-year, and a separate straight-line trend for every cell
+  (removed by alternating projections until the change is below 1e-10).
+- 95% intervals from 1,000 draws (seed 0) resampling whole 1 x 1 degree blocks of cells
+  and season-years, as in Amendment 1.
+
+**Pass mark.** For both PERSIANN and CHIRPS: this season's coefficient is negative with
+an interval that excludes zero, and next season's coefficient has an interval that
+includes zero. If met, the link is marked **supported, with caveats** (one area, one
+event dataset, depends on the rainfall record, says nothing about why). If not, the link
+is **retired**: the study then reports no rain-fighting link that survives in any of the
+five areas. No other specification will be tried to rescue it.
+
