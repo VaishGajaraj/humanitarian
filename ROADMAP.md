@@ -29,9 +29,8 @@ went dark. Ranked next directions, with prior art and a reachability log:
   GPS interference, 35 sample days 2024 to 2026 (findings K to M). Tied to the radar
   ledger on 17 Dec (finding N): Sudan, Chad, Libya and South Sudan were dark to both in
   every quarter of 2024 to early 2025, Colombia in early 2024. Reviewed the same day and
-  the NIC counts fixed (README, "Changes after review"). Reusable parts are in
-  `adsb_ledger/scripts/coverage_ledger.py`, to move into the shared package once one
-  exists. Next: a pre-registered test of the low-NIC hints outside EASA's regions against
+  the NIC counts fixed (README, "Changes after review"). The ledger join now lives in the
+  shared package as `hcommon.compare`, for any two country-quarter ledgers. Next: a pre-registered test of the low-NIC hints outside EASA's regions against
   published notices, and the self-blinding test (does coverage fall where interference is
   strongest, as in Kaliningrad?). Safety: countries only in public; no aircraft tracks,
   no receiver locations, no emitter localisation.

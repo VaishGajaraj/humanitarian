@@ -20,9 +20,10 @@ pip install -e "./common[gridded]" # numpy and h5py, for gridded climate files
 | `hcommon.events` | Read any CSV of dated, located items (date, latitude, longitude, weight) and place them in areas. |
 | `hcommon.ledger_io` | Write tables and provenance (sources, settings, code version) atomically, refusing shapes and coordinates. |
 | `hcommon.safety` | Refuse records that carry a shape or coordinate, and text that holds a coordinate pair. |
+| `hcommon.compare` | Join two country-by-quarter ledgers and mark where both were dark (free radar and flight tracking, coverage and events). |
 | `hcommon.stats` | Treated-minus-control gaps, difference in differences, a year-resampling bootstrap, rank correlation. |
 
-Used by [`gapwatch/`](../gapwatch/) and [`climate_extremism/`](../climate_extremism/).
+Used by [`gapwatch/`](../gapwatch/), [`climate_extremism/`](../climate_extremism/) and [`adsb_ledger/`](../adsb_ledger/).
 
 A note for anyone adding a project: do not list `hcommon` as a dependency in a
 `pyproject.toml`. It is not on PyPI, and naming it there would let pip look for a

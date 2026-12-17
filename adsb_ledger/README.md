@@ -93,9 +93,10 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
     python -m pytest -q tests
 
-`scripts/coverage_ledger.py` holds the parts that are not about flights (the square to
-country table, quarters, the crisis watchlist, and a join of any two country-quarter
-ledgers on how dark each is), so other studies in this repository can reuse them.
+Install the shared parts first (`pip install -e ./common` from the repository root).
+Quarters and the join of any two country-quarter ledgers on how dark each is come from
+there (`hcommon.periods`, `hcommon.compare`); `scripts/coverage_ledger.py` adds the
+square to country table and the crisis watchlist reader.
 
 ## Changes after review (17 December 2026)
 

@@ -12,26 +12,28 @@ side by side, can import these:
 - quarter_of: "2024-05-15" or "2024.05.15" to "2024Q2".
 - load_watchlist: the 36 INFORM High or Very High crisis countries kept in
   gapwatch/data/watchlist.csv.
-- join_dark: join two country-quarter ledgers on (iso3, quarter) and mark the
-  country-quarters where both are at or above a darkness threshold.
+- join_dark: from the shared package (hcommon.compare), re-exported here.
 
-These are candidates to move into a shared package for the whole repository; until
-then they live beside the flight-tracking scripts that first needed them.
+Quarters and the ledger join come from the shared package in ../../common (hcommon);
+install it with `pip install -e ./common`. The square table and the watchlist reader
+stay here until a second project needs them.
 """
 from __future__ import annotations
 
 import csv
 from collections import defaultdict
 from pathlib import Path
-from typing import Callable, Iterable
+from hcommon import periods
+from hcommon.compare import join_dark  # noqa: F401  (re-exported for the scripts here)
+from hcommon.periods import quarter_key
 
 REPO = Path(__file__).resolve().parents[2]
 
 
 def quarter_of(day: str) -> str:
-    """Return the calendar quarter of a date written YYYY-MM-DD or YYYY.MM.DD."""
-    y, m = day.replace(".", "-").split("-")[:2]
-    return f"{int(y)}Q{(int(m) - 1) // 3 + 1}"
+    """Return the calendar quarter of a date written YYYY-MM-DD or YYYY.MM.DD, as "2024Q2"."""
+    iso = day.replace(".", "-")
+    return quarter_key(int(iso[:4]), periods.quarter_of(iso))
 
 
 def load_squares(path: Path):
@@ -61,26 +63,3 @@ def load_watchlist(path: Path = REPO / "gapwatch/data/watchlist.csv") -> dict:
             iso, name = line.split(",")[:2]
             out[iso] = name
     return out
-
-
-def join_dark(a: Iterable[dict], b: Iterable[dict],
-              a_dark: Callable[[dict], float], b_dark: Callable[[dict], float],
-              threshold: float = 0.25) -> list[dict]:
-    """Join two country-quarter ledgers and mark where both are dark.
-
-    a and b are rows with "iso3" and "quarter" keys (quarter as "2024Q1").
-    a_dark and b_dark turn a row into a share of the country that is dark (0 to 1).
-    Returns one row per country-quarter present in both, with both shares and
-    dark_both set to 1 when both are at or above threshold.
-    """
-    bi = {(r["iso3"], r["quarter"]): r for r in b}
-    out = []
-    for r in a:
-        k = (r["iso3"], r["quarter"])
-        if k not in bi:
-            continue
-        da, db = a_dark(r), b_dark(bi[k])
-        out.append({"iso3": k[0], "quarter": k[1], "a_dark": da, "b_dark": db,
-                    "dark_both": int(da >= threshold and db >= threshold),
-                    "a_row": r, "b_row": bi[k]})
-    return sorted(out, key=lambda x: (x["iso3"], x["quarter"]))
