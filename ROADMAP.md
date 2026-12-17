@@ -319,6 +319,10 @@ Next for 2b, in order:
 - **2026 so far (17 Dec 2026, `candidate_2026/`).** UCDP's monthly candidate events,
   January to September 2026: 5 of 13,644 events and 10 of 50,738 deaths dark, all in
   Chad in Q1; Sudan none. Rerun on each monthly file and on UCDP's 2027 release.
+- **Finer outlines (17 Dec 2026, `finer_outlines/`).** The 8,029 events the coarse 110m
+  country map dropped were recounted with the 10m outlines (`--outlines 10m`): 7,680
+  placed, 3 dark. World dark share of deaths falls slightly (2024 6.8% to 5.7%); Sudan
+  unchanged. Use `--outlines 10m` for the 2027 rerun.
 - **Next.** Repeat in the NASA archive (ASF) once that host is reachable from here.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and

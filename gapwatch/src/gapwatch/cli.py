@@ -125,6 +125,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     ex.add_argument("--minimum", type=int, default=None,
                     help="call a place dark below this many passes a quarter; 1 means no pass at all "
                          "(default: the ledger's minimum, one a month)")
+    ex.add_argument("--outlines", choices=["110m", "50m", "10m"], default="110m",
+                    help="Natural Earth country outlines to place events in (110m, the ledgers so far, drops "
+                         "events on small islands and coasts; 10m is the finest)")
     em = sub.add_parser("exposure-merge", help="join the folders of an exposure run split with --part")
     em.add_argument("parts", type=Path, nargs="+", help="the --out folders of the parts")
     em.add_argument("--out", type=Path, required=True)
@@ -290,7 +293,9 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
     if "local" not in args.events.resolve().parts:
         raise SystemExit("--events must sit in a folder named local: event locations never go into git")
     events, note = exposure.read_events(args.events)
-    outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
+    resolution = getattr(args, "outlines", "110m")
+    outlines = boundaries.load_countries(args.local / boundaries.cache_name(resolution), fetch=fetch_boundaries,
+                                         resolution=resolution)
     grouped, outside = exposure.place_in_countries(events, outlines)
     number, _, count = getattr(args, "part", "1/1").partition("/")
     part, parts = int(number) - 1, int(count)
@@ -328,7 +333,8 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
             "left_out_unreadable": note["unreadable"], "outside_every_outline": outside,
             "weight_column": note["weight_column"], "search_failed": failed,
             "part": f"{part + 1}/{parts}", "countries": sorted(grouped),
-            "edge_km": getattr(args, "edge_km", 0.0), "at": getattr(args, "at", "square")}
+            "edge_km": getattr(args, "edge_km", 0.0), "at": getattr(args, "at", "square"),
+            "outlines": resolution}
     if verdicts is not None:
         exposure.write_verdicts(verdicts, args.verdicts)
     print(str(exposure.write(rows, meta, args.out)))

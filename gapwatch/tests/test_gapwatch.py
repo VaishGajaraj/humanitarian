@@ -803,3 +803,43 @@ def test_exposure_verdicts_stay_in_local_and_match_the_counts(tmp_path):
         main(base + ["--out", str(local / "out2"), "--verdicts", str(tmp_path / "v.csv")], **kwargs)
     with pytest.raises(SystemExit):
         main(base[:-2] + ["--out", str(local / "out3"), "--verdicts", str(local / "v2.csv")], **kwargs)
+
+
+def test_exposure_finer_outlines_keep_an_event_the_coarse_outlines_drop(tmp_path):
+    import csv as csv_
+    # The coarse outline (110m) is the square -20..-19, -40..-39; the finer one (10m) also holds a
+    # small island to its east, -18.6..-18.4. An event on the island is outside every coarse outline.
+    from conftest import ATLANTIC
+    fine = json.loads(json.dumps(ATLANTIC))
+    island = [[[-18.6, -39.6], [-18.4, -39.6], [-18.4, -39.4], [-18.6, -39.4], [-18.6, -39.6]]]
+    fine["features"][0]["geometry"] = {"type": "MultiPolygon",
+                                       "coordinates": [fine["features"][0]["geometry"]["coordinates"], island]}
+    served = []
+
+    def fetch(url):
+        served.append(url.rsplit("/", 1)[-1])
+        return json.dumps(fine if "_10m_" in url else ATLANTIC).encode()
+
+    t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19, -39))}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv_.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-02-10", "-39.5", "-19.5", "1", "1"])   # mainland
+        w.writerow(["2022-02-10", "-39.5", "-18.5", "4", "1"])   # island: only the fine outline holds it
+    results = {}
+    for scale in ("110m", "10m"):
+        out = local / f"exposure_{scale}"
+        assert main(["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+                     "--local", str(local), "--out", str(out), "--outlines", scale],
+                    transport=FakeCatalogue(t), fetch_boundaries=fetch, today=date(2023, 1, 5)) == 0
+        results[scale] = (list(csv_.DictReader((out / "exposure.csv").open())), json.loads((out / "meta.json").read_text()))
+    coarse, fine_run = results["110m"], results["10m"]
+    assert coarse[1]["outside_every_outline"] == 1 and coarse[0][0]["events"] == "1"
+    assert fine_run[1]["outside_every_outline"] == 0 and fine_run[1]["outlines"] == "10m"
+    assert fine_run[0][0]["events"] == "2" and fine_run[0][0]["events_dark"] == "1"
+    assert sorted(served) == ["ne_10m_admin_0_countries.geojson", "ne_110m_admin_0_countries.geojson"]
+    with pytest.raises(ValueError):
+        exposure.merge_parts([local / "exposure_110m", local / "exposure_10m"])

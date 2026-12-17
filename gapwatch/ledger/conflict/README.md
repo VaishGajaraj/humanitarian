@@ -1,7 +1,7 @@
 # Conflict deaths under the radar hole (17 December 2026)
 
-**Worldwide, only 1 to 3% of recorded conflict events, and 1 to 7% of their deaths, happened
-where free radar was dark, while nearly a quarter of the world's land was dark by the same
+**Worldwide, only 1 to 3% of recorded conflict events, and 1 to 7% of their deaths (1 to 6%
+once events the coarse country map left out are counted), happened where free radar was dark, while nearly a quarter of the world's land was dark by the same
 rule. Sudan is the exception: 91% of its recorded conflict deaths in 2024 fell where free
 radar took fewer than three looks that quarter, and Sudan alone holds 85% of all dark deaths
 from 2022 to 2024.** [confirmed for this event list and this archive]
@@ -15,7 +15,9 @@ recorded. Where war and the gap did overlap, it was almost entirely Sudan.
   17 December 2026), 2021 to 2025. 121,587 events read. Events whose location is only a
   region or a whole country (`where_prec` above 3, 18,444 events) are left out, because their
   square would be a guess. 8,029 more fall outside every Natural Earth 110m country outline
-  (mostly at sea or on coasts the coarse outlines cut) and are left out too.
+  (small territories, islands and coasts the coarse outlines cut, and some at sea) and are
+  left out of the tables below. They were recounted with finer outlines; see "Events the
+  coarse map left out".
 - **Deaths:** UCDP's best estimate per event (`best`).
 - **Dark:** each event is judged at its own position: fewer than 3 Sentinel-1 scenes in the
   Microsoft Planetary Computer archive (`sentinel-1-grd`) covering that point in the event's
@@ -178,6 +180,34 @@ held 90% of Sudan's 2024 deaths had closed by 2026.
   the yearly release, and the ledger above should be rerun on that release.
 - 2,207 events with a vague location were left out, as above.
 - Files: `candidate_2026/` (country and year only).
+
+## Events the coarse map left out (17 December 2026)
+
+The tables above place events in Natural Earth's coarse 110m country outlines, which drop
+small territories, islands and stretches of coast. That left 8,029 events from 2021 to 2025
+(and 782 from 2026) uncounted, and they could have hidden dark events. They were recounted
+with Natural Earth's finest outlines (10m, `gapwatch exposure --outlines 10m`), judged the
+same way at each event's own point:
+
+**The left-out events were almost all seen. Of 7,680 recovered events from 2021 to 2025,
+with 45,461 recorded deaths, 3 events and 3 deaths fell where free radar was dark (in
+Colombia, 2023 and 2024). In 2026, 1 of 745 recovered events was dark.**
+[confirmed for this archive]
+
+| Year | Events added | Dark | Deaths added | Dark | Dark share of deaths, coarse map | With finer outlines |
+|---|---|---|---|---|---|---|
+| 2021 | 187 | 0 | 689 | 0 | 0.1% | 0.1% |
+| 2022 | 98 | 0 | 304 | 0 | 1.2% | 1.2% |
+| 2023 | 1,311 | 2 | 15,427 | 1 | 2.6% | 2.3% |
+| 2024 | 3,027 | 1 | 16,060 | 2 | 6.8% | 5.7% |
+| 2025 | 3,057 | 0 | 12,981 | 0 | 4.2% | 3.9% |
+
+Adding them only lowers the world's dark shares, because the recovered events lay where
+radar kept looking. Counted in full, 1 to 6% of the world's recorded conflict deaths fell
+where free radar was dark in 2021 to 2025, not 1 to 7%. None of the recovered events are in
+Sudan, so Sudan's numbers and its 85% share of dark deaths from 2022 to 2024 stand. 349
+events (37 in 2026) are outside even the finest outlines, at sea. Files:
+`finer_outlines/` (per year only).
 
 ## Caveats
 
