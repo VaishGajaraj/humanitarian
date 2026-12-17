@@ -260,8 +260,14 @@ clear sky hundreds of times over the window, as often as the flagged ones; a fla
 village was usually flagged on one overpass only. Source: `sudan_radar/docs/fire_flags.md`,
 pre-registered in `sudan_radar/docs/preregistration_fire.md`. Status: [confirmed for this
 product and these villages] (17 Dec); FIRMS serves NASA's related product, not tested
-here. The angle for a post: the most-used open check for burnings misses close to half of
-confirmed ones in clear weather, so "no fire detected" is not a finding. Aggregate rates
+here. Added the same day (exploratory, not pre-registered): Yale's own reports say they
+used VIIRS to help find and date these villages, and their per-village VIIRS checks agree
+with this run (every village flagged here had a detection in Yale's check; 16 of 55 had a
+detection in neither). So the set leans toward burnings the fire satellites saw, and the
+true miss rate is likely higher than 43 to 44% [likely]. The angle for a post: the
+most-used open check for burnings misses close to half of confirmed ones in clear weather,
+and the confirmed lists are partly built from that same check, so "no fire detected" is
+not a finding and fire flags alone cannot be how burnings are found. Aggregate rates
 only; no sites.
 
 ## Post ideas, soonest first

@@ -49,6 +49,44 @@ and used 1,193 matching granules across the two satellites.
   misses in these windows [confirmed for this product]. Fires too small or too short to
   coincide with an overpass are the likely reason [likely].
 
+## Is the confirmed set independent of the fire satellites? (exploratory, 17 December)
+
+No, and that matters for the headline. Both Yale HRL reports say their analysts used VIIRS
+thermal anomalies, alongside imagery, to find possible destruction and to narrow dates.
+Each report also lists, village by village, whether its own VIIRS check found anything:
+Appendix F of the razing report gives a count of VIIRS detections within 2 km (30 of the
+41 villages have at least one), and Table 1 of the Kutum report gives a yes or no (9 of
+14 yes). Set against this run's flags, pooled over the 55 villages:
+
+| | Flag in this run (NOAA, 1 km) | No flag in this run |
+|---|---|---|
+| Detection in Yale's own VIIRS check | 31 | 8 |
+| No detection in Yale's own VIIRS check | 0 | 16 |
+
+[confirmed for these 55 villages; not pre-registered]
+
+- The two checks never disagreed the other way: every village this run flagged was one
+  where Yale's check had already found a detection. The 8 that Yale's check found and
+  this run did not fit the difference in reach (2 km against 1 km, and FIRMS keeps low
+  confidence detections) [likely].
+- So this run adds no burned village that the source's own fire check had missed. What
+  it adds is the comparison: the shifted discs and the year-later weeks, which show that
+  a flag within 1 km is about five times as common at a burned village as nearby.
+- 16 of the 55 confirmed burnings (29%) had no thermal detection in either product. Yale
+  confirmed them from imagery alone.
+- Because thermal detections were one of the inputs used to find these villages, the set
+  is likely tilted toward burnings that fire satellites saw. The 56 to 57% hit rate is
+  therefore best read as an upper bound for burnings in general, and the share of
+  burnings that fire flags miss is likely higher than 43 to 44% [likely]. A monitor who
+  searches for burnings by starting from fire flags would not find the 16, or others
+  like them.
+- Appendix F's per-village counts add up to 215, while the report's text gives 176
+  detections within 2 km of the communities; villages closer than 4 km to each other
+  would share detections, which would explain the gap [likely].
+
+The per-village comparison stays in `sudan_radar/local/fire/`; only the pooled table is
+published.
+
 ## What this does and does not show
 
 - It measures NOAA's Enterprise Active Fire product (v1r2). NASA FIRMS, which
@@ -61,7 +99,8 @@ and used 1,193 matching granules across the two satellites.
 - 2025 was also a war year in North Darfur, so the placebo year is not a quiet year.
 - For a monitor, the practical reading is that a missing fire flag says little about
   whether a village burned: in these sets a confirmed burning had no flag 43 to 44% of the
-  time, while seen clear hundreds of times.
+  time, while seen clear hundreds of times, and these sets were partly found with fire
+  flags, so the true miss rate is likely higher (see the section above).
 
 Rerun: `python3 sudan_radar/scripts/fire_check.py scan` (needs the private footprints in
 `sudan_radar/local/`), then `summary`.
