@@ -47,6 +47,43 @@ Seven supported their sentences as written. Five needed changes:
   `sudan_radar/docs/radar_blind_spot.md`, `RETRO.md` and the conflict ledger, each
   marked as one archive. The draft lost its "three days after the anniversary" line.
 
+## The Yale set: "41 burned" checked against Yale's own report (17 December, second pass)
+
+Prompted by the write-up's reading of Yale's news page, which says "at least 28 of 41
+communities ... were depopulated following arson attacks ... between 31 March and 12 June
+2024". The report itself (Yale HRL with NASA Harvest, March 2026, the PDF linked from that
+page and cited in `sudan_radar/data/events_yale_hrl_2024.csv`) was read again:
+
+- Executive summary: RSF "razed at least 41 rural farming communities north and west of
+  El-Fasher, Sudan between 31 March to 12 June 2024" [confirmed].
+- Same summary: "28 (68 percent) of these communities appear to have no visible pattern
+  of life" since the razing [confirmed]. The news page's 28 is this count, not a count of
+  villages razed inside the window.
+- The report's word is "razed"; its indicators are burned, charred and discoloured
+  structures and repeated burning. It gives no per-community dates and does not count
+  burn scars per community. Ten were razed more than once.
+
+**Verdict.** "41 burned" overstated the wording, not the dates. Changed to "razed" in
+`sudan_radar/README.md`, `sudan_radar/docs/fire_flags.md`, `EDITORIAL.md` (idea K), the
+radar post draft, and two reading-list notes. `MANIFESTO.md`, the first draft post and
+`sudan_radar/docs/critique.md` already said razed. The write-up's own correction (that up
+to 13 of the 41 fell outside the window) does not hold against the report, so it was
+corrected in `research/2026-12-17-findings-in-context.md`, and the roadmap no longer plans
+an "in-window subset" rescore. The event table's `kind` column keeps the schema value
+`burned`; it is a category, not a quoted claim.
+
+**Does the AUC 0.21 need a caveat?** Not for dating. The primary test takes "before"
+scenes before 31 March and "after" scenes after 12 June (`search.plan_stacks`), so where
+in the window each village was razed cannot move it, and all 41 were razed in the window
+by the report's account. Two smaller caveats, now stated in the critique:
+
+- The amendment 5 dry-months step test only looks at dates up to 31 May. A village razed
+  between 1 and 12 June has no "after" date in that series. The report gives no
+  per-village dates, so how many is unknown [unverified].
+- 13 of the 41 show reduced or near-normal life afterwards. Rebuilding or new crops could
+  blur the after-scenes at those sites. That would not change the pre-registered result,
+  but a split of the 28 against the 13 is a cheap check, added to the roadmap [unverified].
+
 ## Made-up data
 
 `tools/check_real_data.py`: 0 problems. Every tracked file under `sudan_radar/data/`

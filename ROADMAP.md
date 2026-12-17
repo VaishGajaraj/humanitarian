@@ -514,20 +514,20 @@ it says nothing about other machines.
      campaign. A test that confirms it makes it stronger; one that does not shows how much
      is season and map. We do not dispute the razing.
 
-3. **Explain our reversed Sentinel-1 AUC, and score only the in-window burnings.**
+3. **Explain our reversed Sentinel-1 AUC.**
    (sudan_radar)
-   - Question: Yale's page says at least 28 of the 41 burned in 31 March to 12 June 2024,
-     not all 41. Rescore that subset; then test whether the 0.21 comes from vegetation
-     change around the controls, and whether separation rises with a village's built-up
-     area.
+   - Question: does the 0.21 come from vegetation change around the controls, and does
+     separation rise with a village's built-up area? (Dropped 17 Dec: rescoring an
+     "in-window subset". The report itself puts all 41 razings in 31 March to 12 June
+     2024; the 28 on Yale's news page are the communities with no sign of life
+     afterwards. Possible extra cut: the 28 against the 13 with some life back.)
    - Data: Sentinel-1 RTC and Sentinel-2 on Planetary Computer, Google Open Buildings and
-     Microsoft building outlines (all reachable). The per-community dates are in the
-     report PDF on a blocked host; if they cannot be read, say so and stop at the
-     land-cover test.
+     Microsoft building outlines (all reachable). The report gives no per-community
+     dates; its appendix gives razing counts and life-afterwards status.
    - Test: H1, AUC with land-cover-matched controls is closer to 0.5 than 0.21; H2, AUC in
      the top built-up tercile exceeds the bottom tercile by 0.1 or more.
    - Why: a reversed signal is a finding, not a null, and it is the first question a
-     radar reviewer would ask. It also fixes our own wording (see the write-up).
+     radar reviewer would ask.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published

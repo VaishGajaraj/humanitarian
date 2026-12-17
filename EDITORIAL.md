@@ -256,7 +256,7 @@ only.
 
 Investigators use satellite fire flags to date and back up village burnings in Sudan,
 and treat a missing flag as weak evidence. Measured against the 55 villages Yale HRL
-confirmed burned in 2024, NOAA's VIIRS fire product flagged 56% in North Darfur (23 of
+confirmed razed or burned in 2024, NOAA's VIIRS fire product flagged 56% in North Darfur (23 of
 41) and 57% in Kutum (8 of 14) within 1 km during their windows, against about one in ten
 places 5 km away or the same places a year later. The missed villages were seen through
 clear sky hundreds of times over the window, as often as the flagged ones; a flagged
