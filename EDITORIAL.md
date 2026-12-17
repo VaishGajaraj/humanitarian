@@ -240,7 +240,8 @@ all fell where radar kept looking. Source: `gapwatch/ledger/people/`. Status:
 [confirmed in two archives] for the country shares (all 175 countries; NASA's copy reads
 6.6% for 2022 against 7.3%, and about 9 million of the 2022 figure is Chicago, whose
 grid square's centre is in Lake Michigan; judged at each city's own position, Microsoft's
-copy reads 6.9% for 2022 and 6.2% for 2023, NASA's recount running), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
+copy reads 6.9% for 2022 and 6.2% for 2023, NASA's recount running; reading the image at
+150 sampled cities found no city-quarter where the swath-edge outline was wrong, 17 Dec), [confirmed in two archives] for the single-city checks (16 Dec). Counting everyone with Meta's settlement map (16 Dec):
 at least 228 million people a quarter in 2023 and 265 million in 2022 (judged at each
 square's population-weighted centre and each left-out city's own position, 17 Dec), a floor because
 the map leaves out Sudan, Russia, China and other conflict countries, where only
