@@ -74,4 +74,24 @@ treated area, keeping cell-seasons where all three records have a z.
 
 ## Amendments
 
-None yet.
+### Amendment 1 (17 December 2026, written before any of these checks was run)
+
+The validation pass found that Question 5's intervals were too narrow when only cells
+were resampled; with season-years resampled too, a clear link remained only in the
+Euphrates/Tigris area (PERSIANN and CHIRPS, not CMORPH). That claim now rests on an
+unplanned check, and its interval still treats neighbouring cells as independent. Three
+robustness checks, fixed here before running, decide whether it stands:
+
+1. **Spatial blocks:** resample 1 x 1 degree blocks of cells (16 cells of 0.25 degree,
+   blocks aligned to whole degrees) together with season-years, 1,000 draws, seed 0.
+2. **Lag:** the same slope with the previous season's z (each cell's season k outcome on
+   its season k-1 z), cells and season-years resampled, so a link from dry seasons to
+   later fighting is not missed.
+3. **Counts:** outcome log(1 + number of precise events) in the cell-season instead of
+   any/none, cells and season-years resampled.
+
+**Pass mark for "the record decides the link along the Euphrates/Tigris":** under check
+1, the PERSIANN and CHIRPS intervals both exclude zero and the CMORPH interval includes
+it. If not, the headline becomes "no record shows a clear link in any area". Checks 2 and
+3 are reported for all five areas but do not change the pass mark; they only say whether
+the sign holds. H5 as written (Question 5 above) is not changed.
