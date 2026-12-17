@@ -157,7 +157,7 @@ doubles it, and even 2021 reads 7%. So many cities sit within 15 km of a swath's
 where the outline decides. The narrow column is an outer bound, not an estimate: it
 treats every outline as 15 km too wide, while the image checks at five towns found the
 outlines wrong in both directions. The count at the city is the best single figure.
-[likely]
+[likely] (Settled the next day by reading the image: see below.)
 
 Where it moved most:
 
@@ -170,6 +170,38 @@ Botswana went the other way, 46% to 49% in 2022. Every other country moved by le
 than three points. Table: `at_point.csv` (per
 country and year: people per quarter, people dark by square, at the city, and with
 outlines grown and shrunk). The same recount in NASA's archive is running.
+
+## Reading the image at the swath's edge (17 December 2026)
+
+The range above left the city count anywhere from about 6% to 17%, depending on whether
+an outline is trusted within 15 km of its edge. So the image itself was read
+(`scripts/edge_image_check.py`, design fixed in the file and pushed before any result
+was read). 150 cities were drawn in proportion to population (seed 20261217). For each
+quarter where passes within 15 km of an outline's edge could change the verdict, the
+city's own position was read in Microsoft's terrain-corrected image of each such pass.
+
+**The outlines were right: the image had data at the city on every edge pass read, and
+no city-quarter changed verdict in either year.** [confirmed for these 150 cities]
+
+| Year | Dark by outline | Dark by image | Dark if edges are not trusted | Quarters the edge decides | Edge passes inside the outline read, with data | Edge passes just outside, with data |
+|---|---|---|---|---|---|---|
+| 2022 | 7.0% | 7.0% | 18.5% | 69 of 600 | 555 of 555 | 17 of 17 |
+| 2023 | 5.8% | 5.8% | 17.3% | 69 of 600 | 568 of 568 | 8 of 8 |
+
+- The sample reproduces the ledger: 7.0% and 5.8% dark by outline against 6.9% and 6.2%
+  for every city, and 18.5% and 17.3% with edges distrusted against 17.7% and 16.7%.
+- So the narrow column above is not a live possibility for Microsoft's outlines: they
+  are, if anything, a little tight. Every pass read just outside an outline (up to 5 km)
+  had data too. The count at the city stands as the figure, 6 to 7% [likely for the
+  whole ledger, from this sample].
+- With 0 changes in 138 quarters the edge decides, the share that would flip is below
+  about 2% of those quarters (rule of three), which is under a quarter of a point of
+  the headline [likely].
+- 28 edge passes had no terrain-corrected scene and kept the outline's verdict.
+- This settles Microsoft's outlines, not NASA's: the earlier checks found NASA's
+  four-corner outlines too wide at Córdoba, Rosario and Gogrial.
+
+Table: `edge_image_check.csv`. Per-city rows stay in `local/edgeimg/`.
 
 ## Counting everyone, not just cities (16 December 2026)
 

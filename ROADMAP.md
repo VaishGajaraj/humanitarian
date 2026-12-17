@@ -321,7 +321,7 @@ Next for 2b, in order:
   in the gap quarters). Left open: the French Southern and Antarctic Lands and four
   countries that still differ (critique 34).
 
-### 2j. Swath edges: outline or image? (open)
+### 2j. Swath edges: outline or image? (settled 17 Dec for Microsoft's outlines)
 
 - **Question.** How much do the ledgers move if a square near a swath's edge is judged
   by the image instead of the archive's outline?
@@ -338,6 +338,11 @@ Next for 2b, in order:
   --weighted` writes each square's population-weighted centre, counted with `--at
   point`. Done 17 Dec: 186M and 150M dark (2022, 2023) against 189M and 150M by
   centre, no country moving more than 3 points; the floor is now 228M to 265M.
+- **Image check at 150 sampled cities (17 Dec 2026).** `scripts/edge_image_check.py`:
+  the image had data at the city on all 1,123 edge passes inside Microsoft's outlines, and
+  no city-quarter changed verdict in 2022 or 2023; the city count (6 to 7%) stands, and
+  the 17% narrow bound is ruled out for these outlines
+  (`gapwatch/ledger/people/edge_image_check.csv`).
 - **Image checks so far (16 Dec 2026).** Five towns near a swath edge read at the
   square's centre: NASA's outline was right at Valencia and Maracay, Microsoft's at
   Córdoba, Rosario and Gogrial (South Sudan). No pattern by archive yet.

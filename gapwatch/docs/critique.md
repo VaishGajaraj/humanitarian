@@ -346,3 +346,12 @@ counted got fewer than three passes a quarter. Critique:
     10 km. `gapwatch exposure --at point` now judges each city at its own position, and
     `--edge-km` reports how far the count moves when outlines are grown or shrunk; the
     ledger is being recounted that way in both archives.
+
+43. *I published a range wider than the evidence.* The people README gave 6% to 17% as
+    the range swath-edge outlines leave open, and called the narrow end "an outer
+    bound". It was a bound on a worry, not on the data: reading the image at 150
+    population-weighted cities found data on all 1,123 edge passes inside Microsoft's
+    outlines, and no city-quarter changed verdict in 2022 or 2023
+    (`ledger/people/edge_image_check.csv`). The range should have been tested against
+    the image before it went into the README. It now says the figure stands.
+
