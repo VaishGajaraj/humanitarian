@@ -363,3 +363,42 @@ conflict-period days when traffic itself fell. Next time: pick the summary after
 at how the outcome is spread on days not used in the test, and let a day enter on flown
 traffic rather than on what was heard.
 
+
+## Validation pass on the manifesto, the access ledger and the flight ledger, 17 December 2026
+
+Asked for after the jamming test: rerun headline numbers from the real sources, re-read
+every citation, and fix or retract what does not hold.
+
+- **Numbers rerun from scratch.** One flight-tracking sample day (15 June 2025) was
+  downloaded again from adsb.lol's archive and recounted: the per-square file came out
+  byte-identical to the stored one, with the same 59,644 trace files and position types.
+  The country-quarter ledger and the radar-and-flight overlap were rebuilt from the
+  stored days and matched the committed files exactly. The Iran and Gulf box counts
+  (1,176 and 1,439 Sentinel-1, 10,014 and 10,117 Sentinel-2, 61 days each) and the Gaza
+  counts were rerun against Planetary Computer and matched. The Ukraine counts matched
+  only over a 7-day "week before", not the 6-day test window; both are now given.
+- **Citations re-read.** Every footnote of the manifesto and every row of the access
+  ledger was opened again by three separate reviewers. All sources were reachable and
+  none was invented. Fixes:
+  - Manifesto: the claim that governments kept their access during the Gaza 2023
+    restrictions was not in the sources; it now rests on the 2026 case only, where
+    Bloomberg quotes Planet. "Nobody decided to stop watching Sudan" became "no record I
+    found shows anyone deciding". World shares restated exactly (21 to 26% from 2022 to
+    early 2025; 3% or less in 2019 to 2021). "Every EU country" now notes Malta is too
+    small to count. The novelty claim now matches the narrower wording already in this
+    file and names the poster and forum thread that noticed the gap first. The Stanford
+    paper's venue is from its file name only, its quiet region is explained by the
+    authors as aircraft avoiding the fighting, and "no listeners" is marked as my
+    inference. The ESA slides' event was mislabelled (Advanced Training Course, not
+    Living Planet). The Iran counts now carry the new-satellite caveat. Bellingcat's
+    pages show no confidence labels, so only Khthon is credited with them. The access
+    ledger has 37 rows, not 36.
+  - Access ledger: row 5 no longer says Planet called the Gaza cuts standard protocols
+    (that phrase was about catalogue quality); row 11's 96 hours now cites Al-Monitor,
+    and its label names only CJR; row 18c's quote keeps the source's doubled "like";
+    row 21 quotes the source instead of paraphrasing and gives effective dates; the
+    Ukraine outage is "about five days", not "a week"; shutter control is placed in the
+    2020 rule rather than "since the licensing regime began"; absence claims say "I
+    found no"; NISAR's catalogue line no longer names CMR.
+- **Synthetic data.** `tools/check_real_data.py` and `posts/check_claims.py` pass; no
+  result in these three parts rests on made-up data.

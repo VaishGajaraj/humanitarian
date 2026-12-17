@@ -4,7 +4,7 @@ Open-data work on what the open instruments of intelligence can and cannot see: 
 
 - [`MANIFESTO.md`](MANIFESTO.md) — why this exists, what it will and won't do, and the evidence it holds itself to.
 - [`research/`](research/) — notes and novelty checks before a project starts, including how other groups state their purpose and the ranked next directions.
-- [`access_ledger/`](access_ledger/) — who decided what Earth observation could see: 36 dated, sourced restrictions and reprioritisations (entries 1 to 30 with sub-entries), and what the free archives still saw.
+- [`access_ledger/`](access_ledger/) — who decided what Earth observation could see: 37 dated, sourced restrictions and reprioritisations (entries 1 to 30 with sub-entries), and what the free archives still saw.
 - [`adsb_ledger/`](adsb_ledger/) — where open flight tracking cannot hear aircraft well enough to judge GPS jamming, per country per quarter, 2024 to 2026.
 - [`sudan_radar/`](sudan_radar/) — can free radar see a burned village in rural Sudan? A validation study against burnings that established monitors have already published.
 - [`planted_area/`](planted_area/) — can free radar tell whether rain-fed fields were planted, as an early famine signal? First real test done: the signal tracked the season's weather, not sowing.
