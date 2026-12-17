@@ -258,4 +258,5 @@ apart.
 **Limits found in the run.** The best case missed one photo it should not: the true
 point is checked at its own position but the map grid at cell centres up to 35 m away.
 The first test avoided this with a 135 m search for 100 m clues; this one did not.
-Most photos are from cars on main roads, which is why major roads dominate.
+The map shows a major road within 150 m of 70% of the true spots, which is why major
+roads dominate.
