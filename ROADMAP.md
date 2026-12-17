@@ -315,6 +315,9 @@ Next for 2b, in order:
 - **Exact places only (17 Dec 2026).** Keeping only events UCDP places at the spot
   itself, Sudan 2024 Q1 to 2025 Q1 stay 89 to 98% dark; 2023 quarters rise (Q2 6% to
   17%), so vague placement pulled the early shares down, not up.
+- **2026 so far (17 Dec 2026, `candidate_2026/`).** UCDP's monthly candidate events,
+  January to September 2026: 5 of 13,644 events and 10 of 50,738 deaths dark, all in
+  Chad in Q1; Sudan none. Rerun on each monthly file and on UCDP's 2027 release.
 - **Next.** Repeat in the NASA archive (ASF) once that host is reachable from here.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and
