@@ -1,0 +1,1052 @@
+"""Build the static site for the tools in this repository from their committed results.
+
+    python site/build.py --out site/_build            # whole site
+    python site/build.py --out site/_build --no-map   # skip the country map (offline)
+    python site/build.py --check                      # validate the views, write nothing
+
+Each page is one JSON file in ``site/views/`` (see ``site/README.md``). The builder
+
+- reads only the files a view names, and keeps only the columns it names;
+- refuses a column or a cell that looks like a position (``hcommon.safety``) and any
+  cell that mentions made-up data;
+- refuses prose in a view whose numbers are not in the documents the view cites, so a
+  figure cannot be typed in by hand;
+- stamps every file with its git commit, date and checksum, and lists the commits that
+  changed it;
+- draws every chart as SVG at build time, so pages work without JavaScript and load
+  fast on a phone. ``static/site.js`` only adds tooltips, table sorting and the map's
+  quarter slider.
+
+Standard library only. The country map needs Natural Earth's public 110m outlines,
+downloaded once into a git-ignored cache; with ``--no-map`` or no network the map is
+left out and the page says so. No outline is written into the repository.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import html
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import urllib.request
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent
+ROOT = SITE.parent
+sys.path.insert(0, str(ROOT / "common" / "src"))
+from hcommon.safety import FORBIDDEN_KEYS, assert_no_coordinates_in_text  # noqa: E402
+
+LABELS = ("confirmed", "likely", "unverified")
+MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
+NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)")
+NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/"
+           "geojson/ne_110m_admin_0_countries.geojson")
+# Bins for shares (0 to 1). The 25% edge is the ledgers' own "dark spell" rule.
+SHARE_EDGES = (0.05, 0.10, 0.25, 0.50, 0.75)
+SHARE_BIN_LABELS = ("under 5%", "5 to 10%", "10 to 25%", "25 to 50%", "50 to 75%", "75% or more")
+
+
+class ViewError(ValueError):
+    """A view that cannot be built honestly."""
+
+
+def esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+# ---------------------------------------------------------------- git and files
+
+def git(*args: str) -> str:
+    try:
+        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return ""
+    return out.stdout.strip()
+
+
+@dataclass
+class FileStamp:
+    path: str
+    commit: str
+    date: str
+    sha256: str
+    rows: int | None = None
+
+    def as_dict(self) -> dict:
+        return {"path": self.path, "commit": self.commit, "date": self.date,
+                "sha256": self.sha256, "rows": self.rows}
+
+
+def stamp(rel: str) -> FileStamp:
+    data = (ROOT / rel).read_bytes()
+    line = git("log", "-1", "--format=%H|%cs", "--", rel)
+    commit, _, day = line.partition("|")
+    return FileStamp(rel, commit or "uncommitted", day or "uncommitted",
+                     hashlib.sha256(data).hexdigest())
+
+
+def history(paths: list[str], limit: int = 6) -> list[dict]:
+    out = git("log", f"-{limit}", "--format=%H|%cs|%s", "--", *paths)
+    rows = []
+    for line in out.splitlines():
+        commit, day, subject = line.split("|", 2)
+        rows.append({"commit": commit, "date": day, "subject": subject})
+    return rows
+
+
+def human_date(day: str) -> str:
+    try:
+        d = date.fromisoformat(day)
+    except ValueError:
+        return day
+    return f"{d.day} {d.strftime('%b')} {d.year}"
+
+
+# ---------------------------------------------------------------- datasets
+
+def to_number(text):
+    if text is None:
+        return None
+    if isinstance(text, (int, float)):
+        return text
+    text = str(text).strip()
+    if text == "":
+        return None
+    try:
+        number = float(text)
+    except ValueError:
+        return text
+    return int(number) if number.is_integer() and "." not in text else number
+
+
+def json_records(value, dotted: str):
+    for part in dotted.split(".") if dotted else []:
+        value = value[part]
+    if not isinstance(value, list):
+        raise ViewError(f"records path {dotted!r} is not a list")
+    return value
+
+
+PERIOD = re.compile(r"^(\d{4})\s*Q([1-4])$")
+
+
+def period_of(row: dict, spec: dict) -> str:
+    if "year" in spec:
+        return f"{row[spec['year']]} Q{row[spec['quarter']]}"
+    match = PERIOD.match(str(row[spec["from"]]))
+    if not match:
+        raise ViewError(f"cannot read a quarter from {row[spec['from']]!r}")
+    return f"{match.group(1)} Q{match.group(2)}"
+
+
+def matches(row: dict, rule: dict) -> bool:
+    value = row.get(rule["column"])
+    if "equals" in rule:
+        return str(value) == str(rule["equals"])
+    if "not_equals" in rule:
+        return str(value) != str(rule["not_equals"])
+    if "in" in rule:
+        return str(value) in {str(v) for v in rule["in"]}
+    if "not_in" in rule:
+        return str(value) not in {str(v) for v in rule["not_in"]}
+    number = to_number(value)
+    if not isinstance(number, (int, float)):
+        return False
+    if "gt" in rule:
+        return number > rule["gt"]
+    if "gte" in rule:
+        return number >= rule["gte"]
+    if "lte" in rule:
+        return number <= rule["lte"]
+    raise ViewError(f"unknown filter {rule}")
+
+
+@dataclass
+class Dataset:
+    id: str
+    path: str
+    rows: list[dict]
+    columns: list[str]
+    stamp: FileStamp
+    source: str = ""
+    note: str = ""
+    stamps: list = field(default_factory=list)  # one per file when a dataset reads several
+
+    def column(self, name: str) -> list:
+        return [row.get(name) for row in self.rows]
+
+
+class Names:
+    """ISO3 code to country name, from the ledgers' own name columns."""
+
+    FILES = ("gapwatch/ledger/ledger.csv", "gapwatch/ledger/world/ledger.csv")
+
+    def __init__(self) -> None:
+        self.names: dict[str, str] = {}
+        for rel in self.FILES:
+            path = ROOT / rel
+            if path.exists():
+                with path.open(encoding="utf-8", newline="") as handle:
+                    for row in csv.DictReader(handle):
+                        self.names.setdefault(row["iso3"], row["name"])
+
+    def __call__(self, code: str) -> str:
+        return self.names.get(code, code)
+
+
+def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Dataset:
+    # "path" is one committed file, or a list of files with the same columns read as one table
+    rels = spec["path"] if isinstance(spec["path"], list) else [spec["path"]]
+    rel = " + ".join(rels)
+    rows = []
+    for one in rels:
+        path = ROOT / one
+        if not path.exists():
+            raise FileNotFoundError(one)
+        if git("ls-files", "--error-unmatch", one) == "" and (ROOT / ".git").exists():
+            raise ViewError(f"{one} is not tracked by git; only committed results go on the site")
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".json":
+            rows += [dict(r) for r in json_records(json.loads(text), spec.get("records", ""))]
+        else:
+            lines = [line for line in text.splitlines() if not line.startswith("#")]
+            rows += list(csv.DictReader(io.StringIO("\n".join(lines))))
+    for rule in spec.get("filter", []):
+        if "in_dataset" in rule:
+            keys = {str(r.get(rule.get("key", rule["column"]))) for r in loaded[rule["in_dataset"]].rows}
+            rows = [r for r in rows if str(r.get(rule["column"])) in keys]
+        else:
+            rows = [r for r in rows if matches(r, rule)]
+    for op in spec.get("derive", []):
+        for row in rows:
+            if op["op"] == "period":
+                row[op["out"]] = period_of(row, op)
+            elif op["op"] == "ratio":
+                num, den = to_number(row.get(op["num"])), to_number(row.get(op["den"]))
+                ok = isinstance(num, (int, float)) and isinstance(den, (int, float)) and den
+                row[op["out"]] = round(num / den, 4) if ok else None
+            elif op["op"] == "one_minus":
+                value = to_number(row.get(op["column"]))
+                row[op["out"]] = round(1 - value, 4) if isinstance(value, (int, float)) else None
+            elif op["op"] == "name":
+                row[op["out"]] = names(row[op["iso3"]])
+            elif op["op"] == "concat":
+                row[op["out"]] = op.get("sep", " ").join(str(row[c]) for c in op["columns"])
+            elif op["op"] == "rename":
+                row[op["out"]] = op["values"].get(str(row.get(op["column"])), row.get(op["column"]))
+            else:
+                raise ViewError(f"unknown derive op {op['op']!r}")
+    columns = spec["columns"]
+    for name in columns:
+        if name.lower() in FORBIDDEN_KEYS:
+            raise ViewError(f"{rel}: column {name!r} would put a position on the site")
+    kept = []
+    for row in rows:
+        missing = [c for c in columns if c not in row]
+        if missing:
+            raise ViewError(f"{rel}: no column {missing[0]!r}")
+        out = {c: to_number(row[c]) for c in columns}
+        for c, value in out.items():
+            if isinstance(value, str):
+                assert_no_coordinates_in_text(value, f"{rel} column {c}")
+                if MADE_UP.search(value):
+                    raise ViewError(f"{rel} column {c}: cell mentions made-up data: {value!r}")
+        kept.append(out)
+    stamps = [stamp(one) for one in rels]
+    file_stamp = max(stamps, key=lambda st: st.date)
+    file_stamp.rows = len(kept)
+    return Dataset(spec["id"], rels[0], kept, columns, file_stamp,
+                   spec.get("source", ""), spec.get("note", ""), stamps)
+
+
+# ---------------------------------------------------------------- formatting
+
+def fmt(value, kind: str = "auto") -> str:
+    if value is None or value == "":
+        return "no data"
+    if kind == "text" or isinstance(value, str):
+        return str(value)
+    if kind == "pct":
+        pct = value * 100
+        if pct == 0:
+            return "0%"
+        if pct < 1:
+            return f"{pct:.1f}%"
+        return f"{pct:.0f}%"
+    if kind == "pct1":
+        return f"{value * 100:.1f}%"
+    if kind == "int":
+        return f"{value:,.0f}"
+    if kind == "millions":
+        return f"{value / 1e6:,.0f} million"
+    if kind.startswith("num"):
+        places = int(kind[3:] or 2)
+        return f"{value:,.{places}f}"
+    if kind == "signed4":
+        return f"{value:+.4f}"
+    if isinstance(value, float):
+        return f"{value:,.3g}"
+    return f"{value:,}"
+
+
+def share_bin(value) -> int | None:
+    if not isinstance(value, (int, float)):
+        return None
+    for index, edge in enumerate(SHARE_EDGES):
+        if value < edge:
+            return index
+    return len(SHARE_EDGES)
+
+
+def legend_bins(caption: str) -> str:
+    items = "".join(f'<li><span class="sw b{i}"></span>{esc(label)}</li>'
+                    for i, label in enumerate(SHARE_BIN_LABELS))
+    items += '<li><span class="sw na"></span>no data in this ledger</li>'
+    return f'<div class="legend"><p class="legend-title">{esc(caption)}</p><ul>{items}</ul></div>'
+
+
+# ---------------------------------------------------------------- charts
+
+def period_key(text: str):
+    match = PERIOD.match(str(text))
+    if match:
+        return (int(match.group(1)), int(match.group(2)))
+    number = to_number(text)
+    return (number, 0) if isinstance(number, (int, float)) else (0, str(text))
+
+
+def svg_open(width: float, height: float, title: str, desc: str, cls: str, min_width: int = 0, y0: float = 0) -> str:
+    style = f' style="min-width:{min_width}px"' if min_width else ""
+    return (f'<svg class="{cls}" viewBox="0 {y0:.0f} {width:.0f} {height:.0f}" role="img"'
+            f' aria-label="{esc(title)}"{style} xmlns="http://www.w3.org/2000/svg">'
+            f"<title>{esc(title)}</title><desc>{esc(desc)}</desc>")
+
+
+def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
+    row_col, col_col, val_col = chart["row"], chart["col"], chart["value"]
+    kind = chart.get("format", "pct")
+    cells: dict[tuple[str, str], float] = {}
+    for row in data.rows:
+        cells[(row[row_col], row[col_col])] = row[val_col]
+    periods = sorted({c for _, c in cells}, key=period_key)
+    entities = sorted({r for r, _ in cells})
+    worst = {e: max((v for (r, _), v in cells.items() if r == e and isinstance(v, (int, float))), default=0)
+             for e in entities}
+    shown = [e for e in entities if worst[e] >= chart.get("rows_min_peak", -1)]
+    shown.sort(key=lambda e: (-worst[e], e) if chart.get("sort", "peak") == "peak" else e)
+    hidden = len(entities) - len(shown)
+    label_w, cell, gap, top = chart.get("label_width", 150), 14, 2, 34
+    width = label_w + len(periods) * (cell + gap) + 8
+    height = top + len(shown) * (cell + gap) + 6
+    title = chart["title"]
+    parts = [svg_open(width, height, title, chart.get("caption", ""), "chart heatmap",
+                      min_width=int(width * 0.9))]
+    years_drawn = set()
+    for j, p in enumerate(periods):
+        year = str(p).split(" ")[0]
+        x = label_w + j * (cell + gap)
+        if year not in years_drawn:
+            years_drawn.add(year)
+            parts.append(f'<text class="tick" x="{x}" y="{top - 20}">{esc(year)}</text>'
+                         f'<line class="tickline" x1="{x}" x2="{x}" y1="{top - 16}" y2="{top - 4}"/>')
+    for i, entity in enumerate(shown):
+        y = top + i * (cell + gap)
+        parts.append(f'<text class="rowlabel" x="{label_w - 8}" y="{y + cell - 3}">{esc(entity)}</text>')
+        for j, p in enumerate(periods):
+            value = cells.get((entity, p))
+            b = share_bin(value)
+            cls = "na" if b is None else f"b{b}"
+            tip = f"{entity}, {p}: {fmt(value, kind)}"
+            parts.append(f'<rect class="cell {cls}" x="{label_w + j * (cell + gap)}" y="{y}" width="{cell}"'
+                         f' height="{cell}" rx="2" tabindex="-1" data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>')
+    parts.append("</svg>")
+    note = ""
+    if hidden:
+        note = (f'<p class="note">Showing the {len(shown)} of {len(entities)} rows whose worst quarter'
+                f' reached {fmt(chart["rows_min_peak"], "pct")}. Every row is in the download.</p>')
+    html_out = (f'<div class="scroll">{"".join(parts)}</div>{note}'
+                f'{legend_bins(chart.get("legend", val_col))}')
+    headers = [chart.get("row_label", row_col)] + periods
+    table = [[e] + [fmt(cells.get((e, p)), kind) for p in periods] for e in shown]
+    return html_out, headers, table
+
+
+def nice_max(value: float, ticks: int = 4) -> float:
+    """The top of an axis with `ticks` equal steps, each a round number."""
+    if value <= 0:
+        return 1
+    raw = value / ticks
+    exp = 10 ** math.floor(math.log10(raw))
+    for step in (1, 2, 2.5, 5, 10):
+        if raw <= step * exp * (1 + 1e-9):
+            return round(step * exp * ticks, 12)
+    return 10 * exp * ticks
+
+
+def chart_lines(chart: dict, data: Dataset, markers: Dataset | None) -> tuple[str, list[str], list[list]]:
+    x_col, y_col, kind = chart["x"], chart["y"], chart.get("format", "pct")
+    facet_col, series_col = chart.get("facet"), chart.get("series")
+    facets = sorted({r[facet_col] for r in data.rows}) if facet_col else [None]
+    xs = sorted({r[x_col] for r in data.rows}, key=period_key)
+    values = [r[y_col] for r in data.rows if isinstance(r[y_col], (int, float))]
+    lo = min(0, min(values, default=0))
+    hi = nice_max(max(values, default=1)) if chart.get("y_max") is None else chart["y_max"]
+    out, table = [], []
+    small = facet_col is not None
+    width, height = (320, 190) if small else (720, 300)
+    left, right, top, bottom = 46, 70 if not small else 16, 16, 28
+    plot_w, plot_h = width - left - right, height - top - bottom
+
+    def sx(x) -> float:
+        return left + (xs.index(x) / max(1, len(xs) - 1)) * plot_w
+
+    def sy(y) -> float:
+        return top + plot_h - (y - lo) / (hi - lo) * plot_h
+
+    for facet in facets:
+        rows = [r for r in data.rows if facet is None or r[facet_col] == facet]
+        series = sorted({r[series_col] for r in rows}) if series_col else [None]
+        if len(series) > 3:
+            raise ViewError(f"{chart['title']}: more than three series; use a facet")
+        title = f"{facet}" if facet is not None else chart["title"]
+        parts = [svg_open(width, height, f"{chart['title']}: {title}" if facet else title,
+                          chart.get("caption", ""), "chart lines")]
+        for k in range(5):
+            y_val = lo + (hi - lo) * k / 4
+            y = sy(y_val)
+            parts.append(f'<line class="grid" x1="{left}" x2="{left + plot_w}" y1="{y:.1f}" y2="{y:.1f}"/>'
+                         f'<text class="tick" x="{left - 6}" y="{y + 4:.1f}" text-anchor="end">{esc(fmt(y_val, kind))}</text>')
+        if lo < 0:
+            parts.append(f'<line class="axis" x1="{left}" x2="{left + plot_w}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>')
+        quarterly = all(PERIOD.match(str(x)) for x in xs)
+        if quarterly:
+            # one tick per year, at its first quarter; years thinned to fit
+            starts, seen_years = [], set()
+            for i, x in enumerate(xs):  # first quarter present in each year
+                year = str(x).split(" ")[0]
+                if year not in seen_years:
+                    seen_years.add(year)
+                    starts.append(i)
+            every = max(1, math.ceil(len(starts) / (4 if small else 8)))
+            ticks = [(i, str(xs[i]).split(" ")[0]) for n, i in enumerate(starts) if n % every == 0]
+        else:
+            step = max(1, math.ceil(len(xs) / (6 if small else 10)))
+            ticks = [(i, str(x)) for i, x in enumerate(xs) if i % step == 0]
+            if (len(xs) - 1) % step >= step / 2:  # label the last point only if it has room
+                ticks.append((len(xs) - 1, str(xs[-1])))
+        for idx, label in ticks:
+            parts.append(f'<text class="tick" x="{sx(xs[idx]):.1f}" y="{height - 8}" text-anchor="middle">{esc(label)}</text>')
+        if markers is not None and facet is not None:
+            for m in markers.rows:
+                if m[chart["marker_match"]] == facet and m[chart["marker_x"]] in xs:
+                    mx = sx(m[chart["marker_x"]])
+                    parts.append(f'<line class="marker" x1="{mx:.1f}" x2="{mx:.1f}" y1="{top}" y2="{top + plot_h}"/>'
+                                 f'<text class="marker-label" x="{mx + 4:.1f}" y="{top + 10}">{esc(chart["marker_label"])}</text>')
+        for s_index, s in enumerate(series):
+            pts = sorted(((r[x_col], r[y_col]) for r in rows if (s is None or r[series_col] == s)),
+                         key=lambda t: period_key(t[0]))
+            path, pen = [], "M"
+            for x, y in pts:
+                if not isinstance(y, (int, float)):
+                    pen = "M"
+                    continue
+                path.append(f"{pen}{sx(x):.1f},{sy(y):.1f}")
+                pen = "L"
+            parts.append(f'<path class="line s{s_index + 1}" d="{" ".join(path)}"/>')
+            for x, y in pts:
+                if isinstance(y, (int, float)):
+                    tip = f"{str(facet) + ', ' if facet is not None else ''}{str(s) + ', ' if s is not None else ''}{x}: {fmt(y, kind)}"
+                    parts.append(f'<circle class="hit" cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="6" data-tip="{esc(tip)}">'
+                                 f'<title>{esc(tip)}</title></circle>')
+                table.append(["" if facet is None else facet, "" if s is None else s, x, fmt(y, kind)])
+            if s is not None and pts:
+                lx, ly = pts[-1]
+                if isinstance(ly, (int, float)):
+                    parts.append(f'<text class="direct s{s_index + 1}" x="{sx(lx) + 6:.1f}" y="{sy(ly) + 4:.1f}">{esc(s)}</text>')
+        parts.append("</svg>")
+        block = "".join(parts)
+        out.append(f'<div class="multiple"><p class="multiple-title">{esc(facet)}</p>{block}</div>' if small else block)
+    wrap = f'<div class="multiples">{"".join(out)}</div>' if small else "".join(out)
+    if series_col and len({r[series_col] for r in data.rows}) > 1:
+        names = sorted({r[series_col] for r in data.rows})
+        wrap += '<div class="legend"><ul>' + "".join(
+            f'<li><span class="sw line-sw s{i + 1}"></span>{esc(n)}</li>' for i, n in enumerate(names)) + "</ul></div>"
+    headers = [h for h, used in ((chart.get("facet_label", "Group"), facet_col),
+                                 (chart.get("series_label", "Series"), series_col)) if used]
+    headers += [chart.get("x_label", x_col), chart.get("y_label", y_col)]
+    table = [[c for c, used in zip(row[:2], (facet_col, series_col)) if used] + row[2:] for row in table]
+    return wrap, headers, table
+
+
+def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
+    cat_col, val_col, kind = chart["category"], chart["value"], chart.get("format", "pct")
+    group_col = chart.get("group")
+    cats = []
+    for r in data.rows:
+        if r[cat_col] not in cats:
+            cats.append(r[cat_col])
+    groups = []
+    for r in data.rows:
+        g = r[group_col] if group_col else None
+        if g not in groups:
+            groups.append(g)
+    if len(groups) > 3:
+        raise ViewError(f"{chart['title']}: more than three groups")
+    values = {(r[cat_col], r[group_col] if group_col else None): r[val_col] for r in data.rows}
+    hi = chart.get("x_max") or nice_max(max((v for v in values.values() if isinstance(v, (int, float))), default=1))
+    label_w, bar, gap, top = chart.get("label_width", 130), 14, 10, 8
+    width, right = 640, 60
+    plot_w = width - label_w - right
+    group_h = len(groups) * (bar + 2)
+    height = top + len(cats) * (group_h + gap) + 24
+    parts = [svg_open(width, height, chart["title"], chart.get("caption", ""), "chart bars")]
+    for k in range(5):
+        x = label_w + plot_w * k / 4
+        parts.append(f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{height - 20}"/>'
+                     f'<text class="tick" x="{x:.1f}" y="{height - 6}" text-anchor="middle">{esc(fmt(hi * k / 4, kind))}</text>')
+    table = []
+    for i, c in enumerate(cats):
+        y0 = top + i * (group_h + gap)
+        parts.append(f'<text class="rowlabel" x="{label_w - 8}" y="{y0 + group_h / 2 + 4:.1f}">{esc(c)}</text>')
+        for gi, g in enumerate(groups):
+            v = values.get((c, g))
+            y = y0 + gi * (bar + 2)
+            tip = f"{c}{', ' + str(g) if g else ''}: {fmt(v, kind)}"
+            if isinstance(v, (int, float)):
+                w = max(1.5, v / hi * plot_w)
+                parts.append(f'<rect class="bar s{gi + 1}" x="{label_w}" y="{y}" width="{w:.1f}" height="{bar}" rx="3"'
+                             f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>'
+                             f'<text class="value" x="{label_w + w + 5:.1f}" y="{y + bar - 3}">{esc(fmt(v, kind))}</text>')
+            else:
+                parts.append(f'<text class="value" x="{label_w + 4}" y="{y + bar - 3}">no data</text>')
+            table.append([c] + ([g] if group_col else []) + [fmt(v, kind)])
+    parts.append(f'<line class="axis" x1="{label_w}" x2="{label_w}" y1="{top}" y2="{height - 20}"/></svg>')
+    out = "".join(parts)
+    if group_col:
+        out += '<div class="legend"><ul>' + "".join(
+            f'<li><span class="sw s{i + 1}"></span>{esc(g)}</li>' for i, g in enumerate(groups)) + "</ul></div>"
+    headers = [chart.get("category_label", cat_col)] + ([chart.get("group_label", group_col)] if group_col else []) \
+        + [chart.get("value_label", val_col)]
+    return out, headers, table
+
+
+# ---------------------------------------------------------------- map
+
+A1 = 1.340264  # Equal Earth projection constants (Savric, Patterson and Jenny 2018)
+A2 = -0.081106
+A3 = 0.000893
+A4 = 0.003796
+M = math.sqrt(3) / 2
+
+
+def equal_earth(lon: float, lat: float) -> tuple[float, float]:
+    lam, phi = math.radians(lon), math.radians(lat)
+    theta = math.asin(M * math.sin(phi))
+    t2 = theta * theta
+    t6 = t2 * t2 * t2
+    x = 2 * math.sqrt(3) * lam * math.cos(theta) / (3 * (9 * A4 * t6 * t2 + 7 * A3 * t6 + 3 * A2 * t2 + A1))
+    y = theta * (A4 * t6 * t2 + A3 * t6 + A2 * t2 + A1)
+    return x, -y
+
+
+class WorldMap:
+    """Country paths in the Equal Earth projection, drawn from Natural Earth 110m."""
+
+    def __init__(self, cache: Path, enabled: bool = True) -> None:
+        self.paths: dict[str, str] = {}
+        self.names: dict[str, str] = {}
+        self.error = ""
+        self.top, self.bottom = 400.0, 0.0  # vertical extent of the land drawn, to crop the frame
+        if not enabled:
+            self.error = "the map was switched off for this build"
+            return
+        target = cache / "ne_110m_admin_0_countries.geojson"
+        try:
+            if not target.exists():
+                cache.mkdir(parents=True, exist_ok=True)
+                with urllib.request.urlopen(NE_110M, timeout=60) as response:  # noqa: S310 - fixed public URL
+                    target.write_bytes(response.read())
+            features = json.loads(target.read_text(encoding="utf-8"))["features"]
+        except Exception as exc:  # noqa: BLE001 - any failure means "no map", said on the page
+            self.error = f"Natural Earth outlines could not be read ({type(exc).__name__})"
+            return
+        scale = 160
+        for feature in features:
+            props = feature["properties"]
+            code = ""
+            for key in ("ISO_A3", "ADM0_A3"):
+                value = str(props.get(key) or "").upper()
+                if len(value) == 3 and value != "-99":
+                    code = value
+                    break
+            if not code or code == "ATA" or code in self.paths:
+                continue
+            geom = feature["geometry"]
+            polygons = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+            d = []
+            for polygon in polygons:
+                for ring in polygon:
+                    pts, last = [], None
+                    for lon, lat in ring:
+                        x, y = equal_earth(lon, lat)
+                        p = (round(x * scale + 433, 1), round(y * scale + 200, 1))
+                        if p != last:
+                            pts.append(p)
+                            last = p
+                            self.top, self.bottom = min(self.top, p[1]), max(self.bottom, p[1])
+                    if len(pts) > 2:
+                        d.append("M" + "L".join(f"{x:g},{y:g}" for x, y in pts) + "Z")
+            self.paths[code] = "".join(d)
+            self.names[code] = props.get("NAME", code)
+
+    def render(self, chart: dict, data: Dataset, names: Names) -> tuple[str, list[str], list[list]]:
+        iso_col, period_col, val_col = chart["iso3"], chart["period"], chart["value"]
+        kind = chart.get("format", "pct")
+        by_period: dict[str, dict[str, float]] = {}
+        for row in data.rows:
+            by_period.setdefault(str(row[period_col]), {})[row[iso_col]] = row[val_col]
+        periods = sorted(by_period, key=period_key)
+        default = str(chart.get("default_period", periods[-1]))
+        if default not in by_period:
+            raise ViewError(f"{chart['title']}: no rows for the default period {default}")
+        table = [[names(code), fmt(v, kind)] for code, v in sorted(by_period[default].items(), key=lambda kv: names(kv[0]))]
+        headers = ["Country", f"{chart.get('legend', val_col)}, {default}"]
+        if self.error:
+            return (f'<p class="empty">No map on this build: {esc(self.error)}. The table below has every value.</p>',
+                    headers, table)
+        current = by_period[default]
+        y0, y1 = math.floor(self.top) - 4, math.ceil(self.bottom) + 4
+        parts = [svg_open(866, y1 - y0, chart["title"], chart.get("caption", ""), "chart map", y0=y0)]
+        for code, d in self.paths.items():
+            value = current.get(code)
+            b = share_bin(value)
+            cls = "na" if b is None else f"b{b}"
+            name = names(code) if code in names.names else self.names[code]
+            tip = f"{name}, {default}: {fmt(value, kind)}"
+            parts.append(f'<path class="country {cls}" data-iso="{esc(code)}" data-name="{esc(name)}" d="{d}"'
+                         f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></path>')
+        parts.append("</svg>")
+        payload = {"periods": periods, "format": kind, "values": by_period, "default": default}
+        control = ""
+        if len(periods) > 1:
+            control = (f'<div class="period-control"><label>Quarter <output>{esc(default)}</output>'
+                       f'<input type="range" min="0" max="{len(periods) - 1}" value="{periods.index(default)}"'
+                       f' step="1" aria-label="Quarter shown on the map"></label>'
+                       f'<button type="button" class="play" aria-pressed="false">Play</button></div>')
+        missing = sorted(set(self.paths) - set().union(*[set(v) for v in by_period.values()]))
+        note = (f'<p class="note">Hatched: not in this ledger ({len(missing)} map outlines). '
+                'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
+        out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
+               f'{control}<div class="scroll">{"".join(parts)}</div></div>{note}'
+               f'{legend_bins(chart.get("legend", val_col))}')
+        return out, headers, table
+
+
+# ---------------------------------------------------------------- tables and stats
+
+def render_table(spec: dict, data: Dataset, table_id: str) -> str:
+    cols = spec["columns"]
+    rows = list(data.rows)
+    if "sort" in spec:
+        key, reverse = spec["sort"].lstrip("-"), spec["sort"].startswith("-")
+        rows.sort(key=lambda r: (r[key] is None, r[key] if not isinstance(r[key], str) else r[key].lower()),
+                  reverse=reverse)
+    limit = spec.get("max_rows")
+    cut = len(rows) - limit if limit and len(rows) > limit else 0
+    rows = rows[:limit] if limit else rows
+    head = "".join(f'<th scope="col"><button type="button" class="sort">{esc(c.get("label", c["col"]))}</button></th>'
+                   for c in cols)
+    body = []
+    for r in rows:
+        cells = []
+        for c in cols:
+            value = r[c["col"]]
+            numeric = isinstance(value, (int, float))
+            sort_value = value if numeric else ""
+            cells.append(f'<td{" class=num" if numeric else ""} data-sort="{esc(sort_value)}">{esc(fmt(value, c.get("format", "auto")))}</td>')
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    filter_box = ""
+    if len(rows) > 10:
+        filter_box = (f'<label class="filter">Filter rows <input type="search" data-table="{table_id}"'
+                      f' placeholder="e.g. Sudan"></label>')
+    note = f'<p class="note">Showing {len(rows)} of {len(rows) + cut} rows. Every row is in the download.</p>' if cut else ""
+    caption = esc(spec.get("caption", ""))
+    return (f'<figure class="table-figure"><figcaption><strong>{esc(spec["title"])}</strong> {caption}</figcaption>'
+            f'{filter_box}<div class="scroll"><table id="{table_id}" class="data"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>{note}'
+            f'{source_line(data)}</figure>')
+
+
+def stat_value(item: dict, datasets: dict[str, Dataset]):
+    data = datasets[item["dataset"]]
+    rows = [r for r in data.rows if all(str(r.get(k)) == str(v) for k, v in item.get("where", {}).items())]
+    agg = item.get("agg", "first")
+    if agg in ("count", "count_distinct"):
+        present = [r.get(item["col"]) for r in rows if r.get(item["col"]) not in (None, "")]
+        if not present:
+            raise ViewError(f"stat {item['label']!r}: no matching rows in {data.path}")
+        return len(present) if agg == "count" else len(set(present))
+    values = [r[item["col"]] for r in rows if isinstance(r.get(item["col"]), (int, float))]
+    if not values:
+        raise ViewError(f"stat {item['label']!r}: no matching value in {data.path}")
+    if agg == "first":
+        if len(values) != 1:
+            raise ViewError(f"stat {item['label']!r}: {len(values)} rows match; narrow 'where'")
+        return values[0]
+    return {"max": max, "min": min, "sum": sum, "count": len}[agg](values)
+
+
+def render_stats(items: list[dict], datasets: dict[str, Dataset]) -> str:
+    tiles = []
+    for item in items:
+        value = stat_value(item, datasets)
+        tiles.append(f'<div class="stat"><p class="stat-value">{esc(fmt(value, item.get("format", "auto")))}</p>'
+                     f'<p class="stat-label">{esc(item["label"])}</p>'
+                     f'<p class="stat-source">From <code>{esc(datasets[item["dataset"]].path)}</code></p></div>')
+    return f'<div class="stats">{"".join(tiles)}</div>'
+
+
+def source_line(data: Dataset) -> str:
+    upstream = f"{esc(data.source)}, processed in this repository. " if data.source else ""
+    files = " and ".join(f'<a href="{{repo}}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a>'
+                         for st in data.stamps)
+    word = "Files" if len(data.stamps) > 1 else "File"
+    return (f'<p class="source">Source: {upstream}{word} {files}, last changed {esc(human_date(data.stamp.date))}'
+            f' (<code>{esc(data.stamp.commit[:7])}</code>).</p>')
+
+
+def data_table_details(headers: list[str], rows: list[list], label: str = "Show the numbers as a table") -> str:
+    if not rows:
+        return ""
+    head = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>" for row in rows)
+    return (f'<details class="as-table"><summary>{esc(label)}</summary><div class="scroll"><table class="data">'
+            f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></details>')
+
+
+# ---------------------------------------------------------------- prose checks
+
+def numbers_in(text: str) -> set[str]:
+    return {m.replace(",", "") for m in NUMBER.findall(text)}
+
+
+def check_prose(view: dict, docs_text: str) -> None:
+    """Every number written in a view's prose must appear in a document the view cites."""
+
+    corpus = numbers_in(docs_text)
+    fields = [view["title"], view.get("question", ""), view["finding"]["text"], view["finding"].get("short", ""),
+              *view.get("caveats", [])]
+    fields += [c.get("title", "") + " " + c.get("caption", "") for c in view.get("charts", [])]
+    fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
+    fields += [s["label"] for s in view.get("stats", [])]
+    for text in fields:
+        assert_no_coordinates_in_text(text, f"view {view['id']}")
+        for number in numbers_in(text):
+            if number not in corpus and number.rstrip("0").rstrip(".") not in corpus:
+                raise ViewError(f"view {view['id']}: the number {number} in {text[:60]!r}... is not in the"
+                                f" documents it cites ({', '.join(cited_docs(view))})")
+
+
+def cited_docs(view: dict) -> list[str]:
+    docs = [view["finding"]["from"]] + [m["path"] for m in view.get("method", [])]
+    return list(dict.fromkeys(docs))
+
+
+# ---------------------------------------------------------------- pages
+
+def page(title: str, body: str, config: dict, depth: int = 0, description: str = "") -> str:
+    up = "../" * depth
+    nav = (f'<a href="{up}index.html">All tools</a><a href="{up}how-to-read.html">How to read this</a>'
+           f'<a href="{esc(config["repo_url"])}">Code and data</a>')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | {esc(config["title"])}</title>
+<meta name="description" content="{esc(description or config["tagline"])}">
+<link rel="stylesheet" href="{up}static/site.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="6" height="6"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="wordmark" href="{up}index.html">{esc(config["title"])}<span>{esc(config["tagline"])}</span></a>
+<nav aria-label="Site">{nav}</nav>
+</div></header>
+<main id="main" class="wrap">
+{body}
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>{esc(config["footer"])}</p>
+<p>Built {esc(human_date(config["built"]))} from commit <code>{esc(config["commit"][:7])}</code>.
+No position of a person, village or site is published here.</p>
+</div></footer>
+<div class="tip" role="status" aria-live="polite" hidden></div>
+<script src="{up}static/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def badge(label: str, scope: str = "") -> str:
+    scope_html = f' <span class="scope">{esc(scope)}</span>' if scope else ""
+    return f'<span class="badge {esc(label)}"><span class="badge-mark" aria-hidden="true"></span>{esc(label)}</span>{scope_html}'
+
+
+@dataclass
+class BuiltView:
+    view: dict
+    html: str
+    status: str
+    as_of: str
+    files: list[dict] = field(default_factory=list)
+
+
+def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> BuiltView:
+    vid = view["id"]
+    for key in ("id", "tool", "title", "question", "finding", "group"):
+        if key not in view:
+            raise ViewError(f"view {vid}: missing {key!r}")
+    if view["finding"].get("label") not in LABELS:
+        raise ViewError(f"view {vid}: the finding needs a label, one of {', '.join(LABELS)}")
+    docs = cited_docs(view)
+    docs_text = ""
+    for rel in docs:
+        if not (ROOT / rel).exists():
+            raise ViewError(f"view {vid}: cites {rel}, which does not exist")
+        docs_text += (ROOT / rel).read_text(encoding="utf-8") + "\n"
+    check_prose(view, docs_text)
+
+    datasets: dict[str, Dataset] = {}
+    missing: list[str] = []
+    for spec in view.get("datasets", []):
+        try:
+            datasets[spec["id"]] = load_dataset(spec, names, datasets)
+        except FileNotFoundError as exc:
+            missing.append(str(exc))
+    repo = config["repo_url"]
+
+    blocks = []
+    if missing:
+        blocks.append(f'<div class="empty"><p><strong>No real data yet for part of this page.</strong> '
+                      f'{esc(view.get("waiting_for", "The results it needs are not in the repository yet."))}</p>'
+                      f'<p>Missing: {", ".join(f"<code>{esc(m)}</code>" for m in missing)}</p></div>')
+    if view.get("stats") and not missing:
+        blocks.append(render_stats(view["stats"], datasets))
+    for n, chart in enumerate(view.get("charts", [])):
+        data = datasets.get(chart["dataset"])
+        if data is None:
+            continue
+        if chart["type"] == "heatmap":
+            body, headers, table = chart_heatmap(chart, data)
+        elif chart["type"] == "lines":
+            body, headers, table = chart_lines(chart, data, datasets.get(chart.get("markers", "")))
+        elif chart["type"] == "bars":
+            body, headers, table = chart_bars(chart, data)
+        elif chart["type"] == "map":
+            body, headers, table = world.render(chart, data, names)
+        else:
+            raise ViewError(f"view {vid}: unknown chart type {chart['type']!r}")
+        caption = f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        blocks.append(f'<figure class="chart-figure" id="{esc(vid)}-chart-{n + 1}"><h2 class="figure-title">{esc(chart["title"])}</h2>'
+                      f'{caption}{body}{data_table_details(headers, table)}{source_line(data)}</figure>')
+    for n, spec in enumerate(view.get("tables", [])):
+        data = datasets.get(spec["dataset"])
+        if data is not None:
+            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}"))
+
+    stamps = [st for d in datasets.values() for st in d.stamps] + [stamp(rel) for rel in docs]
+    as_of = max((s.date for s in stamps if s.date != "uncommitted"), default="uncommitted")
+    changes = history([st.path for d in datasets.values() for st in d.stamps] + docs)
+    finding = view["finding"]
+    caveats = "".join(f"<li>{esc(c)}</li>" for c in view.get("caveats", []))
+    method = "".join(f'<li><a href="{repo}/blob/{config["commit"]}/{esc(m["path"])}">{esc(m["text"])}</a></li>'
+                     for m in view.get("method", []))
+    sources = "".join(f'<li>{esc(s["name"])}' + (f' (<a href="{esc(s["url"])}">{esc(s.get("link_text", "source"))}</a>)'
+                                                   if s.get("url") else "") + "</li>"
+                      for s in view.get("sources", []))
+    downloads = "".join(
+        f'<li><a href="../data/{esc(vid)}/{esc(d.id)}.csv" download>{esc(d.id)}.csv</a> '
+        f'({d.stamp.rows} rows, the columns shown here) · '
+        + " · ".join(f'<a href="{repo}/blob/{st.commit}/{esc(st.path)}">full file{"" if len(d.stamps) == 1 else " " + str(k + 1)}</a> '
+                     f'<span class="hash" title="SHA-256 of the full file">sha256 {esc(st.sha256[:12])}</span>'
+                     for k, st in enumerate(d.stamps)) + '</li>'
+        for d in datasets.values())
+    changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
+                        f'<a href="{repo}/commit/{esc(c["commit"])}">{esc(c["subject"])}</a></li>' for c in changes)
+    status = "waiting" if missing else "live"
+    body = f"""
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All tools</a> / <span>{esc(view["group"])}</span> / <span>{esc(view["tool"])}</span></nav>
+<article class="view">
+<header class="view-header">
+<p class="eyebrow">{esc(view["tool"])}</p>
+<h1>{esc(view["title"])}</h1>
+<p class="question">{esc(view["question"])}</p>
+</header>
+<div class="view-grid">
+<section class="finding" aria-labelledby="finding-h">
+<h2 id="finding-h" class="kicker">What the data shows</h2>
+<p>{badge(finding["label"], finding.get("scope", ""))}</p>
+<p class="finding-text">{esc(finding["text"])}</p>
+<p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
+Data as of {esc(human_date(as_of))}.</p>
+</section>
+<aside class="caveats" aria-labelledby="caveats-h">
+<h2 id="caveats-h" class="kicker">Read this before you use it</h2>
+<ul>{caveats}</ul>
+</aside>
+</div>
+{"".join(blocks)}
+<section class="provenance" aria-labelledby="prov-h">
+<h2 id="prov-h">How we know</h2>
+<div class="prov-grid">
+<div><h3>Method</h3><ul>{method}</ul></div>
+<div><h3>Upstream data</h3><ul>{sources}</ul></div>
+<div><h3>Download</h3><ul>{downloads or "<li>No data file on this page.</li>"}</ul></div>
+<div><h3>Changes</h3><ul class="changelog">{changelog}</ul></div>
+</div>
+</section>
+</article>
+"""
+    page_html = page(view["title"], body, config, depth=1, description=view["question"]).replace("{repo}", repo)
+    files = []
+    for d in datasets.values():
+        buffer = io.StringIO()
+        writer = csv.DictWriter(buffer, fieldnames=d.columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(d.rows)
+        files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
+    return BuiltView(view, page_html, status, as_of, files)
+
+
+def index_page(built: list[BuiltView], config: dict) -> str:
+    groups: dict[str, list[BuiltView]] = {}
+    for b in built:
+        groups.setdefault(b.view["group"], []).append(b)
+    sections = []
+    for group in config["groups"]:
+        cards = []
+        for b in sorted(groups.get(group, []), key=lambda b: (b.view.get("order", 99), b.view["id"])):
+            v = b.view
+            state = ('<span class="state waiting">waiting for data</span>' if b.status == "waiting" else "")
+            cards.append(f"""<li class="card"><a href="views/{esc(v["id"])}.html">
+<p class="eyebrow">{esc(v["tool"])}</p>
+<h3>{esc(v["title"])}</h3>
+<p class="card-finding">{esc(v["finding"].get("short", v["finding"]["text"]))}</p>
+<p class="card-meta">{badge(v["finding"]["label"])} {state}<span>Data as of {esc(human_date(b.as_of))}</span></p>
+</a></li>""")
+        if cards:
+            sections.append(f'<section class="group"><h2>{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
+    body = f"""
+<section class="intro">
+<h1>{esc(config["headline"])}</h1>
+<p class="lede">{esc(config["intro"])}</p>
+<p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
+<a href="how-to-read.html">What the labels mean</a></p>
+</section>
+{"".join(sections)}
+"""
+    return page("All tools", body, config)
+
+
+def how_to_read_page(config: dict) -> str:
+    rules = "".join(f"<li>{esc(r)}</li>" for r in config["rules"])
+    labels = "".join(f"<dt>{badge(k)}</dt><dd>{esc(v)}</dd>" for k, v in config["labels"].items())
+    body = f"""
+<article class="view prose">
+<h1>How to read this site</h1>
+<h2>Labels</h2>
+<p>Quoted from <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
+<dl class="labels">{labels}</dl>
+<h2>Colours on the maps and grids</h2>
+<p>A stronger blue means a larger share: deeper in light mode, brighter in dark mode. The 25% step is the ledgers' own rule for a dark spell.
+Hatching means the ledger has no number there, which is not the same as zero.</p>
+{legend_bins("Share of a country")}
+<h2>What this site will not show</h2>
+<ul>{rules}</ul>
+<h2>Where the numbers come from</h2>
+<p>Every chart is drawn from a file committed to the repository, named under the chart with the
+commit that last changed it. The site's builder refuses a number in the text that is not in the
+document the page cites, and refuses any column or cell that looks like a position.</p>
+</article>
+"""
+    return page("How to read this site", body, config)
+
+
+# ---------------------------------------------------------------- main
+
+def load_views(only: list[str] | None = None) -> list[dict]:
+    views = []
+    for path in sorted((SITE / "views").glob("*.json")):
+        view = json.loads(path.read_text(encoding="utf-8"))
+        if view.get("id") != path.stem:
+            raise ViewError(f"{path.name}: id must match the file name")
+        if only and view["id"] not in only:
+            continue
+        views.append(view)
+    return views
+
+
+def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None) -> list[BuiltView]:
+    config = json.loads((SITE / "site.json").read_text(encoding="utf-8"))
+    config["repo_url"] = f"https://github.com/{config['repo']}"
+    config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
+    config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
+    names = Names()
+    world = WorldMap(cache or SITE / ".cache", enabled=use_map and out is not None)
+    built = [build_view(v, names, world, config) for v in load_views(only)]
+    if out is None:
+        return built
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "views").mkdir(parents=True)
+    shutil.copytree(SITE / "static", out / "static")
+    manifest = {"commit": config["commit"], "built": config["built"], "views": []}
+    for b in built:
+        (out / "views" / f"{b.view['id']}.html").write_text(b.html, encoding="utf-8")
+        folder = out / "data" / b.view["id"]
+        folder.mkdir(parents=True, exist_ok=True)
+        for f in b.files:
+            (folder / f["name"]).write_text(f["text"], encoding="utf-8")
+        (folder / "provenance.json").write_text(json.dumps([f["stamp"] for f in b.files], indent=1), encoding="utf-8")
+        manifest["views"].append({"id": b.view["id"], "title": b.view["title"], "status": b.status,
+                                  "as_of": b.as_of, "label": b.view["finding"]["label"]})
+    (out / "index.html").write_text(index_page(built, config), encoding="utf-8")
+    (out / "how-to-read.html").write_text(how_to_read_page(config), encoding="utf-8")
+    (out / "data" / "index.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    return built
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--out", type=Path, help="folder to write the site into (replaced)")
+    parser.add_argument("--check", action="store_true", help="validate every view, write nothing")
+    parser.add_argument("--no-map", action="store_true", help="leave the country map out")
+    parser.add_argument("--cache", type=Path, help="where to keep the Natural Earth download")
+    parser.add_argument("--view", action="append", help="build only this view (repeatable)")
+    args = parser.parse_args(argv)
+    if not args.check and args.out is None:
+        parser.error("give --out, or --check")
+    try:
+        built = build(None if args.check else args.out, use_map=not args.no_map, cache=args.cache, only=args.view)
+    except ViewError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    for b in built:
+        print(f"{b.status:8} {b.as_of}  {b.view['id']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

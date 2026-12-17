@@ -1,0 +1,127 @@
+"""Checks for site/build.py.
+
+The unit tests point the builder at a temporary folder holding small made-up tables, so
+that each refusal can be tested on its own. Nothing here is published; the real pages
+are checked by ``test_every_view_builds``, which reads only committed results.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+SITE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SITE))
+
+import build  # noqa: E402
+
+CONFIG = json.loads((SITE / "site.json").read_text(encoding="utf-8"))
+CONFIG.update(repo_url="https://github.com/example/repo", commit="abc", built="2026-01-01")
+
+
+@pytest.fixture
+def repo(tmp_path, monkeypatch):
+    """A folder with no .git, so the tracked-file check is skipped and stamps say uncommitted."""
+    monkeypatch.setattr(build, "ROOT", tmp_path)
+    (tmp_path / "doc.md").write_text("Share 40% across 3 areas.\n", encoding="utf-8")
+    (tmp_path / "a.csv").write_text("iso3,quarter,share\nAAA,2024Q1,0.4\nBBB,2024Q1,0.02\n", encoding="utf-8")
+    (tmp_path / "b.csv").write_text("iso3,quarter,share\nAAA,2024Q2,0.5\n", encoding="utf-8")
+    return tmp_path
+
+
+def view(**over) -> dict:
+    base = {"id": "v", "tool": "t", "group": "G", "title": "A test view",
+            "question": "How much?", "finding": {"text": "Share was 40%.", "label": "confirmed", "from": "doc.md"},
+            "datasets": [{"id": "d", "path": "a.csv", "columns": ["iso3", "share"]}],
+            "tables": [{"dataset": "d", "title": "Rows", "columns": [{"col": "iso3"}, {"col": "share", "format": "pct"}]}]}
+    base.update(over)
+    return base
+
+
+def make(v: dict):
+    return build.build_view(v, build.Names(), build.WorldMap(Path("/nonexistent"), enabled=False), CONFIG)
+
+
+def test_every_view_builds():
+    built = build.build(None)
+    assert built, "no views found"
+    for b in built:
+        assert b.status == "live", f"{b.view['id']} is {b.status}"
+
+
+def test_minimal_view_builds(repo):
+    b = make(view())
+    assert "A test view" in b.html and "Share was 40%." in b.html
+
+
+def test_refuses_position_column(repo):
+    (repo / "pos.csv").write_text("name,lat,lon\nx,1,2\n", encoding="utf-8")
+    v = view(datasets=[{"id": "d", "path": "pos.csv", "columns": ["name", "lat"]}])
+    with pytest.raises(build.ViewError, match="position"):
+        make(v)
+
+
+def test_refuses_coordinates_in_a_cell(repo):
+    pair = f"{0.5:.4f}, {-30.0:.4f}"  # open Atlantic; written out at run time so no pair sits in the file
+    (repo / "c.csv").write_text(f'name,note\nx,"seen at {pair}"\n', encoding="utf-8")
+    v = view(datasets=[{"id": "d", "path": "c.csv", "columns": ["name", "note"]}])
+    with pytest.raises(ValueError, match="coordinate"):
+        make(v)
+
+
+def test_refuses_made_up_cell(repo):
+    (repo / "m.csv").write_text("name,note\nx,synthetic run\n", encoding="utf-8")
+    v = view(datasets=[{"id": "d", "path": "m.csv", "columns": ["name", "note"]}])
+    with pytest.raises(build.ViewError, match="made-up"):
+        make(v)
+
+
+def test_refuses_missing_label(repo):
+    with pytest.raises(build.ViewError, match="label"):
+        make(view(finding={"text": "Share was 40%.", "from": "doc.md"}))
+
+
+def test_refuses_number_not_in_cited_docs(repo):
+    with pytest.raises(build.ViewError, match="55"):
+        make(view(finding={"text": "Share was 55%.", "label": "likely", "from": "doc.md"}))
+
+
+def test_checks_short_finding_too(repo):
+    finding = {"text": "Share was 40%.", "short": "Up to 70%.", "label": "likely", "from": "doc.md"}
+    with pytest.raises(build.ViewError, match="70"):
+        make(view(finding=finding))
+
+
+def test_missing_file_gives_an_empty_state(repo):
+    v = view(datasets=[{"id": "d", "path": "not-yet.csv", "columns": ["iso3"]}], tables=[],
+             waiting_for="The run has not finished.")
+    b = make(v)
+    assert "No real data yet" in b.html and "The run has not finished." in b.html
+
+
+def test_several_files_read_as_one_table(repo):
+    spec = {"id": "d", "path": ["a.csv", "b.csv"], "columns": ["iso3", "quarter", "share"]}
+    data = build.load_dataset(spec, build.Names(), {})
+    assert len(data.rows) == 3 and len(data.stamps) == 2
+
+
+def test_derive_one_minus_and_period(repo):
+    spec = {"id": "d", "path": "a.csv", "columns": ["period", "unseen"],
+            "derive": [{"op": "period", "out": "period", "from": "quarter"},
+                       {"op": "one_minus", "out": "unseen", "column": "share"}]}
+    data = build.load_dataset(spec, build.Names(), {})
+    assert data.rows[0] == {"period": "2024 Q1", "unseen": 0.6}
+
+
+def test_share_bins_match_the_script():
+    script = (SITE / "static" / "site.js").read_text(encoding="utf-8")
+    edges = ", ".join(f"{e:.2f}" for e in build.SHARE_EDGES)
+    assert f"[{edges}]" in script
+
+
+def test_view_ids_match_file_names():
+    for path in (SITE / "views").glob("*.json"):
+        assert json.loads(path.read_text(encoding="utf-8"))["id"] == path.stem

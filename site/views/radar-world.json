@@ -1,0 +1,164 @@
+{
+  "id": "radar-world",
+  "tool": "gapwatch ledger",
+  "group": "Satellite coverage",
+  "title": "A quarter of the world's land lost free radar for three years",
+  "question": "How much of the world's land outside Antarctica got fewer than three free Sentinel-1 radar passes in a quarter, and when?",
+  "finding": {
+    "text": "From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica got fewer than three free radar passes a quarter. In 2019 to 2021 it was 1 to 3%. Most of that land got no image at all.",
+    "short": "From 2022 to early 2025, nearly a quarter of the world's land got fewer than three free radar passes a quarter.",
+    "label": "confirmed",
+    "scope": "for this archive",
+    "from": "gapwatch/ledger/world/README.md"
+  },
+  "caveats": [
+    "Counting only the land-imaging mode used to map damage, the share was about 28% of the land of 139 countries, the same in both archives.",
+    "Dark means fewer than three passes in a quarter over a cell of 0.25 degrees. It is a statement about the free Sentinel-1 archive, not about commercial or military satellites.",
+    "Country level only. The ledger stores no positions.",
+    "Land areas are approximate: grid cells counted on Natural Earth outlines."
+  ],
+  "datasets": [
+    {
+      "id": "global",
+      "path": "gapwatch/ledger/world/global.csv",
+      "derive": [
+        {
+          "op": "period",
+          "out": "period",
+          "year": "year",
+          "quarter": "quarter"
+        }
+      ],
+      "columns": [
+        "period",
+        "countries",
+        "land_km2_approx",
+        "dark_km2_approx",
+        "share_dark",
+        "countries_at_least_25pct_dark"
+      ],
+      "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
+    },
+    {
+      "id": "countries",
+      "path": [
+        "gapwatch/ledger/world/ledger.csv",
+        "gapwatch/ledger/ledger.csv"
+      ],
+      "derive": [
+        {
+          "op": "period",
+          "out": "period",
+          "year": "year",
+          "quarter": "quarter"
+        }
+      ],
+      "columns": [
+        "iso3",
+        "name",
+        "period",
+        "cells",
+        "share_below_minimum",
+        "share_with_none"
+      ],
+      "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Share of the world's land dark, 2022 Q1",
+      "dataset": "global",
+      "where": {
+        "period": "2022 Q1"
+      },
+      "col": "share_dark",
+      "format": "pct1"
+    },
+    {
+      "label": "Countries at least 25% dark, 2022 Q1",
+      "dataset": "global",
+      "where": {
+        "period": "2022 Q1"
+      },
+      "col": "countries_at_least_25pct_dark",
+      "format": "int"
+    },
+    {
+      "label": "Share of the world's land dark, 2021 Q4",
+      "dataset": "global",
+      "where": {
+        "period": "2021 Q4"
+      },
+      "col": "share_dark",
+      "format": "pct1"
+    }
+  ],
+  "charts": [
+    {
+      "type": "lines",
+      "dataset": "global",
+      "x": "period",
+      "y": "share_dark",
+      "x_label": "Quarter",
+      "y_label": "Share of land dark",
+      "format": "pct",
+      "title": "Share of the world's land with fewer than three free radar passes",
+      "caption": "Every country except Antarctica, by quarter. The jump in 2022 Q1 follows Sentinel-1B's failure; the drop in 2025 follows Sentinel-1C."
+    },
+    {
+      "type": "map",
+      "dataset": "countries",
+      "iso3": "iso3",
+      "period": "period",
+      "value": "share_below_minimum",
+      "default_period": "2023 Q3",
+      "legend": "Share of land with fewer than three passes",
+      "title": "Every country, quarter by quarter",
+      "caption": "Move the slider to see a quarter."
+    },
+    {
+      "type": "heatmap",
+      "dataset": "countries",
+      "row": "name",
+      "col": "period",
+      "value": "share_below_minimum",
+      "rows_min_peak": 0.5,
+      "row_label": "Country",
+      "legend": "Share of land with fewer than three passes",
+      "title": "Countries that reached 50% dark in any quarter",
+      "caption": "A stronger blue means more of the country got fewer than three passes."
+    }
+  ],
+  "method": [
+    {
+      "path": "gapwatch/README.md",
+      "text": "How gapwatch counts passes"
+    },
+    {
+      "path": "gapwatch/ledger/world/README.md",
+      "text": "World ledger notes and the second archive"
+    },
+    {
+      "path": "gapwatch/ledger/world/LEDGER.md",
+      "text": "Ledger file format"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+      "link_text": "catalogue"
+    },
+    {
+      "name": "NASA Alaska Satellite Facility search, second archive",
+      "url": "https://search.asf.alaska.edu/",
+      "link_text": "search"
+    },
+    {
+      "name": "Natural Earth country outlines, public domain",
+      "url": "https://www.naturalearthdata.com/",
+      "link_text": "site"
+    }
+  ],
+  "order": 1
+}

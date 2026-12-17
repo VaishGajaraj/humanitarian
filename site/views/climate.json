@@ -1,0 +1,177 @@
+{
+  "id": "climate",
+  "tool": "climex",
+  "group": "Climate and conflict",
+  "title": "Is the rainfall record broken where armed groups rule?",
+  "question": "After armed groups take hold of an area, do two independent open rainfall records agree less, and do the open rain-gauge records thin out?",
+  "finding": {
+    "text": "The pre-registered tests did not pass. Disagreement between the two rainfall records rose in 3 of 5 areas, with a mean change of +0.000, so a large loss of agreement is ruled out with five pairs only. The open gauge record did thin out in central and northern Mali, from about 165 gauge-days a season before 2012 to about 38 after.",
+    "short": "Rainfall records did not disagree more where armed groups took hold; open gauge records thinned in Mali and the Euphrates valley.",
+    "label": "likely",
+    "scope": "with five pairs only",
+    "from": "climate_extremism/results/tests.md"
+  },
+  "caveats": [
+    "This measures the rainfall records, not whether climate causes extremism. It makes no causal claim.",
+    "Why the Mali and Euphrates gauges stopped is unverified. Conflict is one explanation; a change in which stations a country sends to NOAA is another.",
+    "The two controls outside the Sahel have no open daily gauge data at all since 1998, so those pairs compare a treated area with zero.",
+    "Part two of the study, on conflict events and rainfall, once found a link in the Euphrates and Tigris area. A retest fixed in advance found no link in any rainfall record, so that link is retired and not shown here.",
+    "Each area is a group of first-level regions. No coordinates or cell values are published."
+  ],
+  "datasets": [
+    {
+      "id": "areas",
+      "path": "climate_extremism/results/area_years.csv",
+      "filter": [
+        {
+          "column": "area",
+          "in": [
+            "lake_chad",
+            "mali_north_centre",
+            "liptako_east",
+            "somalia_south",
+            "euphrates_tigris",
+            "sahel_control"
+          ]
+        }
+      ],
+      "derive": [
+        {
+          "op": "rename",
+          "out": "area_name",
+          "column": "area",
+          "values": {
+            "lake_chad": "Lake Chad",
+            "mali_north_centre": "Central and northern Mali",
+            "liptako_east": "Liptako border",
+            "somalia_south": "Southern Somalia",
+            "euphrates_tigris": "Euphrates and Tigris",
+            "sahel_control": "Sahel control"
+          }
+        }
+      ],
+      "columns": [
+        "area_name",
+        "season_year",
+        "D",
+        "F",
+        "station_days"
+      ],
+      "source": "PERSIANN-CDR and CMORPH-CDR (NOAA); GHCN-Daily (NOAA NCEI)"
+    },
+    {
+      "id": "onsets",
+      "path": "climate_extremism/results/tests.json",
+      "records": "pairs",
+      "derive": [
+        {
+          "op": "rename",
+          "out": "area_name",
+          "column": "treated",
+          "values": {
+            "lake_chad": "Lake Chad",
+            "mali_north_centre": "Central and northern Mali",
+            "liptako_east": "Liptako border",
+            "somalia_south": "Southern Somalia",
+            "euphrates_tigris": "Euphrates and Tigris"
+          }
+        }
+      ],
+      "columns": [
+        "area_name",
+        "onset",
+        "did_D",
+        "did_log_gauge_days"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "type": "lines",
+      "dataset": "areas",
+      "x": "season_year",
+      "y": "station_days",
+      "facet": "area_name",
+      "format": "int",
+      "facet_label": "Area",
+      "x_label": "Season",
+      "y_label": "Open gauge-days",
+      "markers": "onsets",
+      "marker_match": "area_name",
+      "marker_x": "onset",
+      "marker_label": "armed group took hold",
+      "title": "Days of open rain-gauge data per season",
+      "caption": "GHCN-Daily rain-gauge days in each area, by season. The dashed line marks the year the armed group took hold."
+    },
+    {
+      "type": "lines",
+      "dataset": "areas",
+      "x": "season_year",
+      "y": "D",
+      "facet": "area_name",
+      "format": "num2",
+      "facet_label": "Area",
+      "x_label": "Season",
+      "y_label": "Disagreement D",
+      "markers": "onsets",
+      "marker_match": "area_name",
+      "marker_x": "onset",
+      "marker_label": "armed group took hold",
+      "title": "How far apart the two rainfall records were",
+      "caption": "D is the average gap between the two records' standardised season totals. Higher means they agree less."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "onsets",
+      "title": "The five pairs",
+      "caption": "Treated-minus-control change after the onset year, against before.",
+      "columns": [
+        {
+          "col": "area_name",
+          "label": "Area"
+        },
+        {
+          "col": "onset",
+          "label": "Onset"
+        },
+        {
+          "col": "did_D",
+          "label": "Change in D",
+          "format": "signed4"
+        },
+        {
+          "col": "did_log_gauge_days",
+          "label": "Change in log gauge-days",
+          "format": "num2"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "climate_extremism/README.md",
+      "text": "Design, data and how to run it"
+    },
+    {
+      "path": "climate_extremism/PREREGISTRATION.md",
+      "text": "The pre-registered tests"
+    },
+    {
+      "path": "climate_extremism/results/tests.md",
+      "text": "Test results"
+    }
+  ],
+  "sources": [
+    {
+      "name": "PERSIANN-CDR and CMORPH-CDR, NOAA climate data records",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records",
+      "link_text": "NOAA"
+    },
+    {
+      "name": "GHCN-Daily, NOAA NCEI",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "link_text": "NOAA"
+    }
+  ]
+}
