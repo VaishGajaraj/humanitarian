@@ -1,0 +1,90 @@
+host,verdict,tries,last_checked,example_url,evidence
+acleddata.com,blocked,1,2026-12-17T21:01:00Z,https://acleddata.com/,"proxy 403, blocked"
+api.cerulean.skytruth.org,blocked,1,2026-12-17T21:02:56Z,https://api.cerulean.skytruth.org/,proxy 403 (blocked)
+api.daac.asf.alaska.edu,blocked,3,2026-12-17T21:02:57Z,https://api.daac.asf.alaska.edu/services/search/param?platform=SENTINEL-1&maxResults=1&output=json,blocked (proxy CONNECT 403)
+api.github.com,unclear,1,2026-12-17T20:59:48Z,https://api.github.com/repos/adsblol/globe_history_2026/releases?per_page=1,403
+api.internal-displacement.org,blocked,1,2026-12-17T21:00:15Z,https://api.internal-displacement.org/,proxy 403 (blocked)
+api.ipcinfo.org,blocked,1,2026-12-17T21:00:11Z,https://api.ipcinfo.org/,proxy 403 (blocked)
+api.ohsome.org,blocked,1,2026-12-17T20:59:12Z,https://api.ohsome.org/v1/metadata,proxy 403 (blocked)
+api.panoramax.xyz,blocked,1,2026-12-17T20:59:12Z,https://api.panoramax.xyz/api,proxy 403 (blocked)
+api.reliefweb.int,blocked,1,2026-12-17T21:00:00Z,https://api.reliefweb.int/v1/disasters?appname=test&limit=1,blocked (proxy CONNECT 403)
+apps.fas.usda.gov,blocked,1,2026-12-17T21:00:12Z,https://apps.fas.usda.gov/psdonline/app/index.html,proxy 403 (blocked)
+archive.podaac.earthdata.nasa.gov,blocked,1,2026-12-17T20:59:50Z,https://archive.podaac.earthdata.nasa.gov/,"000, blocked"
+catalogue.dataspace.copernicus.eu,blocked,2,2026-12-17T21:02:57Z,https://catalogue.dataspace.copernicus.eu/stac/collections/SENTINEL-1,blocked (proxy CONNECT 403)
+cdaac-www.cosmic.ucar.edu,blocked,1,2026-12-17T20:59:49Z,https://cdaac-www.cosmic.ucar.edu/,"000, blocked"
+ceos.org,blocked,1,2026-12-17T21:00:00Z,https://ceos.org/ourwork/virtual-constellations/lsi/sdcg/country-reports,blocked (proxy CONNECT 403) from curl (the page was readable via WebFetch)
+cmr.earthdata.nasa.gov,blocked,2,2026-12-17T21:02:57Z,https://cmr.earthdata.nasa.gov/search/collections.json?short_name=NISAR_L2_GCOV_BETA_V1,blocked (proxy CONNECT 403)
+commons.wikimedia.org,blocked,1,2026-12-17T20:59:12Z,https://commons.wikimedia.org/w/api.php,proxy 403 (blocked)
+data.chc.ucsb.edu,flaky,4,2026-12-17T21:02:56Z,https://data.chc.ucsb.edu/products/CHIRPS-2.0/,connection reset by peer (not a proxy 403; host on allow list; likely transient); 404 (host reachable; path needs checking); 404 (host reachable; path wrong)
+data.cosmic.ucar.edu,blocked,1,2026-12-17T20:59:49Z,https://data.cosmic.ucar.edu/gnss-ro/cosmic2/,"000, blocked"
+data.gdeltproject.org,open,2,2026-12-17T21:03:00Z,http://data.gdeltproject.org/events/index.html,301 (redirect to https)
+data.humdata.org,blocked,3,2026-12-17T21:02:58Z,https://data.humdata.org/,proxy 403 (blocked)
+data.opensanctions.org,blocked,1,2026-12-17T21:02:55Z,https://data.opensanctions.org/datasets/latest/maritime/index.json,proxy 403 (blocked)
+datadryad.org,blocked,1,2026-12-17T21:00:00Z,https://datadryad.org/,blocked (proxy CONNECT 403)
+deafrica-services.s3.af-south-1.amazonaws.com,open,1,2026-12-17T21:00:08Z,https://deafrica-services.s3.af-south-1.amazonaws.com/,"200 (crop_mask_sahel/, crop_mask_northern/ prefixes listed 21:00:20)"
+directreadout.sci.gsfc.nasa.gov,blocked,1,2026-12-17T20:56:00Z,https://directreadout.sci.gsfc.nasa.gov/publications_documents/Schroeder_et_al_2014b_RSE.pdf,proxy 403 (blocked; same paper read via earthdata.nasa.gov copy through WebFetch)
+disasterscharter.org,blocked,1,2026-12-17T20:59:00Z,https://disasterscharter.org/web/guest/activations,blocked (proxy CONNECT 403)
+docs.overturemaps.org,blocked,1,2026-12-17T20:59:12Z,https://docs.overturemaps.org/,proxy 403 via curl (blocked for scripts; the pages were readable through the web fetch tool)
+dtmapi.iom.int,blocked,1,2026-12-17T21:00:12Z,https://dtmapi.iom.int/,proxy 403 (blocked)
+earthengine.googleapis.com,unclear,1,2026-12-17T21:00:45Z,https://earthengine.googleapis.com/,"404 (host reachable; needs an Earth Engine account, not usable)"
+era5-pds.s3.amazonaws.com,unclear,1,2026-12-17T21:01:00Z,https://era5-pds.s3.amazonaws.com/,403 (S3 refuses listing; not proxy)
+ewoc-rdm-api.iiasa.ac.at,blocked,1,2026-12-17T21:00:08Z,https://ewoc-rdm-api.iiasa.ac.at/,proxy 403 (blocked)
+fdw.fews.net,blocked,1,2026-12-17T21:00:11Z,https://fdw.fews.net/api/,proxy 403 (blocked)
+fenixservices.fao.org,blocked,1,2026-12-17T21:00:13Z,https://fenixservices.fao.org/faostat/api/v1/en/,proxy 403 (blocked)
+fews.net,blocked,1,2026-12-17T21:00:11Z,https://fews.net/,proxy 403 (blocked)
+firms.modaps.eosdis.nasa.gov,blocked,3,2026-12-17T21:03:00Z,https://firms.modaps.eosdis.nasa.gov/,"proxy 403, blocked"
+gateway.api.globalfishingwatch.org,blocked,1,2026-12-17T21:02:56Z,https://gateway.api.globalfishingwatch.org/v3/,proxy 403 (blocked)
+github.com,blocked,1,2026-12-17T20:59:48Z,https://github.com/adsblol/globe_history_2026/releases,403 (likely proxy; repo pipeline already reaches this archive by its own route)
+gnss-ro-data.s3.amazonaws.com,open,1,2026-12-17T20:59:48Z,https://gnss-ro-data.s3.amazonaws.com/?list-type=2&max-keys=5,200 (listing and one COSMIC-2 L1b file downloaded at 21:00)
+gpm1.gesdisc.eosdis.nasa.gov,blocked,1,2026-12-17T21:01:00Z,https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/,"proxy 403, blocked"
+gpsjam.org,blocked,1,2026-12-17T20:59:50Z,https://gpsjam.org/,"000, proxy 403"
+graph.mapillary.com,blocked,1,2026-12-17T20:59:11Z,https://graph.mapillary.com/,proxy 403 (CONNECT refused; blocked)
+gws-access.jasmin.ac.uk,blocked,1,2026-12-17T21:01:00Z,https://gws-access.jasmin.ac.uk/public/tamsat/,"proxy 403, blocked"
+huggingface.co,open,4,2026-12-17T21:01:34Z,https://huggingface.co/api/datasets?search=xbd&limit=3,200
+ipad.fas.usda.gov,blocked,1,2026-12-17T21:00:13Z,https://ipad.fas.usda.gov/,proxy 403 (blocked)
+jeodpp.jrc.ec.europa.eu,blocked,1,2026-12-17T20:59:19Z,https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/,proxy 403 (blocked)
+khthon.org,blocked,1,2026-12-17T21:02:53Z,https://khthon.org/research,proxy 403 (blocked here; site read via WebFetch)
+mapping.emergency.copernicus.eu,blocked,1,2026-12-17T20:59:00Z,https://mapping.emergency.copernicus.eu/activations/,blocked (proxy CONNECT 403)
+maxar-opendata.s3.amazonaws.com,open,1,2026-12-17T21:01:00Z,https://maxar-opendata.s3.amazonaws.com/events/catalog.json,200
+noaa-cdr-ndvi-pds.s3.amazonaws.com,open,1,2026-12-17T21:01:00Z,https://noaa-cdr-ndvi-pds.s3.amazonaws.com/,200
+noaa-cdr-precip-cmorph-pds.s3.amazonaws.com,open,1,2026-12-17T21:01:00Z,https://noaa-cdr-precip-cmorph-pds.s3.amazonaws.com/,200
+noaa-cdr-precip-persiann-pds.s3.amazonaws.com,open,1,2026-12-17T21:01:00Z,https://noaa-cdr-precip-persiann-pds.s3.amazonaws.com/,200
+noaa-ghcn-pds.s3.amazonaws.com,open,3,2026-12-17T21:03:00Z,https://noaa-ghcn-pds.s3.amazonaws.com/,200
+noaa-nesdis-n20-pds.s3.amazonaws.com,open,1,2026-12-17T21:01:32Z,https://noaa-nesdis-n20-pds.s3.amazonaws.com/?list-type=2&max-keys=5,200
+noaa-nesdis-snpp-pds.s3.amazonaws.com,open,1,2026-12-17T21:01:32Z,https://noaa-nesdis-snpp-pds.s3.amazonaws.com/?list-type=2&max-keys=5&prefix=VIIRS-I,"200 (bucket lists VIIRS_EFIRE_VIIRSI_EDR/, VIIRS-JRR-CloudMask/, VIIRS-I*-SDR/)"
+opendata.dwd.de,blocked,1,2026-12-17T21:01:00Z,https://opendata.dwd.de/climate_environment/GPCC/,"proxy 403, blocked"
+openknowledge.fao.org,blocked,1,2026-12-17T21:00:44Z,https://openknowledge.fao.org/,proxy 403 (blocked)
+opensky-network.org,blocked,1,2026-12-17T20:59:48Z,https://opensky-network.org/,"000, blocked by proxy"
+overpass-api.de,blocked,1,2026-12-17T20:59:12Z,https://overpass-api.de/api/status,proxy 403 (blocked)
+overturemaps-us-west-2.s3.us-west-2.amazonaws.com,open,2,2026-12-17T20:59:20Z,https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/,200
+planetarycomputer.microsoft.com,open,11,2026-12-17T21:02:54Z,https://planetarycomputer.microsoft.com/api/stac/v1/collections/era5-pds,200
+podaac-opendap.jpl.nasa.gov,blocked,1,2026-12-17T20:59:49Z,https://podaac-opendap.jpl.nasa.gov/,"000, blocked (CYGNSS L1 would also need Earthdata login)"
+pypi.org,open,1,2026-12-17T20:59:12Z,https://pypi.org/simple/shadowfinder/,200
+registry.opendata.aws,unclear,1,2026-12-17T20:59:49Z,https://registry.opendata.aws/gnss-ro-opendata,000 from curl (page read via web reader)
+repository.impact-initiatives.org,blocked,1,2026-12-17T21:02:20Z,https://repository.impact-initiatives.org/,"proxy 403 (blocked; the El Obeid PDF was read via WebFetch, not curl)"
+rfi.stanford.edu,blocked,1,2026-12-17T20:59:50Z,https://rfi.stanford.edu/,"000, proxy 403 (page read via web reader)"
+s3.opensky-network.org,blocked,1,2026-12-17T20:59:48Z,https://s3.opensky-network.org/,"000, blocked by proxy"
+sentinels.copernicus.eu,open,2,2026-12-17T20:59:00Z,https://sentinels.copernicus.eu/copernicus/sentinel-1/acquisition-plans,200
+services.terrascope.be,blocked,1,2026-12-17T21:00:08Z,https://services.terrascope.be/,proxy 403 (blocked)
+spire.com,blocked,1,2026-12-17T20:59:51Z,https://spire.com/,"000, proxy 403"
+storage.googleapis.com,open,2,2026-12-17T21:01:33Z,https://storage.googleapis.com/open-buildings-data/v3/score_thresholds_s2_level_4.csv,"200; 400 (host reachable; Dynamic World is not served there, it is Earth Engine only)"
+stream.aisstream.io,blocked,1,2026-12-17T20:59:50Z,https://stream.aisstream.io/,"000, proxy 403"
+sudanwitness.info-res.org,blocked,1,2026-12-17T21:02:57Z,https://sudanwitness.info-res.org/,proxy 403 (blocked)
+tieto.traficom.fi,blocked,1,2026-12-17T20:59:51Z,https://tieto.traficom.fi/...,"000, proxy 403"
+ucdp.uu.se,open,1,2026-12-17T21:03:00Z,https://ucdp.uu.se/downloads/,200
+ucdpapi.pcr.uu.se,open,3,2026-12-17T21:02:54Z,https://ucdpapi.pcr.uu.se/,301 (reachable); 401 (reachable; API asks for a token); 401 (reachable; token required)
+ukraine.bellingcat.com,blocked,1,2026-12-17T20:59:12Z,https://ukraine.bellingcat.com/,proxy 403 (blocked)
+umbra-open-data-catalog.s3.amazonaws.com,open,1,2026-12-17T21:01:00Z,https://umbra-open-data-catalog.s3.amazonaws.com/index.html,200
+wdqms.wmo.int,blocked,1,2026-12-17T21:01:00Z,https://wdqms.wmo.int/,"proxy 403, blocked"
+www.cropmonitor.org,blocked,1,2026-12-17T21:00:13Z,https://www.cropmonitor.org/,proxy 403 (blocked)
+www.easa.europa.eu,unclear,1,2026-12-17T20:59:49Z,https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations,000 from curl (page read via web reader)
+www.fao.org,blocked,1,2026-12-17T21:00:13Z,https://www.fao.org/giews/,proxy 403 (blocked)
+www.foodsecurityportal.org,blocked,1,2026-12-17T21:00:44Z,https://www.foodsecurityportal.org/,proxy 403 (blocked)
+www.gdacs.org,flaky,1,2026-12-17T21:00:00Z,https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL,"timeout (20 s, no bytes)"
+www.globalfloods.eu,blocked,1,2026-12-17T21:01:00Z,https://www.globalfloods.eu/,blocked (proxy CONNECT 403)
+www.info-res.org,blocked,1,2026-12-17T21:02:57Z,https://www.info-res.org/,proxy 403 (blocked)
+www.ipcinfo.org,blocked,1,2026-12-17T21:00:45Z,https://www.ipcinfo.org/,proxy 403 (blocked)
+www.nature.com,blocked,1,2026-12-17T21:01:00Z,https://www.nature.com/articles/s43247-026-04148-w,"proxy 403, blocked"
+www.unosat.org,blocked,1,2026-12-17T21:02:20Z,https://www.unosat.org/products/,proxy 403 (blocked)
+www.worldwater.org,blocked,1,2026-12-17T21:01:00Z,https://www.worldwater.org/water-conflict/,"proxy 403, blocked"
+ysph.yale.edu,blocked,1,2026-12-17T20:56:00Z,https://ysph.yale.edu/download-file/f2198498-...,proxy 403 (blocked; the report was read via WebFetch only)

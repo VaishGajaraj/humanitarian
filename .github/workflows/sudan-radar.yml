@@ -36,6 +36,10 @@ jobs:
         run: python posts/check_claims.py --findings EDITORIAL.md $(git ls-files '*README.md' '*RESULT.md' | grep -v -E '^posts/|/tests/')
       - name: Claim checker tests
         run: python -m pytest -q posts/tests
+      - name: Reading-list and reachability tools tests
+        run: python -m pytest -q tools/tests
+      - name: Every reading-list entry is complete and every cited link is listed
+        run: python tools/check_sources.py research/2026-12-17-reading-list/*.md --cited research/2026-12-17-findings-in-context.md
       - name: Install shared parts (hcommon)
         run: python -m pip install -e "./common[test,gridded]"
       - name: Shared parts tests
