@@ -1,0 +1,106 @@
+{
+  "Q4": {
+    "H4a": {
+      "measure": "P",
+      "p_one_sided": 0.7966,
+      "passes": false,
+      "slope": -0.009347229626814968
+    },
+    "H4b": {
+      "measure": "S",
+      "p_one_sided": 0.879,
+      "passes": false,
+      "slope": -0.0358368780118241
+    },
+    "area_seasons_used": 62,
+    "events_used": 10463
+  },
+  "Q5": {
+    "H5": {
+      "areas_where_conclusion_changes": 5,
+      "passes": true
+    }
+  },
+  "Q5_by_area": [
+    {
+      "area": "lake_chad",
+      "cells": 467,
+      "changes_with_record": true,
+      "hi_chirps": 0.005364010695025749,
+      "hi_cmorph": -0.0031388550296941554,
+      "hi_persiann": -0.005948091722756684,
+      "lo_chirps": -0.004086217178291307,
+      "lo_cmorph": -0.011638697300322779,
+      "lo_persiann": -0.01717816343329817,
+      "seasons": 28,
+      "share_cell_seasons_with_event": 0.046,
+      "slope_chirps": 0.0008586901930429598,
+      "slope_cmorph": -0.007334565691516032,
+      "slope_persiann": -0.011018374699873115
+    },
+    {
+      "area": "mali_north_centre",
+      "cells": 1245,
+      "changes_with_record": true,
+      "hi_chirps": 0.001702597356275038,
+      "hi_cmorph": 0.003359018333392295,
+      "hi_persiann": 0.0006476765814078703,
+      "lo_chirps": -0.0010933915760237031,
+      "lo_cmorph": 0.0010505900481932323,
+      "lo_persiann": -0.0018743831301110674,
+      "seasons": 28,
+      "share_cell_seasons_with_event": 0.0098,
+      "slope_chirps": 0.00030062473883681875,
+      "slope_cmorph": 0.002135233496561813,
+      "slope_persiann": -0.0006013398078374266
+    },
+    {
+      "area": "liptako_east",
+      "cells": 319,
+      "changes_with_record": true,
+      "hi_chirps": 0.006242966310238193,
+      "hi_cmorph": 0.0037860898352657835,
+      "hi_persiann": -0.0023562709771458635,
+      "lo_chirps": -0.003618747638695695,
+      "lo_cmorph": -0.006090913570892411,
+      "lo_persiann": -0.0108087761299818,
+      "seasons": 28,
+      "share_cell_seasons_with_event": 0.021,
+      "slope_chirps": 0.0012684778447357833,
+      "slope_cmorph": -0.0008711046361112582,
+      "slope_persiann": -0.006607151239661082
+    },
+    {
+      "area": "somalia_south",
+      "cells": 407,
+      "changes_with_record": true,
+      "hi_chirps": 0.0017831401262939667,
+      "hi_cmorph": 0.0017144312092817978,
+      "hi_persiann": 0.01477812403378564,
+      "lo_chirps": -0.011147939090951998,
+      "lo_cmorph": -0.010350027477772007,
+      "lo_persiann": 0.001092119805452891,
+      "seasons": 28,
+      "share_cell_seasons_with_event": 0.0595,
+      "slope_chirps": -0.00457551239835764,
+      "slope_cmorph": -0.003963221319050405,
+      "slope_persiann": 0.007910183303262862
+    },
+    {
+      "area": "euphrates_tigris",
+      "cells": 422,
+      "changes_with_record": true,
+      "hi_chirps": -0.025570111141278717,
+      "hi_cmorph": 0.0037832148070222824,
+      "hi_persiann": -0.053090857766536534,
+      "lo_chirps": -0.045113264102396966,
+      "lo_cmorph": -0.009697614015512366,
+      "lo_persiann": -0.08281970703883813,
+      "seasons": 27,
+      "share_cell_seasons_with_event": 0.0742,
+      "slope_chirps": -0.0354918543044112,
+      "slope_cmorph": -0.003015618850485282,
+      "slope_persiann": -0.06771933037197472
+    }
+  ]
+}

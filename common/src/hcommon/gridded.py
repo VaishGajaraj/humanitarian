@@ -73,3 +73,32 @@ def read_daily(path, variable: str, box: Box):
             raise ValueError(f"rows {missing_rows[:3]}... are outside the file's latitudes")
         row_index = np.array([order[j] for j in range(box.j0, box.j1)])
         return values[np.ix_(row_index, _column_indices(box))]
+
+
+def read_monthly_coarsened(path, variable: str, box: Box, *, fine: float = 0.05, south: float = -60.0,
+                           west: float = -180.0):
+    """Monthly totals over the box from a fine regular grid (CHIRPS v3: 0.05 degree,
+    latitudes from 60 S, longitudes from 180 W, stored (time, lat, lon)), averaged into
+    the shared 0.25 degree cells. A cell is NaN unless every fine cell in it has a value.
+    Returns float32 [month, j, i]."""
+
+    import h5py
+    import numpy as np
+
+    factor = round(CELL / fine)
+    row0 = round((box.j0 * CELL - south) / fine)
+    col0 = round((box.i0 * CELL - west) / fine)
+    rows, cols = box.shape[0] * factor, box.shape[1] * factor
+    with h5py.File(path, "r") as handle:
+        data = handle[variable]
+        lats = handle["latitude"][:]
+        if not (abs(lats[0] - (south + fine / 2)) < 1e-3 and lats[1] > lats[0]):
+            raise ValueError("expected latitudes rising from the southern edge")
+        raw = data[:, row0:row0 + rows, col0:col0 + cols].astype("float32")
+        for key in ("_FillValue", "missing_value"):
+            if key in data.attrs:
+                for missing in np.atleast_1d(data.attrs[key]):
+                    raw[raw == missing] = np.nan
+    raw[raw < 0] = np.nan
+    blocks = raw.reshape(raw.shape[0], box.shape[0], factor, box.shape[1], factor)
+    return blocks.mean(axis=(2, 4))  # NaN wherever any fine cell is missing

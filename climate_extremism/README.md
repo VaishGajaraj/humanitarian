@@ -6,6 +6,11 @@ read and report them. This project asks a measurement question first, before any
 one: **after armed groups take hold of an area, do two independent open rainfall records
 agree less about how wet each season was, and do the open gauge records thin out?**
 
+A second, separately pre-registered part ([PREREGISTRATION_events.md](PREREGISTRATION_events.md))
+adds UCDP's conflict-event data and a third rainfall record (CHIRPS) and asks two more
+questions: are events recorded less well in dry seasons, and does the choice of rainfall
+record change what a climate-conflict study finds?
+
 It does not test whether climate causes extremism. The literature on that is contested
 (see [research/literature.md](research/literature.md)), and the event data a causal test
 would need cannot be reached from this setup.
@@ -32,12 +37,21 @@ See [results/tests.md](results/tests.md). Per-area, per-season numbers are in
 [results/provenance.json](results/provenance.json). No coordinates or cell values are
 published.
 
+## Results, part 2
+
+See [results/events/tests.md](results/events/tests.md). UCDP's events were not located or
+sourced any worse in dry seasons. But in all five areas, the choice among three open
+rainfall records changed whether a simple cell-level study would find a link between dry
+seasons and fighting.
+
 ## Data (all open, all fetched from the original publishers' open buckets)
 
 - PERSIANN-CDR daily, NOAA climate data record (AWS bucket `noaa-cdr-precip-persiann-pds`).
 - CMORPH-CDR daily 0.25 degree, NOAA climate data record (`noaa-cdr-precip-cmorph-pds`).
 - GHCN-Daily station records, NOAA NCEI (`noaa-ghcn-pds`).
 - Natural Earth admin-1 outlines (public domain).
+- UCDP Georeferenced Event Dataset 26.1 (ucdp.uu.se, CC BY 4.0).
+- CHIRPS v3.0 monthly (Climate Hazards Center, UC Santa Barbara).
 
 ## Running it
 
@@ -45,6 +59,7 @@ published.
 pip install -e ../common -e ".[test]"
 climex rain            # about 17 GB of daily files, summed by month into local/ (git-ignored)
 climex run             # gauges, measures, tests; writes results/
+climex events          # part 2: UCDP events and CHIRPS; writes results/events/
 pytest
 ```
 

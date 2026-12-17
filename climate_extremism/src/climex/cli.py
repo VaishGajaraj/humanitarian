@@ -153,6 +153,47 @@ def cmd_run(args) -> None:
     print(json.dumps({k: outcome[k] for k in ("H1", "H2", "H3", "exploratory")}, indent=1))
 
 
+EVENT_FIELDS = ["area", "season_year", "P", "events", "S", "after_onset", "R"]
+
+
+def cmd_events(args) -> None:
+    from . import events as ev
+
+    shapes = outlines()
+    found, note = ev.load_events(LOCAL)
+    treated = [pair.treated for pair in study.PAIRS]
+    by_season = ev.area_season_events(found, shapes, treated)
+    rows, q4 = ev.question4(by_season, ev.rain_z_from_results(RESULTS / "area_years.csv"))
+    q5_rows, q5 = ev.question5(found, shapes, LOCAL)
+    out = RESULTS / "events"
+    out.mkdir(parents=True, exist_ok=True)
+    ledger_io.write_table(rows, out / "area_seasons.csv", EVENT_FIELDS, sort_key=lambda r: (r["area"], r["season_year"]))
+    ledger_io.atomic_write_json(out / "tests.json", {"Q4": q4, "Q5": q5, "Q5_by_area": q5_rows})
+    chirps_bytes = 0
+    import numpy as np
+
+    for year in range(study.FIRST_YEAR, study.LAST_YEAR + 1):
+        with np.load(LOCAL / "rain" / "chirps" / f"{year}.npz") as saved:
+            chirps_bytes += int(saved["bytes"])
+    ledger_io.atomic_write_json(out / "provenance.json", ledger_io.provenance(
+        tool="climex events", settings={"precise_where_prec": list(ev.PRECISE), "placeable_where_prec": list(ev.PLACEABLE),
+                                        "min_events": ev.MIN_EVENTS, "permutations": 5000, "bootstrap_draws": 1000,
+                                        "seed": 0},
+        sources=[{"name": "UCDP Georeferenced Event Dataset 26.1", "url": ucdp_url(), "licence": "CC BY 4.0",
+                  "rows_read": note["read"], "unreadable": note["unreadable"]},
+                 {"name": rain.CHIRPS["name"], "url": rain.CHIRPS["url"].format(year="YYYY"),
+                  "licence": rain.CHIRPS["licence"], "years": f"{study.FIRST_YEAR}-{study.LAST_YEAR}", "bytes": chirps_bytes},
+                 {"name": "PERSIANN-CDR and CMORPH-CDR monthly sums, as in results/provenance.json"}],
+        repo=HERE))
+    print(json.dumps({"Q4": q4, "Q5": q5}, indent=1))
+
+
+def ucdp_url() -> str:
+    from hcommon.ucdp import GED_URL
+
+    return GED_URL.format(version="261")
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(prog="climex")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -162,6 +203,8 @@ def main(argv=None) -> None:
     p.set_defaults(func=cmd_rain)
     p = sub.add_parser("run")
     p.set_defaults(func=cmd_run)
+    p = sub.add_parser("events")
+    p.set_defaults(func=cmd_events)
     args = parser.parse_args(argv)
     args.func(args)
 

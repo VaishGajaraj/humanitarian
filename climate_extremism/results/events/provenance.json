@@ -1,0 +1,42 @@
+{
+  "code_commit": "0990b7ba26a9d28c275245c365eb03ac9946ccfb",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-17T02:52:13+00:00",
+  "settings": {
+    "bootstrap_draws": 1000,
+    "min_events": 10,
+    "permutations": 5000,
+    "placeable_where_prec": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "precise_where_prec": [
+      1,
+      2
+    ],
+    "seed": 0
+  },
+  "sources": [
+    {
+      "licence": "CC BY 4.0",
+      "name": "UCDP Georeferenced Event Dataset 26.1",
+      "rows_read": 417968,
+      "unreadable": 0,
+      "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+    },
+    {
+      "bytes": 5545225295,
+      "licence": "CC BY 4.0 (Climate Hazards Center)",
+      "name": "CHIRPS v3.0 monthly, Climate Hazards Center, UC Santa Barbara",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/netcdf/by_year/chirps-v3.0.YYYY.monthly.nc",
+      "years": "1998-2025"
+    },
+    {
+      "name": "PERSIANN-CDR and CMORPH-CDR monthly sums, as in results/provenance.json"
+    }
+  ],
+  "tool": "climex events"
+}
