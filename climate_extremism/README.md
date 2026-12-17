@@ -40,9 +40,16 @@ published.
 ## Results, part 2
 
 See [results/events/tests.md](results/events/tests.md). UCDP's events were not located or
-sourced any worse in dry seasons. But in all five areas, the choice among three open
-rainfall records changed whether a simple cell-level study would find a link between dry
-seasons and fighting.
+sourced any worse in dry seasons. The pre-registered test of rainfall records passed (the
+answer changed with the record in all five areas), but a validation pass on Dec 17 found
+that result rests partly on intervals that were too narrow. With season-years resampled
+too (an unplanned check), only the Euphrates and Tigris area shows a clear link, and
+there the record decides it: PERSIANN and CHIRPS find more fighting in drier seasons,
+CMORPH finds none. In the other four areas no record finds a clear link and the records
+disagree on its direction.
+
+`python scripts/validate.py` refetches a sample of every input from the original
+publishers and checks the committed results against it (see RETRO.md, Dec 17).
 
 ## Data (all open, all fetched from the original publishers' open buckets)
 

@@ -83,7 +83,7 @@ def _demean_by(values, groups):
 
     values = np.asarray(values, dtype=float)
     out = values.copy()
-    for g in set(groups):
+    for g in sorted(set(groups)):
         mask = np.array([x == g for x in groups])
         out[mask] -= values[mask].mean()
     return out
@@ -108,7 +108,7 @@ def permutation_within(y, x, groups, *, draws: int = 5000, seed: int = 0) -> tup
     x = np.asarray(x, dtype=float)
     groups = list(groups)
     observed = within_slope(y, x, groups)
-    index = {g: np.flatnonzero(np.array([h == g for h in groups])) for g in set(groups)}
+    index = {g: np.flatnonzero(np.array([h == g for h in groups])) for g in sorted(set(groups))}
     hits = 0
     for _ in range(draws):
         shuffled = x.copy()
@@ -131,8 +131,12 @@ def two_way_slope(y, x) -> float:
     return float((xd * yd).sum() / (xd * xd).sum())
 
 
-def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 0.95) -> tuple[float, float, float]:
-    """two_way_slope with an interval from resampling whole units (rows)."""
+def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 0.95,
+                      periods: bool = False) -> tuple[float, float, float]:
+    """two_way_slope with an interval from resampling whole units (rows). With
+    ``periods=True`` whole periods (columns) are resampled too, in the same draw, which
+    allows for shocks shared by all units in a period (a wider, more honest interval
+    when periods are few and units move together)."""
 
     import numpy as np
 
@@ -142,7 +146,11 @@ def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 
     found = []
     for _ in range(draws):
         rows = rng.integers(0, y.shape[0], y.shape[0])
-        value = two_way_slope(y[rows], x[rows])
+        if periods:
+            cols = rng.integers(0, y.shape[1], y.shape[1])
+            value = two_way_slope(y[np.ix_(rows, cols)], x[np.ix_(rows, cols)])
+        else:
+            value = two_way_slope(y[rows], x[rows])
         if np.isfinite(value):
             found.append(value)
     lo, hi = np.quantile(found, [(1 - level) / 2, 1 - (1 - level) / 2])

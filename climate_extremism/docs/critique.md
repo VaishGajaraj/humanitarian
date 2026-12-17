@@ -45,8 +45,12 @@ Written after the results were in, to say where they are weakest and what would 
 
 1. **Intervals in Question 5 are too narrow.** The bootstrap resamples cells, but
    neighbouring cells share weather and fighting, and years follow each other. Some
-   "clear" slopes would lose that status under a spatial or block bootstrap. The sign
-   changes (four of five areas) do not depend on the intervals and are the sturdier part.
+   "clear" slopes would lose that status under a spatial or block bootstrap. Checked Dec
+   17 (unplanned): resampling season-years as well as cells widens every interval about
+   two to three times. Only the Euphrates and Tigris area keeps a clear link (PERSIANN
+   and CHIRPS; CMORPH none). The sign changes in the other four areas are now between
+   slopes none of which is clearly different from zero, so they show disagreement, not
+   opposite findings.
 2. **One model.** Any precisely located event in a cell-season, regressed linearly on
    same-season rain. No lags, no temperature, no event counts. The point was to show that
    the record matters under the simplest common design, not to find the best design.
