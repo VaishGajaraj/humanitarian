@@ -88,6 +88,37 @@ def _z_cells(product: str, area: study.Area, rows, cols, local: Path):
     return agreement.standardise(totals, ok)
 
 
+
+def _area_panel(pair, precise, shapes: dict, local: Path, block_degrees: float | None = None) -> dict:
+    """One treated area as a 0.25 degree cell x season-year panel: rain z for the three
+    records, precise-event hits and counts, the cells complete in every record, and
+    (with ``block_degrees``) the block label of each complete cell."""
+    import numpy as np
+
+    area = study.AREAS[pair.treated]
+    rows, cols = agreement.area_cells(shapes[pair.treated], rain.STUDY_BOX)
+    seasons = study.season_years(area)
+    z = {p: _z_cells(p, area, rows, cols, local) for p in ("persiann", "cmorph", "chirps")}
+    complete = np.all([np.isfinite(v).all(axis=0) for v in z.values()], axis=0)  # cells with every season
+    cell_index = {(int(rain.STUDY_BOX.i0 + c), int(rain.STUDY_BOX.j0 + r)): n
+                  for n, (r, c) in enumerate(zip(rows, cols))}
+    lookup = season_of(area)
+    hit = np.zeros((len(seasons), rows.size))
+    count = np.zeros((len(seasons), rows.size))
+    for e in precise:
+        n = cell_index.get((math.floor(e.lon / 0.25), math.floor(e.lat / 0.25)))
+        s = lookup.get((e.day.year, e.day.month))
+        if n is not None and s is not None:
+            hit[seasons.index(s), n] = 1
+            count[seasons.index(s), n] += 1
+    blocks = None
+    if block_degrees:
+        per = round(block_degrees / 0.25)
+        blocks = [((rain.STUDY_BOX.i0 + int(c)) // per, (rain.STUDY_BOX.j0 + int(r)) // per)
+                  for r, c in zip(rows[complete], cols[complete])]
+    return {"seasons": seasons, "z": z, "complete": complete, "hit": hit, "count": count, "blocks": blocks}
+
+
 def question5(events, shapes: dict, local: Path, *, periods: bool = False, block_degrees: float | None = None,
               lag: bool = False, counts: bool = False, lead: bool = False,
               shuffle: bool = False) -> tuple[list[dict], dict]:
@@ -102,28 +133,9 @@ def question5(events, shapes: dict, local: Path, *, periods: bool = False, block
     precise = [e for e in events if e.where_prec in PRECISE]
     out, changed = [], 0
     for pair in study.PAIRS:
-        area = study.AREAS[pair.treated]
-        rows, cols = agreement.area_cells(shapes[pair.treated], rain.STUDY_BOX)
-        seasons = study.season_years(area)
-        z = {p: _z_cells(p, area, rows, cols, local) for p in ("persiann", "cmorph", "chirps")}
-        complete = np.all([np.isfinite(v).all(axis=0) for v in z.values()], axis=0)  # cells with every season
-        cell_index = {(int(rain.STUDY_BOX.i0 + c), int(rain.STUDY_BOX.j0 + r)): n
-                      for n, (r, c) in enumerate(zip(rows, cols))}
-        lookup = season_of(area)
-        hit = np.zeros((len(seasons), rows.size))
-        count = np.zeros((len(seasons), rows.size))
-        for e in precise:
-            n = cell_index.get((math.floor(e.lon / 0.25), math.floor(e.lat / 0.25)))
-            s = lookup.get((e.day.year, e.day.month))
-            if n is not None and s is not None:
-                hit[seasons.index(s), n] = 1
-                count[seasons.index(s), n] += 1
-        y = (np.log1p(count) if counts else hit)[:, complete].T
-        blocks = None
-        if block_degrees:
-            per = round(block_degrees / 0.25)
-            blocks = [((rain.STUDY_BOX.i0 + int(c)) // per, (rain.STUDY_BOX.j0 + int(r)) // per)
-                      for r, c in zip(rows[complete], cols[complete])]
+        panel = _area_panel(pair, precise, shapes, local, block_degrees)
+        seasons, z, complete, blocks = panel["seasons"], panel["z"], panel["complete"], panel["blocks"]
+        y = (np.log1p(panel["count"]) if counts else panel["hit"])[:, complete].T
         record = {"area": pair.treated, "cells": int(complete.sum()), "seasons": len(seasons),
                   "share_cell_seasons_with_event": round(float(y.mean()), 4)}
         signs, excludes = set(), set()
@@ -179,6 +191,45 @@ def amendment2(events, shapes: dict, local: Path) -> dict:
     holds = all(not _excludes_zero(lead_e, p) and shuf_e[f"p_{p}"] < 0.05 for p in ("persiann", "chirps"))
     return {"next_season_rain_cells_and_seasons": {**lead_h5, "by_area": lead_rows},
             "shuffled_years": shuffled, "euphrates_link_not_placebo": holds}
+
+
+DECISIVE_FIRST, DECISIVE_LAST = 1999, 2024
+
+
+def amendment3(events, shapes: dict, local: Path) -> dict:
+    """Amendment 3: this, previous and next season's rain entered together, with cell,
+    season-year and per-cell straight-line trend effects; 1 x 1 degree blocks and
+    season-years resampled. Pass mark judged on Euphrates/Tigris only."""
+    import numpy as np
+
+    precise = [e for e in events if e.where_prec in PRECISE]
+    by_area = []
+    for pair in study.PAIRS:
+        panel = _area_panel(pair, precise, shapes, local, block_degrees=1.0)
+        seasons, complete = panel["seasons"], panel["complete"]
+        keep = [k for k, s in enumerate(seasons)
+                if DECISIVE_FIRST <= s <= DECISIVE_LAST and s - 1 in seasons and s + 1 in seasons]
+        index = {s: k for k, s in enumerate(seasons)}
+        now = np.array(keep)
+        before = np.array([index[seasons[k] - 1] for k in keep])
+        after = np.array([index[seasons[k] + 1] for k in keep])
+        y = panel["hit"][:, complete].T[:, now]
+        t = np.array([seasons[k] for k in keep], dtype=float)
+        record = {"area": pair.treated, "cells": int(complete.sum()), "blocks": len(set(panel["blocks"])),
+                  "first_season": int(t[0]), "last_season": int(t[-1]),
+                  "share_cell_seasons_with_event": round(float(y.mean()), 4)}
+        for p, values in panel["z"].items():
+            x = values[:, complete].T
+            fitted = stats.panel_bootstrap(y, [x[:, now], x[:, before], x[:, after]], unit_trends=True, t=t,
+                                           blocks=panel["blocks"], periods=True, draws=1000, seed=0)
+            for name, (est, lo, hi) in zip(("this", "previous", "next"), fitted):
+                record[f"{name}_{p}"], record[f"{name}_lo_{p}"], record[f"{name}_hi_{p}"] = est, lo, hi
+        by_area.append(record)
+    e = next(r for r in by_area if r["area"] == "euphrates_tigris")
+    passes = all(e[f"this_hi_{p}"] < 0 and e[f"next_lo_{p}"] <= 0 <= e[f"next_hi_{p}"]
+                 for p in ("persiann", "chirps"))
+    return {"by_area": by_area, "euphrates_passes": passes,
+            "verdict": "supported, with caveats" if passes else "retired"}
 
 
 def rain_z_from_results(path: Path) -> dict[tuple[str, int], float]:
