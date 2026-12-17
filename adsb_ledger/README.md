@@ -156,6 +156,7 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/jamming_check.py   # exploratory
     python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
     python scripts/self_blinding.py   # pre-registered: does jamming hide aircraft?
+    python scripts/self_blinding_ring.py   # the same, each day judged from the neighbours
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).
