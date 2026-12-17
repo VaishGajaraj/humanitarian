@@ -13,7 +13,10 @@ second period's plan as "tuned to preserve time series worldwide", "compared to 
 with 2019 to 2021 (two satellites).
 
 Dark share is the ledger's share of 0.25 degree squares with fewer passes than its
-minimum in a quarter, averaged over the quarters named. Country areas, for the global
+minimum in a quarter, averaged over the quarters named. The "none_" columns use the
+ledger's share of squares with no pass at all, which matters here: in 2016 one
+satellite still glanced at much of the land once or twice a quarter, while in 2023
+most of what fell below the minimum got nothing. Country areas, for the global
 figure, are taken on the ellipsoid from the same Natural Earth outlines. Countries only.
 """
 
@@ -36,7 +39,8 @@ def read(paths) -> dict:
     out: dict = {}
     for path in paths:
         for r in csv.DictReader(open(path)):
-            out[(r["iso3"], int(r["year"]), int(r["quarter"]))] = (r["name"], float(r["share_below_minimum"]))
+            out[(r["iso3"], int(r["year"]), int(r["quarter"]))] = (r["name"], float(r["share_below_minimum"]),
+                                                               float(r["share_with_none"]))
     return out
 
 
@@ -79,9 +83,10 @@ def compare(rows: dict, area: dict) -> list[dict]:
     table = []
     for code in codes:
         vals = {}
-        for name, quarters in PERIODS.items():
-            got = [rows[(code, y, q)][1] for y, q in quarters if (code, y, q) in rows]
-            vals[name] = sum(got) / len(got) if len(got) == len(quarters) else None
+        for col, prefix in ((1, ""), (2, "none_")):
+            for name, quarters in PERIODS.items():
+                got = [rows[(code, y, q)][col] for y, q in quarters if (code, y, q) in rows]
+                vals[prefix + name] = sum(got) / len(got) if len(got) == len(quarters) else None
         if None in vals.values() or code not in area:
             continue
         table.append({"iso3": code, "name": next(v[0] for k, v in rows.items() if k[0] == code),
@@ -107,7 +112,9 @@ def main(argv=None) -> None:
     print(f"{len(table)} countries, {land / 1e6:.1f} million km2")
     for name in PERIODS:
         dark = sum(r["area_km2"] * r[name] for r in table)
-        print(f"{name}: {dark / land:.1%} of land dark ({dark / 1e6:.1f} million km2)")
+        none = sum(r["area_km2"] * r["none_" + name] for r in table)
+        print(f"{name}: {dark / land:.1%} of land dark ({dark / 1e6:.1f} million km2), "
+              f"{none / land:.1%} with no pass at all")
     d16 = sum(r["area_km2"] * r["one_2016h1"] for r in table)
     d23 = sum(r["area_km2"] * r["one_2023"] for r in table)
     most = sum(r["area_km2"] * min(r["one_2016h1"], r["one_2023"]) for r in table)
@@ -123,6 +130,12 @@ def main(argv=None) -> None:
     print("dark (25%+) in 2023 but under 10% in 2016 H1: " + ", ".join(f"{r['name']} {r['one_2016h1']:.0%}->{r['one_2023']:.0%}" for r in sorted(new, key=lambda r: -r['one_2023'])))
     gone = [r for r in table if r["one_2016h1"] >= 0.25 and r["one_2023"] < 0.10]
     print(f"dark (25%+) in 2016 H1 but under 10% in 2023: {len(gone)} countries, " + ", ".join(r["name"] for r in sorted(gone, key=lambda r: -r['area_km2'])[:15]))
+
+    lost = sorted(table, key=lambda r: -r["area_km2"] * (r["none_one_2023"] - r["none_one_2016h1"]))[:10]
+    print("most land newly without any pass, 2016 H1 to 2023 (share with no pass, and dark share):")
+    for r in lost:
+        print(f"  {r['name']}: none {r['none_one_2016h1']:.0%}->{r['none_one_2023']:.0%}, "
+              f"dark {r['one_2016h1']:.0%}->{r['one_2023']:.0%}")
 
 
 if __name__ == "__main__":

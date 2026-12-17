@@ -98,9 +98,15 @@ published.
   one in ten over a window of this length).
 - 2025 was also a war year in North Darfur, so the placebo year is not a quiet year.
 - For a monitor, the practical reading is that a missing fire flag says little about
-  whether a village burned: in these sets a confirmed burning had no flag 43 to 44% of the
-  time, while seen clear hundreds of times, and these sets were partly found with fire
-  flags, so the true miss rate is likely higher (see the section above).
+  whether a village burned. How often it is missing depends on the product and the
+  distance allowed: 43 to 44% of these burnings had no NOAA flag within 1 km, and 29%
+  had no detection in Yale's own check (NASA's data, within 2 km). Both are floors,
+  since these sets were partly found with fire flags (see the section above). The
+  missed villages were seen clear hundreds of times.
+- *Corrected 17 December (retrospective).* An earlier version of the editorial plan
+  said "the most-used open check misses close to half". The most-used check is NASA's
+  product at a 2 km reach, which missed 29% of these villages, not close to half; the
+  43 to 44% belongs to NOAA's product at 1 km.
 
 Rerun: `python3 sudan_radar/scripts/fire_check.py scan` (needs the private footprints in
 `sudan_radar/local/`), then `summary`.

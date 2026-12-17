@@ -355,3 +355,21 @@ counted got fewer than three passes a quarter. Critique:
     (`ledger/people/edge_image_check.csv`). The range should have been tested against
     the image before it went into the README. It now says the figure stands.
 
+## Retrospective, 17 December 2026
+
+44. *Every "dark" figure rested on one line I drew, three passes a quarter, and I never
+    tested it.* The ledger also records the share of squares with no pass at all. In the
+    2022 Q1 to 2025 Q1 gap, 21.9% of land had none, against 23.5% under three (area
+    weighted, 175 countries); in 2019 to 2021, 0.7% against 1.4%. Sudan 82% against 83%,
+    Russia 62% against 63%. The headline holds at the strictest line there is, and the
+    world README now says so. North Korea is the exception (58% under three, 29% none).
+45. *The same line hid a real difference in the one-satellite comparison, and I published
+    a conclusion it did not support.* PR #100 said Sudan was about as dark in early 2016
+    (89%) as in 2023 (83%), and draft post 2 repeated it. With the no-pass measure, 22%
+    of Sudan got no image in early 2016 and 82% in 2023; Chad 2% and 46%; Angola 40%
+    and 86%. Globally, land with no pass rose from 20% to 23% while land under three
+    fell from 37% to 24%. The 2023 plan widened regular coverage but stopped the
+    occasional passes that had reached the rest. The section, editorial finding L and
+    the draft are corrected. Lesson: a comparison between periods needs every measure
+    the ledger already has, not the one the headline uses.
+

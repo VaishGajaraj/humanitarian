@@ -443,6 +443,33 @@ def test_exposure_counts_events_in_dark_cells_and_publishes_only_counts(tmp_path
     assert "-39.6" not in published and "-19.1" not in published
 
 
+def test_exposure_minimum_one_counts_only_places_with_no_pass(tmp_path):
+    import csv as csv_
+    # One pass over the western half in May 2022: below the usual line of three, but not none.
+    west = (-20, -40, -19.5, -39)
+    t = {("sentinel-1-grd", 2022): [("2022-05-05", west)]}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv_.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-05-10", "-39.6", "-19.9", "5", "1"])   # one pass this quarter
+        w.writerow(["2022-05-10", "-39.6", "-19.2", "10", "1"])  # no pass
+    found = {}
+    for line in (None, 1):
+        out = local / f"exposure{line}"
+        extra = ["--minimum", str(line)] if line else []
+        assert main(["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+                     "--local", str(local), "--out", str(out), *extra],
+                    transport=FakeCatalogue(t),
+                    fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                    today=date(2023, 1, 5)) == 0
+        found[line] = list(csv_.DictReader((out / "exposure.csv").open()))[0]["events_dark"]
+        assert json.loads((out / "meta.json").read_text())["minimum"] == (line or 3)
+    assert found == {None: "2", 1: "1"}
+
+
 def test_exposure_edge_range_grows_and_shrinks_the_outlines(tmp_path):
     import csv as csv_
     # As above: radar covers only the western half of AAA (west of -19.5). The dark
@@ -651,10 +678,11 @@ def test_one_satellite_compare_needs_every_quarter_and_ranks_ties():
     spec.loader.exec_module(m)
     rows = {}
     for (y, q) in m.PERIODS["one_2016h1"] + m.PERIODS["two_2019_2021"] + m.PERIODS["one_2023"]:
-        rows[("AAA", y, q)] = ("Testland", 0.5 if y in (2016, 2023) else 0.0)
-    rows[("BBB", 2016, 1)] = ("Partland", 1.0)  # incomplete: left out
+        rows[("AAA", y, q)] = ("Testland", 0.5 if y in (2016, 2023) else 0.0, 0.25 if y == 2023 else 0.0)
+    rows[("BBB", 2016, 1)] = ("Partland", 1.0, 1.0)  # incomplete: left out
     table = m.compare(rows, {"AAA": 100.0, "BBB": 50.0})
     assert [r["iso3"] for r in table] == ["AAA"]
     assert table[0]["one_2016h1"] == 0.5 and table[0]["two_2019_2021"] == 0.0
+    assert table[0]["none_one_2016h1"] == 0.0 and table[0]["none_one_2023"] == 0.25
     assert m.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
     assert m.spearman([1, 1, 2], [2, 2, 1]) == -1.0
