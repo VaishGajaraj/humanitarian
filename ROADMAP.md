@@ -302,7 +302,10 @@ Next for 2b, in order:
   Without Sudan the dark share of deaths is under 1% every year.
 - **Checked.** Argentina 2022 (132 events, all dark) is one gang's violence in Rosario,
   a city the image itself shows was off the swath in 2022.
-- **Next.** Repeat in the NASA archive (ASF); a cut by violence type.
+- **Split by kind (17 Dec 2026).** Sudan 2024: 92% of deaths in fighting and 87% in
+  attacks on civilians dark; its 2023 and 2025 attacks on civilians mostly seen.
+- **Next.** Repeat in the NASA archive (ASF) once that host is reachable from here; a
+  split by month to show the April 2025 return.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and
   recording itself may have dropped where nobody could see; that bias runs toward
