@@ -84,6 +84,19 @@ by the report's account. Two smaller caveats, now stated in the critique:
   blur the after-scenes at those sites. That would not change the pre-registered result,
   but a split of the 28 against the 13 is a cheap check, added to the roadmap [unverified].
 
+## The June caveat, bounded (17 December, third pass)
+
+The second pass left one caveat unverified: the amendment 5 step test uses radar dates
+only up to 31 May, so a village razed between 1 and 12 June has no after-date in it. The
+VIIRS fire record already downloaded for `sudan_radar/docs/fire_flags.md` gives each site's
+fire-flag dates inside its own window (1 km discs, the same run). Of the 41 North Darfur
+sites, 23 had a flag; 22 of them were first flagged by 31 May and fewer than 5 between 1
+and 12 June, none after. 18 had no flag. So for at least 22 of 41 a fire came before the
+step test's last date [likely: a fire flag is not the razing date, and the 18 unflagged
+sites are unknown]. The step test's failure is not explained by June razings among the
+flagged sites. Recorded in `sudan_radar/docs/critique.md`. Counts only; per-site dates stay
+in the git-ignored `local/` folder.
+
 ## Made-up data
 
 `tools/check_real_data.py`: 0 problems. Every tracked file under `sudan_radar/data/`
