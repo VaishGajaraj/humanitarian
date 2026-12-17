@@ -779,3 +779,27 @@ def test_exposure_merge_joins_parts_and_refuses_mixed_settings(tmp_path):
     _part(tmp_path / "p4", "2/2", [_row("AAA", 2022, 6, 0, 0, 0)])
     with pytest.raises(ValueError, match="AAA"):
         exposure.merge_parts([tmp_path / "p1", tmp_path / "p4"])
+
+
+def test_exposure_verdicts_stay_in_local_and_match_the_counts(tmp_path):
+    t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19.64, -39))}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-02-10", "-39.6", "-19.65", "7", "1"])
+        w.writerow(["2022-02-11", "-39.6", "-19.55", "5", "1"])
+    kwargs = dict(transport=FakeCatalogue(t), today=date(2023, 1, 5),
+                  fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode())
+    base = ["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+            "--local", str(local), "--at", "point"]
+    assert main(base + ["--out", str(local / "out"), "--verdicts", str(local / "v.csv")], **kwargs) == 0
+    rows = list(csv.DictReader((local / "v.csv").open()))
+    assert sorted((r["lon"], r["dark"]) for r in rows) == [("-19.55", "1"), ("-19.65", "0")]
+    assert next(csv.DictReader((local / "out" / "exposure.csv").open()))["weight_dark"] == "5"
+    with pytest.raises(SystemExit):
+        main(base + ["--out", str(local / "out2"), "--verdicts", str(tmp_path / "v.csv")], **kwargs)
+    with pytest.raises(SystemExit):
+        main(base[:-2] + ["--out", str(local / "out3"), "--verdicts", str(local / "v2.csv")], **kwargs)
