@@ -13,11 +13,13 @@ from pathlib import Path
 
 RELEASE = "2026-12-16.0"
 BUCKET = "overturemaps-us-west-2"
+# Bumped whenever LAYERS keeps different columns, so an old cache is not reused.
+CACHE_SCHEMA = "v2"
 
 # (theme, type, columns kept besides geometry and bbox)
 LAYERS: dict[str, tuple[str, str, list[str]]] = {
-    "place": ("places", "place", ["id", "taxonomy", "confidence"]),
-    "segment": ("transportation", "segment", ["id", "subtype", "class"]),
+    "place": ("places", "place", ["id", "taxonomy", "confidence", "names"]),
+    "segment": ("transportation", "segment", ["id", "subtype", "class", "names"]),
     "water": ("base", "water", ["id", "subtype", "class"]),
     "infrastructure": ("base", "infrastructure", ["id", "subtype", "class"]),
     "land_use": ("base", "land_use", ["id", "subtype", "class"]),
@@ -72,7 +74,7 @@ def fetch_area(bbox: BBox, cache_dir: Path, release: str = RELEASE) -> dict:
     """Every layer for `bbox`, read from the cache when present."""
     import pyarrow.parquet as pq
 
-    folder = Path(cache_dir) / release / bbox.key()
+    folder = Path(cache_dir) / release / CACHE_SCHEMA / bbox.key()
     folder.mkdir(parents=True, exist_ok=True)
     out = {}
     for name in LAYERS:

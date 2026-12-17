@@ -31,21 +31,42 @@ not a location.
 ```bash
 pip install -e geolocate            # needs network access to Overture's S3 bucket
 geolocate kinds                     # list clue kinds
-geolocate search --bbox WEST,SOUTH,EAST,NORTH --clue tram --clue place_of_worship \
-    --radius 100 --out sites.csv
+geolocate parse "Damage at the tram depot next to School No. 12"   # clues from a caption
+geolocate search --bbox WEST,SOUTH,EAST,NORTH --clue tram --name "School No. 12" \
+    --radius 150 --min-match 1 --out sites.csv
+geolocate check --bbox WEST,SOUTH,EAST,NORTH --at LON,LAT --clue tram --name "School No. 12"
 ```
 
 `--radius` is how far from the scene each clue may be (default 100 m). The area is cut
-into 50 m cells; touching candidate cells count as one site. Map data is cached under
-`.cache/overture/`.
+into 50 m cells; touching candidate cells count as one site. `--name` is a name read
+in the footage (a shop sign, a street sign, a numbered school), matched to map names in
+Cyrillic or Latin letters; a bare number is only matched against places of the kind it
+was attached to. `--min-match` lets a place miss some clues, for a clue that was misread
+or is not on the map. `check` is the verification direction: given a claimed spot, how
+far is each clue from it. Map data is cached under `.cache/overture/`.
+
+## Using the parts in other projects
+
+Each part works on its own (`from geolocate import ...`):
+
+- `OpenMap.fetch(west, south, east, north)`: Overture features for an area, by clue kind
+  or by name; `distance`, `kinds_near` and `search` on top. Use it to label event points
+  with what is around them, or to check a claimed location.
+- `parse(text)`: clue kinds and names from a written description (a caption, a report).
+- `name_matches(query, name)`: does a Latin-letter name match a map name in Cyrillic.
+- `ALL_KINDS`: the clue kinds and the Overture rule behind each, to extend.
+
+Add `geolocate @ file:../geolocate` (or `pip install -e ../geolocate`) to depend on it.
+It covers places and events only; it has nothing for finding people.
 
 Clue kinds come in two groups (`src/geolocate/features.py`): **physical** ones that look
 the same whatever the signs say (railway, tram, major road, secondary road, water body,
 bridge, power line, substation, communication tower, cemetery, sports pitch,
 playground, garage rows, industrial land) and **signed** ones a viewer usually knows from
 a sign or building type (petrol station, place of worship, school, hospital, pharmacy,
-supermarket, bank, hotel, shopping mall, station, monument). Places with Overture
-confidence below 0.5 are left out.
+supermarket, bank, hotel, shopping mall, station, monument, university, post office,
+market, government building, police station, museum, theatre; park is physical). Places
+with Overture confidence below 0.5 are left out.
 
 ## Evaluation, as planned (written before the first run)
 
@@ -91,10 +112,27 @@ Full tables and limits: [`results/README.md`](results/README.md).
 - Open map data is thin in Sudan: 8% of El Fasher, 22% of Nyala and 26% of Khartoum has
   any clue kind mapped within 100 m, against 49% of Kharkiv and Kyiv.
 
+## Second test (17 Dec 2026): clues from what people wrote, not from the map
+
+The first test cannot miss, because its clues come from the map around the true point.
+The second reads clues from each event's caption in the same table (plan committed
+before the run, [`results/README.md`](results/README.md) section 4).
+
+- 58% of the 527 captions name nothing a map holds ("Aftermath of shelling in Kyiv").
+- Where they do, the true spot was inside a candidate site 55% of the time; the rest
+  of the time a clue was not mapped within 150 m of it (markets, memorials) or the
+  name did not match. Allowing one clue to be missing raised that from 36% to 69% for
+  captions with two or more clues.
+- In all, 6% of the 527 events were placed within 10 candidate sites, against 31% in
+  Kharkiv in the best-case test. Names (a mall, a street, a numbered school) did most
+  of that work: median 15 sites when found, against 75 for kinds alone.
+
 ## Not built yet
 
 - Choosing the search area from the photo with an open image model (GeoCLIP, MIT; or
   StreetCLIP, non-commercial). Both need CLIP weights from Hugging Face, which this
   machine cannot reach.
-- A test where the clues are read from the footage itself, not taken from the map.
+- A test where the clues are read from the footage itself. Captions are short and were
+  written after the footage was placed, so they are neither the footage nor a fair
+  stand-in for it.
 - Sun and shadow checks (is the shadow direction right for the claimed place and time?).
