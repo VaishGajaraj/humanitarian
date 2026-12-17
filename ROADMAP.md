@@ -57,6 +57,11 @@ went dark. Ranked next directions, with prior art and a reachability log:
   Next: choose the search area with an open image model (needs Hugging Face allowed),
   a test with clues read from the footage itself, and sun and shadow checks.
 
+- **Plan reader (started 17 Dec).** `gapwatch/ledger/plans/`: ESA's published
+  acquisition plans read per country; matched the archive in 50 countries in November
+  2026. Next: rerun weekly as plans are published, and keep a dated record so a future
+  gap shows up before it happens.
+
 ## Rules that apply to everything below
 
 - No precise location of a person, village, camp or facility in this repository.

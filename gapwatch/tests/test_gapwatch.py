@@ -698,3 +698,42 @@ def test_weigh_quarters_means_and_land_share():
     assert weigh.country_mean(rows, "CCC", period, "share_with_none") is None
     share, land = weigh.land_share(rows, {"AAA": 300.0, "BBB": 100.0, "CCC": 1e6}, period, "share_with_none")
     assert share == 0.375 and land == 400.0
+
+
+def _plan_kml(start, end, takes):
+    marks = "".join(
+        f"""<Placemark><ExtendedData>
+        <Data name="SatelliteId"><value>{sat}</value></Data><Data name="DatatakeId"><value>{dt}</value></Data>
+        <Data name="Mode"><value>{mode}</value></Data><Data name="OrbitRelative"><value>{orbit}</value></Data>
+        <Data name="ObservationTimeStart"><value>{when}</value></Data></ExtendedData>
+        <LinearRing><coordinates>{ring}</coordinates></LinearRing></Placemark>"""
+        for sat, dt, mode, orbit, when, ring in takes)
+    return (f'<?xml version="1.0" encoding="iso-8859-1"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'
+            f"<name>Planned from {start} to {end}</name><Folder>{marks}</Folder></Document></kml>").encode("iso-8859-1")
+
+
+def test_plans_read_combine_and_count():
+    from datetime import date
+
+    from shapely.geometry import box
+
+    from gapwatch import plans
+
+    square = "0,0 2,0 2,2 0,2 0,0"
+    left = "0,0 1,0 1,2 0,2"  # not closed: the reader closes it
+    old = plans.read_plan(_plan_kml("2030-01-01T00:00:00", "2030-01-21T00:00:00", [
+        ("S1X", "A1", "IW", "10", "2030-01-02T10:00:00", square),
+        ("S1X", "A2", "IW", "11", "2030-01-12T10:00:00", square),   # dropped by the newer plan
+        ("S1X", "A3", "WV", "12", "2030-01-03T10:00:00", square),   # wave mode: not imaging land
+    ]))
+    new = plans.read_plan(_plan_kml("2030-01-10T00:00:00", "2030-01-30T00:00:00", [
+        ("S1X", "B1", "IW", "20", "2030-01-15T10:00:00", left),
+    ]))
+    assert old.satellite == "S1X" and len(old.datatakes) == 3
+    kept = plans.combine([new, old])
+    assert sorted(d["datatake"] for d in kept) == ["A1", "B1"]
+    assert plans.covered_until([old, new])["S1X"].day == 30
+    window = plans.in_window(kept, date(2030, 1, 10), date(2030, 1, 31))
+    rows = plans.count_by_country(window, {"AAA": box(0, 0, 2, 2)}, cell=1.0)
+    assert rows == [{"iso3": "AAA", "cells": 4, "share_with_none": 0.5, "share_below_minimum": 0.5,
+                     "minimum": 1, "passes": 1}]
