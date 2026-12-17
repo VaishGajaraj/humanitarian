@@ -410,13 +410,14 @@ Next for 2b, in order:
   close to zero after the onset years (`climate_extremism/results/tests.md`).
 - **Part 2 (17 Dec 2026, after he allowed the UCDP and CHIRPS hosts).** Pre-registered
   separately (`climate_extremism/PREREGISTRATION_events.md`). UCDP events were not located
-  or sourced worse in dry seasons (both tests failed). In all five areas the choice among
-  PERSIANN, CMORPH and CHIRPS changed whether a simple cell-level study finds a
-  dry-season link to fighting (H5 passed); signs differed in four of five
-  (`climate_extremism/results/events/tests.md`).
+  or sourced worse in dry seasons (both tests failed). H5 passed as pre-registered (the
+  record changed the answer in all five areas), but with season-years resampled too
+  (unplanned check, Dec 17 validation) only the Euphrates and Tigris area keeps a clear
+  link, found by PERSIANN and CHIRPS and not CMORPH; the other four show no clear link in
+  any record (`climate_extremism/results/events/tests.md`).
 - **Next, in order.**
-  0. Redo Question 5 with a block bootstrap (cells and years together), lags and event
-     counts, and add GDELT (now reachable) to compare a curated and an automated event
+  0. Question 5 with cells and years resampled together is done (validation pass, Dec
+     17). Still to do: a spatial block bootstrap, lags and event counts, and add GDELT (now reachable) to compare a curated and an automated event
      record.
   1. A check both records cannot share: compare each with NOAA's vegetation record
      (NDVI, reachable open bucket) season by season, before and after onset, so a loss

@@ -42,3 +42,37 @@ def test_two_way_slope_ignores_unit_and_period_levels():
     assert abs(stats.two_way_slope(y, x) - 0.5) < 1e-9
     est, lo, hi = stats.two_way_bootstrap(y, x, draws=100, seed=0)
     assert lo <= est <= hi
+
+
+def test_permutation_same_whatever_the_hash_seed():
+    """The p-value must not depend on Python's string hash order (it once did: the
+    groups were walked in set order, which changes from one run to the next)."""
+
+    import os
+    import subprocess
+    import sys
+
+    code = ("from hcommon import stats\n"
+            "y=[1,3,2,5,4,6,2,8,1,9]; x=[0,1,1,2,2,3,1,4,0,5]; g=list('aabbccddee')\n"
+            "print(stats.permutation_within(y,x,g,draws=200,seed=0)[1])")
+    out = set()
+    for seed in ("1", "2", "3"):
+        env = {**os.environ, "PYTHONHASHSEED": seed}
+        out.add(subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True).stdout)
+    assert len(out) == 1
+
+
+def test_two_way_bootstrap_periods_runs_and_keeps_estimate():
+    """MADE-UP DATA FOR TESTING THE CODE ONLY (inline numbers below)."""
+
+    import numpy as np
+
+    from hcommon import stats
+
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=(30, 8))
+    y = 0.5 * x + rng.normal(scale=0.1, size=(30, 8))
+    a = stats.two_way_bootstrap(y, x, draws=100, seed=0)
+    b = stats.two_way_bootstrap(y, x, draws=100, seed=0, periods=True)
+    assert a[0] == b[0]
+    assert b[1] < a[0] < b[2]

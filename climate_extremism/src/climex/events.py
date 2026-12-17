@@ -88,7 +88,9 @@ def _z_cells(product: str, area: study.Area, rows, cols, local: Path):
     return agreement.standardise(totals, ok)
 
 
-def question5(events, shapes: dict, local: Path) -> tuple[list[dict], dict]:
+def question5(events, shapes: dict, local: Path, *, periods: bool = False) -> tuple[list[dict], dict]:
+    """Question 5 as pre-registered (cells resampled). ``periods=True`` is an unplanned
+    robustness check that resamples season-years too (see docs/critique.md)."""
     import numpy as np
 
     precise = [e for e in events if e.where_prec in PRECISE]
@@ -113,7 +115,7 @@ def question5(events, shapes: dict, local: Path) -> tuple[list[dict], dict]:
                   "share_cell_seasons_with_event": round(float(y.mean()), 4)}
         signs, excludes = set(), set()
         for p, values in z.items():
-            est, lo, hi = stats.two_way_bootstrap(y, values[:, complete].T, draws=1000, seed=0)
+            est, lo, hi = stats.two_way_bootstrap(y, values[:, complete].T, draws=1000, seed=0, periods=periods)
             record[f"slope_{p}"], record[f"lo_{p}"], record[f"hi_{p}"] = est, lo, hi
             signs.add(est > 0)
             excludes.add(lo > 0 or hi < 0)

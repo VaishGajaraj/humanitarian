@@ -402,3 +402,45 @@ every citation, and fix or retract what does not hold.
     found no"; NISAR's catalogue line no longer names CMR.
 - **Synthetic data.** `tools/check_real_data.py` and `posts/check_claims.py` pass; no
   result in these three parts rests on made-up data.
+
+## Validation pass on the climate and extremism study, 17 December 2026
+
+Asked for after both parts merged: rerun headline numbers from the real sources, check
+every citation, confirm nothing rests on made-up data, fix or retract what does not hold.
+The checks are in `climate_extremism/scripts/validate.py` so anyone can rerun them.
+
+What held (confirmed, rerun today):
+
+- Map positions. For PERSIANN, CMORPH and CHIRPS, the value the reader puts in a cell
+  matches the value found through each file's own latitude and longitude (differences
+  below 0.00001 mm). A swapped axis or a longitude offset would have shown here.
+- Inputs. Two years of PERSIANN and CMORPH (2005, 2019; 365 files each) and one year of
+  CHIRPS (2012) were downloaded again from the publishers: monthly sums identical to the
+  cache, to the last digit. The UCDP GED 26.1 download is byte-identical (same SHA-256),
+  417,968 rows. The event counts per area and season (14,047 events in the five treated
+  areas) were recounted with plain csv and shapely, without the project's own reader:
+  identical. Central Mali's gauge files were fetched again: 2,854 station-days, identical.
+- Reproduction. Recomputing every results table from the caches gives byte-identical
+  files.
+- Made-up data: none outside tests/fixtures (CI guard clean).
+
+What did not hold, and what changed:
+
+- **A repeatability bug.** The Question 4 permutation test walked its groups in Python
+  set order, which changes with each process's random string-hash seed, so the p-values
+  moved slightly from run to run (0.797 to 0.801 for H4a). Fixed in hcommon.stats (sorted
+  order), with a test that runs it under three hash seeds. Both tests still fail by a wide
+  margin (p about 0.80 and 0.88); no verdict changed.
+- **An overstated headline.** "In all five areas the choice of rainfall record changed
+  whether a study finds a link" is what the pre-registered test (H5) says, but its
+  intervals resample cells only. Resampling season-years too (unplanned, labelled as
+  such) leaves a clear link in one area only, the Euphrates and Tigris, where two records
+  find it and CMORPH does not. In the other four no record finds a clear link. README,
+  ROADMAP, the study README, critique and results were corrected; the pre-registered
+  numbers are kept as computed, next to the check.
+- **Citations.** All ten papers in `climate_extremism/research/literature.md` exist with
+  the stated authors, year and venue, except one: the "2024 Burke update" is a chapter in
+  the Elsevier *Handbook of the Economics of Conflict* (2.5% per standard deviation of
+  adverse climate, not of warmer temperature). Kelley et al. call it the 2007 to 2010
+  drought, not 2006 to 2010. Mach et al., Pham-Duc et al. and Weidmann were reworded to
+  match the papers. A stale line saying the event half was blocked was replaced.

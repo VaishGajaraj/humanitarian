@@ -13,7 +13,7 @@ Tests as written in [../../PREREGISTRATION_events.md](../../PREREGISTRATION_even
 
 Both slopes point the other way, weakly: if anything, wetter seasons had slightly less precise, less sourced events. **likely**: in UCDP's curated data, how well an event is located and sourced does not get worse in dry seasons in these five areas. This says nothing about events that were never recorded at all.
 
-## Question 5: does the choice of rainfall record change the answer? Yes, in all 5 areas.
+## Question 5: does the choice of rainfall record change the answer? Yes as pre-registered (5 of 5 areas); after a validation check, clearly in 1 of 5.
 
 Slope of "any precisely located event in a 0.25 degree cell that season" on the cell's rain z, with cell and season-year fixed effects, 95% interval from resampling cells. A negative slope means drier seasons had more fighting.
 
@@ -27,10 +27,34 @@ Slope of "any precisely located event in a 0.25 degree cell that season" on the 
 
 **H5 passed** (pass mark: the conclusion changes with the record in at least 2 of 5 areas). Read it carefully:
 
-- **likely**: in every area, which record a study picks decides whether it finds a link between dry seasons and fighting. In Lake Chad two records say drier seasons had more fighting and CHIRPS says no link; in southern Somalia PERSIANN says wetter seasons had more and the other two say no link; along the Euphrates and Tigris two records find a strong link and CMORPH finds none.
+- **overstated, corrected Dec 17 (see the validation section below)**: in every area, which record a study picks decides whether it finds a link between dry seasons and fighting. In Lake Chad two records say drier seasons had more fighting and CHIRPS says no link; in southern Somalia PERSIANN says wetter seasons had more and the other two say no link; along the Euphrates and Tigris two records find a strong link and CMORPH finds none.
 - **likely**: the records never gave clear links in opposite directions. The changes are between a clear link and no clear link, or signs that differ while the interval spans zero.
 - **likely**: the intervals are too narrow. Resampling cells ignores that neighbouring cells and nearby years move together, so some of the "clear" links may not be. That makes the sign changes (four of five areas) the sturdier half of the result.
 - The three records agree only moderately on how wet a cell's season was: cell-season correlations of 0.38 to 0.75 in the three areas checked (CMORPH and CHIRPS lowest along the Euphrates).
+
+## Validation pass, 17 December 2026 (unplanned check, labelled as such)
+
+The intervals above resample cells only. Resampling season-years too, in the same draw
+(`exploratory_Q5_cells_and_seasons_resampled` in tests.json), gives:
+
+| Area | PERSIANN | CMORPH | CHIRPS |
+|---|---|---|---|
+| Lake Chad | -0.0110 (-0.0282 to +0.0054) | -0.0073 (-0.0227 to +0.0064) | +0.0009 (-0.0149 to +0.0159) |
+| Central and northern Mali | -0.0006 (-0.0043 to +0.0034) | +0.0021 (-0.0008 to +0.0054) | +0.0003 (-0.0041 to +0.0048) |
+| Liptako border | -0.0066 (-0.0196 to +0.0065) | -0.0009 (-0.0143 to +0.0138) | +0.0013 (-0.0133 to +0.0156) |
+| Southern Somalia | +0.0079 (-0.0038 to +0.0240) | -0.0040 (-0.0156 to +0.0068) | -0.0046 (-0.0164 to +0.0067) |
+| Euphrates and Tigris | -0.0677 (-0.0952 to -0.0373) | -0.0030 (-0.0190 to +0.0148) | -0.0355 (-0.0671 to -0.0048) |
+
+- **likely**: only along the Euphrates and Tigris does any record find a clear link, and
+  there the record decides it (two do, CMORPH does not). In the other four areas no record
+  finds a clear link; the records only disagree on the direction of a slope near zero.
+- The pre-registered verdict (H5 passed) stands as computed, but the sentence "in every
+  area, which record a study picks decides whether it finds a link" above overstates it.
+  The fair reading is: in one of five areas the record decides the finding, and in four
+  the records point different ways around no clear effect.
+- The permutation p-values in Question 4 were 0.80 and 0.88 in the first run and 0.80
+  and 0.88 after a fix that made them repeatable (they had depended on Python's random
+  string-hash order; see RETRO.md). Verdicts unchanged.
 
 ## What this does and does not say
 
