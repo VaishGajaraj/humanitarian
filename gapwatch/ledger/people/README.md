@@ -198,10 +198,16 @@ Sudan, Russia and the rest, only city-dwellers are counted.
 Judging those left-out city-dwellers at each city's own position (`at_point.csv`)
 instead of by grid square changes little: 78.4 million in 2022 and 78.5 million in
 2023 instead of 80.6 and 80.4, giving about 267 and 229 million. [confirmed for one
-archive] The settlement squares themselves are still judged at their centres, and a
-coastal square's centre can sit on water as Chicago's did, so some of the gridded dark
-count may be the same artefact; how much has not been measured yet; a recount at each square's population-weighted
-centre is under way. [unverified]
+archive] The settlement squares were judged at their centres, and a coastal square's
+centre can sit on water as Chicago's did. Recounted with each square judged at its
+population-weighted centre (17 December 2026, `gridded_weighted_global.csv` and
+`gridded_weighted_countries.csv`), the 142 countries' dark count barely moves: **186
+million people a quarter in 2022 and 150 million in 2023 (3.4% and 2.7%), against 189
+and 150 million by square centre; no country moves by more than 3 points.** [confirmed
+for this archive] The total in those countries reads 5.53 billion instead of 5.43,
+because a border square now goes to the country holding most of its people. With the
+left-out city-dwellers at their own positions, the floor is **at least 228 million people
+a quarter in 2023 and 265 million in 2022**. [confirmed for one archive]
 
 The two counts differ most where people live outside the listed towns: Namibia 71% of
 people dark against 37% of city-dwellers, Saudi Arabia 14% against 3%, Paraguay 16%
@@ -210,7 +216,10 @@ held the towns but not most villages.
 
 Files: `gridded_countries.csv` (per country and year: squares, people per quarter,
 people dark per quarter, share) and `gridded_global.csv` (the totals, the city share
-in the same countries, and the city-dwellers dark in the countries left out). Made with
+in the same countries, and the city-dwellers dark in the countries left out). The weighted-centre versions are `gridded_weighted_countries.csv` and
+`gridded_weighted_global.csv` (made with `population_cells.py --weighted` and `gapwatch
+exposure --at point`; their floor column adds the left-out city-dwellers at their own
+positions). Made with
 `scripts/population_cells.py local/pop 2021,2022,2023`, then `gapwatch exposure --part
 N/6` on `local/pop/quarters.csv`. HRSL's people are placed by settlement footprints
 from 2015 to 2020 imagery and census totals of different years; treat the totals as an
