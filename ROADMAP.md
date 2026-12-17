@@ -309,8 +309,10 @@ Next for 2b, in order:
   a city the image itself shows was off the swath in 2022.
 - **Split by kind (17 Dec 2026).** Sudan 2024: 92% of deaths in fighting and 87% in
   attacks on civilians dark; its 2023 and 2025 attacks on civilians mostly seen.
-- **Next.** Repeat in the NASA archive (ASF) once that host is reachable from here; a
-  split by month to show the April 2025 return.
+- **Split by quarter (17 Dec 2026, `sudan_by_quarter.csv`).** Every Sudan quarter from
+  2024 Q1 to 2025 Q1 had 84 to 97% of its recorded deaths dark; 2025 Q2 51% (coverage
+  back mid-quarter); 2025 Q3 and Q4 none, including the North Darfur deaths of 2025 Q4.
+- **Next.** Repeat in the NASA archive (ASF) once that host is reachable from here.
 - **Weakness to keep in mind.** A cell is 0.25 degrees; an event placed at a district's
   centre can sit in the wrong cell. The share is a share of recorded events, and
   recording itself may have dropped where nobody could see; that bias runs toward

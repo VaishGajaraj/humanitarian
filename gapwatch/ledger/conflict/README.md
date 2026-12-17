@@ -112,6 +112,39 @@ civilians fell where free radar was dark.** [confirmed for this archive]
 Table: `by_type.csv` (country, year, kind; groups under five events are withheld, so rows
 can sum to a little less than `exposure.csv`).
 
+## Sudan by quarter (17 December 2026)
+
+The same kept verdicts, regrouped by each event's own quarter with
+`exposure_split.py --column quarter` (no new search). **Sudan's dark quarters run from early
+2022 to early 2025: every quarter from 2024 Q1 to 2025 Q1 had 84% to 97% of its recorded
+deaths where free radar was dark.** [confirmed for this archive]
+
+| Sudan | Deaths recorded | Dark | Share dark |
+|---|---|---|---|
+| 2022 Q1 | 241 | 200 | 83% |
+| 2023 Q2 | 9,341 | 551 | 6% |
+| 2023 Q3 | 1,639 | 715 | 44% |
+| 2023 Q4 | 3,101 | 1,087 | 35% |
+| 2024 Q1 | 851 | 793 | 93% |
+| 2024 Q2 | 1,512 | 1,468 | 97% |
+| 2024 Q3 | 1,552 | 1,412 | 91% |
+| 2024 Q4 | 2,309 | 1,934 | 84% |
+| 2025 Q1 | 3,496 | 3,232 | 92% |
+| 2025 Q2 | 5,385 | 2,768 | 51% |
+| 2025 Q3 | 2,740 | 0 | 0% |
+| 2025 Q4 | 62,585 | 0 | 0% |
+
+- The war's first quarter (2023 Q2, the war began on 15 April 2023) was mostly seen: 6% of
+  its deaths were dark, in line with West Darfur getting passes that year.
+- 2025 Q2 is split because coverage came back during it, on 18 April 2025.
+- 97% of the deaths UCDP recorded in 2025 Q4 were in North Darfur state, where El Fasher
+  fell that October [likely the bulk of them, from news reports; not checked here]. Free
+  radar was looking by then: none of that quarter's deaths fell in the dark.
+- 2023 Q1 has fewer than five events and is withheld; other 2022 and 2021 quarters are in the
+  table file.
+
+Table: `sudan_by_quarter.csv` (country, year, quarter).
+
 ## Caveats
 
 - UCDP records what reached its sources. A place nobody reported from has no events, so this
