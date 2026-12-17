@@ -171,6 +171,29 @@ than three points. Table: `at_point.csv` (per
 country and year: people per quarter, people dark by square, at the city, and with
 outlines grown and shrunk). The same recount in NASA's archive is running.
 
+## With no image at all (17 December 2026)
+
+Three passes a quarter is a line I chose (critique 44). The same count at each city's
+own position, asking only whether a city got any pass at all in a quarter (`gapwatch
+exposure --at point --minimum 1`), gives:
+
+**5.8% of listed city-dwellers had no free radar image at all in a typical quarter of
+2022 (131 million) and 5.5% in 2023 (124 million), against 6.9% and 6.2% under three
+passes.** [confirmed for this archive] All 175 countries, both years, no search failed.
+
+| Year | Under three passes | No pass at all |
+|---|---|---|
+| 2022 | 6.9% (156 million) | 5.8% (131 million) |
+| 2023 | 6.2% (141 million) | 5.5% (124 million) |
+
+So most of the people under the hole got nothing, not one or two images. The gap
+between the two lines is mostly in Brazil (about 9 million in 2022), China (5 to 9
+million), India (3 million in 2022, all of whom had at least one pass), North Korea and
+Colombia. Where the hole was deepest the two lines barely differ: Russia 36 and 36
+million, Sudan 69% and 87% of its listed city-dwellers with no image in 2022 and 2023,
+Angola 97% both years. Table: `at_point_none.csv` (per country and year: people per
+quarter, under three passes, no pass).
+
 ## Reading the image at the swath's edge (17 December 2026)
 
 The range above left the city count anywhere from about 6% to 17%, depending on whether
