@@ -1,0 +1,39 @@
+{
+  "note": "Recount of the events that fell outside every Natural Earth 110m outline, placed with the 10m outlines; counts per year only.",
+  "runs": [
+    {
+      "archive": "planetary",
+      "at": "point",
+      "cell_degrees": 0.25,
+      "minimum": 3,
+      "outlines": "10m",
+      "events_file": "outside110_2021_2025.csv",
+      "read": 8031,
+      "left_out_vague_location": 2,
+      "outside_every_outline": 349,
+      "weight_column": "best",
+      "years": [
+        2021,
+        2025
+      ],
+      "search_failed": []
+    },
+    {
+      "archive": "planetary",
+      "at": "point",
+      "cell_degrees": 0.25,
+      "minimum": 3,
+      "outlines": "10m",
+      "events_file": "outside110_2026.csv",
+      "read": 782,
+      "left_out_vague_location": 0,
+      "outside_every_outline": 37,
+      "weight_column": "best",
+      "years": [
+        2026,
+        2026
+      ],
+      "search_failed": []
+    }
+  ]
+}

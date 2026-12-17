@@ -10,24 +10,33 @@ import json
 import urllib.request
 from pathlib import Path
 
-NATURAL_EARTH_URL = (
-    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
-    "ne_110m_admin_0_countries.geojson"
-)
+_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+NATURAL_EARTH_URLS = {scale: f"{_BASE}ne_{scale}_admin_0_countries.geojson" for scale in ("110m", "50m", "10m")}
+NATURAL_EARTH_URL = NATURAL_EARTH_URLS["110m"]
 
 
-def load_countries(cache: Path, *, fetch=None) -> dict:
-    """Map of ISO3 code to a shapely geometry."""
+def cache_name(resolution: str = "110m") -> str:
+    """File name of the cached outlines at this Natural Earth scale."""
+
+    if resolution not in NATURAL_EARTH_URLS:
+        raise ValueError(f"no Natural Earth outlines at {resolution!r}; pick one of {sorted(NATURAL_EARTH_URLS)}")
+    return f"ne_{resolution}_admin_0_countries.geojson"
+
+
+def load_countries(cache: Path, *, fetch=None, resolution: str = "110m") -> dict:
+    """Map of ISO3 code to a shapely geometry, from Natural Earth at `resolution`
+    (110m is coarse and drops small islands and coasts; 10m is the finest)."""
 
     from shapely.geometry import shape
 
+    cache_name(resolution)  # refuse an unknown scale before any download
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
         if fetch is None:
             def fetch(url):
                 with urllib.request.urlopen(url, timeout=120) as response:  # noqa: S310 (fixed https host)
                     return response.read()
-        cache.write_bytes(fetch(NATURAL_EARTH_URL))
+        cache.write_bytes(fetch(NATURAL_EARTH_URLS[resolution]))
     data = json.loads(cache.read_text(encoding="utf-8"))
     countries = {}
     for feature in data["features"]:

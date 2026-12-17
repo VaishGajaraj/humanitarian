@@ -136,7 +136,9 @@ def totals(rows: list[dict]) -> list[dict]:
     return out
 
 
-SETTINGS = ("archive", "at", "cell_degrees", "minimum", "events_file", "weight_column", "years", "edge_km")
+SETTINGS = ("archive", "at", "cell_degrees", "minimum", "events_file", "weight_column", "years", "edge_km", "outlines")
+# What a setting meant before the run recorded it, so older parts still join newer ones.
+SETTING_DEFAULTS = {"outlines": "110m"}
 
 
 VERDICT_FIELDS = ["iso3", "year", "quarter", "lon", "lat", "looks", "dark"]
@@ -167,8 +169,9 @@ def merge_parts(folders: list[Path]) -> tuple[list[dict], dict]:
         meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
         if metas:
             for key in SETTINGS:
-                if meta.get(key) != metas[0].get(key):
-                    raise ValueError(f"{folder}: {key} is {meta.get(key)!r}, but the first part has {metas[0].get(key)!r}")
+                mine, first = (m.get(key, SETTING_DEFAULTS.get(key)) for m in (meta, metas[0]))
+                if mine != first:
+                    raise ValueError(f"{folder}: {key} is {mine!r}, but the first part has {first!r}")
         metas.append(meta)
         with (folder / "exposure.csv").open(newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
