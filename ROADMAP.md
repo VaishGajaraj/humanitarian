@@ -259,6 +259,12 @@ Next for 2b, in order:
   and 1C without saying which years (unverified whether 2022 to 2024 Sentinel-1A plans
   are kept at all). The host, sentinels.copernicus.eu, is blocked here; parked until
   it is allowed.
+- **The one-satellite map, before and after (done, 17 Dec 2026).** Without the plans,
+  the archive answers part of it: Sudan was 89% dark in early 2016, when Sentinel-1A
+  last flew alone, and 83% in 2023; between the two the plan was widened to India, DR
+  Congo, Somalia, Mali, Niger and Mauritania but not Sudan, Angola or Libya
+  (`gapwatch/ledger/world/one_satellite.csv`). Next: the same in NASA's copy, and the
+  archived plans if the host is allowed, to date each addition.
 
 ### 2d. How much of the fighting happened in the dark? (tool built; waiting on data)
 

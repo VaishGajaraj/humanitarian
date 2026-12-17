@@ -271,6 +271,20 @@ and the confirmed lists are partly built from that same check, so "no fire detec
 not a finding and fire flags alone cannot be how burnings are found. Aggregate rates
 only; no sites.
 
+### L. The radar hole was the one-satellite map coming back, and Europe widened it everywhere but Sudan's corner
+
+When Sentinel-1 last flew alone, in the first half of 2016, 37% of the land of 175
+countries got fewer than three passes a quarter; with two satellites in 2019 to 2021,
+1.5%; alone again in 2023, 24%. ESA's mission manager said the 2022 plan was tuned
+"compared to 2016". Between the two, the plan was widened to cover India, DR Congo,
+Somalia, Mali, Niger and Mauritania; Sudan (89% dark in 2016, 83% in 2023), Angola and
+Libya were left out, and North Korea, covered in 2016, went dark. Source:
+`gapwatch/ledger/world/one_satellite.csv` and the world ledger README; ESA FRINGE 2023
+slides (access ledger 18c). Status: [confirmed for this archive] for the shares (17 Dec);
+[unverified] for who chose the additions and why. The angle for a post: nobody cut Sudan
+from the plan; it was never in the one-satellite plan, and when Europe widened that plan
+it stopped at Sudan's western border. Country shares only.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)
