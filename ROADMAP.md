@@ -16,7 +16,10 @@ confirmed, with the code public and failures reported as plainly as successes.
 The repository's purpose and standard of evidence are now stated in `MANIFESTO.md`:
 count what the open instruments could have seen, and find out who decided when they
 went dark. Ranked next directions, with prior art and a reachability log:
-`research/2026-12-16-next-directions.md`.
+`research/2026-12-16-next-directions.md`. A second pass on 17 December read 212
+sources against our findings (`research/2026-12-17-reading-list/`,
+`research/2026-12-17-findings-in-context.md`) and ranks thirteen directions under
+"Next directions from the literature" below.
 
 - **Access ledger (started).** `access_ledger/`: 29 documented restrictions, delays
   and reprioritisations of Earth observation, sourced and labelled. First measured
@@ -288,6 +291,9 @@ Next for 2b, in order:
   Congo, Somalia, Mali, Niger and Mauritania but not Sudan, Angola or Libya
   (`gapwatch/ledger/world/one_satellite.csv`). Next: the same in NASA's copy, and the
   archived plans if the host is allowed, to date each addition.
+  Update 17 Dec 2026: the plan host now answers from here; the test is direction 4
+  under "Next directions from the literature". First check whether 2022 to 2024 plans
+  are kept at all.
 
 ### 2d. How much of the fighting happened in the dark? (first run done, 17 Dec 2026)
 
@@ -461,6 +467,161 @@ Next for 2b, in order:
 - **Shared parts.** `common/` (`hcommon`) now holds what gapwatch and this project share.
   Still to move, one project at a time with tests before and after: gapwatch's
   catalogue transports, adsb_ledger's grid and quarter code, sudan_radar's downloaders.
+
+## Next directions from the literature (17 December 2026)
+
+Ranked after reading 212 sources (`research/2026-12-17-reading-list/`, write-up in
+`research/2026-12-17-findings-in-context.md`). Ranked by what only this repository is set
+up to answer, whether the data is reachable from here, and how much each result would
+change what a peer investigator does. Every test below is to be pre-registered in its
+project's docs before any data is pulled. "Reachable" means a try from this machine on 17
+December 2026 got an answer (see `research/2026-12-17-reading-list/reachability.csv`);
+it says nothing about other machines.
+
+1. **How much does a fire-found confirmed set flatter the fire record?** (sudan_radar)
+   - Question: on Darfur burnings found only by optical near-infrared change, with no fire
+     data used to find or date them, what share does VIIRS flag, against the 56% on the
+     Yale-based set? Second part: were VIIRS misses the fire's fault or the satellite's
+     (clear night looks near nadir in each burning window)?
+   - Data: Sentinel-2 L2A on Planetary Computer (reachable); VIIRS fire, cloud-mask and
+     geolocation files in NOAA's open buckets (reachable); Marx (2013) for the near-infrared
+     method. Footprints stay git-ignored.
+   - Test: H1, VIIRS hit rate on the fire-independent set is at least 10 points lower than
+     on the fire-found set, bootstrap 95% interval excluding zero. H2, missed villages had
+     fewer clear near-nadir night looks than caught ones.
+   - Why: peers (CIR, Myanmar Witness, Khthon's pending FIRMS check) use the fire record
+     both to find burnings and to corroborate them. Nobody has measured the bias. It turns
+     our "upper bound" label into a number, and it is the piece that sets us apart from
+     Khthon.
+
+2. **Does the 82% crop loss around the 41 communities survive controls and placebo
+   seasons?** (planted_area, with sudan_radar's set)
+   - Question: Yale and NASA Harvest report Dynamic World crop area within 2 km of the 41
+     communities fell 82% in 2024, a 33.7% wetter year, with no untouched controls. Does the
+     fall exceed matched untouched villages in the same season, and what does the same
+     method give in placebo years? The same test applies to Yale's "vegetation rise in El
+     Fasher" indicator.
+   - Data: Sentinel-2 L2A, Esri io-lulc annual and ESA WorldCover on Planetary Computer
+     (reachable); Dynamic World itself is served only through Earth Engine (not usable
+     here), so the test rebuilds the crop signal from Sentinel-2 and states the difference.
+   - Test: H1, the razed-minus-control difference is at least half the reported fall and
+     its interval excludes zero; H2, no placebo year (2019 to 2022) shows a difference as
+     large. Our planted_area result (a year-only rule matched the season signal) is the
+     reason to expect H1 could fail.
+   - Why: it is the main published remote-sensing evidence for an alleged starvation
+     campaign. A test that confirms it makes it stronger; one that does not shows how much
+     is season and map. We do not dispute the razing.
+
+3. **Explain our reversed Sentinel-1 AUC, and score only the in-window burnings.**
+   (sudan_radar)
+   - Question: Yale's page says at least 28 of the 41 burned in 31 March to 12 June 2024,
+     not all 41. Rescore that subset; then test whether the 0.21 comes from vegetation
+     change around the controls, and whether separation rises with a village's built-up
+     area.
+   - Data: Sentinel-1 RTC and Sentinel-2 on Planetary Computer, Google Open Buildings and
+     Microsoft building outlines (all reachable). The per-community dates are in the
+     report PDF on a blocked host; if they cannot be read, say so and stop at the
+     land-cover test.
+   - Test: H1, AUC with land-cover-matched controls is closer to 0.5 than 0.21; H2, AUC in
+     the top built-up tercile exceeds the bottom tercile by 0.1 or more.
+   - Why: a reversed signal is a finding, not a null, and it is the first question a
+     radar reviewer would ask. It also fixes our own wording (see the write-up).
+
+4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
+   - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published
+     acquisition plans, and how much was planned but missing from the archive?
+   - Data: ESA's plan archive on sentinels.copernicus.eu (the host answered on 17 Dec);
+     Planetary Computer Sentinel-1 GRD (reachable). First step: find out whether Sentinel-1A
+     plans for 2022 to 2024 are kept at all; if not, record that and stop.
+   - Test: H1, at least 80% of dark land-quarters outside Europe had fewer than three
+     planned data-takes; control, EU squares where planned and archived should match
+     within 5%.
+   - Why: ESA's 2021 operations plan already says global land mapping needed both
+     satellites and puts Copernicus services first. This would turn "Europe came first" from
+     a reading of the plan into a measured decision, country by country.
+
+5. **How long after an event did the first free image exist?** (gapwatch)
+   - Question: for each UCDP event, days until the first Sentinel-1 scene or Sentinel-2
+     scene under 20% cloud.
+   - Data: UCDP yearly download (reachable; the API now wants a token) and Planetary
+     Computer STAC (reachable).
+   - Test: H1, median days to first free image for Sudan 2022 to 2025 is at least three
+     times Ukraine's, interval excluding one; control, 2019 to 2021.
+   - Why: verification and debunks need an image near the claim date. This is the
+     latency version of the coverage ledger, and the reason peers pay for commercial
+     imagery, measured.
+
+6. **A second instrument where open flight data is deaf: radio occultation.** (adsb_ledger)
+   - Question: in country-quarters our flight ledger cannot judge (Sudan, Chad, Libya,
+     Mali, Somalia, Eritrea), does open radio-occultation signal strength show
+     interference above matched controls? And of the flight regions EASA lists, what share
+     can open flight data judge at all?
+   - Data: `gnss-ro-data` on AWS (COSMIC-2 from 2019, Spire from 2020, both to July 2025;
+     reachable); EASA's weekly list, transcribed by hand with dates (the page reads through
+     the web reader only).
+   - Test: H1, signal-strength anomaly rate in the unjudgeable crisis set exceeds matched
+     quiet regions at the same latitude, interval excluding zero.
+   - Why: turns "we cannot see" into "a second free instrument can". Yizengaw (2024)
+     already shows persistent interference over Sudan, Libya and Mali in COSMIC-2. Country
+     totals only; no emitter locations.
+
+7. **Check finding O against aircraft that keep transmitting without positions.**
+   (adsb_ledger)
+   - Question: does the adsb.lol archive keep messages without positions? If yes, are
+     jammed aircraft still heard; if only positions are kept, are in-track gaps longer
+     inside jammed squares?
+   - Data: adsb.lol archive through the repository's existing route.
+   - Test: H1, in-track gaps over 60 s at cruise are at least twice as frequent per flight
+     hour in jammed squares as in matched squares with similar receiver counts.
+   - Why: Aireon shows jammed aircraft transmit without positions. Until this is checked,
+     finding O should not be cited outside the repo.
+
+8. **Rainfall product swap, with vegetation as referee.** (climate_extremism; after the
+   current GDELT-versus-UCDP work)
+   - Question: where the rainfall records disagree on a link, which record's anomaly
+     better predicts the next month's vegetation anomaly on rain-fed land?
+   - Data: PERSIANN-CDR, CMORPH-CDR and NDVI-CDR in NOAA's open buckets (reachable);
+     CHIRPS (allowed, but resets were seen).
+   - Test: H1, CMORPH explains less vegetation variance than PERSIANN and CHIRPS by 0.05
+     R² or more; control, a gauge-rich semi-arid region where gauges can referee too.
+   - Why: gauges are near zero exactly where the question is asked (Su et al. 2026), so
+     vegetation is the only open independent check. Reuses `hcommon.gridded`.
+
+9. **Gaugewatch: open rain-gauge days per country per year.** (climate_extremism, shared
+   ledger) Count GHCN-Daily rainfall days per country per quarter from the by-year files
+   (reachable), 1990 to 2025. Test: gauge days fall more after armed-group onset in the
+   five study areas than in matched neighbours. Why: the exploratory count suggests Sudan
+   fell from 26 active stations to none; a ledger in the same shape as gapwatch's would let
+   any project ask "was there ground truth here?".
+
+10. **Famine classification against free-sensor coverage.** (gapwatch) For each Sudan area
+    the IPC classified, especially the 24 of 56 inferred from neighbours in 2026, count free
+    radar, optical and fire looks in the analysis window. Partly blocked: the IPC area
+    lists are on hosts blocked here (ipcinfo.org, foodsecurityportal.org). Why: if the
+    outcome data and the free imagery went dark in the same places, that is the gap to
+    name.
+
+11. **Does map completeness predict where clue search fails?** (geolocate) Use Overture's
+    per-feature source tags (reachable) as a per-city completeness proxy, and report recall
+    and candidate count separately. Test: completeness rank predicts recall, not only
+    count. Why: the literature supports the direction but measures buildings, not the
+    named places we search.
+
+12. **Sudan cropland-mask agreement.** (planted_area) How far WorldCover, io-lulc and Digital
+    Earth Africa's crop masks agree in Sudan's rain-fed belt, by state (all reachable).
+    Why: every area number, ours and FAO's, depends on the mask. Kerner et al. found
+    agreement collapsing in Mali.
+
+13. **Did open commercial releases go where free radar went dark?** (access_ledger) Maxar
+    and Umbra open-data buckets (reachable) against gapwatch's dark quarters.
+
+Parked until the owner allows a host or gives a login: NISAR L-band on 2026 burnings (NASA
+Earthdata login); an official crop-area disagreement ledger (fao.org, USDA FAS); an
+early-warning outage ledger (fews.net, ipcinfo.org, IOM DTM); rapid-mapping equity
+(Copernicus EMS, Disasters Charter); open Ukraine damage tools on Sudanese towns (UNOSAT,
+HDX); flood observability at scale (GDACS timed out). Lower priority: a shadow-fleet
+radar denominator, spoofing missed by low NIC, a global street-photo narrowing rate, a
+text-reading arm, and an audit of generated-footage detectors on real war footage.
 
 ## Considered and dropped
 
