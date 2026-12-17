@@ -233,3 +233,21 @@ VV contrast showed little.
 **The bigger finding from this round** is not about villages but about the archive:
 Sentinel-1 took almost no images of central Sudan from 2022 until April 2025. It is
 written up in `radar_blind_spot.md`.
+
+## 17 December 2026: the fire-flag test
+
+What went right: the settings were merged before any site data was read, the background
+came from two directions (5 km shifts and the next year), and the misses were checked
+against clear looks, which ruled cloud out.
+
+What to watch:
+- The prediction (fewer than half flagged) was wrong, and the page says so.
+- It tests NOAA's Enterprise product, not the NASA product behind FIRMS. The result should
+  not be quoted as "FIRMS misses half" until that product is tested.
+- The shifted discs can land on other burned villages, which pushes the background up;
+  the 2025 weeks were also wartime. Both make the gap between burned and background, if
+  anything, smaller than the truth.
+- Granule search predicts passes from the 16-day repeat between wide scans. The wide scans
+  on check days found no pass the prediction had missed (0 of 98 wide hits), but a missed
+  pass would lower all groups' flag rates alike.
+- 55 villages from one source and one region; a second confirmed set (CIR) is the next test.

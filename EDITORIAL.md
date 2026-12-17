@@ -248,6 +248,21 @@ gap was decided by where Europe pointed one satellite, and it happened to miss t
 headlines while covering a city of twelve million. Country and city names with counts
 only.
 
+### K. The fire satellites flagged about half the burned villages, and cloud was not why they missed the rest
+
+Investigators use satellite fire flags to date and back up village burnings in Sudan,
+and treat a missing flag as weak evidence. Measured against the 55 villages Yale HRL
+confirmed burned in 2024, NOAA's VIIRS fire product flagged 56% in North Darfur (23 of
+41) and 57% in Kutum (8 of 14) within 1 km during their windows, against about one in ten
+places 5 km away or the same places a year later. The missed villages were seen through
+clear sky hundreds of times over the window, as often as the flagged ones; a flagged
+village was usually flagged on one overpass only. Source: `sudan_radar/docs/fire_flags.md`,
+pre-registered in `sudan_radar/docs/preregistration_fire.md`. Status: [confirmed for this
+product and these villages] (17 Dec); FIRMS serves NASA's related product, not tested
+here. The angle for a post: the most-used open check for burnings misses close to half of
+confirmed ones in clear weather, so "no fire detected" is not a finding. Aggregate rates
+only; no sites.
+
 ## Post ideas, soonest first
 
 ### 1. Before I look: can free radar see a burned village? (draft ready)

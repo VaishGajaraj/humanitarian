@@ -31,10 +31,13 @@ went dark. Ranked next directions, with prior art and a reachability log:
   and a pre-registered test of the low-NIC hints outside EASA's regions against published
   notices. Safety: grid cells and countries only; no aircraft tracks, no receiver
   locations, no emitter localisation.
-- **Did the fire satellites see the fire? (reachable).** VIIRS active-fire detection
-  and clear-view rates against the 41 confirmed North Darfur razings; NOAA's VIIRS
-  granules on AWS are reachable and cover 2024. Pre-register the radius and
-  confidence threshold first.
+- **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
+  (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product:
+  56 to 57% of the 55 confirmed burned villages had a flag within 1 km, against 10 to
+  12% of discs 5 km away and of the same places a year later; the misses were seen clear
+  hundreds of times, so cloud does not explain them (`sudan_radar/docs/fire_flags.md`).
+  Next: the same test on NASA's own VIIRS product that FIRMS serves, if a reachable copy
+  exists, and on CIR's published burnings.
 
 - **Photo geolocation (started 16 Dec).** `geolocate/`: clue search over open Overture
   Maps data, tested on 527 pieces of footage Bellingcat and CIR geolocated in Ukraine.
