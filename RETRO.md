@@ -310,3 +310,43 @@ conclusions. What it found, and what changed:
 - **Still weak:** the flight ledger is one network (adsb.lol); its 1 degree grid cannot
   speak for small countries; the low-NIC ranking is exploratory and unchecked against
   NOTAMs; the pre-registration commit lives on a branch, because tags could not be pushed.
+
+## Validation pass, 17 December 2026 (radar and gap work)
+
+Asked to check that the work is real and nothing is made up. I reran a sample of
+headline numbers from the sources themselves, read the cited pages again, and
+reran the data guards.
+
+- **Zero images of Khartoum, Wad Madani, El Obeid and El Fasher in 2023 and 2024:**
+  holds. A fresh search of Microsoft's Sentinel-1 archive at each city's Natural Earth
+  position found no pass in either year. As a control, the same search found 222
+  images of Kyiv over 2023 and 2024, the published figure exactly, and 8 passes over
+  Khartoum in June to August 2025, after coverage came back.
+- **Country ledger rows:** Sudan, Chad, Angola and Russia, all four quarters of 2023,
+  recounted from scratch: every value (share under three passes, share with none,
+  passes) matches the published ledgers digit for digit.
+- **World headline:** recomputed from the ledgers: 23.5% of land under three passes and
+  21.9% with none in 2022 Q1 to 2025 Q1 (135 million km2, 176 countries), 1.4% and
+  0.7% in 2019 to 2021. Holds.
+- **People:** a fresh download of Natural Earth's populated places has 7,342 places; at
+  their listed positions inside country outlines they hold 2,271 million people, the
+  ledger's total exactly, and the 6.9% (156 million) and 6.2% (141 million) dark figures
+  recompute from `at_point.csv`.
+- **Fire check:** `fire_check.py summary` reproduces 31 of 55 villages flagged (23 of
+  41 and 8 of 14). It reads the saved scan; the scan itself was not repeated from
+  NOAA's archive in this pass.
+- **Citations read again:** ESA's Sentinel-1B end-of-mission article (anomaly 23
+  December 2021, published 3 August 2022, "adjusting the Sentinel-1A observation
+  plan"); the November 2022 slides ("Giving priority to Copernicus Services and
+  Participating States", Miranda, Potin, Martino); the May 2022 Living Planet talk (no
+  war or crisis category); the FRINGE 2023 slides ("tuned to preserve time series
+  worldwide"); the Sentinel-1C and 1D data-opening notices; ESA mission status report
+  417; NPR on the Gaza limit; Breaking Defense on the Ukraine suspension. Each says
+  what the repo quotes.
+- **One fix:** ESA's observation-scenario page now returns 404 at the cited address.
+  The quote still checks in a stored copy; the access ledger row now says the page
+  has moved.
+- **Synthetic data:** `tools/check_real_data.py` finds no made-up data outside
+  `tests/`; the claim checker passes on both drafts.
+- **Nothing retracted in this pass.**
+
