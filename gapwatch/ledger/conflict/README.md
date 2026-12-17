@@ -137,13 +137,29 @@ deaths where free radar was dark.** [confirmed for this archive]
 - The war's first quarter (2023 Q2, the war began on 15 April 2023) was mostly seen: 6% of
   its deaths were dark, in line with West Darfur getting passes that year.
 - 2025 Q2 is split because coverage came back during it, on 18 April 2025.
-- 97% of the deaths UCDP recorded in 2025 Q4 were in North Darfur state, where El Fasher
-  fell that October [likely the bulk of them, from news reports; not checked here]. Free
-  radar was looking by then: none of that quarter's deaths fell in the dark.
+- 97% of the deaths UCDP recorded in 2025 Q4 were in El Fasher district, almost all in
+  October [confirmed in UCDP's file], the month the Rapid Support Forces claimed control of
+  El Fasher, North Darfur's capital.[^fasher] Free radar was looking by then: none of that
+  quarter's deaths fell in the dark.
 - 2023 Q1 has fewer than five events and is withheld; other 2022 and 2021 quarters are in the
   table file.
 
 Table: `sudan_by_quarter.csv` (country, year, quarter).
+
+**Exact places only.** The ledger keeps events placed within 25 km or at a district's
+centre (UCDP `where_prec` 2 and 3), and a district centre can sit in another 0.25-degree
+cell than the fighting. Rerun with `--max-precision 1`, keeping only events UCDP places at
+the spot itself, the dark quarters hold: 2024 Q1 to 2025 Q1 were 89% to 98% dark (against
+84% to 97% with every event). [confirmed for this archive] The earlier quarters move up:
+2023 Q2 17% (6%), Q3 59% (44%), Q4 48% (35%), so the vaguely placed events sat in seen
+cells more often than the exactly placed ones, and the 2023 shares above are, if anything,
+low. Exact places hold about seven in ten of 2024's recorded deaths and one in six of
+2025's, since most of the El Fasher deaths are placed within 25 km. Table:
+`sudan_by_quarter_exact_place.csv`.
+
+[^fasher]: Al Jazeera, "Concerns for civilians high after RSF claims control of Sudan's
+    el-Fasher", 27 October 2025,
+    https://www.aljazeera.com/news/2025/10/27/concerns-for-civilians-high-after-rsf-claims-control-of-sudans-el-fasher
 
 ## Caveats
 
