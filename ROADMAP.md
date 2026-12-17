@@ -470,6 +470,12 @@ Next for 2b, in order:
   Still to move, one project at a time with tests before and after: gapwatch's
   catalogue transports, adsb_ledger's grid and quarter code, sudan_radar's downloaders.
 
+### 5. One front end for every tool (first version, 17 Dec 2026)
+
+A static site in `site/` builds a page for each tool from its committed results, with
+the finding's label, caveats, charts, tables, downloads and file history. Its own plan
+and self-critique are in `site/ROADMAP.md`.
+
 ## Next directions from the literature (17 December 2026)
 
 Ranked after reading 212 sources (`research/2026-12-17-reading-list/`, write-up in

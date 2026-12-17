@@ -1,0 +1,120 @@
+{
+  "id": "radar-blind",
+  "tool": "gapwatch blind",
+  "group": "Satellite coverage",
+  "title": "Where nothing free looked: radar and clear optical both missing",
+  "question": "In the countries that lost free radar from 2022 to 2024, how much land also had fewer than three clear Sentinel-2 optical pictures in a quarter?",
+  "finding": {
+    "text": "Deserts were seen; the wet tropics were not. Sudan, Chad and Libya lost most of their radar but kept clear optical pictures. At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia had no free look of either kind.",
+    "short": "Deserts kept optical pictures; Guyana, Venezuela, Angola and Colombia had land with no free look at all.",
+    "label": "confirmed",
+    "scope": "for this archive and these thresholds",
+    "from": "gapwatch/ledger/blind/README.md"
+  },
+  "caveats": [
+    "Blind means fewer than three Sentinel-1 passes and fewer than three days with a Sentinel-2 scene of at most 30% cloud, in the same quarter and the same 0.25 degree cell.",
+    "Scene cloud cover is an average over the scene, so a scene counted as clear can still be cloudy over a given cell.",
+    "Only the radar-dark countries were counted, with Gabon and Suriname as controls.",
+    "Country level only. No cell is named or mapped."
+  ],
+  "datasets": [
+    {
+      "id": "blind",
+      "path": "gapwatch/ledger/blind/blind.csv",
+      "derive": [
+        {
+          "op": "period",
+          "out": "period",
+          "year": "year",
+          "quarter": "quarter"
+        }
+      ],
+      "columns": [
+        "iso3",
+        "name",
+        "period",
+        "cells",
+        "radar_dark",
+        "optical_dark",
+        "blind"
+      ],
+      "source": "Sentinel-1 and Sentinel-2 catalogues, Microsoft Planetary Computer"
+    }
+  ],
+  "charts": [
+    {
+      "type": "heatmap",
+      "dataset": "blind",
+      "row": "name",
+      "col": "period",
+      "value": "blind",
+      "row_label": "Country",
+      "legend": "Share of land with no free look of either kind",
+      "title": "Share of each country's land that nothing free looked at three times",
+      "caption": "One row per country, one column per quarter from 2022 to 2024. Sorted by the worst quarter."
+    },
+    {
+      "type": "heatmap",
+      "dataset": "blind",
+      "row": "name",
+      "col": "period",
+      "value": "radar_dark",
+      "row_label": "Country",
+      "legend": "Share of land with fewer than three radar passes",
+      "title": "For comparison: share of land without radar",
+      "caption": "The same countries and quarters, radar alone."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "blind",
+      "title": "Every country and quarter",
+      "sort": "-blind",
+      "max_rows": 40,
+      "caption": "Sorted by the blind share.",
+      "columns": [
+        {
+          "col": "name",
+          "label": "Country"
+        },
+        {
+          "col": "period",
+          "label": "Quarter"
+        },
+        {
+          "col": "radar_dark",
+          "label": "No radar",
+          "format": "pct"
+        },
+        {
+          "col": "optical_dark",
+          "label": "No clear optical",
+          "format": "pct"
+        },
+        {
+          "col": "blind",
+          "label": "Neither",
+          "format": "pct"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "gapwatch/ledger/blind/README.md",
+      "text": "What blind means and how it was counted"
+    },
+    {
+      "path": "gapwatch/ledger/blind/BLIND.md",
+      "text": "File format"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sentinel-1 GRD and Sentinel-2 L2A catalogues, Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/catalog",
+      "link_text": "catalog"
+    }
+  ],
+  "order": 3
+}

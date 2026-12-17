@@ -1,0 +1,104 @@
+# site: one front end for every tool
+
+A static site built from the results committed in this repository. Each tool gets a page
+with its finding, the limits on it, charts, tables, downloads and the history of its
+files, all in the same layout. Why it looks the way it does: [`DESIGN.md`](DESIGN.md).
+
+```
+python site/build.py --out site/_build        # build the whole site
+python site/build.py --check                  # check every view, write nothing
+python site/build.py --out site/_build --view radar-crisis   # one page
+python -m pytest -q site/tests
+```
+
+Open `site/_build/index.html` in a browser. Standard library only; the map needs one
+download of Natural Earth outlines into `site/.cache/` (git-ignored). Use `--no-map` when
+offline. GitHub Actions (`.github/workflows/site.yml`) builds the site on every push and
+pull request and keeps it as an artifact. Publishing to GitHub Pages happens only when
+the workflow is started by hand with `deploy` ticked, after Pages is switched on.
+
+## Adding a tool
+
+Add `site/views/<id>.json`. The builder reads only the files the view names, keeps only
+the columns it names, and refuses to build when:
+
+- a column is named like a coordinate, or a cell holds a coordinate pair;
+- a cell mentions made-up data;
+- the finding has no label (`confirmed`, `likely` or `unverified`, as in `MANIFESTO.md`);
+- a number in the title, question, finding, caveats, captions or stat labels is not in a
+  document the view cites (`finding.from` and the `method` paths);
+- a file is not tracked by git.
+
+If a file the view names does not exist yet, the page says what it is waiting for
+(`waiting_for`) and shows nothing in its place.
+
+### The view file
+
+| Key | What it holds |
+|---|---|
+| `id` | Same as the file name |
+| `tool`, `group`, `order` | Tool name; the index section (one of `groups` in `site.json`); position in it |
+| `title`, `question` | The page heading and the question the tool answers |
+| `finding` | `text`, `short` (for the index card), `label`, `scope` (for example "in two archives"), `from` (the document that states it) |
+| `caveats` | Plain sentences shown beside the finding |
+| `datasets` | Files to read, see below |
+| `stats` | Up to three headline numbers |
+| `charts`, `tables` | See below |
+| `method`, `sources` | Links to method documents in the repository, and upstream data |
+| `waiting_for` | What the page says while a file is missing |
+
+### Datasets
+
+```json
+{"id": "flights", "path": "adsb_ledger/results/ledger.csv",
+ "filter": [{"column": "iso3", "in_dataset": "watchlist"}, {"column": "flown_km2", "gt": 0}],
+ "derive": [{"op": "period", "out": "period", "from": "quarter"},
+            {"op": "ratio", "out": "measurable_share", "num": "measurable_km2", "den": "flown_km2"}],
+ "columns": ["iso3", "period", "measurable_share"],
+ "source": "adsb.lol open flight-tracking archive"}
+```
+
+- `path`: one CSV or JSON file, or a list of files with the same columns read as one table.
+  For JSON, `records` names the list to read (dotted path).
+- `filter`: `equals`, `not_equals`, `in`, `not_in`, `gt`, `gte`, `lte`, or `in_dataset`
+  (keep rows whose value appears in an earlier dataset).
+- `derive`: `period` (from `year` and `quarter` columns, or `from` a "2024Q1" style
+  column), `ratio`, `one_minus`, `name` (country name from an ISO3 code), `concat`,
+  `rename` (map values to labels).
+- `columns`: the columns kept. Only these are shown and offered for download.
+
+### Stats
+
+`{"label": ..., "dataset": ..., "col": ..., "where": {...}, "agg": ..., "format": ...}`.
+`agg` is `first` (exactly one row must match), `max`, `min`, `sum`, `count` or
+`count_distinct`. `format` is `pct`, `pct1`, `int`, `millions`, `num2` (any number of places), `signed4`, `text`
+or `auto`.
+
+### Charts
+
+Every chart takes `type`, `dataset`, `title`, `caption`, `legend` and `format`, and gets a
+table view. Axis and column labels: `x_label`, `y_label`, `value_label`, `series_label` and
+the like.
+
+- `map`: `value` (a share), `period`, `default_period` (the quarter shown first). A slider
+  moves through the quarters.
+- `heatmap`: `row`, `col`, `value`, optional `rows_min_peak` to keep only rows that ever
+  reach that share.
+- `lines`: `x`, `y`, optional `series` or `facet` (small multiples), `markers` (a dataset of
+  dated events drawn as dashed lines, with `marker_x`, `marker_label`, `marker_match`), `y_max`.
+- `bars`: `category`, `value`, optional `group` (up to three), `x_max`.
+
+### Tables
+
+`{"dataset": ..., "title": ..., "columns": [{"col": ..., "label": ..., "format": ...}],
+"sort": ..., "max_rows": ...}`. Tables can be sorted by any column and filtered.
+
+## Pages built now
+
+Satellite coverage (radar ledger world and crisis views, the blind count, people in the
+dark, NISAR), flight tracking, tests against confirmed harm (conflict deaths in the dark,
+the Sudan fire check), verification tools (geolocate) and climate and conflict.
+
+## Next
+
+See [`ROADMAP.md`](ROADMAP.md).

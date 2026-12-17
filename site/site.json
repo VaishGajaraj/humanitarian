@@ -1,0 +1,20 @@
+{
+  "repo": "VaishGajaraj/humanitarian",
+  "title": "humanitarian",
+  "tagline": "What the open instruments could see",
+  "headline": "Count what could be seen",
+  "intro": "Free satellites, open flight tracking and open maps are how the public checks what happens in wars. These pages show, country by country and quarter by quarter, where those instruments looked and where they went dark, and test them against harm that others have already confirmed. Every number comes from a file in the repository, with its source and the date it last changed.",
+  "footer": "Open data and open code. Findings are labelled confirmed, likely or unverified, and failures are reported as plainly as successes.",
+  "groups": ["Satellite coverage", "Flight tracking", "Tests against confirmed harm", "Verification tools", "Climate and conflict"],
+  "labels": {
+    "confirmed": "Read in a primary source or measured here from public data.",
+    "likely": "Consistent sources, or a novelty claim that rests on a search.",
+    "unverified": "Asserted somewhere and not checked."
+  },
+  "rules": [
+    "No position of a person, village, camp or facility. Ledgers are by country and quarter; per-site results stay out of the repository.",
+    "No new detections, and no map that could guide an attack or expose people.",
+    "No made-up data. Each chart is drawn from a committed result file; a page with no real data yet says so.",
+    "Country outlines on the maps come from Natural Earth (public domain) and are drawn when the site is built; they are not stored in the repository."
+  ]
+}

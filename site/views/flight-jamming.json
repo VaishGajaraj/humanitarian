@@ -1,0 +1,179 @@
+{
+  "id": "flight-jamming",
+  "tool": "adsb_ledger",
+  "group": "Flight tracking",
+  "title": "Where open flight tracking can judge GPS interference",
+  "question": "Over how much of the land that aircraft fly in each crisis country does the open adsb.lol archive hear enough to judge GPS interference?",
+  "finding": {
+    "text": "Crisis countries are almost never measurable. Across the 36 crisis countries, between 7% and 15% of flown land was measurable in each quarter, against 84% to 93% in the Copernicus countries.",
+    "short": "Open flight tracking can judge GPS interference over 7 to 15% of crisis countries' flown land, against 84 to 93% in Europe.",
+    "label": "confirmed",
+    "scope": "computed from the archive",
+    "from": "adsb_ledger/results/FINDINGS.md"
+  },
+  "caveats": [
+    "Blank on a GPS-interference map built from this archive means not judged: no receiver, or interference strong enough to remove positions. It does not mean no interference.",
+    "Sample: the 15th of every month, January 2024 to November 2026.",
+    "The grid is 1 degree. Small countries share squares with their neighbours, so the ledger cannot speak for them separately.",
+    "Flown land includes land that aircraft were inferred to fly over between positions."
+  ],
+  "datasets": [
+    {
+      "id": "watchlist",
+      "path": "gapwatch/data/watchlist.csv",
+      "columns": [
+        "iso3",
+        "name"
+      ]
+    },
+    {
+      "id": "flights",
+      "path": "adsb_ledger/results/ledger.csv",
+      "filter": [
+        {
+          "column": "iso3",
+          "in_dataset": "watchlist"
+        },
+        {
+          "column": "flown_km2",
+          "gt": 0
+        }
+      ],
+      "derive": [
+        {
+          "op": "period",
+          "out": "period",
+          "from": "quarter"
+        },
+        {
+          "op": "ratio",
+          "out": "measurable_share",
+          "num": "measurable_km2",
+          "den": "flown_km2"
+        },
+        {
+          "op": "one_minus",
+          "out": "unjudged_share",
+          "column": "measurable_share"
+        },
+        {
+          "op": "name",
+          "out": "country",
+          "iso3": "iso3"
+        }
+      ],
+      "columns": [
+        "iso3",
+        "country",
+        "period",
+        "days",
+        "flown_km2",
+        "measurable_km2",
+        "measurable_share",
+        "unjudged_share"
+      ],
+      "source": "adsb.lol open flight-tracking archive"
+    },
+    {
+      "id": "latest",
+      "path": "adsb_ledger/results/ledger.csv",
+      "filter": [
+        {
+          "column": "iso3",
+          "in_dataset": "watchlist"
+        },
+        {
+          "column": "quarter",
+          "equals": "2026Q3"
+        },
+        {
+          "column": "flown_km2",
+          "gt": 0
+        }
+      ],
+      "derive": [
+        {
+          "op": "ratio",
+          "out": "measurable_share",
+          "num": "measurable_km2",
+          "den": "flown_km2"
+        },
+        {
+          "op": "name",
+          "out": "country",
+          "iso3": "iso3"
+        }
+      ],
+      "columns": [
+        "country",
+        "flown_km2",
+        "measurable_km2",
+        "measurable_share"
+      ],
+      "source": "adsb.lol open flight-tracking archive"
+    }
+  ],
+  "charts": [
+    {
+      "type": "map",
+      "dataset": "flights",
+      "iso3": "iso3",
+      "period": "period",
+      "value": "unjudged_share",
+      "default_period": "2026 Q3",
+      "legend": "Share of flown land that cannot be judged",
+      "title": "Share of each crisis country's flown land where GPS interference cannot be judged",
+      "caption": "A stronger blue means less of the flown land can be judged, the same direction as the radar maps. Hatched: not a watchlist country, or no flights heard."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "latest",
+      "title": "July to September 2026, the latest full quarter",
+      "sort": "measurable_share",
+      "caption": "Sorted from least measurable.",
+      "columns": [
+        {
+          "col": "country",
+          "label": "Country"
+        },
+        {
+          "col": "flown_km2",
+          "label": "Flown land, km²",
+          "format": "int"
+        },
+        {
+          "col": "measurable_share",
+          "label": "Share measurable",
+          "format": "pct"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "adsb_ledger/README.md",
+      "text": "What measurable means and how the ledger is built"
+    },
+    {
+      "path": "adsb_ledger/results/FINDINGS.md",
+      "text": "Findings and the pre-registered tests"
+    },
+    {
+      "path": "adsb_ledger/VALIDATION.md",
+      "text": "Validation log"
+    }
+  ],
+  "sources": [
+    {
+      "name": "adsb.lol open data",
+      "url": "https://www.adsb.lol/",
+      "link_text": "site"
+    },
+    {
+      "name": "INFORM Severity Index, June 2026",
+      "url": "https://drmkc.jrc.ec.europa.eu/inform-index/InDepth/Severity",
+      "link_text": "index"
+    }
+  ]
+}

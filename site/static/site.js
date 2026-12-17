@@ -1,0 +1,140 @@
+// Small enhancements on top of pages that already work without JavaScript:
+// tooltips, sortable and filterable tables, and the map's quarter slider.
+// Nothing here fetches anything; all data is already in the page.
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- tooltip
+  var tip = document.querySelector(".tip");
+  function showTip(target, x, y) {
+    if (!tip) return;
+    tip.textContent = target.getAttribute("data-tip");
+    tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(Math.max(8, x + 12), window.innerWidth - w - 8);
+    var top = y - h - 12 < 8 ? y + 16 : y - h - 12;
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function hideTip() { if (tip) tip.hidden = true; }
+  document.addEventListener("pointermove", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-tip]") : null;
+    if (t) showTip(t, e.clientX, e.clientY); else hideTip();
+  });
+  document.addEventListener("focusin", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-tip]") : null;
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    showTip(t, r.left + r.width / 2, r.top);
+  });
+  document.addEventListener("focusout", hideTip);
+  document.addEventListener("scroll", hideTip, { passive: true });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+
+  // ---------------------------------------------------------------- tables
+  function cellValue(td) {
+    var raw = td.getAttribute("data-sort");
+    if (raw !== null && raw !== "" && !isNaN(Number(raw))) return Number(raw);
+    return td.textContent.trim().toLowerCase();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("table.data"), function (table) {
+    var headers = table.querySelectorAll("thead th");
+    Array.prototype.forEach.call(headers, function (th, index) {
+      var button = th.querySelector("button.sort");
+      if (!button) return;
+      button.addEventListener("click", function () {
+        var ascending = th.getAttribute("aria-sort") !== "ascending";
+        Array.prototype.forEach.call(headers, function (h) { h.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+        var body = table.tBodies[0];
+        var rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          var x = cellValue(a.cells[index]), y = cellValue(b.cells[index]);
+          var missingX = a.cells[index].textContent.trim() === "no data";
+          var missingY = b.cells[index].textContent.trim() === "no data";
+          if (missingX !== missingY) return missingX ? 1 : -1;  // no data always last
+          if (typeof x !== typeof y) return typeof x === "number" ? -1 : 1;
+          var c = x < y ? -1 : x > y ? 1 : 0;
+          return ascending ? c : -c;
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("input[data-table]"), function (input) {
+    var table = document.getElementById(input.getAttribute("data-table"));
+    if (!table) return;
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = q !== "" && row.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    });
+  });
+
+  // ---------------------------------------------------------------- map slider
+  // Bin edges must match SHARE_EDGES in build.py.
+  var EDGES = [0.05, 0.10, 0.25, 0.50, 0.75];
+  function bin(v) {
+    if (typeof v !== "number") return null;
+    for (var i = 0; i < EDGES.length; i++) if (v < EDGES[i]) return i;
+    return EDGES.length;
+  }
+  function fmt(v, kind) {
+    if (typeof v !== "number") return "no data";
+    if (kind === "pct" || kind === "pct1") {
+      var p = v * 100;
+      if (kind === "pct1") return p.toFixed(1) + "%";
+      if (p === 0) return "0%";
+      return (p < 1 ? p.toFixed(1) : p.toFixed(0)) + "%";
+    }
+    return v.toLocaleString();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".map-wrap[data-map]"), function (wrap) {
+    var payload;
+    try { payload = JSON.parse(wrap.getAttribute("data-map")); } catch (err) { return; }
+    var range = wrap.querySelector("input[type=range]");
+    var output = wrap.querySelector("output");
+    var play = wrap.querySelector("button.play");
+    var paths = wrap.querySelectorAll("path.country");
+    if (!range) return;
+    function draw(i) {
+      var period = payload.periods[i];
+      var values = payload.values[period] || {};
+      output.textContent = period;
+      Array.prototype.forEach.call(paths, function (p) {
+        var v = values[p.getAttribute("data-iso")];
+        var b = bin(v);
+        p.setAttribute("class", "country " + (b === null ? "na" : "b" + b));
+        var text = p.getAttribute("data-name") + ", " + period + ": " + fmt(v, payload.format);
+        p.setAttribute("data-tip", text);
+        var title = p.querySelector("title");
+        if (title) title.textContent = text;
+      });
+    }
+    range.addEventListener("input", function () { draw(Number(range.value)); });
+    var timer = null;
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      play.textContent = "Play";
+      play.setAttribute("aria-pressed", "false");
+    }
+    if (play) {
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      play.addEventListener("click", function () {
+        if (timer) { stop(); return; }
+        if (Number(range.value) >= payload.periods.length - 1) range.value = 0;
+        play.textContent = "Pause";
+        play.setAttribute("aria-pressed", "true");
+        draw(Number(range.value));
+        timer = setInterval(function () {
+          var next = Number(range.value) + 1;
+          if (next >= payload.periods.length) { stop(); return; }
+          range.value = next;
+          draw(next);
+        }, still ? 1600 : 700);
+      });
+    }
+  });
+})();

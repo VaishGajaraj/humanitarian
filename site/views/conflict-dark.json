@@ -1,0 +1,165 @@
+{
+  "id": "conflict-dark",
+  "tool": "gapwatch exposure",
+  "group": "Tests against confirmed harm",
+  "title": "Did the radar gap fall on the wars?",
+  "question": "Of the conflict deaths UCDP recorded from 2021 to 2025, how many happened where free radar took fewer than three looks that quarter?",
+  "finding": {
+    "text": "Mostly not. Worldwide, 1 to 6% of recorded conflict deaths fell where free radar was dark. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, and Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
+    "short": "Worldwide, 1 to 6% of recorded conflict deaths fell where free radar was dark; in Sudan in 2024, 90%.",
+    "label": "confirmed",
+    "scope": "for this event list and this archive",
+    "from": "gapwatch/ledger/conflict/README.md"
+  },
+  "caveats": [
+    "UCDP records what reached its sources. A place nobody reported from has no events, so a dark place with no recorded deaths may still have had fighting.",
+    "Each event is judged at its own reported place. Events placed only to a region or a whole country are left out.",
+    "Event positions stay out of the repository. Only counts per country and year are published.",
+    "The world chart counts events with Natural Earth's finest outlines; the coarse outlines left out 8,029 events, which lowered the 2024 share from 6.8% to 5.7% when added back."
+  ],
+  "datasets": [
+    {
+      "id": "world",
+      "path": "gapwatch/ledger/conflict/finer_outlines/totals.csv",
+      "filter": [
+        {
+          "column": "year",
+          "lte": 2025
+        }
+      ],
+      "columns": [
+        "year",
+        "share_events_dark_10m",
+        "share_deaths_dark_10m"
+      ],
+      "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"
+    },
+    {
+      "id": "sudan",
+      "path": "gapwatch/ledger/conflict/sudan_by_quarter.csv",
+      "derive": [
+        {
+          "op": "concat",
+          "out": "period",
+          "columns": [
+            "year",
+            "group"
+          ],
+          "sep": " "
+        },
+        {
+          "op": "ratio",
+          "out": "share_deaths_dark",
+          "num": "weight_dark",
+          "den": "weight"
+        }
+      ],
+      "columns": [
+        "period",
+        "events",
+        "events_dark",
+        "weight",
+        "weight_dark",
+        "share_deaths_dark"
+      ],
+      "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Share of the world's recorded conflict deaths where radar was dark, 2024",
+      "dataset": "world",
+      "where": {
+        "year": "2024"
+      },
+      "col": "share_deaths_dark_10m",
+      "format": "pct1"
+    }
+  ],
+  "charts": [
+    {
+      "type": "bars",
+      "dataset": "world",
+      "category": "year",
+      "value": "share_deaths_dark_10m",
+      "category_label": "Year",
+      "value_label": "Share of deaths where radar was dark",
+      "x_max": 0.1,
+      "format": "pct1",
+      "title": "Worldwide, few recorded conflict deaths fell in the dark",
+      "caption": "Share of UCDP's recorded conflict deaths that happened where free Sentinel-1 radar took fewer than three looks in the quarter."
+    },
+    {
+      "type": "lines",
+      "dataset": "sudan",
+      "x": "period",
+      "y": "share_deaths_dark",
+      "y_max": 1,
+      "x_label": "Quarter",
+      "y_label": "Share of deaths where radar was dark",
+      "title": "In Sudan, most recorded deaths fell in the dark until 2025",
+      "caption": "Sudan only, by quarter. Coverage came back with Sentinel-1C; from 2025 Q3 no recorded death fell where radar was dark."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "sudan",
+      "title": "Sudan, quarter by quarter",
+      "caption": "Events and deaths are UCDP's best estimates.",
+      "columns": [
+        {
+          "col": "period",
+          "label": "Quarter"
+        },
+        {
+          "col": "events",
+          "label": "Events",
+          "format": "int"
+        },
+        {
+          "col": "events_dark",
+          "label": "Dark events",
+          "format": "int"
+        },
+        {
+          "col": "weight",
+          "label": "Deaths",
+          "format": "int"
+        },
+        {
+          "col": "weight_dark",
+          "label": "Dark deaths",
+          "format": "int"
+        },
+        {
+          "col": "share_deaths_dark",
+          "label": "Share dark",
+          "format": "pct"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "gapwatch/ledger/conflict/README.md",
+      "text": "Method, Sudan by kind of violence, exact places only"
+    },
+    {
+      "path": "gapwatch/ledger/conflict/EXPOSURE.md",
+      "text": "How exposure is computed"
+    }
+  ],
+  "sources": [
+    {
+      "name": "UCDP Georeferenced Event Dataset, version 26.1",
+      "url": "https://ucdp.uu.se/downloads/",
+      "link_text": "downloads"
+    },
+    {
+      "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+      "link_text": "catalogue"
+    }
+  ],
+  "order": 1
+}

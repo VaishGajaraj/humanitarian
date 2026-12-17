@@ -1,0 +1,144 @@
+{
+  "id": "people-dark",
+  "tool": "gapwatch exposure",
+  "group": "Satellite coverage",
+  "title": "How many city-dwellers lived where free radar went dark",
+  "question": "Of the people in Natural Earth's listed cities, how many lived where free Sentinel-1 radar took fewer than three looks in a quarter?",
+  "finding": {
+    "text": "In 2022 and 2023, about 6 to 7% of the world's listed city-dwellers lived where free radar went dark: about 140 to 160 million people in an average quarter, against under 1% in 2021.",
+    "short": "About 6 to 7% of listed city-dwellers, 140 to 160 million people a quarter, lived where free radar went dark in 2022 and 2023.",
+    "label": "confirmed",
+    "scope": "for this archive",
+    "from": "gapwatch/ledger/people/README.md"
+  },
+  "caveats": [
+    "These are listed cities only, not everyone. Rural people are not counted here.",
+    "The chart judges each city by the centre of its grid square, which reads about half a point higher than judging it at the city's own position (6.9% in 2022 and 6.2% in 2023).",
+    "About 9 million of the 2022 figure is Chicago, whose square's centre is in Lake Michigan. That is an artefact of the method, not a gap.",
+    "Country level only. No city positions are published here."
+  ],
+  "datasets": [
+    {
+      "id": "global",
+      "path": "gapwatch/ledger/people/global.csv",
+      "columns": [
+        "year",
+        "people_per_quarter",
+        "people_dark_per_quarter",
+        "share_people_dark",
+        "countries_with_any_dark"
+      ],
+      "source": "Natural Earth populated places; Sentinel-1 on Microsoft Planetary Computer"
+    },
+    {
+      "id": "countries",
+      "path": "gapwatch/ledger/people/countries.csv",
+      "filter": [
+        {
+          "column": "share_people_dark",
+          "gt": 0
+        },
+        {
+          "column": "year",
+          "gte": 2022
+        }
+      ],
+      "derive": [
+        {
+          "op": "name",
+          "out": "country",
+          "iso3": "iso3"
+        }
+      ],
+      "columns": [
+        "country",
+        "year",
+        "people_per_quarter",
+        "people_dark_per_quarter",
+        "share_people_dark"
+      ],
+      "source": "Natural Earth populated places; Sentinel-1 on Microsoft Planetary Computer"
+    }
+  ],
+  "stats": [
+    {
+      "label": "People in dark cities, average quarter of 2022",
+      "dataset": "global",
+      "where": {
+        "year": "2022"
+      },
+      "col": "people_dark_per_quarter",
+      "format": "millions"
+    },
+    {
+      "label": "Countries with any dark city, 2022",
+      "dataset": "global",
+      "where": {
+        "year": "2022"
+      },
+      "col": "countries_with_any_dark",
+      "format": "int"
+    }
+  ],
+  "charts": [
+    {
+      "type": "bars",
+      "dataset": "global",
+      "category": "year",
+      "value": "share_people_dark",
+      "format": "pct1",
+      "category_label": "Year",
+      "value_label": "Share of city population dark",
+      "x_max": 0.1,
+      "title": "Share of listed city-dwellers where free radar was dark",
+      "caption": "Each city judged by the centre of its grid square."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "countries",
+      "title": "Countries with city-dwellers in the dark, 2022 and 2023",
+      "caption": "Sorted by the number of people. Type a country to filter.",
+      "sort": "-people_dark_per_quarter",
+      "columns": [
+        {
+          "col": "country",
+          "label": "Country"
+        },
+        {
+          "col": "year",
+          "label": "Year"
+        },
+        {
+          "col": "people_dark_per_quarter",
+          "label": "People dark, average quarter",
+          "format": "int"
+        },
+        {
+          "col": "share_people_dark",
+          "label": "Share of its city population",
+          "format": "pct"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "gapwatch/ledger/people/README.md",
+      "text": "Method, the second archive, judging at each city's own position"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Natural Earth populated places, public domain",
+      "url": "https://www.naturalearthdata.com/",
+      "link_text": "site"
+    },
+    {
+      "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+      "link_text": "catalogue"
+    }
+  ],
+  "order": 4
+}

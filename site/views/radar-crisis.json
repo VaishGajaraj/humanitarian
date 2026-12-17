@@ -1,0 +1,165 @@
+{
+  "id": "radar-crisis",
+  "tool": "gapwatch ledger",
+  "group": "Satellite coverage",
+  "title": "Which crisis countries free radar stopped seeing, 2019 to 2026",
+  "question": "In the 36 countries in the worst humanitarian crises, how much land got fewer than three free Sentinel-1 radar passes in a quarter?",
+  "finding": {
+    "text": "Seven dark spells. Sudan, Chad, Libya and South Sudan were dark from 2022 Q1 to 2025 Q1, the years after Sentinel-1B failed and before Sentinel-1C's data opened. Sudan's worst quarter left 91% of its land with fewer than three passes.",
+    "short": "Sudan, Chad, Libya and South Sudan went dark from 2022 to early 2025.",
+    "label": "confirmed",
+    "scope": "in two archives",
+    "from": "gapwatch/ledger/README.md"
+  },
+  "caveats": [
+    "Dark means fewer than three passes in a quarter over a cell of 0.25 degrees. It does not mean nothing happened there, and it says nothing about commercial satellites.",
+    "Country level only. The ledger stores no positions.",
+    "The watchlist is INFORM Severity, June 2026, High or Very High, so a country that was in crisis earlier but not in June 2026 is not here.",
+    "The two archives disagree by more than 10 points in one of 1,116 country-quarters (Eritrea, 2023 Q4)."
+  ],
+  "datasets": [
+    {
+      "id": "ledger",
+      "path": "gapwatch/ledger/ledger.csv",
+      "derive": [
+        {
+          "op": "period",
+          "out": "period",
+          "year": "year",
+          "quarter": "quarter"
+        }
+      ],
+      "columns": [
+        "iso3",
+        "name",
+        "period",
+        "cells",
+        "median",
+        "share_below_minimum",
+        "share_with_none"
+      ],
+      "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
+    },
+    {
+      "id": "spells",
+      "path": "gapwatch/ledger/spells.csv",
+      "columns": [
+        "name",
+        "from",
+        "to",
+        "quarters",
+        "worst_share"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "label": "Countries on the watchlist",
+      "dataset": "ledger",
+      "col": "iso3",
+      "agg": "count_distinct",
+      "format": "int"
+    },
+    {
+      "label": "Sudan's worst quarter, share of land dark",
+      "dataset": "spells",
+      "where": {
+        "name": "Sudan"
+      },
+      "col": "worst_share",
+      "format": "pct"
+    },
+    {
+      "label": "Dark spells, at least 25% of a country",
+      "dataset": "spells",
+      "col": "quarters",
+      "agg": "count",
+      "format": "int"
+    }
+  ],
+  "charts": [
+    {
+      "type": "map",
+      "dataset": "ledger",
+      "iso3": "iso3",
+      "period": "period",
+      "value": "share_below_minimum",
+      "default_period": "2023 Q3",
+      "legend": "Share of land with fewer than three passes",
+      "title": "Share of each country's land with fewer than three radar passes",
+      "caption": "Move the slider to see a quarter. Only the 36 watchlist countries are coloured; the rest of the world is on its own page."
+    },
+    {
+      "type": "heatmap",
+      "dataset": "ledger",
+      "row": "name",
+      "col": "period",
+      "value": "share_below_minimum",
+      "rows_min_peak": 0.25,
+      "row_label": "Country",
+      "legend": "Share of land with fewer than three passes",
+      "title": "Countries that reached 25% dark in any quarter",
+      "caption": "One row per country, one column per quarter. A stronger blue means more of the country got fewer than three passes."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "spells",
+      "title": "The seven dark spells",
+      "caption": "Runs of quarters with at least 25% of a country's cells below three passes.",
+      "sort": "-worst_share",
+      "columns": [
+        {
+          "col": "name",
+          "label": "Country"
+        },
+        {
+          "col": "from",
+          "label": "From"
+        },
+        {
+          "col": "to",
+          "label": "To"
+        },
+        {
+          "col": "quarters",
+          "label": "Quarters",
+          "format": "int"
+        },
+        {
+          "col": "worst_share",
+          "label": "Worst share dark",
+          "format": "pct"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "gapwatch/README.md",
+      "text": "How gapwatch counts passes"
+    },
+    {
+      "path": "gapwatch/ledger/README.md",
+      "text": "Ledger notes, spot checks and the second archive"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+      "link_text": "catalogue"
+    },
+    {
+      "name": "NASA Alaska Satellite Facility search, second archive",
+      "url": "https://search.asf.alaska.edu/",
+      "link_text": "search"
+    },
+    {
+      "name": "INFORM Severity Index, June 2026",
+      "url": "https://drmkc.jrc.ec.europa.eu/inform-index/InDepth/Severity",
+      "link_text": "index"
+    }
+  ],
+  "order": 2
+}
