@@ -48,9 +48,12 @@ there the record decides it: PERSIANN and CHIRPS find more fighting in drier sea
 CMORPH finds none. That link survived three tougher checks fixed in advance (Amendment
 1: whole one-degree blocks of cells resampled, previous season's rain, event counts), but
 failed a placebo fixed in advance (Amendment 2): next season's rain shows the same link,
-so it is not an effect of rain on fighting. It is now marked unverified. In
-the other four areas no record finds a clear link and the records disagree on its
-direction.
+so it is not an effect of rain on fighting. One decisive retest fixed in advance
+(Amendment 3: this, last and next season's rain together, plus a separate trend for
+every cell) then found no link in any record, so the link is **retired**: it came from
+slow cell-by-cell rainfall trends lining up with where fighting was recorded. The study
+now reports no rain-fighting link that survives in any of the five areas. What still
+stands is that the choice of rainfall record changes what a simple study finds.
 
 `python scripts/validate.py` refetches a sample of every input from the original
 publishers and checks the committed results against it (see RETRO.md, Dec 17).

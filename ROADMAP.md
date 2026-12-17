@@ -447,7 +447,9 @@ Next for 2b, in order:
      pass), then a spatial block bootstrap, lags and event counts (Amendment 1, Dec 17,
      pre-registered; the Euphrates link held, `hcommon.stats.two_way_bootstrap` now takes
      `blocks`). Placebo checks (Amendment 2, pre-registered) downgraded the Euphrates
-     link to unverified: next season's rain shows the same link. Next: add GDELT (now
+     link to unverified: next season's rain shows the same link. Amendment 3
+     (pre-registered, per-cell trends, three seasons of rain together) retired it: no
+     area keeps a link (`hcommon.stats.panel_bootstrap`). Next: add GDELT (now
      reachable) to compare a curated and an automated event record, pre-registered first.
   1. A check both records cannot share: compare each with NOAA's vegetation record
      (NDVI, reachable open bucket) season by season, before and after onset, so a loss

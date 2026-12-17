@@ -239,3 +239,73 @@ def period_permutation(y, x, *, draws: int = 1000, seed: int = 0) -> tuple[float
         value = two_way_slope(y, x[:, rng.permutation(x.shape[1])])
         hits += abs(value) >= abs(observed)
     return observed, hits / draws
+
+
+def residualize_panel(a, *, unit_trends: bool = False, t=None, tol: float = 1e-10, max_iter: int = 10_000):
+    """Remove unit and period fixed effects (and, with ``unit_trends``, a separate
+    straight-line trend in ``t`` for every unit) from a balanced [unit, period] array, by
+    alternating projections until the largest change is below ``tol``."""
+
+    import numpy as np
+
+    r = np.asarray(a, dtype=float).copy()
+    if not unit_trends:
+        return r - r.mean(axis=1, keepdims=True) - r.mean(axis=0, keepdims=True) + r.mean()
+    t = np.arange(r.shape[1], dtype=float) if t is None else np.asarray(t, dtype=float)
+    design = np.column_stack([np.ones_like(t), t])
+    project = design @ np.linalg.pinv(design)  # projection onto intercept + trend, per unit
+    for _ in range(max_iter):
+        before = r.copy()
+        r = r - r @ project.T  # each unit's own intercept and trend
+        r = r - r.mean(axis=0, keepdims=True)  # period effects
+        if np.max(np.abs(r - before)) < tol:
+            break
+    return r
+
+
+def panel_slopes(y, xs, *, unit_trends: bool = False, t=None):
+    """Least-squares coefficients of y on several regressors xs (each [unit, period]),
+    entered together, after residualize_panel on every array."""
+
+    import numpy as np
+
+    yr = residualize_panel(y, unit_trends=unit_trends, t=t).ravel()
+    X = np.column_stack([residualize_panel(x, unit_trends=unit_trends, t=t).ravel() for x in xs])
+    coef, *_ = np.linalg.lstsq(X, yr, rcond=None)
+    return coef
+
+
+def panel_bootstrap(y, xs, *, unit_trends: bool = False, t=None, blocks=None, periods: bool = True,
+                    draws: int = 1000, seed: int = 0, level: float = 0.95):
+    """panel_slopes with intervals from resampling whole blocks of units (or single units
+    when ``blocks`` is None) and, with ``periods``, whole periods; a drawn period keeps
+    its own ``t`` so unit trends stay on the original time axis. Returns a list of
+    (estimate, low, high), one per regressor."""
+
+    import numpy as np
+
+    y = np.asarray(y, dtype=float)
+    xs = [np.asarray(x, dtype=float) for x in xs]
+    t = np.arange(y.shape[1], dtype=float) if t is None else np.asarray(t, dtype=float)
+    rng = np.random.default_rng(seed)
+    estimate = panel_slopes(y, xs, unit_trends=unit_trends, t=t)
+    if blocks is None:
+        members = [np.array([k]) for k in range(y.shape[0])]
+    else:
+        if len(blocks) != y.shape[0]:
+            raise ValueError("blocks needs one label per unit (row)")
+        members = [np.flatnonzero(np.asarray([b == label for b in blocks])) for label in sorted(set(blocks))]
+    found = []
+    for _ in range(draws):
+        rows = np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))])
+        cols = rng.integers(0, y.shape[1], y.shape[1]) if periods else np.arange(y.shape[1])
+        cols = np.sort(cols)
+        value = panel_slopes(y[np.ix_(rows, cols)], [x[np.ix_(rows, cols)] for x in xs],
+                             unit_trends=unit_trends, t=t[cols])
+        if np.all(np.isfinite(value)):
+            found.append(value)
+    found = np.array(found)
+    lo = np.quantile(found, (1 - level) / 2, axis=0)
+    hi = np.quantile(found, 1 - (1 - level) / 2, axis=0)
+    return [(float(e), float(a), float(b)) for e, a, b in zip(estimate, lo, hi)]
+

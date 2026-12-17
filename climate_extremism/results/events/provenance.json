@@ -1,8 +1,8 @@
 {
-  "code_commit": "4842a2c06ec8e3e710ba806cede60295dbfb7a7a",
+  "code_commit": "1a4f3aa25421c3abba1f2c1afd0c316de574020b",
   "notes": [],
   "python": "3.13.18",
-  "run_at": "2026-12-17T20:56:31+00:00",
+  "run_at": "2026-12-17T22:23:59+00:00",
   "settings": {
     "bootstrap_draws": 1000,
     "min_events": 10,

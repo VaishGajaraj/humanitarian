@@ -168,6 +168,7 @@ def cmd_events(args) -> None:
     q5x_rows, q5x = ev.question5(found, shapes, LOCAL, periods=True)
     amendment1 = ev.amendment1(found, shapes, LOCAL)
     amendment2 = ev.amendment2(found, shapes, LOCAL)
+    amendment3 = ev.amendment3(found, shapes, LOCAL)
     out = RESULTS / "events"
     out.mkdir(parents=True, exist_ok=True)
     ledger_io.write_table(rows, out / "area_seasons.csv", EVENT_FIELDS, sort_key=lambda r: (r["area"], r["season_year"]))
@@ -175,7 +176,8 @@ def cmd_events(args) -> None:
                                                       "exploratory_Q5_cells_and_seasons_resampled": {
                                                           **q5x, "by_area": q5x_rows},
                                                       "amendment1_Q5_robustness": amendment1,
-                                                      "amendment2_Q5_placebo": amendment2})
+                                                      "amendment2_Q5_placebo": amendment2,
+                                                      "amendment3_Q5_decisive": amendment3})
     chirps_bytes = 0
     import numpy as np
 
