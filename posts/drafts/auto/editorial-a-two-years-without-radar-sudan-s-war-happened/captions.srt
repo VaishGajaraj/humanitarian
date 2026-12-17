@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,406
+Two years without radar: Sudan's war happened in a satellite blind spot
+
+2
+00:00:05,506 --> 00:00:13,856
+In 2023 and 2024 Europe's free radar satellites took zero images of Khartoum.
+
+3
+00:00:13,956 --> 00:00:23,053
+In 2023 to 2024 two thirds of Sudan and three quarters of Darfur had no image at all.
+
+4
+00:00:23,153 --> 00:00:27,471
+Khartoum, Wad Madani, El Obeid and El Fasher had none.
+
+5
+00:00:27,571 --> 00:00:30,481
+The gap ran across about 20 countries.
+
+6
+00:00:30,581 --> 00:00:34,216
+Status: likely. The code and sources are public.

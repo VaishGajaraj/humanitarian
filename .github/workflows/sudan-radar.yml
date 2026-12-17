@@ -58,3 +58,8 @@ jobs:
       - name: climate_extremism tests
         run: python -m pytest -q
         working-directory: climate_extremism
+      - name: Install studio (draft reels from findings)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python -m pip install -e "./studio[test]"
+      - name: studio tests
+        run: python -m pytest -q
+        working-directory: studio
