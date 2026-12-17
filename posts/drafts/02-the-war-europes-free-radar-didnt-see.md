@@ -79,6 +79,14 @@ archives].[^15] The big disasters of those
 years, the Turkey and Syria earthquakes and the flood in Derna among them, all fell
 where radar kept looking [confirmed for one archive].[^15]
 
+Counted by the fighting, the hole was narrow, and nearly all of it was Sudan. Of the
+conflict events the Uppsala Conflict Data Program recorded worldwide from 2022 to 2024,
+about 2% fell where free radar was dark, with about 3% of the deaths in them, while a
+quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria,
+Somalia, Mali and Ethiopia had no dark events at all. Sudan alone holds 85% of the dark
+deaths, and in 2024, 90% of the deaths recorded in Sudan fell where free radar took fewer
+than three looks that quarter [confirmed for one archive].[^19]
+
 Sudan was one of the darkest pieces of that hole, and the only one with a war of
 its size. Being covered only by the dead satellite made a place likely to go dark,
 not certain: Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, and
@@ -213,3 +221,8 @@ V.
     share of each country's 0.25 degree squares with no Sentinel-1 pass, and with fewer
     than three, in a quarter, first half of 2016 against 2023, Microsoft Planetary
     Computer catalogue.
+
+[^19]: `gapwatch` conflict ledger, `gapwatch/ledger/conflict/`: UCDP Georeferenced Event
+    Dataset 26.1, events with a precise location, each judged at its own position against
+    the Sentinel-1 scenes in the Microsoft Planetary Computer catalogue for its quarter;
+    counts per country and year only.
