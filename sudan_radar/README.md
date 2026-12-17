@@ -109,6 +109,11 @@ defaults (1 km radius, 5 km shift, flags 7 to 9) are the ones fixed in
 prints counts and one-sided Fisher p values per group, never positions. A flag is a
 lead, not proof of arson: farm and bush fires look the same from orbit.
 
+Ask first how your sites were found. If fire flags helped find or date them, the hit
+rate is not independent of the product and reads high. Pass `--source-thermal` a CSV
+(`event_id`, `thermal`: 1 if your own fire check found a detection at the site) and the
+summary adds a pooled table of your check against this run, as in `docs/fire_flags.md`.
+
 ## Running the tests
 
 ```
