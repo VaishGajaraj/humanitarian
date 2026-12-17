@@ -51,3 +51,11 @@ def test_out_folder_must_be_git_ignored(tmp_path):
     fc = _load()
     with pytest.raises(SystemExit):
         fc.main(["summary", "--out", str(tmp_path / "results")])
+
+
+def test_cross_with_source_counts_only_shared_sites():
+    fc = _load()
+    flagged = {"a": True, "b": False, "c": False, "d": True}
+    source = {"a": True, "b": True, "c": False, "e": True}
+    cells = fc.cross_with_source(flagged, source)
+    assert cells == {(True, True): 1, (True, False): 1, (False, True): 0, (False, False): 1}

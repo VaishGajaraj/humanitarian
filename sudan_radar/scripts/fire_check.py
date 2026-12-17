@@ -323,7 +323,25 @@ def fisher_one_sided(a, b, c, d):
     return sum(math.comb(n1, x) * math.comb(n2, k - x) for x in range(a, min(n1, k) + 1)) / tot
 
 
-def summary(event_files=None, aois_path=None):
+def cross_with_source(flagged: dict, source: dict) -> dict:
+    """Pool this run's flags against the source's own thermal check, site by site.
+
+    `flagged` and `source` map a site id to True or False. Returns counts for the four
+    cells, keyed (source found a detection, this run flagged), over sites in both."""
+    cells = {(a, b): 0 for a in (True, False) for b in (True, False)}
+    for site in flagged.keys() & source.keys():
+        cells[(source[site], flagged[site])] += 1
+    return cells
+
+
+def read_source_thermal(path) -> dict:
+    """A CSV with columns event_id and thermal (1 if the source's own fire check found a
+    detection at the site, else 0)."""
+    with open(path) as handle:
+        return {r["event_id"]: r["thermal"].strip() in ("1", "true", "yes") for r in csv.DictReader(handle)}
+
+
+def summary(event_files=None, aois_path=None, source_thermal=None):
     ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
     recs = [json.loads(l) for l in open(LOCAL / "records.jsonl")]
     by = {}
@@ -353,6 +371,20 @@ def summary(event_files=None, aois_path=None):
         if n1 >= 5 and n2 >= 5:
             p = fisher_one_sided(f1, n1 - f1, f2, n2 - f2)
             print(f"{group} test, burned vs shifted discs, one-sided Fisher exact: p = {p:.3f}")
+    if source_thermal:
+        # If the source used fire satellites to find or date its sites, the hit rate
+        # above is not independent of the product: compare site by site and report
+        # only the pooled table (sudan_radar/docs/fire_flags.md, 17 Dec).
+        flagged = {d["site"]: any(look(c) == "fire" for c in by.get(d["n"], [])) for d in ds if d["kind"] == "site"}
+        cells = cross_with_source(flagged, read_source_thermal(source_thermal))
+        total = sum(cells.values())
+        print(f"against the source's own thermal check, pooled over {total} sites:")
+        for (src, mine), n in cells.items():
+            label = ("source found a detection" if src else "source found none") + ", " + \
+                    ("this run flagged" if mine else "this run did not")
+            print(f"  {label}: {n if n == 0 or n >= 5 else 'fewer than 5, withheld'}")
+        if cells[(True, True)] + cells[(True, False)]:
+            print("  the source used thermal data, so the hit rate above is an upper bound for burnings in general")
 
 
 def main(argv=None):
@@ -366,6 +398,8 @@ def main(argv=None):
     ap.add_argument("--radius-km", type=float, default=RADIUS_KM)
     ap.add_argument("--shift-km", type=float, default=SHIFT_KM)
     ap.add_argument("--processes", type=int, default=12)
+    ap.add_argument("--source-thermal", help="CSV (event_id, thermal) of the source's own fire check per site, "
+                                             "under a local/ folder; adds the independence table to the summary")
     a = ap.parse_args(argv)
     if a.out:
         out = Path(a.out)
@@ -376,7 +410,7 @@ def main(argv=None):
     if a.step == "scan":
         scan(a.events, a.aois, a.processes)
     else:
-        summary(a.events, a.aois)
+        summary(a.events, a.aois, a.source_thermal)
 
 
 if __name__ == "__main__":
