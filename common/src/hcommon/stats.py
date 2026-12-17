@@ -221,3 +221,21 @@ def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 
             found.append(value)
     lo, hi = np.quantile(found, [(1 - level) / 2, 1 - (1 - level) / 2])
     return estimate, float(lo), float(hi)
+
+
+def period_permutation(y, x, *, draws: int = 1000, seed: int = 0) -> tuple[float, float]:
+    """Placebo for two_way_slope on [unit, period] arrays: reorder the periods of x
+    (the same reordering for every unit, so each period's map stays whole), refit, and
+    return (observed slope, two-sided p), p being the share of draws at least as far from
+    zero as the observed slope."""
+
+    import numpy as np
+
+    y, x = np.asarray(y, dtype=float), np.asarray(x, dtype=float)
+    rng = np.random.default_rng(seed)
+    observed = two_way_slope(y, x)
+    hits = 0
+    for _ in range(draws):
+        value = two_way_slope(y, x[:, rng.permutation(x.shape[1])])
+        hits += abs(value) >= abs(observed)
+    return observed, hits / draws

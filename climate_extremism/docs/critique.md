@@ -52,8 +52,9 @@ Written after the results were in, to say where they are weakest and what would 
    slopes none of which is clearly different from zero, so they show disagreement, not
    opposite findings. Amendment 1 (pre-registered, Dec 17) then resampled whole 1 x 1
    degree blocks of cells with season-years: the Euphrates link held (PERSIANN and
-   CHIRPS still exclude zero, CHIRPS only just). Still open: blocks of years (a 2014-17
-   cluster could carry it) and a placebo with rain from a year that cannot matter.
+   CHIRPS still exclude zero, CHIRPS only just). Amendment 2's placebo then failed: next
+   season's rain gives the same slope, so the link comes from something shared across
+   cells and years, not from rain acting season by season. Downgraded to unverified.
 2. **One model.** Any precisely located event in a cell-season, regressed linearly on
    same-season rain. Lags and event counts were added in Amendment 1 and changed nothing
    material; temperature is still untried. The point was to show that

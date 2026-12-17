@@ -486,3 +486,18 @@ citation, confirm nothing rests on made-up data.
 - **Still weak.** Years were resampled one at a time, so a run of bad years (the Islamic
   State's 2014-17 campaign) is not resampled as a block, and the result is about one
   event dataset. Next: GDELT against UCDP, and a placebo-year check.
+
+## Placebo check on the Euphrates link, 17 December 2026 (night)
+
+- **What worked.** Writing the pass mark before running meant the result could not be
+  argued around: Amendment 1's checks passed, Amendment 2's placebo did not, and the
+  headline moves to unverified as written in advance.
+- **What was weak.** Every check so far asked whether the link survived noisier
+  intervals; none asked whether rain that cannot matter shows it too. Next season's rain
+  does, for both PERSIANN and CHIRPS, so the link is a pattern shared across cells and
+  years, not a season-by-season effect. The earlier "likely" label was too generous.
+- **Correction.** Results page, study README, critique and ROADMAP now say unverified.
+  `hcommon.stats.period_permutation` (shuffle whole periods) is shared for other studies.
+  Lesson kept for every future link test: run a lead (future-value) placebo as part of
+  the first pre-registration, not after.
+

@@ -89,11 +89,14 @@ def _z_cells(product: str, area: study.Area, rows, cols, local: Path):
 
 
 def question5(events, shapes: dict, local: Path, *, periods: bool = False, block_degrees: float | None = None,
-              lag: bool = False, counts: bool = False) -> tuple[list[dict], dict]:
+              lag: bool = False, counts: bool = False, lead: bool = False,
+              shuffle: bool = False) -> tuple[list[dict], dict]:
     """Question 5 as pre-registered (cells resampled). ``periods=True`` also resamples
     season-years (validation check). Amendment 1 adds ``block_degrees`` (resample whole
     squares of cells), ``lag`` (season k outcome on season k-1 rain) and ``counts``
-    (log(1 + precise events) instead of any/none)."""
+    (log(1 + precise events) instead of any/none). Amendment 2 adds two placebos:
+    ``lead`` (season k outcome on season k+1 rain) and ``shuffle`` (season-years of rain
+    reordered as whole maps; adds p_<record> from stats.period_permutation)."""
     import numpy as np
 
     precise = [e for e in events if e.where_prec in PRECISE]
@@ -131,6 +134,10 @@ def question5(events, shapes: dict, local: Path, *, periods: bool = False, block
             yy = y
             if lag:
                 x, yy = x[:, :-1], y[:, 1:]
+            if lead:
+                x, yy = x[:, 1:], y[:, :-1]
+            if shuffle:
+                record[f"p_{p}"] = stats.period_permutation(yy, x, draws=1000, seed=0)[1]
             est, lo, hi = stats.two_way_bootstrap(yy, x, draws=1000, seed=0, periods=periods, blocks=blocks)
             record[f"slope_{p}"], record[f"lo_{p}"], record[f"hi_{p}"] = est, lo, hi
             signs.add(est > 0)
@@ -158,6 +165,20 @@ def amendment1(events, shapes: dict, local: Path) -> dict:
     out["euphrates_link_holds"] = (_excludes_zero(euphrates, "persiann") and _excludes_zero(euphrates, "chirps")
                                    and not _excludes_zero(euphrates, "cmorph"))
     return out
+
+
+def amendment2(events, shapes: dict, local: Path) -> dict:
+    """The two placebo checks of Amendment 2, with its pass mark."""
+
+    lead_rows, lead_h5 = question5(events, shapes, local, periods=True, lead=True)
+    shuffle_rows, _ = question5(events, shapes, local, shuffle=True)
+    shuffled = [{k: r[k] for k in r if k == "area" or k.startswith("slope_") or k.startswith("p_")}
+                for r in shuffle_rows]
+    lead_e = next(r for r in lead_rows if r["area"] == "euphrates_tigris")
+    shuf_e = next(r for r in shuffled if r["area"] == "euphrates_tigris")
+    holds = all(not _excludes_zero(lead_e, p) and shuf_e[f"p_{p}"] < 0.05 for p in ("persiann", "chirps"))
+    return {"next_season_rain_cells_and_seasons": {**lead_h5, "by_area": lead_rows},
+            "shuffled_years": shuffled, "euphrates_link_not_placebo": holds}
 
 
 def rain_z_from_results(path: Path) -> dict[tuple[str, int], float]:

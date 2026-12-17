@@ -100,3 +100,21 @@ def test_two_way_bootstrap_blocks_widen_when_neighbours_copy_each_other():
     assert (blocked[2] - blocked[1]) > 1.5 * (single[2] - single[1])
     with pytest.raises(ValueError):
         stats.two_way_bootstrap(y, x, blocks=[0, 1])
+
+
+def test_period_permutation_finds_a_real_link_and_not_a_fake_one():
+    """MADE-UP DATA FOR TESTING THE CODE ONLY (inline numbers below)."""
+
+    import numpy as np
+
+    from hcommon import stats
+
+    rng = np.random.default_rng(3)
+    x = rng.normal(size=(50, 20))
+    linked = 0.5 * x + rng.normal(size=(50, 20))
+    unlinked = rng.normal(size=(50, 20))
+    slope, p = stats.period_permutation(linked, x, draws=200, seed=0)
+    assert slope > 0.3 and p < 0.01
+    _, p_null = stats.period_permutation(unlinked, x, draws=200, seed=0)
+    assert p_null > 0.05
+    assert stats.period_permutation(linked, x, draws=50, seed=1) == stats.period_permutation(linked, x, draws=50, seed=1)
