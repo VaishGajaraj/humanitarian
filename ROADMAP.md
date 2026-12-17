@@ -60,6 +60,11 @@ went dark. Ranked next directions, with prior art and a reachability log:
   Next: choose the search area with an open image model (needs Hugging Face allowed),
   a test with clues read from the footage itself, and sun and shadow checks.
 
+- **Plan reader (started 17 Dec).** `gapwatch/ledger/plans/`: ESA's published
+  acquisition plans read per country; matched the archive in 50 countries in November
+  2026. Next: rerun weekly as plans are published, and keep a dated record so a future
+  gap shows up before it happens.
+
 ## Rules that apply to everything below
 
 - No precise location of a person, village, camp or facility in this repository.
@@ -403,17 +408,23 @@ Next for 2b, in order:
   level of about 0.7), and gauge days fell in only three of five pairs. Exploratory:
   open gauge days in central and northern Mali and the Euphrates and Tigris area fell
   close to zero after the onset years (`climate_extremism/results/tests.md`).
+- **Part 2 (17 Dec 2026, after he allowed the UCDP and CHIRPS hosts).** Pre-registered
+  separately (`climate_extremism/PREREGISTRATION_events.md`). UCDP events were not located
+  or sourced worse in dry seasons (both tests failed). In all five areas the choice among
+  PERSIANN, CMORPH and CHIRPS changed whether a simple cell-level study finds a
+  dry-season link to fighting (H5 passed); signs differed in four of five
+  (`climate_extremism/results/events/tests.md`).
 - **Next, in order.**
+  0. Redo Question 5 with a block bootstrap (cells and years together), lags and event
+     counts, and add GDELT (now reachable) to compare a curated and an automated event
+     record.
   1. A check both records cannot share: compare each with NOAA's vegetation record
      (NDVI, reachable open bucket) season by season, before and after onset, so a loss
      both records share would show.
   2. Where open gauges stopped: a per-country ledger of GHCN-Daily rain-gauge days per
      year since 1990, worldwide, using `hcommon` (it is a coverage ledger, like
      gapwatch's, for a different instrument).
-  3. The event half, when the hosts are allowed (data.gdeltproject.org, ucdp.uu.se and
-     ucdpapi.pcr.uu.se, data.chc.ucsb.edu for CHIRPS): does event recording thin out
-     where drought is worst, and how much do climate-conflict results move with the
-     rainfall source? `hcommon.events` already reads the event CSVs.
+  3. Done in part 2 (event half); hosts allowed 17 Dec 2026.
   4. Lake Chad's open-water extent from open optical and radar records, against the
      "shrinking lake" story.
 - **Shared parts.** `common/` (`hcommon`) now holds what gapwatch and this project share.

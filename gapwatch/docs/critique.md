@@ -375,4 +375,9 @@ counted got fewer than three passes a quarter. Critique:
     occasional passes that had reached the rest. The section, editorial finding L and
     the draft are corrected. Lesson: a comparison between periods needs every measure
     the ledger already has, not the one the headline uses.
-
+46. *A forecast is only as good as the satellite.* `gapwatch plan` reads ESA's published
+    acquisition plans. In November 2026 the plan matched the archive within 2.2 points of
+    land in 50 countries. But the plans page still lists a full Sentinel-1B plan for
+    14 January to 3 February 2022, after Sentinel-1B had stopped, and the archive holds
+    no Sentinel-1B scene in that quarter. A planned pass is a forecast of intent, so the
+    plan README labels the coming-weeks figure [likely] and says this.

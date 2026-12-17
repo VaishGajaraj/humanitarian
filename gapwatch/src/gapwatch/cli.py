@@ -122,6 +122,17 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     ex.add_argument("--minimum", type=int, default=None,
                     help="call a place dark below this many passes a quarter; 1 means no pass at all "
                          "(default: the ledger's minimum, one a month)")
+    pl = sub.add_parser("plan", help="count passes in ESA's published acquisition plans per country, "
+                                     "optionally beside what the archive imaged in the same window")
+    pl.add_argument("--plans", type=Path, required=True, help="folder of plan KML files; must sit in the local folder")
+    pl.add_argument("--from", dest="first", type=date.fromisoformat, required=True)
+    pl.add_argument("--to", dest="last", type=date.fromisoformat, required=True)
+    pl.add_argument("--areas", default="", help="comma-separated ISO3 codes (default: every country)")
+    pl.add_argument("--minimum", type=int, default=1, help="call a cell short below this many passes in the window")
+    pl.add_argument("--cell", type=float, default=0.25)
+    pl.add_argument("--check", action="store_true", help="also search the archive for the same window and countries")
+    pl.add_argument("--local", type=Path, required=True, help="folder for boundary caches; keep it out of git")
+    pl.add_argument("--out", type=Path, required=True)
     ch = sub.add_parser("chart", help="draw the one-page chart of the dark share by quarter from global.csv")
     ch.add_argument("global_csv", type=Path)
     ch.add_argument("--out", type=Path, required=True, help="the SVG to write")
@@ -150,6 +161,8 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
         return 0
     if "local" not in args.local.resolve().parts:
         parser.error("--local must be a folder named local (it is git-ignored)")
+    if args.command == "plan":
+        return run_plan(args, transport=transport, fetch_boundaries=fetch_boundaries)
     if args.command == "exposure":
         return run_exposure(args, transport=transport, fetch_boundaries=fetch_boundaries, today=today or date.today(),
                             asf_transport=asf_transport)
@@ -325,6 +338,60 @@ def run_blind(args, *, transport, fetch_boundaries, today) -> int:
             "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd, sentinel-2-l2a)",
             "cell_degrees": args.cell, "minimum": getattr(args, "minimum", None) or assess.minimum_looks(91), "years": [years.start, years.stop - 1]}
     print(str(ledger.write_blind(rows, meta, provenance, args.out)))
+    return 0
+
+
+def run_plan(args, *, transport, fetch_boundaries) -> int:
+    import csv
+    import json
+
+    from . import plans
+
+    if "local" not in args.plans.resolve().parts:
+        raise SystemExit("--plans must sit in a folder named local")
+    files = sorted(args.plans.glob("*.kml"))
+    if not files:
+        raise SystemExit(f"no .kml plan files in {args.plans}")
+    read = plans.read_plans(files)
+    reach = plans.covered_until(read)
+    short = {sat: until.date().isoformat() for sat, until in reach.items() if until.date() < args.last}
+    planned = plans.in_window(plans.combine(read), args.first, args.last)
+    outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
+    wanted = [c.strip().upper() for c in args.areas.split(",") if c.strip()] or sorted(outlines)
+    rows = []
+    for iso3 in wanted:
+        if iso3 not in outlines:
+            continue
+        geometry = outlines[iso3]
+        found = plans.count_by_country(planned, {iso3: geometry}, cell=args.cell, minimum=args.minimum)
+        if not found:
+            continue
+        row = {"iso3": iso3, "cells": found[0]["cells"], "plan_share_with_none": found[0]["share_with_none"],
+               "plan_share_below_minimum": found[0]["share_below_minimum"], "plan_passes": found[0]["passes"]}
+        if args.check:
+            try:
+                items, _ = plans.archive_items(geometry, args.first, args.last, transport=transport)
+            except (urllib.error.URLError, OSError, ValueError) as error:
+                print(f"{iso3}: archive search failed ({type(error).__name__})", file=sys.stderr)
+                row["search_failed"] = 1
+                rows.append(row)
+                continue
+            got = plans.count_by_country(items, {iso3: geometry}, cell=args.cell, minimum=args.minimum)[0]
+            row.update({"archive_share_with_none": got["share_with_none"],
+                        "archive_share_below_minimum": got["share_below_minimum"], "archive_passes": got["passes"],
+                        "archive_platforms": " ".join(sorted({i["platform"] for i in items if i["platform"]})),
+                        "search_failed": 0})
+        rows.append(row)
+        print(f"{iso3}: plan {row['plan_share_with_none']}", file=sys.stderr)
+    args.out.mkdir(parents=True, exist_ok=True)
+    with (args.out / "plan.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["iso3"])
+        writer.writeheader()
+        writer.writerows(rows)
+    meta = {"window": [args.first.isoformat(), args.last.isoformat()], "minimum": args.minimum, "cell": args.cell,
+            "plan_files": len(files), "satellites": sorted(reach), "plans_end_before_window_end": short,
+            "check": args.check}
+    (args.out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

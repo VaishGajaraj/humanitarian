@@ -99,3 +99,35 @@ def load_months(product: str, years: list[int], out: Path):
             sums.append(saved["sums"])
             valid.append(saved["valid"])
     return np.stack(sums), np.stack(valid)
+
+
+CHIRPS = {
+    "name": "CHIRPS v3.0 monthly, Climate Hazards Center, UC Santa Barbara",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/netcdf/by_year/chirps-v3.0.{year}.monthly.nc",
+    "licence": "CC BY 4.0 (Climate Hazards Center)",
+}
+
+
+def chirps_year(year: int, out: Path, box: Box = STUDY_BOX, *, fetcher=fetch) -> dict:
+    """Monthly CHIRPS totals for one year, averaged to 0.25 degree cells over the study
+    box, saved as out/chirps/<year>.npz (sums [12, j, i], NaN where any 0.05 degree cell
+    is missing). The downloaded yearly file (about 200 MB) is deleted after reading."""
+
+    import numpy as np
+
+    from hcommon.gridded import read_monthly_coarsened
+
+    target = out / "chirps" / f"{year}.npz"
+    if target.exists():
+        return {"product": "chirps", "year": year, "cached": True}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".nc", dir=out) as tmp:
+        body = fetcher(CHIRPS["url"].format(year=year), timeout=900)
+        tmp.write(body)
+        tmp.flush()
+        sums = read_monthly_coarsened(tmp.name, "precip", box)
+    if sums.shape[0] != 12:
+        raise ValueError(f"CHIRPS {year}: {sums.shape[0]} months")
+    np.savez_compressed(target, sums=sums.astype("float32"), bytes=len(body), box=np.array(
+        [box.i0, box.i1, box.j0, box.j1]))
+    return {"product": "chirps", "year": year, "bytes": len(body), "cached": False}

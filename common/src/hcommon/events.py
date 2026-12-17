@@ -22,7 +22,8 @@ LAT_COLUMNS = ("latitude", "lat")
 LON_COLUMNS = ("longitude", "lon", "lng")
 WEIGHT_COLUMNS = ("best", "fatalities", "deaths", "weight")
 # Column, and the largest value that still names a place rather than a district or more.
-# UCDP GED: where_prec 1 to 3 is a place or within 25 km; ACLED: geo_precision 1 or 2.
+# UCDP GED codebook: where_prec 1 is the place itself, 2 within 25 km of a known point,
+# 3 only the district (second-order division) known; ACLED: geo_precision 1 or 2.
 PRECISION_COLUMNS = (("where_prec", 3), ("geo_precision", 2))
 
 
