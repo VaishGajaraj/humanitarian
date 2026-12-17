@@ -145,7 +145,52 @@ def main() -> None:
         lines.append(f"- Measurable on {name} days: {a} of {b} square-days ({a / b:.0%})." if b else
                      f"- Measurable on {name} days: none.")
     lines += [f"- Squares mainly in a country inside EASA's named regions: {fmt(inside)}.",
-              f"- Squares mainly elsewhere: {fmt(outside)}.", ""]
+              f"- Squares mainly elsewhere: {fmt(outside)}.", "",
+              "## Added after the result was seen (not part of the test)", "",
+              "Most squares are heard in full every day, so their difference is near zero",
+              "whatever happens, and the median sits on them. The spread shows where the",
+              "change is. Differences in heard share, jammed minus clean, across the",
+              "qualifying squares:", ""]
+    v = sorted(diffs.values())
+    for q in (0.10, 0.25, 0.50, 0.75, 0.90):
+        lines.append(f"- {q:.0%} of squares at or below {v[int(q * (len(v) - 1))]:+.3f}")
+    mean = lambda xs: sum(xs) / len(xs) if xs else float("nan")
+    lines += [f"- Mean {mean(v):+.3f}; inside EASA's regions mean {mean(inside):+.3f} "
+              f"(median {stats.median(inside):+.3f}), elsewhere {mean(outside):+.3f}.", ""]
+
+    # Which days the large dips fall on, and how the mean moves without them.
+    big = [k for k, d in diffs.items() if d <= -0.05]
+    per_day = defaultdict(int)
+    for k in big:
+        for day, _, _, low in days[k]:
+            if low >= JAMMED:
+                per_day[day] += 1
+    top = sorted(per_day, key=per_day.get, reverse=True)[:4]
+
+    def mean_without(skip):
+        u = {k: [(low >= JAMMED, h / f) for day, h, f, low in days[k]
+                 if day not in skip and (low >= JAMMED or low <= CLEAN)] for k in days}
+        return mean(list(stats.unit_differences(u, min_each=MIN_EACH).values()))
+
+    loo = [mean_without({d}) for d in sorted({d[0] for k in days for d in days[k]})]
+    lines += [f"- Squares at or below -0.05: {len(big)}. Their jammed days fall most often on "
+              + ", ".join(f"{d} ({per_day[d]})" for d in top) + ".",
+              f"- Leaving out any one sample day, the mean ranges from {min(loo):+.3f} to {max(loo):+.3f}; "
+              f"leaving out those four days together, {mean_without(set(top)):+.3f}.", ""]
+
+    # The entry rule's cost: days with traffic but too few positions to judge.
+    dropped = weak = 0
+    for path in sorted(CELLS.glob("*.csv")):
+        for r in csv.DictReader(open(path)):
+            k = (int(r["lat0"]), int(r["lon0"]))
+            heard, flown = int(r["heard"]), int(r["heard"]) + int(r["unheard"])
+            if k in diffs and flown >= MIN_FLOWN and int(r["nic_n"]) < MIN_NIC:
+                dropped += 1
+                weak += heard / flown < 0.9
+    lines += [f"- In the qualifying squares, {dropped} square-days had traffic but fewer than {MIN_NIC} "
+              f"positions to judge and were left out by the entry rule; {weak} of them had under 90% of "
+              "flown slots heard. Those are the days jamming could have silenced most, so this test "
+              "cannot rule out open tracking going blind where jamming is worst.", ""]
     OUT.write_text("\n".join(lines))
     print("\n".join(lines))
 

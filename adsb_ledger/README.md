@@ -99,6 +99,8 @@ that the tool used to map jamming is blindest where jamming is strongest?
   The square's own receivers stay the same across its days, which is the point of the
   design, but receivers are added or lost over the three years, which the same-year
   comparison partly checks.
+- Set when the code was written, after this list and before the run: the same-year
+  comparison needs at least 2 jammed and 2 clean days in a year.
 - Output: totals and medians only, in `results/self_blinding.md`. No square, coordinate
   or list of jammed places is written, because where integrity drops is where emitters
   are. Code: `scripts/self_blinding.py`, using `hcommon.stats.within_unit_permutation`.

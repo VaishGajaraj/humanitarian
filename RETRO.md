@@ -310,3 +310,17 @@ conclusions. What it found, and what changed:
 - **Still weak:** the flight ledger is one network (adsb.lol); its 1 degree grid cannot
   speak for small countries; the low-NIC ranking is exploratory and unchecked against
   NOTAMs; the pre-registration commit lives on a branch, because tags could not be pushed.
+
+## The jamming self-blinding test, 17 December 2026
+
+Pre-registered (commit 9c43659) and run the same night. Not supported under its own rule.
+What went wrong in the design: the median was the wrong summary for a share that sits at
+1.0 in most squares, so a real but concentrated drop could not move it, and the p value
+ended up measuring how many squares tilt down rather than by how much. The entry rule (200
+judged positions a day) shut out the days the question is about, which was stated as a
+bias beforehand but was larger than expected (324 square-days, 255 of them under 90%
+heard). An independent review found both, and that part of the drop sits on a few
+conflict-period days when traffic itself fell. Next time: pick the summary after looking
+at how the outcome is spread on days not used in the test, and let a day enter on flown
+traffic rather than on what was heard.
+
