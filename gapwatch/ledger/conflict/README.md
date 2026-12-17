@@ -83,6 +83,35 @@ Santa Fe province. Rosario is a city the people ledger already found dark in 202
 the radar image itself had no data at the city on every date checked, so the dark count is
 right and not an outline error (`../people/README.md`, "The second archive"). [confirmed]
 
+## By kind of violence (17 December 2026)
+
+UCDP sorts events into three kinds: fighting between a state and an armed group
+(state-based), fighting between armed groups (non-state) and attacks on civilians
+(one-sided). The 21 countries with any dark event were run again keeping each place's
+verdict in the git-ignored `local/` folder; the rerun reproduced every one of their
+country-year rows above exactly, and `gapwatch/scripts/exposure_split.py` then regrouped
+the events by kind.
+
+**In Sudan in 2024, 92% of the deaths in fighting and 87% of the deaths in attacks on
+civilians fell where free radar was dark.** [confirmed for this archive]
+
+| Sudan | Fighting, state-based | Between armed groups | Attacks on civilians |
+|---|---|---|---|
+| 2022 | fewer than 5 events | 263 of 1,086 deaths dark | 69 of 71 |
+| 2023 | 2,015 of 11,141 (18%) | 211 of 661 | 129 of 2,308 (6%) |
+| 2024 | 4,097 of 4,447 (92%) | 7 of 49 | 1,503 of 1,728 (87%) |
+| 2025 | 4,648 of 11,602 (40%) | fewer than 5 events | 1,352 of 62,474 (2%) |
+
+- The attacks on civilians recorded in Sudan in 2023 fell mostly where radar was looking
+  (6% of their deaths dark), in line with West Darfur getting passes that year (above).
+- 2025's attacks on civilians, with by far the most deaths recorded, fell almost entirely
+  after free radar came back over Sudan in April 2025 (2% dark).
+- Outside Sudan, dark deaths from 2022 to 2024 were few and split across the three kinds:
+  about 510 in fighting, 500 between armed groups and 360 in attacks on civilians.
+
+Table: `by_type.csv` (country, year, kind; groups under five events are withheld, so rows
+can sum to a little less than `exposure.csv`).
+
 ## Caveats
 
 - UCDP records what reached its sources. A place nobody reported from has no events, so this
