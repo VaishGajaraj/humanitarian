@@ -95,3 +95,26 @@ robustness checks, fixed here before running, decide whether it stands:
 it. If not, the headline becomes "no record shows a clear link in any area". Checks 2 and
 3 are reported for all five areas but do not change the pass mark; they only say whether
 the sign holds. H5 as written (Question 5 above) is not changed.
+
+### Amendment 2 (17 December 2026, written before either check was run)
+
+Amendment 1's checks all resample season-years one at a time and use rain from the same
+or the previous season. A link could still come from a few bad years that line up with
+the 2014 to 2017 campaign along the rivers by chance, or from a slow trend shared by rain
+and fighting. Two placebo checks, using rain that cannot have caused the fighting, are
+fixed here before running, for all five areas and all three records:
+
+1. **Next season's rain:** each cell's season k outcome on its season k+1 z (cells and
+   season-years resampled, 1,000 draws, seed 0, as in Amendment 1). Next season's rain
+   cannot cause this season's fighting.
+2. **Shuffled years:** 1,000 draws (seed 0) that reorder the season-years of the rain
+   while keeping each year's map whole (the same reordering for every cell), then refit
+   the two-way slope. p is the share of draws with a slope at least as far from zero as
+   the observed one (two-sided).
+
+**Pass mark for "the Euphrates/Tigris link is not a placebo artefact":** for both
+PERSIANN and CHIRPS, check 1's interval includes zero and check 2's p is below 0.05. If
+either fails for either record, the headline adds "it does not survive a placebo check"
+and the finding is downgraded from likely to unverified. Results for the other four
+areas are reported but change nothing.
+
