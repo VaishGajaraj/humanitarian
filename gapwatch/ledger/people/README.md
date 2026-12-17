@@ -169,7 +169,17 @@ Where it moved most:
 Botswana went the other way, 46% to 49% in 2022. Every other country moved by less
 than three points. Table: `at_point.csv` (per
 country and year: people per quarter, people dark by square, at the city, and with
-outlines grown and shrunk). The same recount in NASA's archive is running.
+outlines grown and shrunk).
+
+The same recount at each city's own position in NASA's archive (ASF) agrees: across the
+127 countries whose search finished, 2.98% of their city-dwellers were dark in 2022 and
+2.83% in 2023, against 2.88% and 2.81% in Microsoft's copy for the same countries.
+[confirmed for these 127 countries] In 2022 and 2023 only three differ by more than
+three points: Botswana (46% against 49%) and the Central African Republic (7% against
+10%), both in 2022, and the handful of listed places in Antarctica, where so few people
+are listed that the share swings on one place. One of the six search jobs ran out of time, so 29
+countries, among them China, Russia, Indonesia, Argentina and Colombia, are not in this
+check; the square-centre comparison above already covers them in both archives.
 
 ## With no image at all (17 December 2026)
 
