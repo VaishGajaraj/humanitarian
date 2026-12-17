@@ -469,6 +469,27 @@ citation, confirm nothing rests on made-up data.
 - **Lesson.** When a later change widens a shared vocabulary, rerun the tables that
   depend on it in the same pull request, or say plainly which version made them.
 
+## The jamming test, judged from the neighbours, 17 December 2026
+
+What worked last session: the first jamming test was written down and pushed before it
+ran, a reviewer's three caveats were folded in, and the validation pass reproduced every
+headline number from the raw archive.
+
+What was weakest: the first test's entry rule. A day entered only if the square had 200
+judged positions of its own, so the days jamming could silence were the days it could not
+see (324 square-days left out). The finding said so, but a caveat is not a test.
+
+What I corrected: a second test, pre-registered (commit 52366b3) before it ran, judges
+each day from the eight surrounding squares, so the square's own quiet days enter. It was
+not supported (median 0, p 0.94), and the 425 quiet days that now enter were not quieter
+on ring-jammed days. The ring check reuses the first test's thresholds and the shared
+permutation in `hcommon.stats`, so the only new code is the ring label.
+
+Still weak: a jamming area larger than one square can silence the ring too, and that day
+still drops out. Counting aircraft that cross a square (heard before and after) would be
+the next way in; it needs the per-aircraft traces, which this ledger deliberately does
+not keep.
+
 ## Work session on the climate and extremism study, 17 December 2026 (evening)
 
 - **What worked last session.** Refetching every sampled input and reproducing every

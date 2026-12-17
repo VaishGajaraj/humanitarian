@@ -106,6 +106,38 @@ that the tool used to map jamming is blindest where jamming is strongest?
   are. Code: `scripts/self_blinding.py`, using `hcommon.stats.within_unit_permutation`.
 
 
+## Pre-registered test: does jamming hide aircraft, judged from the neighbours? (17 December 2026)
+
+Written and committed before any square was compared on these terms. The first test
+(above) needed 200 judged positions in a square before a day could enter, so a day when
+jamming silenced the square could not enter it. This version judges each day from the
+eight squares around it, so the square's own silent days can enter.
+
+- Unit: one 1 degree square on one sample day, kept if it had at least 50 flown slots.
+  No minimum on its own positions.
+- The ring: the eight squares that touch it. The day is judged only if the ring's pooled
+  airborne direct ADS-B positions with a NIC value number at least 200.
+- A jammed day: at least 10% of the ring's pooled positions had NIC below 7. A clean day:
+  at most 2%. Days in between are left out.
+- A square qualifies with at least 3 jammed and 3 clean days. For each, the difference is
+  its mean heard share of flown slots on jammed days minus on clean days.
+- H4. The median difference across qualifying squares is below zero. Tested one-sided by
+  shuffling the jammed and clean labels among each square's own days (5,000 draws, seed
+  20261218). Supported if p is below 0.05 and the median difference is at most -0.02. With
+  fewer than 20 qualifying squares the test is inconclusive.
+- Described, not tested: how many qualifying square-days had fewer than 200 positions of
+  their own (the days the first test could not use), and the mean heard share on ring
+  jammed and ring clean days among just those; how often jammed and clean square-days
+  are measurable; squares inside and outside EASA's named regions, read as in the first
+  test.
+- Known biases, stated now: a jamming area is usually larger than one square, so a day
+  that silenced the square may also have silenced its ring, and that day still drops
+  out; pooling eight squares only reaches part of the way. Neighbouring squares can share
+  receivers. Both push toward no effect.
+- Output: totals and medians only, in `results/self_blinding_ring.md`, with no square,
+  coordinate or list of jammed places. Code: `scripts/self_blinding_ring.py`, using
+  `hcommon.stats.within_unit_permutation`.
+
 ## What this will not do
 
 No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
@@ -124,6 +156,7 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/jamming_check.py   # exploratory
     python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
     python scripts/self_blinding.py   # pre-registered: does jamming hide aircraft?
+    python scripts/self_blinding_ring.py   # the same, each day judged from the neighbours
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).

@@ -89,6 +89,31 @@ them with under 90% heard: the days jamming may have silenced most never entered
 shows that jamming costs open tracking some coverage where EASA says it is strong. It
 cannot rule out open tracking going blind exactly where jamming is worst.
 
+## P. Judged from the neighbours, jamming still does not silence the typical square
+
+Pre-registered (README, "Pre-registered test: does jamming hide aircraft, judged from the
+neighbours?", commit 52366b3, before any comparison), results in `self_blinding_ring.md`.
+This answers the weakest point of finding O: there, a day entered only if the square
+itself had 200 judged positions, so a day jamming silenced could not enter. Here each day
+is judged jammed or clean from the eight surrounding squares, and the square needs only
+traffic.
+
+- 293 squares qualify. Median difference in heard share, jammed minus clean: +0.000;
+  138 squares lower; p 0.94. Not supported.
+- 425 square-days had too few positions of their own for the first test. Among them the
+  mean heard share was 0.33 on ring-jammed days and 0.26 on ring-clean days: the quiet
+  days that now enter are not quieter when the neighbours are jammed.
+- The same pattern as finding O sits in the tail: squares mainly inside EASA's named
+  regions average -0.058 (median -0.011, 92 of 157 lower), squares elsewhere +0.024. A
+  quarter of all squares lose 6.6 points or more, a tenth 23 points or more.
+- Limits: a jamming area is usually larger than one square, so a day that silenced the
+  square may have silenced its ring too and still dropped out. Neighbouring squares can
+  share receivers. Both push toward no effect.
+
+What this changes: with the entry rule loosened, there is still no sign that jamming
+silences open flight tracking in the typical square. The loss stays a tail, concentrated
+where EASA warns of interference.
+
 ## Limits
 
 - This measures adsb.lol, the one network whose full history is open. Other trackers have
