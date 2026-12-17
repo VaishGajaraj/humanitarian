@@ -251,3 +251,12 @@ What to watch:
   on check days found no pass the prediction had missed (0 of 98 wide hits), but a missed
   pass would lower all groups' flag rates alike.
 - 55 villages from one source and one region; a second confirmed set (CIR) is the next test.
+
+- **Missed before publishing PR #94: the sites were not independent of fire satellites.**
+  Both Yale reports list VIIRS among the inputs used to find and date the villages, and
+  their per-village VIIRS columns match this run's flags (31 both, 8 Yale only, 0 this run
+  only, 16 neither). I read the source's methods only after running the test; the
+  pre-registration should have asked how the sites were found. Fixed by a section in
+  `fire_flags.md` and a note in EDITORIAL K: the hit rate is an upper bound, and 16 of 55
+  burnings had no thermal detection at all. Lesson for the next pre-registration: record
+  how the confirmed set was assembled and which inputs it shares with the test.

@@ -36,8 +36,10 @@ went dark. Ranked next directions, with prior art and a reachability log:
   56 to 57% of the 55 confirmed burned villages had a flag within 1 km, against 10 to
   12% of discs 5 km away and of the same places a year later; the misses were seen clear
   hundreds of times, so cloud does not explain them (`sudan_radar/docs/fire_flags.md`).
-  Next: the same test on NASA's own VIIRS product that FIRMS serves, if a reachable copy
-  exists, and on CIR's published burnings.
+  The sites were partly found with VIIRS, and Yale's own per-village checks match these
+  flags exactly (16 of 55 had no thermal detection in either), so the rate is an upper
+  bound. Next: a confirmed set found without fire data (imagery-only lists), and the
+  same test on NASA's own product if a reachable copy exists.
 
 - **Photo geolocation (started 16 Dec).** `geolocate/`: clue search over open Overture
   Maps data, tested on 527 pieces of footage Bellingcat and CIR geolocated in Ukraine.
