@@ -7,6 +7,10 @@ Settings are fixed in docs/preregistration_fire.md. Two steps:
                          per-site, per-overpass class counts to local/fire/ (git-ignored)
   fire_check.py summary  print aggregate rates and the test only
 
+Any monitor can run it on its own confirmed burnings: pass --events (one or more CSVs in
+the events schema, each a reported group) and --aois (footprints keyed by event_id,
+under a local/ folder). The defaults are the pre-registered settings.
+
 Footprints are read only through load_local_aois. Nothing positional is printed.
 Data: NOAA's public AWS buckets (Enterprise Active Fire v1r2, VIIRS I-band).
 """
@@ -126,12 +130,15 @@ def start_minute(key: str) -> int:
     return int(m.group(1)) * 60 + int(m.group(2))
 
 
-def load_sites() -> list[dict]:
-    aois = load_local_aois(ROOT / "local" / "aois.geojson")
+def load_sites(event_files=None, aois_path=None) -> list[dict]:
+    aois = load_local_aois(Path(aois_path) if aois_path else ROOT / "local" / "aois.geojson")
     sites = []
-    for f in EVENT_FILES:
-        group = "kutum" if "kutum" in f else "north_darfur"
-        for r in csv.DictReader(open(ROOT / f, encoding="utf-8")):
+    for f in event_files or [ROOT / f for f in EVENT_FILES]:
+        f = Path(f)
+        group = {"events_yale_hrl_2024": "north_darfur", "events_yale_hrl_kutum_oct2024": "kutum"}.get(f.stem, f.stem)
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            if r.get("kind", "burned") != "burned":
+                continue
             c = shape(aois[r["event_id"]]).centroid
             ws = max(date.fromisoformat(r["window_start"]), PRODUCT_START)
             we = date.fromisoformat(r["window_end"])
@@ -139,13 +146,15 @@ def load_sites() -> list[dict]:
     return sites
 
 
-def discs(sites: list[dict]) -> list[dict]:
+def discs(sites: list[dict], shift_km: float = SHIFT_KM) -> list[dict]:
+    """Each site, four copies moved shift_km north, south, east and west, and the site
+    over the same calendar window one year later."""
     out = []
     for s in sites:
         base = {"site": s["id"], "group": s["group"]}
         out.append({**base, "kind": "site", "lon": s["lon"], "lat": s["lat"], "start": s["start"], "end": s["end"]})
-        k = SHIFT_KM / (111.32 * math.cos(math.radians(s["lat"])))
-        for name, dlon, dlat in [("n", 0, SHIFT_KM / 110.57), ("s", 0, -SHIFT_KM / 110.57), ("e", k, 0), ("w", -k, 0)]:
+        k = shift_km / (111.32 * math.cos(math.radians(s["lat"])))
+        for name, dlon, dlat in [("n", 0, shift_km / 110.57), ("s", 0, -shift_km / 110.57), ("e", k, 0), ("w", -k, 0)]:
             out.append({**base, "kind": "shift_" + name, "lon": s["lon"] + dlon, "lat": s["lat"] + dlat,
                         "start": s["start"], "end": s["end"]})
         ps, pe = s["start"].replace(year=s["start"].year + 1), s["end"].replace(year=s["end"].year + 1)
@@ -215,9 +224,9 @@ def examine(job):
         return {"name": name, "error": type(e).__name__}
 
 
-def scan(threads: int = 12):
+def scan(event_files=None, aois_path=None, threads: int = 12):
     LOCAL.mkdir(parents=True, exist_ok=True)
-    ds = discs(load_sites())
+    ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
     days = sorted({d["start"] + timedelta(n) for d in ds for n in range((d["end"] - d["start"]).days + 1)})
     done_path, fail_path, rec_path = LOCAL / "granules_done.txt", LOCAL / "granules_failed.txt", LOCAL / "records.jsonl"
     done = set(done_path.read_text().split()) if done_path.exists() else set()
@@ -296,6 +305,17 @@ def scan(threads: int = 12):
     pool.shutdown()
 
 
+def look(counts: list[int]) -> str:
+    """One overpass's neighbourhood: 'fire', 'clear', 'cloudy' or 'unusable'."""
+    if sum(counts[7:10]):
+        return "fire"
+    if sum(counts[5:10]):
+        return "clear"
+    if sum(counts) and counts[4] == sum(counts):
+        return "cloudy"
+    return "unusable"
+
+
 def fisher_one_sided(a, b, c, d):
     """P(X >= a) for the 2x2 table [[a, b], [c, d]] with fixed margins (hypergeometric)."""
     n1, n2, k = a + b, c + d, a + c
@@ -303,8 +323,8 @@ def fisher_one_sided(a, b, c, d):
     return sum(math.comb(n1, x) * math.comb(n2, k - x) for x in range(a, min(n1, k) + 1)) / tot
 
 
-def summary():
-    ds = discs(load_sites())
+def summary(event_files=None, aois_path=None):
+    ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
     recs = [json.loads(l) for l in open(LOCAL / "records.jsonl")]
     by = {}
     for r in recs:
@@ -312,14 +332,14 @@ def summary():
     failed = len((LOCAL / "granules_failed.txt").read_text().split("\n")) - 1 if (LOCAL / "granules_failed.txt").exists() else 0
     print(f"granules that failed after retries: {failed}")
     out = {}
-    for group in ["north_darfur", "kutum"]:
+    for group in dict.fromkeys(d["group"] for d in ds):
         for kind in ["site", "shift", "placebo"]:
             sel = [d for d in ds if d["group"] == group and d["kind"].startswith(kind)]
             seen = [d for d in sel if d["n"] in by]
-            prim = [d for d in seen if any(sum(c[7:10]) > 0 for c in by[d["n"]])]
+            prim = [d for d in seen if any(look(c) == "fire" for c in by[d["n"]])]
             sec = [d for d in seen if any(sum(c[8:10]) > 0 for c in by[d["n"]])]
-            clear = sorted(sum(1 for c in by[d["n"]] if sum(c[5:10]) > 0) for d in seen)
-            cloudy = sorted(sum(1 for c in by[d["n"]] if sum(c) > 0 and c[4] == sum(c)) for d in seen)
+            clear = sorted(sum(1 for c in by[d["n"]] if look(c) in ("fire", "clear")) for d in seen)
+            cloudy = sorted(sum(1 for c in by[d["n"]] if look(c) == "cloudy") for d in seen)
             out[(group, kind)] = (len(seen), len(prim))
             if len(seen) < 5:
                 print(f"{group} {kind}: fewer than 5 discs seen, withheld")
@@ -335,5 +355,29 @@ def summary():
             print(f"{group} test, burned vs shifted discs, one-sided Fisher exact: p = {p:.3f}")
 
 
+def main(argv=None):
+    import argparse
+    global LOCAL, RADIUS_KM, SHIFT_KM
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("step", choices=["scan", "summary"])
+    ap.add_argument("--events", nargs="+", help="events CSVs (default: the two Yale HRL sets)")
+    ap.add_argument("--aois", help="footprints GeoJSON under a local/ folder (default: local/aois.geojson)")
+    ap.add_argument("--out", help="output folder under a local/ folder (default: local/fire)")
+    ap.add_argument("--radius-km", type=float, default=RADIUS_KM)
+    ap.add_argument("--shift-km", type=float, default=SHIFT_KM)
+    ap.add_argument("--processes", type=int, default=12)
+    a = ap.parse_args(argv)
+    if a.out:
+        out = Path(a.out)
+        if "local" not in out.resolve().parts:
+            raise SystemExit("--out must be under a local/ folder, which git ignores")
+        LOCAL = out
+    RADIUS_KM, SHIFT_KM = a.radius_km, a.shift_km
+    if a.step == "scan":
+        scan(a.events, a.aois, a.processes)
+    else:
+        summary(a.events, a.aois)
+
+
 if __name__ == "__main__":
-    {"scan": scan, "summary": summary}[sys.argv[1]]()
+    main()

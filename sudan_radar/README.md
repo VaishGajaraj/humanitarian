@@ -90,6 +90,25 @@ tests/                    tests for every module; made-up inputs only in tests/f
 local/                    (git-ignored) footprints, downloads, per-site results
 ```
 
+## Checking your own confirmed burnings against fire satellites
+
+`scripts/fire_check.py` asks whether NOAA's VIIRS fire product flagged places that a
+monitor has already confirmed as burned, against the same places shifted 5 km and the
+same places a year later. It reads the open NOAA buckets on AWS and needs no login.
+
+```
+python scripts/fire_check.py scan --events my_events.csv --aois local/my_aois.geojson --out local/fire_mine
+python scripts/fire_check.py summary --events my_events.csv --aois local/my_aois.geojson --out local/fire_mine
+```
+
+The events CSV uses this repo's event schema; only rows of kind `burned` are checked,
+and each file is one group in the summary. Footprints and every output stay under a
+`local/` folder, which git ignores; the script refuses any other output folder. The
+defaults (1 km radius, 5 km shift, flags 7 to 9) are the ones fixed in
+`docs/preregistration_fire.md`; change them only before you look at results. The summary
+prints counts and one-sided Fisher p values per group, never positions. A flag is a
+lead, not proof of arson: farm and bush fires look the same from orbit.
+
 ## Running the tests
 
 ```
