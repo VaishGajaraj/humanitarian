@@ -59,3 +59,20 @@ def test_split_refuses_inputs_outside_local_and_withholds_small_groups(tmp_path)
     assert m.main([str(local / "e.csv"), str(local / "v.csv"), "--column", "kind", "--out", str(local / "o.csv")]) == 0
     out = list(csv.DictReader((local / "o.csv").open()))
     assert [(r["group"], r["events"], r["events_dark"]) for r in out] == [("a", "6", "6")]
+
+
+def test_split_by_quarter_uses_the_event_date_when_the_file_has_no_quarter_column(tmp_path):
+    m = _load()
+    local = tmp_path / "local"
+    local.mkdir()
+    # Test points in the open South Atlantic.
+    _write(local / "events.csv", ["date_start", "latitude", "longitude", "best"], [
+        ["2022-02-10", "-39.6", "-19.65", "7"],
+        ["2022-05-01", "-39.6", "-19.65", "3"],
+    ])
+    _write(local / "v.csv", ["iso3", "year", "quarter", "lon", "lat", "looks", "dark"], [
+        ["XXX", "2022", "1", "-19.65", "-39.6", "0", "1"],
+        ["XXX", "2022", "2", "-19.65", "-39.6", "5", "0"],
+    ])
+    rows, _ = m.split(local / "events.csv", m.read_verdicts(local / "v.csv"), "quarter")
+    assert [(r["group"], r["events_dark"], r["weight_dark"]) for r in rows] == [("Q1", 1, 7), ("Q2", 0, 0)]

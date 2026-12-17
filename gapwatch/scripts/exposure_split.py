@@ -5,7 +5,8 @@
 EVENTS is the same local events file that `gapwatch exposure` read; VERDICTS is the file
 its `--verdicts` option wrote (one row per spot and quarter, with the number of looks and
 whether it was dark). Each event is matched to its spot and quarter and counted under the
-value of COLUMN, for example UCDP's `type_of_violence` or `side_a`.
+value of COLUMN, for example UCDP's `type_of_violence` or `side_a`. COLUMN may also be
+`quarter`, which groups by the event's own quarter (Q1 to Q4) when the file has no such column.
 
 Both inputs stay under local/. The output holds counts per country, year and group only,
 and refuses a group that names fewer than MIN_EVENTS events, so a split by actor or place
@@ -50,7 +51,8 @@ def split(events_path: Path, verdicts: dict, column: str, labels: dict | None = 
     with events_path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         header = reader.fieldnames or []
-        if column not in header:
+        by_quarter = column == "quarter" and column not in header
+        if column not in header and not by_quarter:
             raise SystemExit(f"{events_path.name} has no column {column!r}")
         day_c, lat_c, lon_c = _pick(header, DAY_COLUMNS), _pick(header, LAT_COLUMNS), _pick(header, LON_COLUMNS)
         weight_c = _pick(header, WEIGHT_COLUMNS)
@@ -72,7 +74,8 @@ def split(events_path: Path, verdicts: dict, column: str, labels: dict | None = 
                 continue
             note["matched"] += 1
             iso3, dark = verdicts[key]
-            g = groups[(iso3, day.year, labels.get(row[column], row[column]))]
+            value = f"Q{quarter_of(day)}" if by_quarter else row[column]
+            g = groups[(iso3, day.year, labels.get(value, value))]
             g[0] += 1
             g[1] += dark
             g[2] += weight
