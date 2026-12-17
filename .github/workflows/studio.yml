@@ -1,0 +1,62 @@
+name: studio drafts
+
+# When a findings file changes on main, write draft reels, threads and newsletter
+# sections for the findings that are new or changed, and keep them as an artifact.
+# It only reads the repository: nothing is committed, posted or scheduled.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "EDITORIAL.md"
+      - "**/FINDINGS.md"
+  workflow_dispatch:
+    inputs:
+      finding:
+        description: "One finding as PATH#KEY (blank: everything changed in the last commit)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python -m pip install -e "./studio[voice]"
+      - name: Cache the open voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/studio/kokoro
+          key: kokoro-v1.0-onnx
+      - name: Fetch the voice model (checked against its pinned hash)
+        run: studio fetch-voice
+      - name: Write drafts
+        env:
+          FINDING: ${{ github.event.inputs.finding }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$FINDING" ]; then
+            studio draft "$FINDING" --reel
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            studio new --since "$BEFORE" --reel
+          else
+            studio new --since HEAD~1 --reel
+          fi
+      - name: Check the drafts
+        run: |
+          python posts/check_claims.py
+          python tools/check_real_data.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-drafts
+          path: posts/drafts/auto/
+          retention-days: 30
+          if-no-files-found: ignore

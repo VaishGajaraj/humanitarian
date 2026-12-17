@@ -163,7 +163,7 @@ def check_findings(path: Path) -> list[Problem]:
 def main(argv: list[str]) -> int:
     findings = "--findings" in argv
     argv = [a for a in argv if a != "--findings"]
-    paths = [Path(a) for a in argv] or sorted(Path(__file__).parent.glob("drafts/*.md"))
+    paths = [Path(a) for a in argv] or sorted(Path(__file__).parent.glob("drafts/**/*.md"))
     problems = [p for path in paths for p in (check_findings(path) if findings else check(path))]
     for problem in problems:
         print(problem)
