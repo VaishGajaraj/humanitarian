@@ -249,8 +249,8 @@ carrying.
   confirmed lists were partly found with fire data. Corrected in `fire_flags.md` and
   editorial finding K. [confirmed for these 55 villages]
 - **What holds after this pass:** the 2022 to 2025 gap and its size in two archives; the
-  zero-image counts for Sudan's cities; the people counts (being recounted on the
-  no-pass line now); the swath-edge check; Europe's 0% dark; the negative village
+  zero-image counts for Sudan's cities; the people counts (5.5 to 5.8% of
+  city-dwellers with no image at all, against 6.2 to 6.9% under three passes); the swath-edge check; Europe's 0% dark; the negative village
   results and the failed planted-area signal.
 - **What is still weak, in order of how much it could move a headline:**
   1. Every coverage count is one mission. "Dark" means dark to free Sentinel-1, not to

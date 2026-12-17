@@ -363,6 +363,9 @@ counted got fewer than three passes a quarter. Critique:
     weighted, 175 countries); in 2019 to 2021, 0.7% against 1.4%. Sudan 82% against 83%,
     Russia 62% against 63%. The headline holds at the strictest line there is, and the
     world README now says so. North Korea is the exception (58% under three, 29% none).
+    The people count at each city's own position, rerun on the same line: 5.8% (131
+    million) of listed city-dwellers had no pass in 2022 and 5.5% (124 million) in 2023,
+    against 6.9% and 6.2% under three (`ledger/people/at_point_none.csv`).
 45. *The same line hid a real difference in the one-satellite comparison, and I published
     a conclusion it did not support.* PR #100 said Sudan was about as dark in early 2016
     (89%) as in 2023 (83%), and draft post 2 repeated it. With the no-pass measure, 22%
