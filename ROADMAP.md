@@ -455,8 +455,10 @@ Next for 2b, in order:
      `blocks`). Placebo checks (Amendment 2, pre-registered) downgraded the Euphrates
      link to unverified: next season's rain shows the same link. Amendment 3
      (pre-registered, per-cell trends, three seasons of rain together) retired it: no
-     area keeps a link (`hcommon.stats.panel_bootstrap`). Next: add GDELT (now
-     reachable) to compare a curated and an automated event record, pre-registered first.
+     area keeps a link (`hcommon.stats.panel_bootstrap`). Done 18 Dec (part 3,
+     pre-registered): GDELT tracks UCDP month to month in 3 of 5 areas (test failed;
+     southern Somalia not at all) and shows no rain link in any area, 0 of 45 intervals
+     (`climate_extremism/results/gdelt/tests.md`, `hcommon.gdelt`). Next: item 1.
   1. A check both records cannot share: compare each with NOAA's vegetation record
      (NDVI, reachable open bucket) season by season, before and after onset, so a loss
      both records share would show.
@@ -588,8 +590,8 @@ it says nothing about other machines.
    - Why: Aireon shows jammed aircraft transmit without positions. Until this is checked,
      finding O should not be cited outside the repo.
 
-8. **Rainfall product swap, with vegetation as referee.** (climate_extremism; after the
-   current GDELT-versus-UCDP work)
+8. **Rainfall product swap, with vegetation as referee.** (climate_extremism; next, now
+   that GDELT-versus-UCDP is done)
    - Question: where the rainfall records disagree on a link, which record's anomaly
      better predicts the next month's vegetation anomaly on rain-fed land?
    - Data: PERSIANN-CDR, CMORPH-CDR and NDVI-CDR in NOAA's open buckets (reachable);
