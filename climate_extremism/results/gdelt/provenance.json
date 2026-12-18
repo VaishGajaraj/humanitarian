@@ -1,0 +1,44 @@
+{
+  "code_commit": "cd16163dc4fe3e51fa3a25a5a04f5fef6e145d07",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-18T00:18:07+00:00",
+  "settings": {
+    "block_months": 12,
+    "bootstrap_draws": 1000,
+    "cameo_roots": [
+      "18",
+      "19",
+      "20"
+    ],
+    "first_day": "2013-11-01",
+    "geo_types": [
+      3,
+      4
+    ],
+    "last_day": "2024-12-31",
+    "max_lag_days": 30,
+    "seasons": [
+      2014,
+      2024
+    ],
+    "seed": 0
+  },
+  "sources": [
+    {
+      "licence": "available for unlimited and unrestricted use; cite the GDELT Project and link to it",
+      "name": "GDELT 1.0 Event Database, daily exports (the GDELT Project, https://www.gdeltproject.org/)",
+      "url": "https://data.gdeltproject.org/events/YYYYMMDD.export.CSV.zip"
+    },
+    {
+      "licence": "CC BY 4.0",
+      "name": "UCDP Georeferenced Event Dataset 26.1",
+      "rows_read": 417968,
+      "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+    },
+    {
+      "name": "PERSIANN-CDR, CMORPH-CDR and CHIRPS v3 seasonal z, as in results/events/provenance.json"
+    }
+  ],
+  "tool": "climex gdelt"
+}

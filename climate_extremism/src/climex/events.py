@@ -196,19 +196,21 @@ def amendment2(events, shapes: dict, local: Path) -> dict:
 DECISIVE_FIRST, DECISIVE_LAST = 1999, 2024
 
 
-def amendment3(events, shapes: dict, local: Path) -> dict:
-    """Amendment 3: this, previous and next season's rain entered together, with cell,
+def decisive_panel(precise, shapes: dict, local: Path, first: int, last: int) -> list[dict]:
+    """Amendment 3's model for each treated area: any event in the 0.25 degree
+    cell-season on this, previous and next season's rain z together, with cell,
     season-year and per-cell straight-line trend effects; 1 x 1 degree blocks and
-    season-years resampled. Pass mark judged on Euphrates/Tigris only."""
+    season-years resampled (1,000 draws, seed 0). ``precise`` is any list of events with
+    ``day``, ``lat`` and ``lon`` (UCDP here, GDELT in part 3); seasons ``first`` to
+    ``last`` whose neighbours both exist."""
     import numpy as np
 
-    precise = [e for e in events if e.where_prec in PRECISE]
     by_area = []
     for pair in study.PAIRS:
         panel = _area_panel(pair, precise, shapes, local, block_degrees=1.0)
         seasons, complete = panel["seasons"], panel["complete"]
         keep = [k for k, s in enumerate(seasons)
-                if DECISIVE_FIRST <= s <= DECISIVE_LAST and s - 1 in seasons and s + 1 in seasons]
+                if first <= s <= last and s - 1 in seasons and s + 1 in seasons]
         index = {s: k for k, s in enumerate(seasons)}
         now = np.array(keep)
         before = np.array([index[seasons[k] - 1] for k in keep])
@@ -225,9 +227,39 @@ def amendment3(events, shapes: dict, local: Path) -> dict:
             for name, (est, lo, hi) in zip(("this", "previous", "next"), fitted):
                 record[f"{name}_{p}"], record[f"{name}_lo_{p}"], record[f"{name}_hi_{p}"] = est, lo, hi
         by_area.append(record)
-    e = next(r for r in by_area if r["area"] == "euphrates_tigris")
-    passes = all(e[f"this_hi_{p}"] < 0 and e[f"next_lo_{p}"] <= 0 <= e[f"next_hi_{p}"]
-                 for p in ("persiann", "chirps"))
+    return by_area
+
+
+def decisive_passes(record: dict) -> bool:
+    """Amendment 3's pass mark for one area: for PERSIANN and CHIRPS, this season's
+    interval wholly below zero and next season's including zero."""
+
+    return all(record[f"this_hi_{p}"] < 0 and record[f"next_lo_{p}"] <= 0 <= record[f"next_hi_{p}"]
+               for p in ("persiann", "chirps"))
+
+
+def chance_hits(by_area: list[dict]) -> dict:
+    """How many of the table's 95% intervals exclude zero, against the number expected
+    by chance (5% of them)."""
+
+    found, tested = [], 0
+    for r in by_area:
+        for name in ("this", "previous", "next"):
+            for p in ("persiann", "cmorph", "chirps"):
+                tested += 1
+                if r[f"{name}_lo_{p}"] > 0 or r[f"{name}_hi_{p}"] < 0:
+                    found.append(f"{r['area']} {name} {p}")
+    return {"intervals": tested, "excluding_zero": len(found), "expected_by_chance": round(0.05 * tested, 2),
+            "which": found}
+
+
+def amendment3(events, shapes: dict, local: Path) -> dict:
+    """Amendment 3: the decisive panel on UCDP precise events, seasons 1999 to 2024.
+    Pass mark judged on Euphrates/Tigris only."""
+
+    precise = [e for e in events if e.where_prec in PRECISE]
+    by_area = decisive_panel(precise, shapes, local, DECISIVE_FIRST, DECISIVE_LAST)
+    passes = decisive_passes(next(r for r in by_area if r["area"] == "euphrates_tigris"))
     return {"by_area": by_area, "euphrates_passes": passes,
             "verdict": "supported, with caveats" if passes else "retired"}
 

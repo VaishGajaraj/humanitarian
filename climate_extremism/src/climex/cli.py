@@ -197,6 +197,47 @@ def cmd_events(args) -> None:
     print(json.dumps({"Q4": q4, "Q5": q5}, indent=1))
 
 
+def cmd_gdelt(args) -> None:
+    """Part 3 (PREREGISTRATION_gdelt.md): GDELT against UCDP in the five treated areas."""
+    from hcommon import gdelt
+
+    from . import events as ev
+    from . import gdelt_compare as gc
+
+    shapes = outlines()
+    ucdp_events, note = ev.load_events(LOCAL)
+    g_events, g_note = gc.load_gdelt(LOCAL)
+    u_precise = gc.precise_ucdp(ucdp_events)
+    g_area, u_area = gc._by_area(g_events, shapes), gc._by_area(u_precise, shapes)
+    rows = gc.monthly_rows(g_area, u_area)
+    out = RESULTS / "gdelt"
+    out.mkdir(parents=True, exist_ok=True)
+    ledger_io.write_table(rows, out / "area_months.csv", ["area", "month", "gdelt_events", "ucdp_events"],
+                          sort_key=lambda r: (r["area"], r["month"]))
+    places = gc.g2(g_area, u_area)
+    ledger_io.write_table(places, out / "places.csv",
+                          ["area", "gdelt_share_at_top_place", "gdelt_cells_with_events", "ucdp_share_at_top_place",
+                           "ucdp_cells_with_events"], sort_key=lambda r: r["area"])
+    record = {"G1": gc.g1(rows), "G2": places, "G3": gc.g3(g_events, shapes, LOCAL),
+              "counts": {**g_note, "ucdp_precise_in_window": len(u_precise),
+                         "gdelt_in_treated_areas": sum(len(v) for v in g_area.values()),
+                         "ucdp_in_treated_areas": sum(len(v) for v in u_area.values())}}
+    ledger_io.atomic_write_json(out / "tests.json", record)
+    ledger_io.atomic_write_json(out / "provenance.json", ledger_io.provenance(
+        tool="climex gdelt", settings={"cameo_roots": ["18", "19", "20"], "geo_types": list(gdelt.TOWN_TYPES),
+                                       "max_lag_days": 30, "first_day": gc.FIRST_DAY.isoformat(),
+                                       "last_day": gc.LAST_DAY.isoformat(), "seasons": [gc.FIRST_SEASON, gc.LAST_SEASON],
+                                       "block_months": gc.BLOCK_MONTHS, "bootstrap_draws": 1000, "seed": 0},
+        sources=[{"name": "GDELT 1.0 Event Database, daily exports (the GDELT Project, https://www.gdeltproject.org/)",
+                  "url": gdelt.DAILY_URL.replace("{day:%Y%m%d}", "YYYYMMDD"),
+                  "licence": "available for unlimited and unrestricted use; cite the GDELT Project and link to it"},
+                 {"name": "UCDP Georeferenced Event Dataset 26.1", "url": ucdp_url(), "licence": "CC BY 4.0",
+                  "rows_read": note["read"]},
+                 {"name": "PERSIANN-CDR, CMORPH-CDR and CHIRPS v3 seasonal z, as in results/events/provenance.json"}],
+        repo=HERE))
+    print(json.dumps({k: v for k, v in record.items() if k != "G2"}, indent=1, default=str)[:4000])
+
+
 def ucdp_url() -> str:
     from hcommon.ucdp import GED_URL
 
@@ -212,6 +253,8 @@ def main(argv=None) -> None:
     p.set_defaults(func=cmd_rain)
     p = sub.add_parser("run")
     p.set_defaults(func=cmd_run)
+    p = sub.add_parser("gdelt")
+    p.set_defaults(func=cmd_gdelt)
     p = sub.add_parser("events")
     p.set_defaults(func=cmd_events)
     args = parser.parse_args(argv)
