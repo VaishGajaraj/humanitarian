@@ -53,14 +53,17 @@ run), a UCDP country page, the ACLED dashboard, an Our World in Data archive pag
 
 1. Breadcrumb and tool name.
 2. Title and question.
-3. Finding (text and label badge) beside "Read this before you use it" (caveats).
-4. Up to three headline numbers, each computed from a committed file.
-5. Charts, each with a caption that says how to read it, a legend, a source line and a
+3. Any correction or retirement since the page first went up, dated and linked to the
+   check that made it, above everything else. Pages are read from old links; the change
+   has to come before the claim it changes.
+4. Finding (text and label badge) beside "Read this before you use it" (caveats).
+5. Up to three headline numbers, each computed from a committed file.
+6. Charts, each with a caption that says how to read it, a legend, a source line and a
    "Show the numbers as a table" disclosure.
-6. Tables, sortable and filterable.
-7. How we know: method documents, validation log, upstream data.
-8. Download: shown columns and full files with checksums.
-9. Changes: recent commits to the files.
+7. Tables, sortable and filterable.
+8. How we know: method documents, validation log, upstream data.
+9. Download: shown columns and full files with checksums.
+10. Changes: recent commits to the files.
 
 ## Charts
 

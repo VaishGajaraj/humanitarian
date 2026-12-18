@@ -7,7 +7,34 @@ tracking, two tests against confirmed harm, one verification tool and one on cli
 conflict. Every page builds from real files; the builder refuses positions, made-up data,
 unlabelled findings and numbers that are not in the cited documents.
 
-## Self-critique
+## Retrospective, 17 December 2026 (second session)
+
+- **What worked.** Building every page from committed files, with the builder refusing
+  numbers that its cited documents don't contain, caught nothing wrong at merge and kept
+  the pages honest by construction.
+- **What was weak.** That check only asks whether a number appears in a cited document,
+  not whether the document still stands. Two checks merged on the same day changed
+  claims the site shows: Yale's report says the 41 North Darfur villages were razed (the
+  Sudan fire page said burned), and the Euphrates and Tigris rain link was retired (the
+  climate page said so only in its fourth caveat). A reader of an old link had no way to
+  see either change.
+- **Corrected this session.** The Sudan fire page now says razed for the Yale set and
+  burned for Kutum, as `sudan_radar/docs/fire_flags.md` does. Pages can carry dated
+  notices (`corrected` or `retired`), each tied to the log that records it, shown above
+  the finding and tagged on the index card; the two pages above carry one each. A full
+  file read by two tables on one page is now linked once.
+- **First browser run.** The new CI check opened all 12 pages in four modes. No script
+  errors, no page wider than a phone, sorting and the map slider worked, and axe found
+  no contrast problems. It found one real fault: the sideways-scrolling charts on the
+  three radar pages could not be reached by keyboard at phone width. Fixed by making
+  every scroll box focusable and labelled.
+- **Still weak.** Notices
+  are written by hand from the validation logs; a page whose cited document changes
+  could still drift without one. Next step on that: fail the build when a cited
+  document's newest commit is newer than the view file and the view has no notice or
+  re-check dated after it.
+
+## Self-critique (first session)
 
 - **Checked as images, not in a browser.** Charts were rendered to PNG and read; tooltips,
   sorting, the map slider, keyboard use and dark mode have not been tried in a real
@@ -20,15 +47,17 @@ unlabelled findings and numbers that are not in the cited documents.
 - **The Sudan fire page has no chart.** There is no committed summary table, and
   village-level results are deliberately kept out. A small committed summary (counts by
   locality and month, no positions) would allow one.
-- **Downloads repeat a file** when two datasets on a page read the same file.
+- **Downloads repeat a file** when two datasets on a page read the same file (fixed 17 December).
 - **No shareable state.** The map's quarter and a table's sort are not kept in the address.
 
 ## Next, in order
 
-1. Browser checks (screenshots, axe) in CI once a browser can be installed.
-2. A "superseded" banner on pages whose finding was retired or corrected, driven by the
-   validation logs, so a reader of an old link sees the change.
+1. Browser checks: added to CI on 17 December (`tests/browser/check.mjs`: axe, phone-width
+   overflow, script errors, sort and map controls, screenshots in light and dark). This
+   environment still cannot run a browser, so CI is where they run.
+2. Done 17 December: dated notices for corrected or retired findings. Follow-on: a build
+   warning when a cited document changed after the view was last checked.
 3. Pages for the planted-area test and the access ledger when their results are committed.
 4. Quarter and sort kept in the page address.
-5. Dedupe downloads by file.
+5. Done 17 December: downloads link each full file once.
 6. A committed, position-free summary for the Sudan fire check, then a chart for it.
