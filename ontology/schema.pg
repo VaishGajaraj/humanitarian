@@ -63,7 +63,7 @@ node Validation {
   id: String @key,
   date: Date,
   method: String @check(in ["recomputed_from_dataset", "rerun_from_source", "citation_reread", "validation_log"]),
-  result: String @check(in ["pass", "fail", "not_stated", "area_checked"]),
+  result: String @check(in ["pass", "fail", "not_stated", "area_checked", "not_possible"]),
   scope: String @check(in ["finding", "area"]),
   note: String,
   doc: String?,
