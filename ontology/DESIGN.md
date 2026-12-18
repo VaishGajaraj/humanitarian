@@ -25,7 +25,7 @@ moved on.
 | Asked for | Built | Why |
 |---|---|---|
 | Omnigraph `.pg` schema and engine | One Python schema (`schema.py`) that checks every write, exported to Omnigraph's `.pg` syntax (`schema.pg`). The engine is **not** installed. | Omnigraph ships as a Rust binary from an install script or Homebrew, with a TypeScript SDK and no Python one [confirmed, 5]. Installing a binary from a script needs your yes, and this repository's tools are all Python. The `.pg` export lets you try the same design in Omnigraph later without keeping two copies by hand. It was written from the docs' grammar and has **not** been parsed by the engine [unverified]. |
-| Foundry-style action layer | Eight typed actions with preconditions, returning edits that are checked before anything is written (`actions.py`). | Kept. This is the part that pays off for a one-person research repo: it is how "a claim cannot go into a post without a current, passing check and a source" becomes code instead of a habit. |
+| Foundry-style action layer | Eight typed actions with preconditions, returning edits that are checked before anything is written (`actions.py`). | Kept. This is the part that pays off for a one-person research repo: it is how "a claim cannot go into a post without a current rerun, a reread of its source, and a source" becomes code instead of a habit. |
 | Policy as code (Cedar) | A dozen lines of Cedar-style rules (`policy.py`): nothing is allowed unless a permit rule matches, and a forbid rule always wins. | Cedar itself would be a new dependency for four rules. The rules are in one readable place, so moving them to Cedar later is mechanical. |
 | Branch per agent, human-reviewed merge | `branches/<name>.jsonl` staged on a git branch, reviewed in the pull request, merged by `python -m hontology merge`, logged in `log/main.jsonl`. | Git already does the versioning and the review. The ontology adds the part git can't do: refusing a merge whose inputs changed (section 7). |
 | Hybrid retrieval (graph + BM25 + vectors) | Typed traversals, plus a small BM25 search that only picks where to start and then hands back typed neighbours. No vectors. | The graph has 243 objects. Embeddings would add a model download and buy nothing at this size. |
@@ -93,7 +93,7 @@ those files; each is an open question in section 9.
   was computed from.
 - **The event tables still say "burned".** All 41 North Darfur rows in
   `events_yale_hrl_2024.csv` have kind `burned`. The Dec 17 correction says Yale's report
-  calls them razed. The schema allows `razed`; the data file hasn't been changed.
+  calls them razed. Settled on 18 Dec: "burned" is the field's usual word and stays (section 9).
 - **One column carries a relation.** Control rows put "same sites as yhrl24-01" in
   `source_org`. The graph turns that into a `CONTROL_FOR` link. A column of its own would
   be cleaner.
@@ -187,8 +187,8 @@ Each returns ids, so an agent can cite exactly what it read.
    and directly), checks marked stale or current, corrections, pre-registrations, posts
    that state it, and whether a post may state it now and if not, why. **Run this
    before restating any finding anywhere.**
-2. `query ready`: every finding and what stands between it and a post. Today 4 of 10
-   are ready: conflict-dark, nisar, people-dark and radar-crisis.
+2. `query ready`: every finding, its tier and what stands between it and a post. Today 3 of 10
+   are ready, all in full: conflict-dark, nisar and radar-crisis.
 3. `query source <source>`: if this source turned out wrong, which datasets, findings
    and posts would need rechecking. Today Sentinel-1 on Planetary Computer feeds 9
    datasets and 6 findings.
@@ -198,24 +198,38 @@ Each returns ids, so an agent can cite exactly what it read.
 5. `query search <words>`: BM25 over findings, sources, corrections and posts. It only
    picks where to start; each hit names the typed query to run next.
 
-## 9. Open questions for you
+## 9. Questions answered, and those still open
 
-These are business rules I would rather not guess. Today the code takes the strict
-side of each.
+Answered on 18 Dec 2026:
 
-1. **What counts as checked?** Today only a check of a finding by name, made since its
-   text last changed, lets it go into a post. The area-level `VALIDATION.md` logs don't
-   count. Should a log entry that names the finding's figure count too?
-2. **Is "figure recomputed and found in the text" a pass?** It shows the stated numbers
-   match the committed data. It doesn't show the data is right. I'd keep both kinds of
-   check and require a source reread for anything going into a post. Your call.
-3. **Should `events_yale_hrl_2024.csv` say razed?** The data file hasn't been changed.
-   Changing the kind changes what the radar and fire studies call their ground truth.
-4. **Should the site views name their sources per finding**, instead of a whole sources
+1. **What counts as checked.** A finding needs both a passing rerun of its figures
+   (`recomputed_from_dataset` or `rerun_from_source`) and a passing reread of its cited
+   source (`citation_reread`), both made on its present text and not followed by a
+   correction. That is tier `full`. One kind alone counts only where the other is recorded
+   with the result `not_possible` and a reason; that is tier `single`, and `query claim`
+   and `query ready` show the tier so a post can say which it is. On 18 Dec the sources
+   behind four findings were reread: conflict-dark, nisar and radar-crisis pass in full.
+   people-dark failed its reread: Natural Earth's own listing says its city populations are
+   old, of mixed dates and meant to size labels, and the finding counts people from them
+   without saying so. It needs that caveat, or a dated population source, before a post.
+   The validation notes in `log/main.jsonl` name each page read.
+2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
+   field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
+   43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information
+   Resilience's Sudan Witness ("partially or completely destroyed by fire", "burnt", 28 Mar
+   2024), and Yale HRL's own text ("deliberately burned down at least 41 rural farming
+   communities"). Yale's titles say "razed" and "systematic razing", and its El Fasher note
+   says "razed by apparent arson". So `events_yale_hrl_2024.csv` already uses the common
+   word and is unchanged. "Razed" stays right where the repo quotes Yale's report. The
+   site's own wording, which switched to "razed" on 17 Dec, is a separate choice.
+
+Still open:
+
+3. **Should the site views name their sources per finding**, instead of a whole sources
    table? That would fix the over-wide sources on `sudan-fire`.
-5. **Split "likely" into two labels?** For example "likely" for consistent sources and
+4. **Split "likely" into two labels?** For example "likely" for consistent sources and
    "searched" for novelty claims.
-6. **Try real Omnigraph?** It's worth it only if the graph grows past what plain files
+5. **Try real Omnigraph?** It's worth it only if the graph grows past what plain files
    handle, or if the aid proposal below goes ahead. It needs your yes to install the
    binary.
 

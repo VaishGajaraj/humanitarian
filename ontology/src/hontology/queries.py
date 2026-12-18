@@ -11,7 +11,7 @@ import math
 import re
 from collections import Counter
 
-from .actions import publishable
+from .actions import publishable, tier
 from .graph import Graph
 
 
@@ -37,13 +37,14 @@ def claim_context(g: Graph, fid: str) -> dict:
         "preregistrations": g.out("TESTS", fid),
         "in_posts": g.into("STATES", fid),
         "may_go_in_a_post": not publishable(g, fid),
+        "tier": tier(g, fid),
         "why_not": publishable(g, fid),
     }
 
 
 def readiness(g: Graph) -> list[dict]:
     """Every finding, with whether a post may state it and, if not, why."""
-    return [{"finding": fid, "label": f["label"], "why_not": publishable(g, fid)} for fid, f in sorted(g.all("Finding").items())]
+    return [{"finding": fid, "label": f["label"], "tier": tier(g, fid), "why_not": publishable(g, fid)} for fid, f in sorted(g.all("Finding").items())]
 
 
 def source_impact(g: Graph, sid: str) -> dict:

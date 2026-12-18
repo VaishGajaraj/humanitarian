@@ -73,13 +73,32 @@ def test_post_guardrail_needs_a_current_passing_check(store):
     # sudan-fire has only an area-level log, never a check by name
     with pytest.raises(A.PreconditionError):
         A.run("attach_claim_to_post", {"post": POST, "finding": "sudan-fire"}, g, ROOT)
-    # radar-crisis was recomputed on 2026-12-18 and passes...
+    # radar-crisis was recomputed and its cited sources reread on 2026-12-18, so it passes in full...
     assert A.publishable(g, "radar-crisis") == []
+    assert A.tier(g, "radar-crisis") == "full"
     # ...until its wording changes after the check
     changed = g.copy()
     f = changed.objects[("Finding", "radar-crisis")]
     f["digest"] = "0000000000000000"
     assert "its text changed after the last passing check" in A.publishable(changed, "radar-crisis")
+
+
+def test_checked_means_rerun_plus_cited_source(store):
+    g = store.main()
+    # radar-world's figures were recomputed but are not stated in its text, and no source was reread
+    assert A.tier(g, "radar-world") is None
+    # people-dark's figures pass, but rereading its cited source turned up a missing caveat
+    assert A.tier(g, "people-dark") is None
+    assert "its reread of its cited source failed" in A.publishable(g, "people-dark")
+    # one kind alone counts, at the lower tier, only where the other is recorded as not possible
+    edits = A.run("record_validation", {"finding": "geolocate", "date": "2026-12-19", "method": "citation_reread",
+                                        "result": "pass", "note": "test"}, g, ROOT)
+    one = A.apply(g, edits)
+    assert A.tier(one, "geolocate") is None
+    assert "no passing rerun of its figures, and none recorded as not possible" in A.publishable(one, "geolocate")
+    edits = A.run("record_validation", {"finding": "geolocate", "date": "2026-12-19", "method": "rerun_from_source",
+                                        "result": "not_possible", "note": "test"}, one, ROOT)
+    assert A.tier(A.apply(one, edits), "geolocate") == "single"
 
 
 def test_branch_stage_diff_merge(store):

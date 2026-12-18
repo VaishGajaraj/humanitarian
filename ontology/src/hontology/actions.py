@@ -124,7 +124,7 @@ def register_source(g, p, root):
 @action("record_validation", "Record a check of a finding by name, with its result.", [
     P("finding", "str"), P("date", "date"),
     P("method", "enum", values=("recomputed_from_dataset", "rerun_from_source", "citation_reread")),
-    P("result", "enum", values=("pass", "fail", "not_stated")), P("note", "text"), P("doc", "path", False)],
+    P("result", "enum", values=("pass", "fail", "not_stated", "not_possible")), P("note", "text"), P("doc", "path", False)],
     refs={"finding": "Finding"})
 def record_validation(g, p, root):
     if "doc" in p:
@@ -192,23 +192,58 @@ def link_preregistration(g, p, root):
     return [link("TESTS", p["finding"], p["preregistration"])]
 
 
+RERUN = ("recomputed_from_dataset", "rerun_from_source")
+CITATION = ("citation_reread",)
+
+
+def _checks(g: Graph, fid: str) -> tuple[list[dict], list[dict]]:
+    """All checks of a finding by name, and those still current: made on its present text, and not
+    followed by a correction."""
+    f = g.get("Finding", fid)
+    checks = [g.get("Validation", v) for v in g.into("VALIDATES", fid)]
+    checks = [v for v in checks if v["scope"] == "finding"]
+    corrected = max((g.get("Correction", c)["date"] for c in g.into("CORRECTS", fid)), default="")
+    current = [v for v in checks if v.get("finding_digest") == f["digest"] and v["date"] >= corrected]
+    return checks, current
+
+
+def tier(g: Graph, fid: str) -> str | None:
+    """full: a passing rerun of its figures and a passing reread of its cited source, both current.
+    single: one of the two passes and the other is recorded as not possible, with the reason.
+    None: neither."""
+    _, cur = _checks(g, fid)
+    has = lambda methods, result: any(v["method"] in methods and v["result"] == result for v in cur)
+    rerun, cite = has(RERUN, "pass"), has(CITATION, "pass")
+    if rerun and cite:
+        return "full"
+    if (rerun and has(CITATION, "not_possible")) or (cite and has(RERUN, "not_possible")):
+        return "single"
+    return None
+
+
 def publishable(g: Graph, fid: str) -> list[str]:
-    """Reasons a finding may not go into a post; empty when it may."""
+    """Reasons a finding may not go into a post; empty when it may. The bar is a passing rerun of its
+    figures plus a passing reread of its cited source; one alone counts only where the other is
+    recorded as not possible, and the finding then carries the lower tier."""
     f = g.get("Finding", fid)
     why = []
     if f["label"] == "unverified":
         why.append("labelled unverified")
-    passes = [g.get("Validation", v) for v in g.into("VALIDATES", fid)]
-    passes = [v for v in passes if v["scope"] == "finding" and v["result"] == "pass"]
-    current = [v for v in passes if v.get("finding_digest") == f["digest"]]
-    if not passes:
-        why.append("no passing check of this finding by name")
-    elif not current:
-        why.append("its text changed after the last passing check")
-    last = max((v["date"] for v in current), default=None)
-    later = [g.get("Correction", c) for c in g.into("CORRECTS", fid)]
-    if last and any(c["date"] > last for c in later):
-        why.append("corrected after the last passing check")
+    checks, cur = _checks(g, fid)
+    if not checks:
+        why.append("no check of this finding by name")
+    elif tier(g, fid) is None:
+        stale = [v for v in checks if v["result"] == "pass" and v not in cur]
+        if any(v.get("finding_digest") != f["digest"] for v in stale):
+            why.append("its text changed after the last passing check")
+        elif stale:
+            why.append("corrected after the last passing check")
+        for methods, what in ((RERUN, "rerun of its figures"), (CITATION, "reread of its cited source")):
+            mine = [v for v in cur if v["method"] in methods]
+            if not any(v["result"] in ("pass", "not_possible") for v in mine):
+                failed = [v for v in mine if v["result"] == "fail"]
+                why.append(f"its {what} failed" if failed else
+                           f"no passing {what}, and none recorded as not possible")
     sourced = bool(g.out("STATED_IN", fid)) or any(g.out("FROM_SOURCE", d) for d in g.out("DRAWS_ON", fid))
     if not sourced:
         why.append("no source behind any of its datasets")
@@ -216,7 +251,8 @@ def publishable(g: Graph, fid: str) -> list[str]:
 
 
 @action("attach_claim_to_post", "Say that a draft post states a finding. Refused unless the finding is "
-        "labelled, checked by name since it last changed, uncorrected since, and sourced.", [
+        "labelled, rerun and reread against its cited source since it last changed (or one of the two where "
+        "the other is recorded as not possible), uncorrected since, and sourced.", [
     P("post", "path"), P("finding", "str")], refs={"post": "PostDraft", "finding": "Finding"})
 def attach_claim_to_post(g, p, root):
     if g.get("PostDraft", p["post"])["status"] != "draft":
