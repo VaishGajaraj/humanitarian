@@ -284,3 +284,51 @@ volume scattering (vegetation, thatch, fences); a village whose surroundings wer
 cleared or burned too may show no contrast change. A dry-season event set would have
 little vegetation to lose. The 2024 hint may come from the season (razings at the
 start of the rains) rather than the razing.
+
+## Amendment 7 (17 December 2026): why is the 2024 AUC reversed?
+
+Written before any building footprint, Sentinel-2 scene or vegetation index for these
+sites has been pulled, and before the primary scores have been rerun. ROADMAP item 3
+under "Next directions from the literature".
+
+**Why.** The primary test gave an AUC of 0.21: the razed villages changed less than
+the same sites in 2021. A reversed result needs explaining, not only reporting. Two
+explanations are testable with open data: the 2024 season changed the land around the
+sites differently from the control year (vegetation), and the smallest villages have
+too little built material for C-band to see their loss (size).
+
+**Scores.** The primary VV backscatter change score exactly as in the main
+pre-registration (`--background none`), rerun with `score_run.py` on the scenes already
+downloaded, against the 2021 controls. The 2020 controls are reported, without a pass
+mark.
+
+**H7a, vegetation matching.** For each site and year, the median Sentinel-2 L2A NDVI
+inside the 200 m disc over clear pixels (scene classification classes 4 and 5), in the
+same pre and post windows as the radar scenes, from Planetary Computer. Vegetation change
+is post minus pre. Keep the half of the 41 site pairs (2024 against 2021) with the
+smallest absolute difference in vegetation change; ties go to the lower event id. Pass
+if the AUC on that half is at least 0.35 and the lower end of its 95% bootstrap interval
+(2,000 resamples of sites, seed 7) is above 0.21. Fail otherwise. If fewer than 30 sites
+have a clear NDVI value in all four windows, report the count and stop.
+
+**H7b, village size.** For each site, the total footprint area of buildings inside the
+200 m disc from Microsoft's Global ML Building Footprints (Planetary Computer
+`ms-buildings`). If fewer than 30 of the 41 discs hold any building there, use Google's
+Open Buildings v3 (confidence at least 0.7) instead and say so. Split the 41 into
+terciles by area (14, 13, 14, smallest first; ties go to the lower event id). Pass if the
+AUC in the top tercile exceeds the bottom tercile's by at least 0.10. The difference's
+bootstrap interval (same settings) is reported; with about 14 sites a group, it will be
+wide, and the result is labelled likely at best.
+
+**Exploratory, no pass mark.** The 28 communities Yale's report lists with no visible
+pattern of life afterwards against the 13 with some, if the report's appendix gives that
+status per community in a form that can be matched to the event ids without positions.
+
+**Publishing.** AUCs, intervals and tercile cut points in square metres rounded to the
+nearest 500 only. Per-site areas, NDVI values and scores stay in `local/`.
+
+**Known weaknesses.** Building footprint models miss thatch and mud huts, so small
+villages may read as empty; that would push H7b towards failing. Clear Sentinel-2 views
+in the rains (June onwards) may be few. Both tests reuse the 41 sites that produced the
+0.21, so a pass explains that result; it does not show radar can detect razings.
+

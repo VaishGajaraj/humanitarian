@@ -557,6 +557,18 @@ Ansaroul Islam to December 2016 (a recheck with 2016 changed no result). Log:
 `climate_extremism/VALIDATION.md`. Lesson kept: read the source in full before giving
 an onset year, not a search result.
 
+## Radar work session, 17 December 2026 (late evening)
+
+- **Worked.** The validation pass reproduced every headline number from fresh downloads,
+  and checking Yale's own report (not its news page) caught a wrong correction before it
+  spread further.
+- **Weak.** The Yale fix left a caveat as "unknown" when data already on disk could bound
+  it: the amendment 5 step test ends on 31 May, and the fire record gives dates. Now
+  bounded: at least 22 of the 41 had a fire flag by 31 May (`critique.md`).
+- **Correct next.** The reversed AUC (0.21) is still unexplained. Amendment 7 fixes two
+  tests before any data is pulled; run them next.
+
+
 ## Work session on the climate study, 18 December 2026 (GDELT against UCDP)
 
 - **What worked last session.** The Euphrates link was settled by one test written down

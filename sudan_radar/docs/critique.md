@@ -178,7 +178,12 @@ per-village dates. The test above compares scenes before 31 March with scenes af
 June, so the dating cannot explain the 0.21. Rebuilding at the 13 sites with some life
 back could blur their after-scenes [unverified]. The amendment 5 step test below uses
 dates only up to 31 May, so a village razed between 1 and 12 June has no after-date
-there; how many is unknown [unverified]. See `gapwatch/VALIDATION.md`.
+there. Bounded on 17 December from the VIIRS fire record already pulled for
+`fire_flags.md` (1 km discs, each site's own window): 23 of the 41 had a fire flag, and
+22 of those had their first flag by 31 May; fewer than 5 were first flagged between 1
+and 12 June, and none later. The other 18 had no flag, so their dates stay unknown. A
+fire flag is not the razing date, but for at least 22 of the 41 a fire came before the
+step test's last date [likely]. See `gapwatch/VALIDATION.md`.
 
 ## Amendment 5 result: the dry-months step test (16 December 2026)
 

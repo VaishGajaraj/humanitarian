@@ -536,6 +536,10 @@ it says nothing about other machines.
      the top built-up tercile exceeds the bottom tercile by 0.1 or more.
    - Why: a reversed signal is a finding, not a null, and it is the first question a
      radar reviewer would ask.
+   - State (17 Dec): pre-registered as amendment 7 in
+     `sudan_radar/docs/preregistration.md` (vegetation-matched half, building-area
+     terciles); no data pulled yet. Microsoft building footprints answer on Planetary
+     Computer.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published
