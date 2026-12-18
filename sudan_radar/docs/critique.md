@@ -273,3 +273,46 @@ What to watch:
   `fire_flags.md` and a note in EDITORIAL K: the hit rate is an upper bound, and 16 of 55
   burnings had no thermal detection at all. Lesson for the next pre-registration: record
   how the confirmed set was assembled and which inputs it shares with the test.
+
+## Amendment 7 result (18 December 2026): village size explains part of the reversal
+
+**Rerun of the primary score.** The VV change score was rerun on the scenes already on
+disk (117 of 117 scored). Against the 2021 controls it gives 0.21 again (0.208); against
+the 2020 controls 0.28. The reversal is not a scoring accident.
+
+**H7b, village size: passes the pre-registered mark, labelled [likely].** Building area
+inside each disc from Google's Open Buildings v3 (confidence at least 0.7); 37 of 41
+discs hold at least one building. Terciles cut at about 500 m² and 2,000 m².
+
+| Tercile by building area | AUC vs 2021 | AUC vs 2020 |
+|---|---|---|
+| Smallest (median about 0 m²) | 0.12 | 0.11 |
+| Middle (median about 1,500 m²) | 0.17 | 0.41 |
+| Largest (median about 3,500 m²) | 0.36 | 0.34 |
+
+Top minus bottom, against 2021: 0.24, 95% bootstrap interval 0.03 to 0.45 (2,000
+resamples, seed 7). The pass mark was 0.10. Larger villages separate better, as C-band
+physics predicts. But every tercile is still below 0.5: even the largest third of razed
+villages changed less than the same ground in 2021. Size explains part of the reversal,
+not all of it.
+
+**H7a, vegetation matching: not run.** The Sentinel-2 image files sit on a storage host
+this session is not allowed to reach (the catalogue answers, the pixels do not). Nothing
+was substituted. The reader is built and merged (`hcommon.s2ndvi`); it runs as soon as
+that host is allowed. H7a stays open with its pass mark unchanged.
+
+What to watch:
+- **Deviation from the pre-registration.** It named Microsoft's building footprints
+  first and Open Buildings only if fewer than 30 discs held a building. Microsoft's files
+  could not be fetched from here, so Open Buildings was used for reachability, not by the
+  pre-registered rule. The disc radius was 199 m (the mean half-height of the site
+  outlines) rather than 200 m.
+- The smallest tercile is mostly discs where the building model sees almost nothing.
+  Its AUC of 0.12 is the strongest reversal of all, which size alone cannot produce: an
+  empty disc should score near 0.5. Something in the land itself differs between 2024 and
+  2021, and that is what H7a was written to test.
+- Open Buildings misses thatch and mud huts, so "smallest" partly means "built in
+  materials the model cannot see". Two sites were not scored (39 razed, 78 controls).
+- About 13 sites a group; the interval is wide and the lower end sits just above zero.
+- The exploratory 28-against-13 split was not attempted: matching the report's
+  appendix to event ids without positions was not done in this session.

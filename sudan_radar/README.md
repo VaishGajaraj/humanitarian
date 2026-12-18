@@ -138,6 +138,7 @@ the misses were not cloud. See `docs/fire_flags.md`.
 - [ ] Coverage probe and run plan on a machine that can reach ASF
 - [x] Raster loading (GeoTIFF for Sentinel-1 RTC and coherence, NISAR GCOV) and an end-to-end scoring script
 - [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 razings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
+- [x] Amendment 7 (18 December 2026): village size explains part of the reversed result (largest third AUC 0.36, smallest 0.12, all below 0.5) [likely]; the vegetation test waits on a blocked image host. See `docs/critique.md`.
 - [x] A dry-season table (Yale's 14 Kutum communities, October 2024), pre-registered: could not run, because Sentinel-1 did not image those sites in 2022 or 2023 and once in 2024. See `docs/critique.md`.
 - [x] Per-site coverage counter (`scripts/pc_site_coverage.py`)
 - [x] Dry-months step test (amendment 5): fails; an exploratory VH darkening hint is pre-registered as amendment 6. See `docs/critique.md`.

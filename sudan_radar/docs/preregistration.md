@@ -332,3 +332,6 @@ villages may read as empty; that would push H7b towards failing. Clear Sentinel-
 in the rains (June onwards) may be few. Both tests reuse the 41 sites that produced the
 0.21, so a pass explains that result; it does not show radar can detect razings.
 
+
+**Amendment 7 outcome (18 December 2026).** H7b passed; H7a not run (Sentinel-2 pixel
+host not reachable from this session). Results and deviations in `critique.md`.
