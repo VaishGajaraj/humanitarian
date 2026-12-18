@@ -13,6 +13,23 @@ python -m hontology query claim sudan-fire       # everything to read before res
 python -m hontology actions                      # what an agent may change
 ```
 
+## The public toolkit
+
+For aid analysts, newsroom and open-source researchers, and US and allied policy staff:
+which findings here have been checked, and could free satellite radar see a crisis country
+in a given quarter? Country and quarter level only; `ontology/public.json` lists what is
+left out and why.
+
+```
+python -m hontology findings                     # findings with a passing rerun and a cited source
+python -m hontology coverage SDN 2024Q1          # "Yes. Free Sentinel-1 radar was dark over Sudan ..."
+python -m hontology countries                    # the countries the coverage ledger covers
+python -m hontology export out/ [--outlines ne_110m_admin_0_countries.geojson]
+```
+
+The same in Python: `from hontology.public import Toolkit; Toolkit(Path(".")).coverage("SDN", "2024 Q1")`.
+The public site publishes these exports under `api/`.
+
 | Path | What it is |
 |---|---|
 | `src/hontology/schema.py` | Object and link types, checked on every write. |
@@ -21,6 +38,8 @@ python -m hontology actions                      # what an agent may change
 | `src/hontology/policy.py` | Who may run what, where. |
 | `src/hontology/store.py` | Main (rebuilt, never stored), branches, merges and conflicts. |
 | `src/hontology/queries.py` | The canonical context queries. |
+| `src/hontology/public.py` | The public toolkit: gated findings, coverage lookup, exports. |
+| `public.json` | What the public toolkit and site leave out, and why. |
 | `schema.pg` | The same schema in Omnigraph's syntax, generated. |
 | `log/main.jsonl` | Every merged action, in order. |
 | `branches/` | Staged actions waiting for review. |

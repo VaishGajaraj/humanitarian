@@ -58,6 +58,10 @@ SHARE_EDGES = (0.05, 0.10, 0.25, 0.50, 0.75)
 SHARE_BIN_LABELS = ("under 5%", "5 to 10%", "10 to 25%", "25 to 50%", "50 to 75%", "75% or more")
 
 
+# Set by a public build: a test that drops a row on ontology/public.json's leave-out list.
+LEAVE_OUT = None
+
+
 class ViewError(ValueError):
     """A view that cannot be built honestly."""
 
@@ -223,6 +227,8 @@ def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Datase
         else:
             lines = [line for line in text.splitlines() if not line.startswith("#")]
             rows += list(csv.DictReader(io.StringIO("\n".join(lines))))
+    if LEAVE_OUT:
+        rows = [r for r in rows if not LEAVE_OUT(r)]
     for rule in spec.get("filter", []):
         if "in_dataset" in rule:
             keys = {str(r.get(rule.get("key", rule["column"]))) for r in loaded[rule["in_dataset"]].rows}
@@ -807,8 +813,9 @@ def latest_notice(view: dict) -> dict | None:
 
 def page(title: str, body: str, config: dict, depth: int = 0, description: str = "") -> str:
     up = "../" * depth
-    nav = (f'<a href="{up}index.html">All tools</a><a href="{up}how-to-read.html">How to read this</a>'
-           f'<a href="{esc(config["repo_url"])}">Code and data</a>')
+    data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
+    nav = (f'<a href="{up}index.html">All tools</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
+           f'<a href="{esc(config['repo_url'])}">Code and data</a>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -834,7 +841,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
 No position of a person, village or site is published here.</p>
 </div></footer>
 <div class="tip" role="status" aria-live="polite" hidden></div>
-<script src="{up}static/site.js" defer></script>
+<script src="{up}static/site.js" defer></script>{config.get("extra_script", "")}
 </body>
 </html>
 """
@@ -1030,7 +1037,7 @@ def how_to_read_page(config: dict) -> str:
 <article class="view prose">
 <h1>How to read this site</h1>
 <h2>Labels</h2>
-<p>Quoted from <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
+<p>Quoted from <a href="{esc(config['repo_url'])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
 <dl class="labels">{labels}</dl>
 <h2>Colours on the maps and grids</h2>
 <p>A stronger blue means a larger share: deeper in light mode, brighter in dark mode. The 25% step is the ledgers' own rule for a dark spell.
@@ -1061,13 +1068,37 @@ def load_views(only: list[str] | None = None) -> list[dict]:
     return views
 
 
-def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None) -> list[BuiltView]:
+def public_toolkit():
+    """The ontology's public toolkit, imported from the repository (standard library only)."""
+    src = str(ROOT / "ontology" / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from hontology.public import Toolkit  # noqa: PLC0415
+
+    return Toolkit(ROOT)
+
+
+def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None,
+          public: bool = False) -> list[BuiltView]:
+    global LEAVE_OUT
     config = json.loads((SITE / "site.json").read_text(encoding="utf-8"))
+    kit = None
+    LEAVE_OUT = None
+    if public:
+        # Only findings the ontology gives the full tier (a passing rerun and a cited
+        # source), and no row on the leave-out list.
+        kit = public_toolkit()
+        gated = kit.public_ids()
+        only = [v for v in (only or gated) if v in gated]
+        LEAVE_OUT = lambda row: not kit.allowed(row)  # noqa: E731
+        config["public"] = True
     config["repo_url"] = f"https://github.com/{config['repo']}"
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
     names = Names()
     world = WorldMap(cache or SITE / ".cache", enabled=use_map and out is not None)
+    if public and not only:
+        raise ViewError("no finding passes the public gate; nothing to publish")
     built = [build_view(v, names, world, config) for v in load_views(only)]
     if out is None:
         return built
@@ -1088,8 +1119,71 @@ def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, 
     (out / "index.html").write_text(index_page(built, config), encoding="utf-8")
     (out / "how-to-read.html").write_text(how_to_read_page(config), encoding="utf-8")
     (out / "data" / "index.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    if kit is not None:
+        outlines = (cache or SITE / ".cache") / "ne_110m_admin_0_countries.geojson"
+        files = kit.write(out / "api", outlines if world.paths else None)
+        page_config = dict(config, extra_script='\n<script src="static/lookup.js" defer></script>')
+        (out / "data.html").write_text(data_page(kit, files, page_config), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return built
+
+
+def data_page(kit, files: list[str], config: dict) -> str:
+    countries = kit.countries()
+    options = "".join(f'<option value="{esc(c["iso3"])}">{esc(c["name"])}</option>' for c in countries)
+    left_out = ", ".join(e["name"] for e in kit.left_out)
+    geo = ('<li><a href="api/coverage.geojson">coverage.geojson</a>: the same, on Natural Earth country '
+           'outlines (public domain), one feature per country with every quarter as a property.</li>'
+           if "coverage.geojson" in files else "")
+    body = f"""<div class="data-page">
+<section class="intro">
+<h1>Was free radar watching?</h1>
+<p class="lede">For aid analysts, newsroom and open-source researchers, and US and allied policy
+staff. Before you lean on a satellite claim about a crisis country, check whether the free
+Sentinel-1 radar archive could have seen that country in that quarter, and which findings here
+have been checked.</p>
+</section>
+<section class="group" aria-labelledby="lookup-h">
+<h2 id="lookup-h">Look up a country and quarter</h2>
+<form id="lookup" class="lookup">
+<label for="lk-country">Country</label>
+<select id="lk-country" name="country">{options}</select>
+<label for="lk-period">Quarter</label>
+<select id="lk-period" name="period" disabled><option>Loading quarters</option></select>
+<button type="submit">Check</button>
+</form>
+<p id="lk-answer" class="lookup-answer" role="status" aria-live="polite">Pick a country and a quarter.</p>
+<noscript><p>The lookup needs JavaScript. The same answers are in the files below.</p></noscript>
+<p>A country counts as dark in a quarter when at least a quarter of its land got fewer than three
+radar passes, the rule in <a href="{esc(config['repo_url'])}/blob/main/{esc(kit.provenance()['method'])}">the
+ledger's method</a>. Country and quarter level only.</p>
+</section>
+<section class="group" aria-labelledby="files-h">
+<h2 id="files-h">Download or call it</h2>
+<p>Plain files, rebuilt from the repository on every change, so they also work as a read-only API.</p>
+<ul>
+<li><a href="api/findings.json">findings.json</a>: the findings that passed the check (a passing
+rerun and a cited source), with their caveats, sources, checks and corrections.</li>
+<li><a href="api/coverage.csv">coverage.csv</a> and <a href="api/coverage.json">coverage.json</a>:
+every crisis country and quarter, free Sentinel-1 radar passes and dark share, and NISAR where it exists.</li>
+<li><code>api/coverage/&lt;ISO3&gt;.json</code>, for example <a href="api/coverage/SDN.json">SDN.json</a>:
+one country's quarters. <a href="api/countries.json">countries.json</a> lists the codes.</li>
+{geo}
+</ul>
+<pre><code>curl -s https://vaishgajaraj.github.io/humanitarian/api/coverage/SDN.json</code></pre>
+<p>Or run it yourself from the repository:</p>
+<pre><code>pip install -e ./common -e ./ontology
+python -m hontology coverage SDN 2024Q1
+python -m hontology export out/</code></pre>
+</section>
+<section class="group" aria-labelledby="out-h">
+<h2 id="out-h">What this edition leaves out</h2>
+<p>Findings that have not passed the check, any position of a person, village or site, and rows for
+{esc(left_out)}. The reasons are in <a href="{esc(config['repo_url'])}/blob/main/ontology/public.json">ontology/public.json</a>.</p>
+</section>
+</div>
+"""
+    return page("Lookup and data", body, config, description="Was free satellite radar watching a crisis country in a given quarter?")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1099,11 +1193,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-map", action="store_true", help="leave the country map out")
     parser.add_argument("--cache", type=Path, help="where to keep the Natural Earth download")
     parser.add_argument("--view", action="append", help="build only this view (repeatable)")
+    parser.add_argument("--public", action="store_true",
+                        help="the public edition: only gated findings, leave-out list applied, lookup and exports")
     args = parser.parse_args(argv)
     if not args.check and args.out is None:
         parser.error("give --out, or --check")
     try:
-        built = build(None if args.check else args.out, use_map=not args.no_map, cache=args.cache, only=args.view)
+        built = build(None if args.check else args.out, use_map=not args.no_map, cache=args.cache, only=args.view,
+                      public=args.public)
     except ViewError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

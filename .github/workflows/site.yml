@@ -1,8 +1,10 @@
 name: site
 
-# Builds the static site in site/ from committed results and keeps it as an artifact.
-# Publishing to GitHub Pages runs only when started by hand (workflow_dispatch with
-# deploy set), and only after Pages has been switched on for the repository.
+# Builds the static site in site/ from committed results. The public edition (only
+# findings that pass the ontology's gate, leave-out list applied, lookup and exports)
+# goes to GitHub Pages on every push to main; the full edition is kept as an artifact.
+# Publishing needs Pages switched on with "GitHub Actions" as the source; until then the
+# deploy step tries to switch it on and, if it cannot, fails without failing the run.
 on:
   push:
     branches: [main]
@@ -31,8 +33,14 @@ jobs:
         run: python -m pip install pytest
       - name: Site builder tests
         run: python -m pytest -q site/tests
-      - name: Build
-        run: python site/build.py --out site/_build
+      - name: Build the full edition
+        run: python site/build.py --out site/_full
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-full
+          path: site/_full
+      - name: Build the public edition
+        run: python site/build.py --public --out site/_build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/_build
@@ -66,9 +74,13 @@ jobs:
           path: browser-check
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy
-    needs: build
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.deploy)
+    needs: [build, browser]
     runs-on: ubuntu-latest
+    continue-on-error: true
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
@@ -76,5 +88,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - id: deployment
         uses: actions/deploy-pages@v4
