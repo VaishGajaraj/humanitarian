@@ -200,6 +200,8 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
     python scripts/self_blinding.py   # pre-registered: does jamming hide aircraft?
     python scripts/self_blinding_ring.py   # the same, each day judged from the neighbours
+    scripts/run_gaps.sh            # cruise time and gaps per square-day (test H5)
+    python scripts/jamming_gaps.py    # pre-registered: dropouts at cruise on jammed days
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).

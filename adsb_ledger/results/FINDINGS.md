@@ -114,6 +114,33 @@ What this changes: with the entry rule loosened, there is still no sign that jam
 silences open flight tracking in the typical square. The loss stays a tail, concentrated
 where EASA warns of interference.
 
+## Q. Jammed days do not double short dropouts at cruise either
+
+Pre-registered (README, "Pre-registered test: on jammed days, do aircraft drop out more
+often at cruise?", commit ddda49b, before any gap was counted), results in
+`jamming_gaps.md`. Findings O and P count heard 15-minute slots, so a two-minute dropout
+still counts as heard. The archive keeps positions only (no points without one in 5.9
+million checked), so a dropout shows as a gap between an aircraft's points. At 25,000 ft
+or higher a gap over 60 seconds is rare: 0.5% of intervals in the check.
+
+- 269 squares qualify (2,202 jammed and 2,965 clean square-days with an hour of cruise).
+  Median difference in log2 gaps per cruise hour, jammed minus clean: +0.068, a ratio of
+  1.05; 139 squares higher; p 0.037. The tilt is there but small. Not supported: the test
+  needed gaps at least twice as frequent.
+- Pooled over all qualifying square-days, gaps per cruise hour were 0.40 on jammed days and
+  0.45 on clean days.
+- A quarter of squares did see at least twice the rate on jammed days. Squares mainly
+  inside EASA's named regions have a median of +0.205 (1.15 times), squares elsewhere
+  -0.182.
+- Limits: the day label still needs the square's own 200 judged positions, so days when
+  jamming removed nearly all positions drop out, as in O. Receivers are not in the
+  archive, so a receiver going offline can make a gap. Gaps crossing several squares are
+  credited to the square at their midpoint.
+
+What this changes: finding O's "heard as fully" holds at the level of short dropouts too,
+for the typical square. The extra loss on jammed days is again a modest tilt, larger where
+EASA warns of interference. O can be cited with that caveat and this check beside it.
+
 ## Limits
 
 - This measures adsb.lol, the one network whose full history is open. Other trackers have

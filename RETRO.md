@@ -556,3 +556,15 @@ and no made-up data sits outside tests. Of 14 cited sources, 4 lines were fixed:
 Ansaroul Islam to December 2016 (a recheck with 2016 changed no result). Log:
 `climate_extremism/VALIDATION.md`. Lesson kept: read the source in full before giving
 an onset year, not a search result.
+
+## Dropouts at cruise on jammed days, 18 December 2026 (early)
+
+What worked: the second jamming test merged cleanly, and the claims check on the flight
+and manifesto work found only two source wordings to fix. Weakest point: findings O and P
+count 15-minute slots, so an aircraft that loses its position for a minute or two still
+counts as heard, and the write-up rightly said O should not be cited outside the repo
+until that was checked. Correction: checked the archive first (positions only, no
+position-less points in 5.9 million), then pre-registered a test of gaps over 60 seconds
+at cruise (commit ddda49b) and counted all 35 days again. Result: not supported, a ratio
+of 1.05 with p 0.04; a quarter of squares double, mostly in EASA's regions. Still weak:
+the day label needs the square's own positions, and receivers are not in the archive.
