@@ -39,7 +39,8 @@ sources against our findings (`research/2026-12-17-reading-list/`,
   could not enter the test. Next: a pre-registered test of the low-NIC hints outside
   EASA's regions against published notices. The version where each day is judged from
   the eight neighbouring squares, so a square's quiet days can enter (finding P, 17 Dec),
-  was pre-registered and not supported either (median 0, p 0.94). Safety: countries only in public; no aircraft tracks,
+  was pre-registered and not supported either (median 0, p 0.94). Short dropouts at cruise (finding Q, 18 Dec) were tested
+  the same way and are not twice as frequent on jammed days (ratio 1.05, p 0.04). Safety: countries only in public; no aircraft tracks,
   no receiver locations, no emitter localisation.
 - **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product:
@@ -589,6 +590,9 @@ it says nothing about other machines.
      hour in jammed squares as in matched squares with similar receiver counts.
    - Why: Aireon shows jammed aircraft transmit without positions. Until this is checked,
      finding O should not be cited outside the repo.
+   - Done 18 Dec (finding Q): the archive keeps positions only; gaps over 60 s at cruise
+     run 1.05 times as often on jammed days (p 0.04), not the pre-registered twice. Not
+     supported. O may be cited with Q beside it.
 
 8. **Rainfall product swap, with vegetation as referee.** (climate_extremism; next, now
    that GDELT-versus-UCDP is done)

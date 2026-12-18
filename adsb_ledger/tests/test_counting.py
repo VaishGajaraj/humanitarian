@@ -91,3 +91,39 @@ def test_self_blinding_ring_labels_from_neighbours(tmp_path):
     assert (heard, flown, own) == (40, 60, 0)
     assert abs(low - 30 / 250) < 1e-9
     assert sr.label(days[(0, 0)]) == [(True, 40 / 60)]
+
+
+def test_day_gaps_credits_midpoint_and_counts_only_cruise_gaps():
+    from day_gaps import parse_trace
+
+    pts = [
+        [0, 10.5, 20.5, 35000, 450, 90, 0, 0, None, "adsb_icao"],
+        [20, 10.5, 20.55, 35000, 450, 90, 0, 0, None, "adsb_icao"],
+        # 120 s later about 28 km on: a gap at about 450 knots
+        [140, 10.5, 20.81, 35000, 450, 90, 0, 0, None, "adsb_icao"],
+        # below cruise breaks the chain
+        [160, 10.5, 20.86, 20000, 450, 90, 0, 0, None, "adsb_icao"],
+        [180, 10.5, 20.91, 35000, 450, 90, 0, 0, None, "adsb_icao"],
+        [200, 10.5, 20.96, 35000, 450, 90, 0, 0, None, "adsc"],
+    ]
+    out = parse_trace({"timestamp": 0, "trace": pts})
+    assert out == {(10, 20): [140.0, 1]}
+
+
+def test_jamming_gaps_units_need_an_hour_of_cruise(tmp_path):
+    import jamming_gaps
+
+    cells, gaps = tmp_path / "cells", tmp_path / "gaps"
+    cells.mkdir()
+    gaps.mkdir()
+    head = "lat0,lon0,heard,unheard,aircraft,nic_n,nic_low\n"
+    (cells / "d1.csv").write_text(head + "0,0,60,0,5,300,60\n")   # jammed
+    (cells / "d2.csv").write_text(head + "0,0,60,0,5,300,3\n")    # clean
+    (cells / "d3.csv").write_text(head + "0,0,60,0,5,300,15\n")   # in between: dropped
+    (gaps / "d1.csv").write_text("lat0,lon0,cruise_s,gaps\n0,0,7200,4\n")
+    (gaps / "d2.csv").write_text("lat0,lon0,cruise_s,gaps\n0,0,1800,0\n")  # under an hour
+    (gaps / "d3.csv").write_text("lat0,lon0,cruise_s,gaps\n0,0,7200,9\n")
+    u = jamming_gaps.units(cells, gaps)
+    assert list(u) == [(0, 0)]
+    assert [(j, s, n) for j, _, s, n in u[(0, 0)]] == [(True, 7200, 4)]
+    assert abs(u[(0, 0)][0][1] - jamming_gaps.log2_rate(7200, 4)) < 1e-12

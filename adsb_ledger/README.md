@@ -138,6 +138,49 @@ eight squares around it, so the square's own silent days can enter.
   coordinate or list of jammed places. Code: `scripts/self_blinding_ring.py`, using
   `hcommon.stats.within_unit_permutation`.
 
+## Pre-registered test: on jammed days, do aircraft drop out more often at cruise? (17 December 2026)
+
+Written and committed before any gap was counted. Tests O and P count heard 15-minute
+slots, so an aircraft that loses its position for two minutes still counts as heard
+that slot. Aireon reports that jammed aircraft keep transmitting but without positions.
+A check of the archive (4,000 traces, 5.9 million points from 15 November 2026, done
+before this was written) found no points without a position, so the archive keeps
+positions only and a dropout shows as a gap in the trace. At 25,000 ft or higher, 98% of
+the intervals between an aircraft's points were 20 seconds or less and 0.5% were longer
+than 60 seconds, so a gap over 60 seconds is rare in ordinary flight.
+
+- Counting (`scripts/day_gaps.py`, the same 35 sample days, the same archive route): for
+  each pair of consecutive points of one aircraft, both at barometric altitude 25,000 ft
+  or higher, neither of type "adsc", at most 4 hours apart, the interval is credited to
+  the 1 degree square of its great-circle midpoint. Per square and day: cruise seconds
+  (the sum of all such intervals) and gaps (intervals longer than 60 seconds with an
+  implied speed of 150 to 600 knots). Counts only, no aircraft id, into the git-ignored
+  `cache/gaps/`.
+- Day labels: test O's own rule from `cache/cells/` (the square's own 200 judged
+  positions; jammed at a low-NIC share of 10% or more, clean at 2% or less). A square-day
+  also needs at least one hour of cruise time.
+- Matching: each square is compared with itself on clean days, which holds its receivers
+  and routes roughly fixed. A square qualifies with at least 3 jammed and 3 clean days.
+- Value per square-day: log2 of (gaps + 0.5) per cruise hour. Per square, the mean on
+  jammed days minus the mean on clean days.
+- H5. The median of that difference across qualifying squares is at least 1, that is
+  gaps at least twice as frequent on jammed days. Tested one-sided by shuffling jammed and
+  clean labels among each square's own days (5,000 draws, seed 20261219, with
+  `hcommon.stats.within_unit_permutation` on the negated values). Supported if p is below
+  0.05 and the median difference is at least 1. With fewer than 20 qualifying squares the
+  test is inconclusive.
+- Described, not tested: the pooled gap rate on jammed and clean square-days; the share
+  of squares with a difference of 1 or more; squares inside and outside EASA's named
+  regions, read as in test O.
+- Known biases, stated now: the day label needs 200 judged positions, so days when
+  jamming removed nearly all positions still drop out, as in test O. A low NIC can come
+  from old equipment. A gap can come from a receiver going offline that day; receivers
+  are not in the archive. Gaps crossing several squares are credited to one.
+- What a result would mean: supported, finding O's "heard as fully" holds for 15-minute
+  slots but hides short dropouts, and O should say so; not supported, O stands as
+  written for cruise traffic.
+- Output: totals and medians only, in `results/jamming_gaps.md`.
+
 ## What this will not do
 
 No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
@@ -157,6 +200,8 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python scripts/overlap_radar.py   # descriptive: crisis countries dark to radar and flights
     python scripts/self_blinding.py   # pre-registered: does jamming hide aircraft?
     python scripts/self_blinding_ring.py   # the same, each day judged from the neighbours
+    scripts/run_gaps.sh            # cruise time and gaps per square-day (test H5)
+    python scripts/jamming_gaps.py    # pre-registered: dropouts at cruise on jammed days
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).
