@@ -556,3 +556,16 @@ and no made-up data sits outside tests. Of 14 cited sources, 4 lines were fixed:
 Ansaroul Islam to December 2016 (a recheck with 2016 changed no result). Log:
 `climate_extremism/VALIDATION.md`. Lesson kept: read the source in full before giving
 an onset year, not a search result.
+
+## Work session on the climate study, 18 December 2026 (GDELT against UCDP)
+
+- **What worked last session.** The Euphrates link was settled by one test written down
+  first, and the claims check reproduced every sampled number from fresh downloads.
+- **What was weak.** The Amendment 3 write-up called the one Lake Chad placebo hit "of the
+  size expected by chance" without counting. Counted now: 1 of 45 intervals in that table
+  excludes zero, against about 2.25 expected at 95%. The sentence in
+  `results/events/tests.md` now gives the count, and `climex.events.chance_hits` reports it
+  for any such table, so every later panel test prints its own count.
+- **The bigger weakness.** Every event test so far rested on one hand-curated record
+  (UCDP). Part 3 adds the largest open machine-coded record, GDELT 1.0, pre-registered in
+  `climate_extremism/PREREGISTRATION_gdelt.md` and pushed before any GDELT row was read.
