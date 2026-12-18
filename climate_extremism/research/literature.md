@@ -4,6 +4,9 @@ A survey run by research helpers on Dec 17, 2026. Each line carries a label:
 **confirmed** (read in the paper itself), **likely** (abstract or several agreeing
 summaries) or **unverified** (one summary or snippet).
 
+Where the claim came from in US policy, and a verdict on this study's usefulness
+(18 Dec 2026): [claim_origins.md](claim_origins.md).
+
 Citation check, Dec 17 (validation pass): every paper below was looked up on its
 publisher page, DOI, PubMed record or a repository copy. All ten exist with the
 authors, year and venue given, except the Burke et al. item, whose venue and figure were
