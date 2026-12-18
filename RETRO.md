@@ -569,3 +569,14 @@ an onset year, not a search result.
 - **The bigger weakness.** Every event test so far rested on one hand-curated record
   (UCDP). Part 3 adds the largest open machine-coded record, GDELT 1.0, pre-registered in
   `climate_extremism/PREREGISTRATION_gdelt.md` and pushed before any GDELT row was read.
+- **Result.** GDELT follows UCDP month to month in 3 of 5 areas (Lake Chad 0.42, Liptako
+  0.45, Euphrates and Tigris 0.65; Mali 0.28 just under the bar; southern Somalia 0.01),
+  so the tracking test failed as written. With the Amendment 3 model GDELT shows no rain
+  link anywhere: 0 of 45 intervals exclude zero, as predicted. The no-link answer no
+  longer rests on UCDP alone (`climate_extremism/results/gdelt/tests.md`).
+- **Reusable.** `hcommon.gdelt` (download, filter and read GDELT daily files for any area
+  and event type) and `hcommon.stats.block_bootstrap_corr` (two monthly series, block
+  bootstrap); `climex.events.decisive_panel` runs the Amendment 3 model on any event
+  outcome.
+- **Lesson kept.** Six days are missing from GDELT's own archive; a fetch log that
+  records "not found" separately from errors made that visible instead of a silent gap.
