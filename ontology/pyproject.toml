@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hontology"
+version = "0.1.0"
+description = "Typed objects, links and validated actions over the humanitarian repo's findings, sources and checks."
+requires-python = ">=3.10"
+# Needs hcommon (../common) for its safety checks; install it from that folder, never from PyPI.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

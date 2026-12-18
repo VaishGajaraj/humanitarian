@@ -1,0 +1,122 @@
+"""Tests run on the repository's own committed files; nothing here is made up except
+the deliberately bad values that the checks must refuse."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from hontology import actions as A
+from hontology.graph import Graph
+from hontology.ingest import ingest
+from hontology.policy import decide
+from hontology.queries import area_events, claim_context, readiness, search, source_impact
+from hontology.schema import SchemaError, to_pg
+from hontology.store import Refused, Store
+
+ROOT = Path(__file__).resolve().parents[2]
+POST = "posts/drafts/02-the-war-europes-free-radar-didnt-see.md"
+
+
+@pytest.fixture()
+def store(tmp_path):
+    home = tmp_path / "ontology"
+    (home / "log").mkdir(parents=True)
+    shutil.copy(ROOT / "ontology/log/main.jsonl", home / "log/main.jsonl")
+    return Store(ROOT, home)
+
+
+def test_ingest_builds_a_valid_graph_from_committed_files():
+    g = ingest(ROOT)
+    assert g.validate() == []
+    assert len(g.all("Finding")) == len(list((ROOT / "site/views").glob("*.json")))
+    assert len(g.all("Event")) == 165  # 55 reported, 110 control windows in sudan_radar/data
+    for (t, k), props in g.objects.items():
+        assert not {"lat", "lon", "latitude", "longitude", "geometry", "coordinates"} & set(props)
+
+
+def test_committed_log_replays_and_schema_file_is_current(store):
+    assert store.check() == []
+    assert (ROOT / "ontology/schema.pg").read_text(encoding="utf-8") == to_pg()
+
+
+def test_schema_refuses_untyped_and_unsafe_writes():
+    g = Graph()
+    with pytest.raises(SchemaError):
+        g.put("Area", {"id": "SDN", "level": "country", "name": "Sudan", "extra": "blob"})
+    with pytest.raises(SchemaError):
+        g.put("Area", {"id": "SDN", "level": "planet", "name": "Sudan"})
+    with pytest.raises(ValueError):
+        g.put("Area", {"id": "SDN", "level": "country", "name": "near 13.6291, 25.3490"})
+    with pytest.raises(SchemaError):
+        g.put("Area", {"id": "SDN", "level": "country", "name": "Sudan", "lat": "13"})
+    with pytest.raises(SchemaError):
+        g.link("IN_AREA", "no-such-event", "SDN")
+
+
+def test_policy():
+    assert decide("agent", "verify_stats", "branch")[0]
+    assert not decide("agent", "verify_stats", "main")[0]
+    assert not decide("agent", "approve_post", "branch")[0]
+    assert decide("owner", "approve_post", "branch")[0]
+    assert not decide("agent", "merge", "main")[0]
+    assert decide("reviewer", "merge", "main")[0]
+    assert not decide("stranger", "verify_stats", "branch")[0]
+
+
+def test_post_guardrail_needs_a_current_passing_check(store):
+    g = store.main()
+    # sudan-fire has only an area-level log, never a check by name
+    with pytest.raises(A.PreconditionError):
+        A.run("attach_claim_to_post", {"post": POST, "finding": "sudan-fire"}, g, ROOT)
+    # radar-crisis was recomputed on 2026-12-18 and passes...
+    assert A.publishable(g, "radar-crisis") == []
+    # ...until its wording changes after the check
+    changed = g.copy()
+    f = changed.objects[("Finding", "radar-crisis")]
+    f["digest"] = "0000000000000000"
+    assert "its text changed after the last passing check" in A.publishable(changed, "radar-crisis")
+
+
+def test_branch_stage_diff_merge(store):
+    with pytest.raises(Refused):
+        store.stage("t", "approve_post", {"post": POST}, "agent")
+    store.stage("t", "link_preregistration",
+                {"finding": "radar-crisis", "preregistration": "sudan_radar/docs/preregistration.md"}, "agent")
+    assert store.diff("t")["links_added"] == ["TESTS: radar-crisis -> sudan_radar/docs/preregistration.md"]
+    with pytest.raises(Refused):
+        store.merge("t", "agent")
+    assert store.merge("t", "reviewer") == 1
+    assert "sudan_radar/docs/preregistration.md" in store.rebuild().out("TESTS", "radar-crisis")
+
+
+def test_merge_refuses_when_main_changed_under_the_branch(store, monkeypatch):
+    store.stage("t", "record_correction", {"finding": "radar-crisis", "date": "2026-12-18", "kind": "corrected",
+                                           "text": "test wording", "doc": "gapwatch/VALIDATION.md"}, "agent")
+    real = store.rebuild
+
+    def moved():
+        g = real()
+        g.objects[("Finding", "radar-crisis")]["text"] += " (reworded)"
+        return g
+
+    monkeypatch.setattr(store, "rebuild", moved)
+    with pytest.raises(Refused, match="changed on main"):
+        store.merge("t", "reviewer")
+    assert (store.branches / "t.jsonl").exists()  # nothing written
+
+
+def test_queries_on_real_data(store):
+    g = store.main()
+    ctx = claim_context(g, "sudan-fire")
+    assert ctx["corrections"] and ctx["validations"][0]["scope"] == "area"
+    assert "yale-hrl-2026-03-razing" in [s["id"] for s in ctx["sources"]]
+    assert {r["finding"] for r in readiness(g) if not r["why_not"]} >= {"radar-crisis"}
+    assert "radar-crisis" in source_impact(g, "mpc-sentinel-1-grd")["findings"]
+    sdn = area_events(g, "SDN")
+    assert sdn["events"] == {"burned": 55, "control": 110} and sdn["reported_without_a_control"] == []
+    assert search(g, "razed villages fire")[0]["id"] == "sudan-fire"
+    json.dumps(ctx)
