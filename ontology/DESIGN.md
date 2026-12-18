@@ -220,8 +220,8 @@ Answered on 18 Dec 2026:
    2024), and Yale HRL's own text ("deliberately burned down at least 41 rural farming
    communities"). Yale's titles say "razed" and "systematic razing", and its El Fasher note
    says "razed by apparent arson". So `events_yale_hrl_2024.csv` already uses the common
-   word and is unchanged. "Razed" stays right where the repo quotes Yale's report. The
-   site's own wording, which switched to "razed" on 17 Dec, is a separate choice.
+   word and is unchanged. The rest of the repo was switched back to "burned" the same
+   day, with Yale's titles still quoted as written (`research/2026-12-18-burned-not-razed.md`).
 
 Still open:
 

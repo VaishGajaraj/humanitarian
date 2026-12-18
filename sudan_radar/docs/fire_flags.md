@@ -6,10 +6,10 @@ nothing per site.
 
 ## Headline
 
-**About half of the confirmed razed or burned villages carried a VIIRS fire flag within 1 km
+**About half of the confirmed burned villages carried a VIIRS fire flag within 1 km
 during their window, and the misses were not caused by cloud** [confirmed for this
 product and these 55 villages]. In North Darfur, 23 of the 41 villages Yale HRL confirmed
-razed between 31 March and 12 June 2024 had a flag (56%), against 18 of 164 discs of the
+burned between 31 March and 12 June 2024 had a flag (56%), against 18 of 164 discs of the
 same size 5 km away (11%) and 4 of the same 41 places over the same weeks of 2025 (10%).
 For the 14 Kutum villages burned 2 to 12 October 2024, 8 had a flag (57%), against 7 of 56
 shifted discs (12%) and 1 of 14 a year later (7%). The burned villages beat the shifted
@@ -23,7 +23,7 @@ slightly more than half did.
 
 | Set | Discs | With a flag, any confidence (7 to 9) | Nominal or high only (8 to 9) | Clear looks, median (range) | Cloudy looks, median (range) |
 |---|---|---|---|---|---|
-| North Darfur, razed | 41 | 23 (56%) | 19 (46%) | 281 (37 to 409) | 11 (0 to 19) |
+| North Darfur, burned | 41 | 23 (56%) | 19 (46%) | 281 (37 to 409) | 11 (0 to 19) |
 | North Darfur, shifted 5 km | 164 | 18 (11%) | 16 (10%) | 281 (36 to 412) | 11 (0 to 22) |
 | North Darfur, same weeks 2025 | 41 | 4 (10%) | 4 (10%) | 310 (53 to 444) | 6 (0 to 12) |
 | Kutum, burned | 14 | 8 (57%) | 7 (50%) | 42 (38 to 45) | 4 (2 to 7) |
@@ -90,7 +90,7 @@ published.
 ### Do the open lists all lean on fire data? (survey, 17 December)
 
 I read the methods of every Yale HRL report on Sudan listed on its reports page that
-names burned or razed communities with positions [confirmed for the reports read]:
+names burned communities with positions [confirmed for the reports read]:
 
 | Report | Communities with positions | Per-village fire check | Used fire data to find or date |
 |---|---|---|---|

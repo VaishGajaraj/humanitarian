@@ -42,7 +42,7 @@ war's first two years (label for the timing of the burnings: likely, since repor
 ## 16 December 2026: the first real run, and it does not detect the burnings
 
 **What was run.** Sentinel-1 RTC backscatter from Planetary Computer, descending
-track 138, for Yale HRL's 41 North Darfur communities razed between 31 March and
+track 138, for Yale HRL's 41 North Darfur communities burned between 31 March and
 12 June 2024, against the same 41 sites over the same dates in 2021 (primary
 controls) and 2020 (secondary), as fixed in amendment 3 before any scene was scored.
 39 sites in each class were scored; 3 of the 123 site-years had no usable stack and
@@ -80,7 +80,7 @@ The last row is the one that matters. Two pre-war years, with no reported damage
 either, differ from each other about as strongly as 2024 differs from them. So the
 "burned sites changed less" pattern cannot be put down to the burning (label: likely).
 The change between the dry-season scenes and the early-rains scenes moves a lot from
-one year to the next, and a razing does not stand out against that.
+one year to the next, and a burning does not stand out against that.
 
 **What this says about the hypotheses.**
 
@@ -108,10 +108,10 @@ one year to the next, and a razing does not stand out against that.
    unreported villages, or earlier years) is clean.
 
 **What follows.** C-band backscatter, scored this way, is not a usable detector of
-razed villages in North Darfur when the after-scenes fall in the early rains
+burned villages in North Darfur when the after-scenes fall in the early rains
 (label: confirmed for this setup; not tested for other windows, tracks or regions).
 The next useful tests are, in order: a burned-village table with a dry-season window,
-so the after-scenes are dry too; coherence, which a razing should break even where
+so the after-scenes are dry too; coherence, which a burning should break even where
 brightness barely moves; and NISAR's L-band once there are events after June 2026.
 Nothing here is a new detection, and no per-site score or location is published.
 
@@ -172,22 +172,22 @@ and radar could flag candidate sites for optical review, never confirm a burning
 its own.
 
 
-**Checked 17 December against Yale's report.** The report finds all 41 razed between 31
+**Checked 17 December against Yale's report.** The report finds all 41 burned between 31
 March and 12 June 2024 and 28 of them with no visible life afterwards; it gives no
 per-village dates. The test above compares scenes before 31 March with scenes after 12
 June, so the dating cannot explain the 0.21. Rebuilding at the 13 sites with some life
 back could blur their after-scenes [unverified]. The amendment 5 step test below uses
-dates only up to 31 May, so a village razed between 1 and 12 June has no after-date
+dates only up to 31 May, so a village burned between 1 and 12 June has no after-date
 there. Bounded on 17 December from the VIIRS fire record already pulled for
 `fire_flags.md` (1 km discs, each site's own window): 23 of the 41 had a fire flag, and
 22 of those had their first flag by 31 May; fewer than 5 were first flagged between 1
 and 12 June, and none later. The other 18 had no flag, so their dates stay unknown. A
-fire flag is not the razing date, but for at least 22 of the 41 a fire came before the
+fire flag is not the burning date, but for at least 22 of the 41 a fire came before the
 step test's last date [likely]. See `gapwatch/VALIDATION.md`.
 
 ## Amendment 5 result: the dry-months step test (16 December 2026)
 
-**Pre-registered test: fails.** Scored 37 of the 41 razed sites and 39 control sites
+**Pre-registered test: fails.** Scored 37 of the 41 burned sites and 39 control sites
 in each of 2021 and 2020 (the rest had too few dates). VV `step` AUC was 0.46 against
 2021 and 0.38 against 2020, well under the 0.70 pass mark. VH `step` reached 0.63 and
 0.65, still under it. Year to year (2021 against 2020) the VV AUC was 0.41, so the
@@ -195,7 +195,7 @@ controls themselves differ about as much as burned and unburned do. Comparing ea
 village with its own surroundings did not rescue the first result.
 
 **Exploratory, not a finding yet: VH darkening.** The signed `shift` score on VH
-pointed one way. Razed villages got darker relative to the land around them in 23 of
+pointed one way. Burned villages got darker relative to the land around them in 23 of
 37 cases in 2024, against 8 of 39 in 2021 and 5 of 39 in 2020. Pairing each site with
 itself, 29 of 37 were darker in 2024 than in 2021 (sign test p about 0.001) and 28 of
 37 than in 2020 (p about 0.003), while 2021 against 2020 split evenly. Flipped, the
@@ -207,13 +207,13 @@ Why not to believe it yet:
 1. *It was found by looking.* The direction was not set before scoring, and I
    checked two polarisations and two scores. One of four pointing strongly is what
    chance plus a real effect would both produce.
-2. *It may be the season, not the razing.* Checked the same day (see below). The
+2. *It may be the season, not the burning.* Checked the same day (see below). The
    ring did not green up: it got darker too. So the specific worry, farmland around
    the village brightening while compounds stay bare, is ruled out. But a different
    one remains: in 2024 the whole area darkened over the window more than in 2020 or
    2021, and villages darkened more than their surroundings. A drier late dry season
    in 2024 that affects compounds more than open ground would look the same as
-   razing.
+   burning.
 3. *Two satellites.* Checked: every 2024 series is Sentinel-1A and every control
    series Sentinel-1B, so each series comes from one satellite and a calibration
    offset between them cannot create a change within a series. The satellites still
@@ -232,12 +232,12 @@ dates, as medians:
 
 | | Village change (dB) | Ring change (dB) | Villages darker | Rings darker |
 |---|---|---|---|---|
-| 2024, razed | -0.42 | -0.13 | 86% | 92% |
+| 2024, burned | -0.42 | -0.13 | 86% | 92% |
 | 2021, same sites | +0.17 | -0.05 | 31% | 62% |
 | 2020, same sites | +0.22 | +0.01 | 18% | 38% |
 
 The village itself lost about half a decibel of cross-polarised return while it rose
-slightly in normal years; the ring darkened a little in 2024 too. This fits razing
+slightly in normal years; the ring darkened a little in 2024 too. This fits burning
 (burned thatch, fences and trees no longer scatter) and also fits a drier 2024. It
 cannot separate them; only new events can. VV shows the same pattern with a larger
 area-wide darkening (ring -0.58 dB in 2024, against -0.30 and -0.27), which is why
@@ -292,7 +292,7 @@ discs hold at least one building. Terciles cut at about 500 m² and 2,000 m².
 
 Top minus bottom, against 2021: 0.24, 95% bootstrap interval 0.03 to 0.45 (2,000
 resamples, seed 7). The pass mark was 0.10. Larger villages separate better, as C-band
-physics predicts. But every tercile is still below 0.5: even the largest third of razed
+physics predicts. But every tercile is still below 0.5: even the largest third of burned
 villages changed less than the same ground in 2021. Size explains part of the reversal,
 not all of it.
 
@@ -312,7 +312,7 @@ What to watch:
   empty disc should score near 0.5. Something in the land itself differs between 2024 and
   2021, and that is what H7a was written to test.
 - Open Buildings misses thatch and mud huts, so "smallest" partly means "built in
-  materials the model cannot see". Two sites were not scored (39 razed, 78 controls).
+  materials the model cannot see". Two sites were not scored (39 burned, 78 controls).
 - About 13 sites a group; the interval is wide and the lower end sits just above zero.
 - The exploratory 28-against-13 split was not attempted: matching the report's
   appendix to event ids without positions was not done in this session.

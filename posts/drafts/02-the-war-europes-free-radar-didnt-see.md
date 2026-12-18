@@ -24,7 +24,7 @@ after that was taken on 6 April 2025, nine days before the war's second
 anniversary, by a satellite that had been in orbit for less than five months
 [confirmed for one archive].[^1][^2]
 
-I found this by accident. I was testing whether free radar could confirm the razing
+I found this by accident. I was testing whether free radar could confirm the burning
 of villages in Darfur that Yale's Humanitarian Research Lab had already documented,
 and I kept running out of images. So I stopped testing the villages and counted the
 archive.
