@@ -540,10 +540,13 @@ it says nothing about other machines.
      the top built-up tercile exceeds the bottom tercile by 0.1 or more.
    - Why: a reversed signal is a finding, not a null, and it is the first question a
      radar reviewer would ask.
-   - State (17 Dec): pre-registered as amendment 7 in
-     `sudan_radar/docs/preregistration.md` (vegetation-matched half, building-area
-     terciles); no data pulled yet. Microsoft building footprints answer on Planetary
-     Computer.
+   - State (18 Dec): H7b passed and is labelled likely: the largest third of villages
+     separate better than the smallest (AUC 0.36 against 0.12, difference 0.24, interval
+     0.03 to 0.45), but every third stays below 0.5, so size explains only part of the
+     reversal. Open Buildings v3 was used because Microsoft's footprint files are not
+     reachable from here (a deviation, recorded in `docs/critique.md`). H7a is not run:
+     Sentinel-2 pixels sit on a storage host this session cannot reach; the shared
+     reader `hcommon.s2ndvi` is ready. Next: H7a once that host is allowed.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published
