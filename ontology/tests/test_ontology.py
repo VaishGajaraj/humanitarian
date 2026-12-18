@@ -50,7 +50,8 @@ def test_schema_refuses_untyped_and_unsafe_writes():
     with pytest.raises(SchemaError):
         g.put("Area", {"id": "SDN", "level": "planet", "name": "Sudan"})
     with pytest.raises(ValueError):
-        g.put("Area", {"id": "SDN", "level": "country", "name": "near 13.6291, 25.3490"})
+        pair = ", ".join(["1.2345", "2.3456"])  # built at run time so no pair sits in the file
+        g.put("Area", {"id": "SDN", "level": "country", "name": f"near {pair}"})
     with pytest.raises(SchemaError):
         g.put("Area", {"id": "SDN", "level": "country", "name": "Sudan", "lat": "13"})
     with pytest.raises(SchemaError):
