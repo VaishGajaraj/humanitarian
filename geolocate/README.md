@@ -149,8 +149,33 @@ cal = Calibration.fit(reader.kind_scores(calibration_photos))
 kinds = [cal.pick(row) for row in reader.kind_scores(photos)]   # kinds seen in each photo
 ```
 
+## Fourth test: names read off signs (17 Dec 2026)
+
+Plan: [`results/README.md`](results/README.md), section 6, pushed before the run. An open
+text reader (Florence-2 base, MIT) read the same 110 photos, and each line it read was
+looked up as a place or street name in the photo's 12 km box.
+
+- 18 of 110 photos (16%) gave a line worth looking up, and none of those lines matched
+  any name on the map. None of the 18 was a shop sign or street plate: they were
+  dashcam overlays (date, speed, position), photo credits and copyright lines.
+- So sign reading found nothing on these photos, and the test of whether it beats chance
+  could not be judged (no photo where the two differed). Most of these photos are taken
+  from moving cars, often outside towns; the reader may also have missed small signs.
+  This is a limit of the test, not a verdict that signs do not help.
+- The lookup works on real names: a shop or chain name taken from the map itself is
+  found again in its box. The reader is shared (`hcommon.imagetext`) for any study
+  with photos; the lookup is `geolocate.signs.sign_search`.
+
+```python
+from hcommon.imagetext import TextReader
+from geolocate.signs import sign_search
+lines = TextReader().read("photo.jpg")                    # text lines on the photo
+hits = sign_search(tables, frame, grid, lines, radius=150) # sites near the named places
+```
+
 ## Not built yet
 
-- Reading signs in the photo (text recognition), since signed places were the clue
-  kind the image model could not guess.
+- Sign reading on photos taken in town centres, where signs are common, and a sign-only
+  reader (text detection first, then reading), since the general reader returned almost
+  no sign text here.
 - Sun and shadow checks (is the shadow direction right for the claimed place and time?).

@@ -14,6 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 geo = ["shapely>=2"]
 gridded = ["numpy>=1.24", "h5py>=3"]
+vision = ["torch>=2", "transformers>=4.56", "pillow>=10"]
 test = ["pytest>=7", "shapely>=2", "numpy>=1.24"]
 
 [tool.setuptools.packages.find]

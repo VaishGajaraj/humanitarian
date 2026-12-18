@@ -260,3 +260,71 @@ point is checked at its own position but the map grid at cell centres up to 35 m
 The first test avoided this with a 135 m search for 100 m clues; this one did not.
 The map shows a major road within 150 m of 70% of the true spots, which is why major
 roads dominate.
+
+## 6. Fourth test, planned before running (17 Dec 2026): names read from signs in photos
+
+The third test found that signed places (shops, schools, pharmacies) were never right
+when the image model said it saw one. Its README listed sign reading as the next step:
+read the words on signs and street plates, and look those names up on the map. This
+test measures whether that helps on the same photos.
+
+- **Photos, boxes, map:** exactly the third test's 110 photos (seed 2026, same 12 km
+  boxes, same Overture release 2026-12-16.0). Nothing new is drawn.
+- **Reader:** Florence-2 base (florence-community/Florence-2-base, MIT licence), task
+  `<OCR_WITH_REGION>`, greedy decoding, no tuning. Each text region it returns is one
+  line. Reader code: `hcommon.imagetext`, committed with this plan.
+- **Lines kept:** a line is a query when it has at least one name word of 4 or more
+  letters after the existing name rules (`geolocate.names.tokens`: kind words such as
+  "street" or "shop" and stop words dropped, Cyrillic spelled in Latin letters). Lines
+  that are only numbers are dropped (a bare number matches too much).
+- **Lookup:** each kept line is searched as a name among Overture places and streets in
+  the box with the existing `named_geometries` (every word of the line must match a word
+  of the name). A cell scores one point for each line with a match within 150 m; the
+  candidate cells are those with the highest score (at least 1). 50 m cells, connected
+  cells form a site, as before.
+- **Comparison, chance:** each photo's lines are searched in another photo's box
+  (a fixed derangement of the 110 photos, seed 2026, preferring a box in the same
+  country so the language matches). A match there can only be a coincidence of words,
+  so this measures how often sign text "finds" a spot by accident.
+- **Measures:** share of photos with any text read; with any kept line; with any line
+  matched in the box; found (true point inside a candidate site); found within 10
+  sites; the same for chance. Combined reading, reported but not the headline: sign
+  sites intersected with the third test's photo clue kinds where both exist.
+- **Expectation, written down now:** most of these photos are rural roads, so few will
+  carry legible text. I expect under 20% with any kept line and under 5% found within
+  10 sites. The test is worth running because a found sign is usually a single site.
+- **Hypothesis:** H1, sign reading finds the true spot within 10 sites for more photos
+  than chance does (one-sided exact sign test on the photos where the two differ,
+  p < 0.05). If fewer than 5 photos differ, the test is reported as too small to judge.
+- **Stored:** counts and group numbers only (`sign_clues.csv`, `sign_summary.csv`,
+  `SIGN_RUN.md`). The text read from each photo stays in the git-ignored work folder,
+  because it can include house numbers or other small details; it is never committed.
+- **Known limits:** Florence-2 is a general model, not trained for street signs; the
+  test uses its default task with no prompt tuning. Overture holds a shop's name only
+  where the map has the shop.
+
+### Results of the fourth test (run 18 Dec 2026, UTC)
+
+Files: `sign_clues.csv`, `sign_summary.csv`, `SIGN_RUN.md`. Counts only; the text read
+from each photo stays in the git-ignored work folder.
+
+- **Text read:** the reader returned something for all 110 photos, but for 75 it was a
+  lone dash. 18 photos (16%) gave a line worth looking up, inside the expected range
+  (under 20%). Confirmed.
+- **What those lines were:** dashcam overlays (date and time, speed, a position), photo
+  credits and copyright lines, a few short codes. No shop sign or street plate among
+  them. (Read from the work folder; not committed, because some overlays carry a
+  position.)
+- **Lookup:** none of the 18 matched a place or street name in its own box, and none
+  matched in another photo's box. Found: 0 of 110; chance: 0 of 110.
+- **H1:** no photo where sign reading and chance differed, so the test is too small to
+  judge, as the plan set out. Not supported and not refuted.
+- **Check that the lookup itself works:** three names taken from the first box's own
+  map (a chain store and a shop, in Cyrillic and Latin letters) were each found again;
+  a name made only of a kind word and a number was dropped, as the rules say. This is a
+  code check, not part of the test.
+- **What it means:** on street photos taken mostly from cars, often outside towns, a
+  general open reader finds almost no sign text. The next attempt needs photos from
+  town centres and a reader built for scene text. The third test's finding (signed
+  places never right from the image model) still stands; this test neither fixes nor
+  explains it.
