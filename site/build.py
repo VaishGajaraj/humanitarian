@@ -1135,7 +1135,7 @@ def data_page(kit, files: list[str], config: dict) -> str:
     geo = ('<li><a href="api/coverage.geojson">coverage.geojson</a>: the same, on Natural Earth country '
            'outlines (public domain), one feature per country with every quarter as a property.</li>'
            if "coverage.geojson" in files else "")
-    body = f"""
+    body = f"""<div class="data-page">
 <section class="intro">
 <h1>Was free radar watching?</h1>
 <p class="lede">For aid analysts, newsroom and open-source researchers, and US and allied policy
@@ -1181,6 +1181,7 @@ python -m hontology export out/</code></pre>
 <p>Findings that have not passed the check, any position of a person, village or site, and rows for
 {esc(left_out)}. The reasons are in <a href="{esc(config['repo_url'])}/blob/main/ontology/public.json">ontology/public.json</a>.</p>
 </section>
+</div>
 """
     return page("Lookup and data", body, config, description="Was free satellite radar watching a crisis country in a given quarter?")
 

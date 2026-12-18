@@ -240,3 +240,5 @@ figcaption { margin-bottom: 0.5rem; }
 .lookup label { font-weight: 600; }
 .lookup select, .lookup button { font: inherit; padding: .4rem .6rem; min-height: 2.5rem; }
 .lookup-answer { font-size: 1.15rem; max-width: 46rem; padding: .75rem 1rem; border-left: 4px solid currentColor; }
+.data-page pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.data-page select { max-width: 100%; }
