@@ -309,3 +309,52 @@ def panel_bootstrap(y, xs, *, unit_trends: bool = False, t=None, blocks=None, pe
     hi = np.quantile(found, 1 - (1 - level) / 2, axis=0)
     return [(float(e), float(a), float(b)) for e, a, b in zip(estimate, lo, hi)]
 
+
+
+def detrend(y):
+    """Residuals of ``y`` after a least-squares straight line on its position (NaN kept)."""
+
+    import numpy as np
+
+    y = np.asarray(y, dtype=float)
+    t = np.arange(y.size, dtype=float)
+    ok = np.isfinite(y)
+    out = np.full(y.size, np.nan)
+    if ok.sum() >= 2:
+        slope, intercept = np.polyfit(t[ok], y[ok], 1)
+        out[ok] = y[ok] - (slope * t[ok] + intercept)
+    return out
+
+
+def moving_block_indexes(n: int, block: int, rng):
+    """One circular moving-block resample of positions 0..n-1 (blocks of ``block``)."""
+
+    import numpy as np
+
+    starts = rng.integers(0, n, -(-n // block))
+    return (starts[:, None] + np.arange(block)[None, :]).ravel()[:n] % n
+
+
+def block_bootstrap_corr(x, y, *, block: int = 12, draws: int = 1000, seed: int = 0, level: float = 0.95,
+                         stat=None) -> tuple[float, float, float]:
+    """A paired statistic (Spearman by default) of two series with an interval from
+    circular moving-block resampling, which keeps the dependence within each block."""
+
+    import numpy as np
+
+    stat = stat or spearman
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    if x.shape != y.shape:
+        raise ValueError("x and y need the same length")
+    rng = np.random.default_rng(seed)
+    estimate = stat(x, y)
+    values = []
+    for _ in range(draws):
+        k = moving_block_indexes(x.size, block, rng)
+        v = stat(x[k], y[k])
+        if np.isfinite(v):
+            values.append(v)
+    if not values:  # e.g. a series with no variation at all
+        return float(estimate), float("nan"), float("nan")
+    tail = (1 - level) / 2
+    return float(estimate), float(np.quantile(values, tail)), float(np.quantile(values, 1 - tail))

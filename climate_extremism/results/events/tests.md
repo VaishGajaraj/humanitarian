@@ -142,8 +142,11 @@ Euphrates and Tigris, 422 cells in 39 blocks:
   areas.** As fixed in advance, no other specification will be tried to rescue it.
 - The other four areas change nothing, as fixed in advance. None shows a this-season
   link in any record. One next-season interval clears zero (Lake Chad, CHIRPS, +0.0115,
-  +0.0007 to +0.0262), a placebo hit of the size expected by chance among 15 such
-  intervals.
+  +0.0007 to +0.0262). Counted across the whole table (added 18 Dec 2026, in the
+  next work session): 1 of 45 intervals (5 areas, 3 records, this, previous and next
+  season) excludes zero, against about 2.25 expected by chance at 95% (1 - 0.95^45 = 0.90
+  chance of at least one, treating them as independent, which they are not quite). The
+  table as a whole looks like no link anywhere.
 - One detail differs from the wording: the amendment said seasons 1999 to 2024 "so all
   three exist". The Euphrates area's season-years run 1999 to 2025, so its first usable
   season is 2000; the other four areas use 1999 to 2024 exactly.

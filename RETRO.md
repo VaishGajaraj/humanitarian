@@ -557,6 +557,30 @@ Ansaroul Islam to December 2016 (a recheck with 2016 changed no result). Log:
 `climate_extremism/VALIDATION.md`. Lesson kept: read the source in full before giving
 an onset year, not a search result.
 
+## Work session on the climate study, 18 December 2026 (GDELT against UCDP)
+
+- **What worked last session.** The Euphrates link was settled by one test written down
+  first, and the claims check reproduced every sampled number from fresh downloads.
+- **What was weak.** The Amendment 3 write-up called the one Lake Chad placebo hit "of the
+  size expected by chance" without counting. Counted now: 1 of 45 intervals in that table
+  excludes zero, against about 2.25 expected at 95%. The sentence in
+  `results/events/tests.md` now gives the count, and `climex.events.chance_hits` reports it
+  for any such table, so every later panel test prints its own count.
+- **The bigger weakness.** Every event test so far rested on one hand-curated record
+  (UCDP). Part 3 adds the largest open machine-coded record, GDELT 1.0, pre-registered in
+  `climate_extremism/PREREGISTRATION_gdelt.md` and pushed before any GDELT row was read.
+- **Result.** GDELT follows UCDP month to month in 3 of 5 areas (Lake Chad 0.42, Liptako
+  0.45, Euphrates and Tigris 0.65; Mali 0.28 just under the bar; southern Somalia 0.01),
+  so the tracking test failed as written. With the Amendment 3 model GDELT shows no rain
+  link anywhere: 0 of 45 intervals exclude zero, as predicted. The no-link answer no
+  longer rests on UCDP alone (`climate_extremism/results/gdelt/tests.md`).
+- **Reusable.** `hcommon.gdelt` (download, filter and read GDELT daily files for any area
+  and event type) and `hcommon.stats.block_bootstrap_corr` (two monthly series, block
+  bootstrap); `climex.events.decisive_panel` runs the Amendment 3 model on any event
+  outcome.
+- **Lesson kept.** Six days are missing from GDELT's own archive; a fetch log that
+  records "not found" separately from errors made that visible instead of a silent gap.
+
 ## Work session on geolocation, 18 December 2026 (early, UTC)
 
 What worked last session: the second validation pass reran the photo test end to end from
@@ -577,4 +601,3 @@ plan said it would be with fewer than five differing photos. The reader is now s
 
 Still weak: the photo set. Car photos outside towns carry few signs, so this sample cannot
 test sign reading well. A fair test needs town-centre photos, chosen before reading them.
-
