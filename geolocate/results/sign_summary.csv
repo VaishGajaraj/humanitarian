@@ -1,0 +1,15 @@
+measure,count,share
+photos,110,1.0
+any text read,110,1.0
+any line kept,18,0.164
+any line matched in own box,0,0.0
+sign: found,0,0.0
+sign: found within 10 sites,0,0.0
+chance: any line matched in other box,0,0.0
+chance: found,0,0.0
+chance: found within 10 sites,0,0.0
+combined: photos with sign sites and clue kinds,0,0.0
+combined: found within 10 sites,0,0.0
+sign: median sites when found,,
+H1 photos where sign beats chance / chance beats sign,0/0,1.0
+H1 verdict,too small to judge,

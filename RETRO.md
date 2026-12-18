@@ -556,3 +556,25 @@ and no made-up data sits outside tests. Of 14 cited sources, 4 lines were fixed:
 Ansaroul Islam to December 2016 (a recheck with 2016 changed no result). Log:
 `climate_extremism/VALIDATION.md`. Lesson kept: read the source in full before giving
 an onset year, not a search result.
+
+## Work session on geolocation, 18 December 2026 (early, UTC)
+
+What worked last session: the second validation pass reran the photo test end to end from
+fresh downloads and every result file came out identical; the sources and licences all
+checked at their pages.
+
+What was weakest: the roadmap's one-line summary said both earlier tests "reproduce
+exactly". The first test reproduces only with its own code; with today's wider clue list
+its numbers rise. The detailed files said so, the summary did not.
+
+What I corrected: the roadmap line now says which test reproduces how.
+
+Then the next roadmap item, sign reading, as a fourth test with its plan pushed before the
+run (commit 410a5ff). An open text reader found text worth looking up on 18 of 110 photos,
+all dashcam overlays or credits, and none matched a map name. Too small to judge, as the
+plan said it would be with fewer than five differing photos. The reader is now shared as
+`hcommon.imagetext` for any study with photos.
+
+Still weak: the photo set. Car photos outside towns carry few signs, so this sample cannot
+test sign reading well. A fair test needs town-centre photos, chosen before reading them.
+

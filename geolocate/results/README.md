@@ -302,3 +302,29 @@ test measures whether that helps on the same photos.
 - **Known limits:** Florence-2 is a general model, not trained for street signs; the
   test uses its default task with no prompt tuning. Overture holds a shop's name only
   where the map has the shop.
+
+### Results of the fourth test (run 18 Dec 2026, UTC)
+
+Files: `sign_clues.csv`, `sign_summary.csv`, `SIGN_RUN.md`. Counts only; the text read
+from each photo stays in the git-ignored work folder.
+
+- **Text read:** the reader returned something for all 110 photos, but for 75 it was a
+  lone dash. 18 photos (16%) gave a line worth looking up, inside the expected range
+  (under 20%). Confirmed.
+- **What those lines were:** dashcam overlays (date and time, speed, a position), photo
+  credits and copyright lines, a few short codes. No shop sign or street plate among
+  them. (Read from the work folder; not committed, because some overlays carry a
+  position.)
+- **Lookup:** none of the 18 matched a place or street name in its own box, and none
+  matched in another photo's box. Found: 0 of 110; chance: 0 of 110.
+- **H1:** no photo where sign reading and chance differed, so the test is too small to
+  judge, as the plan set out. Not supported and not refuted.
+- **Check that the lookup itself works:** three names taken from the first box's own
+  map (a chain store and a shop, in Cyrillic and Latin letters) were each found again;
+  a name made only of a kind word and a number was dropped, as the rules say. This is a
+  code check, not part of the test.
+- **What it means:** on street photos taken mostly from cars, often outside towns, a
+  general open reader finds almost no sign text. The next attempt needs photos from
+  town centres and a reader built for scene text. The third test's finding (signed
+  places never right from the image model) still stands; this test neither fixes nor
+  explains it.
