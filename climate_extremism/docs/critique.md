@@ -67,6 +67,8 @@ Written after the results were in, to say where they are weakest and what would 
    the record matters under the simplest common design, not to find the best design.
 3. **Question 4 can only see recorded events.** It found no fall in location precision or
    source counts in dry seasons, but an event that was never reported cannot show up.
-   Comparing UCDP with an automated source (GDELT, now reachable) would get closer.
+   Part 3 (Dec 18) compared UCDP with GDELT: the two follow each other month to month in
+   three of five areas, not in southern Somalia, and both show no rain link. Two
+   news-fed records can still share the same blind spot.
 4. **CHIRPS was read at monthly resolution** and averaged from 0.05 degree; a 0.25 degree
    cell counts only when all 25 small cells have data, which drops coastal cells.

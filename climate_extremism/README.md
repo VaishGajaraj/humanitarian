@@ -55,6 +55,17 @@ slow cell-by-cell rainfall trends lining up with where fighting was recorded. Th
 now reports no rain-fighting link that survives in any of the five areas. What still
 stands is that the choice of rainfall record changes what a simple study finds.
 
+## Results, part 3
+
+See [results/gdelt/tests.md](results/gdelt/tests.md), pre-registered in
+[PREREGISTRATION_gdelt.md](PREREGISTRATION_gdelt.md) before any GDELT event was read.
+GDELT, an automated record coded from news reports, follows UCDP month to month in three
+of the five areas (Lake Chad, Liptako, Euphrates and Tigris) and not at all in southern
+Somalia, so the tracking test failed (4 of 5 needed). GDELT piles events onto one place far
+more than UCDP in Mali. With the decisive model from Amendment 3, GDELT shows no rain link
+in any area either: 0 of 45 intervals exclude zero, about 2 expected by chance. The two
+records agree there is no season-to-season rain-fighting link here.
+
 `python scripts/validate.py` refetches a sample of every input from the original
 publishers and checks the committed results against it (see RETRO.md, Dec 17).
 
@@ -67,6 +78,8 @@ publishers and checks the committed results against it (see RETRO.md, Dec 17).
 - UCDP Georeferenced Event Dataset 26.1 (ucdp.uu.se, CC BY 4.0, as stated on UCDP's
   download page).
 - CHIRPS v3.0 monthly (Climate Hazards Center, UC Santa Barbara).
+- GDELT 1.0 Event Database, daily exports (the GDELT Project, https://www.gdeltproject.org/;
+  "available for unlimited and unrestricted use", citing the GDELT Project with a link).
 
 ## Running it
 
@@ -75,6 +88,8 @@ pip install -e ../common -e ".[test]"
 climex rain            # about 17 GB of daily files, summed by month into local/ (git-ignored)
 climex run             # gauges, measures, tests; writes results/
 climex events          # part 2: UCDP events and CHIRPS; writes results/events/
+python scripts/fetch_gdelt.py   # part 3: GDELT daily files, filtered, into local/gdelt/
+climex gdelt           # part 3: GDELT against UCDP; writes results/gdelt/
 pytest
 ```
 
