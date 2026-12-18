@@ -1,0 +1,242 @@
+"""The only ways an agent may change the graph.
+
+Each action declares typed parameters, which of them name existing objects, its
+preconditions and the edits it makes. Running an action never writes: it returns the
+edits, which ``apply`` checks against the schema on a copy of the graph. The edits,
+not the code, are what a branch stores and what main's log replays, so a later change
+in the code or the data cannot silently rewrite history.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+from .graph import Graph
+from .schema import LABELS, Prop, SchemaError, check_value
+
+
+class PreconditionError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Action:
+    name: str
+    doc: str
+    params: tuple[Prop, ...]
+    refs: dict[str, str]  # parameter name -> object type it must name
+    run: Callable[[Graph, dict, Path], list[dict]]
+
+
+ACTIONS: dict[str, Action] = {}
+
+
+def action(name: str, doc: str, params: list[Prop], refs: dict[str, str] | None = None):
+    def wrap(fn):
+        ACTIONS[name] = Action(name, doc, tuple(params), refs or {}, fn)
+        return fn
+    return wrap
+
+
+def P(name, kind, required=True, values=()):
+    return Prop(name, kind, required, tuple(values))
+
+
+def check_params(act: Action, params: dict, g: Graph) -> None:
+    for name in params:
+        if all(p.name != name for p in act.params):
+            raise SchemaError(f"{act.name}: no parameter {name!r}")
+    for p in act.params:
+        if p.name not in params:
+            if p.required:
+                raise SchemaError(f"{act.name}: parameter {p.name!r} is required")
+            continue
+        check_value(act.name, p, params[p.name])
+    for name, otype in act.refs.items():
+        if name in params and g.get(otype, params[name]) is None:
+            raise PreconditionError(f"{act.name}: no {otype} {params[name]!r}")
+
+
+def run(name: str, params: dict, g: Graph, root: Path) -> list[dict]:
+    act = ACTIONS.get(name)
+    if act is None:
+        raise SchemaError(f"no action {name!r}")
+    check_params(act, params, g)
+    return act.run(g, params, root)
+
+
+def apply(g: Graph, edits: list[dict]) -> Graph:
+    out = g.copy()
+    for e in edits:
+        if e["op"] == "put":
+            out.put(e["type"], e["props"])
+        elif e["op"] == "link":
+            out.link(e["link"], e["from"], e["to"])
+        else:
+            raise SchemaError(f"unknown edit {e['op']!r}")
+    problems = out.validate()
+    if problems:
+        raise SchemaError("; ".join(problems))
+    return out
+
+
+def put(otype, props):
+    return {"op": "put", "type": otype, "props": {k: v for k, v in props.items() if v not in (None, "", [])}}
+
+
+def link(name, source, target):
+    return {"op": "link", "link": name, "from": source, "to": target}
+
+
+def repo_file(root: Path, rel: str) -> None:
+    if not (root / rel).is_file():
+        raise PreconditionError(f"{rel} is not a file in the repository")
+
+
+def next_id(g: Graph, otype: str, stem: str) -> str:
+    n = 1
+    while g.get(otype, f"{stem}:{n}") is not None:
+        n += 1
+    return f"{stem}:{n}"
+
+
+# ---------------------------------------------------------------- actions
+
+@action("register_source", "Add an outside source that a finding or dataset rests on.", [
+    P("id", "str"), P("kind", "enum", values=("investigation", "data_catalogue", "official", "reference")),
+    P("name", "text"), P("publisher", "text", False), P("published", "date", False),
+    P("url", "url", False), P("label", "enum", values=LABELS)])
+def register_source(g, p, root):
+    if g.get("Source", p["id"]) is not None:
+        raise PreconditionError(f"source {p['id']!r} exists")
+    if not re.match(r"^[a-z0-9][a-z0-9._-]*$", p["id"]):
+        raise PreconditionError("source id: lower case letters, digits, dot, dash")
+    if p["label"] == "confirmed" and "url" not in p:
+        raise PreconditionError("a confirmed source needs the address it was read at")
+    return [put("Source", p)]
+
+
+@action("record_validation", "Record a check of a finding by name, with its result.", [
+    P("finding", "str"), P("date", "date"),
+    P("method", "enum", values=("recomputed_from_dataset", "rerun_from_source", "citation_reread")),
+    P("result", "enum", values=("pass", "fail", "not_stated")), P("note", "text"), P("doc", "path", False)],
+    refs={"finding": "Finding"})
+def record_validation(g, p, root):
+    if "doc" in p:
+        repo_file(root, p["doc"])
+    f = g.get("Finding", p["finding"])
+    vid = next_id(g, "Validation", f"{p['finding']}:{p['date']}")
+    props = {"id": vid, "date": p["date"], "method": p["method"], "result": p["result"], "scope": "finding",
+             "note": p["note"], "doc": p.get("doc"), "finding_digest": f["digest"]}
+    return [put("Validation", props), link("VALIDATES", vid, p["finding"])]
+
+
+def _site_build(root: Path):
+    if "site_build_for_ontology" in sys.modules:
+        return sys.modules["site_build_for_ontology"]
+    spec = importlib.util.spec_from_file_location("site_build_for_ontology", root / "site" / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@action("verify_stats", "Recompute a finding's headline figures from its committed datasets, with the site's own code, "
+        "and record whether each figure appears in the finding's text.", [P("finding", "str"), P("date", "date")],
+        refs={"finding": "Finding"})
+def verify_stats(g, p, root):
+    import json
+    view_path = root / "site" / "views" / f"{p['finding']}.json"
+    repo_file(root, f"site/views/{p['finding']}.json")
+    view = json.loads(view_path.read_text(encoding="utf-8"))
+    stats = view.get("stats", [])
+    if not stats:
+        raise PreconditionError(f"{p['finding']} has no figures to recompute")
+    build = _site_build(root)
+    names, loaded = build.Names(), {}
+    for ds in view["datasets"]:
+        loaded[ds["id"]] = build.load_dataset(ds, names, loaded)
+    f = g.get("Finding", p["finding"])
+    words = " ".join([f["text"]] + f.get("caveats", []))
+    lines, stated = [], 0
+    for s in stats:
+        shown = build.fmt(build.stat_value(s, loaded), s.get("format", "auto"))
+        hit = shown in words
+        stated += hit
+        lines.append(f"{s['label']}: {shown} ({'in the text' if hit else 'not in the text'})")
+    result = "pass" if stated else "not_stated"
+    note = f"Recomputed {len(stats)} figure(s) from the committed datasets; {stated} appear in the text. " + "; ".join(lines)
+    return record_validation(g, {"finding": p["finding"], "date": p["date"], "method": "recomputed_from_dataset",
+                                 "result": result, "note": note, "doc": f"site/views/{p['finding']}.json"}, root)
+
+
+@action("record_correction", "Record a dated correction to a finding.", [
+    P("finding", "str"), P("date", "date"), P("kind", "enum", values=("corrected", "retired")),
+    P("text", "text"), P("doc", "path")], refs={"finding": "Finding"})
+def record_correction(g, p, root):
+    repo_file(root, p["doc"])
+    cid = next_id(g, "Correction", f"{p['finding']}:{p['date']}")
+    return [put("Correction", {"id": cid, "date": p["date"], "kind": p["kind"], "text": p["text"], "doc": p["doc"]}),
+            link("CORRECTS", cid, p["finding"])]
+
+
+@action("link_preregistration", "Say that a finding answers a pre-registered test.", [
+    P("finding", "str"), P("preregistration", "path")],
+    refs={"finding": "Finding", "preregistration": "Preregistration"})
+def link_preregistration(g, p, root):
+    return [link("TESTS", p["finding"], p["preregistration"])]
+
+
+def publishable(g: Graph, fid: str) -> list[str]:
+    """Reasons a finding may not go into a post; empty when it may."""
+    f = g.get("Finding", fid)
+    why = []
+    if f["label"] == "unverified":
+        why.append("labelled unverified")
+    passes = [g.get("Validation", v) for v in g.into("VALIDATES", fid)]
+    passes = [v for v in passes if v["scope"] == "finding" and v["result"] == "pass"]
+    current = [v for v in passes if v.get("finding_digest") == f["digest"]]
+    if not passes:
+        why.append("no passing check of this finding by name")
+    elif not current:
+        why.append("its text changed after the last passing check")
+    last = max((v["date"] for v in current), default=None)
+    later = [g.get("Correction", c) for c in g.into("CORRECTS", fid)]
+    if last and any(c["date"] > last for c in later):
+        why.append("corrected after the last passing check")
+    sourced = bool(g.out("STATED_IN", fid)) or any(g.out("FROM_SOURCE", d) for d in g.out("DRAWS_ON", fid))
+    if not sourced:
+        why.append("no source behind any of its datasets")
+    return why
+
+
+@action("attach_claim_to_post", "Say that a draft post states a finding. Refused unless the finding is "
+        "labelled, checked by name since it last changed, uncorrected since, and sourced.", [
+    P("post", "path"), P("finding", "str")], refs={"post": "PostDraft", "finding": "Finding"})
+def attach_claim_to_post(g, p, root):
+    if g.get("PostDraft", p["post"])["status"] != "draft":
+        raise PreconditionError("the post is no longer a draft")
+    why = publishable(g, p["finding"])
+    if why:
+        raise PreconditionError(f"{p['finding']} cannot go into a post: " + "; ".join(why))
+    return [link("STATES", p["post"], p["finding"])]
+
+
+@action("approve_post", "The owner approves a draft for publication. Publishing happens outside this tool.", [
+    P("post", "path")], refs={"post": "PostDraft"})
+def approve_post(g, p, root):
+    post = dict(g.get("PostDraft", p["post"]))
+    claims = g.out("STATES", p["post"])
+    if not claims:
+        raise PreconditionError("the post states no checked finding")
+    for fid in claims:
+        why = publishable(g, fid)
+        if why:
+            raise PreconditionError(f"{fid}: " + "; ".join(why))
+    post["status"] = "approved_by_owner"
+    return [put("PostDraft", post)]

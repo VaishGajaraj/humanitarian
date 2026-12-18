@@ -1,0 +1,291 @@
+# Ontology design: typed objects, links and actions for this repository
+
+18 December 2026. Status: a working first slice (`ontology/src/hontology`), tested on the
+repository's own findings, sources and Sudan event tables. Labels as elsewhere:
+**confirmed** (read in a primary source today), **likely**, **unverified**.
+
+## 1. The idea in one paragraph
+
+A typed graph tells an agent what exists (findings, sources, datasets, checks) and how
+it connects. An action layer tells it what it may change, and only through named,
+checked steps. They need each other. A typed graph that agents write to freely fills
+up with half-checked links. A set of checked actions over untyped files has nothing to
+check its preconditions against, such as "has this finding been checked since its text
+last changed?". Palantir's documentation puts it as "semantics must be paired with
+kinetics" [confirmed, 1]. Branches answer a different question: when may an agent's
+change become the shared state? In this design an agent's actions are staged on a
+branch, as the concrete edits they made plus a fingerprint of everything they read.
+Merging reruns each action against today's main state, and refuses if anything the
+agent read has changed since or the edits come out different. The action layer keeps
+each write legal. The branch keeps a legal write from landing on a world that has
+moved on.
+
+## 2. What was built, and where I pushed back
+
+| Asked for | Built | Why |
+|---|---|---|
+| Omnigraph `.pg` schema and engine | One Python schema (`schema.py`) that checks every write, exported to Omnigraph's `.pg` syntax (`schema.pg`). The engine is **not** installed. | Omnigraph ships as a Rust binary from an install script or Homebrew, with a TypeScript SDK and no Python one [confirmed, 5]. Installing a binary from a script needs your yes, and this repository's tools are all Python. The `.pg` export lets you try the same design in Omnigraph later without keeping two copies by hand. It was written from the docs' grammar and has **not** been parsed by the engine [unverified]. |
+| Foundry-style action layer | Eight typed actions with preconditions, returning edits that are checked before anything is written (`actions.py`). | Kept. This is the part that pays off for a one-person research repo: it is how "a claim cannot go into a post without a current, passing check and a source" becomes code instead of a habit. |
+| Policy as code (Cedar) | A dozen lines of Cedar-style rules (`policy.py`): nothing is allowed unless a permit rule matches, and a forbid rule always wins. | Cedar itself would be a new dependency for four rules. The rules are in one readable place, so moving them to Cedar later is mechanical. |
+| Branch per agent, human-reviewed merge | `branches/<name>.jsonl` staged on a git branch, reviewed in the pull request, merged by `python -m hontology merge`, logged in `log/main.jsonl`. | Git already does the versioning and the review. The ontology adds the part git can't do: refusing a merge whose inputs changed (section 7). |
+| Hybrid retrieval (graph + BM25 + vectors) | Typed traversals, plus a small BM25 search that only picks where to start and then hands back typed neighbours. No vectors. | The graph has 243 objects. Embeddings would add a model download and buy nothing at this size. |
+| Dynamic layer: simulations feed the graph | Not built. Main is rebuilt from the committed files on every run, so a reworded finding shows up at once, and any check made before the change reads as stale. | Simulated outcomes don't belong in this repository: every result comes from real data. The "feedback loop" that matters here is that a changed finding drops back to "unchecked" automatically. |
+
+Main is never stored. It is rebuilt each time from the files already in the repository
+plus the merged log, so another thread's pull request that rewords a finding needs no
+sync step. Nothing can edit main except a merged action.
+
+## 3. Sources read
+
+1. Palantir, *The Ontology system* (architecture centre): objects, properties and links
+   as the semantic layer; "semantics must be paired with kinetics"; data, logic, action
+   and security integrated, with access control over both people and AI agents.
+   palantir.com/docs/foundry/architecture-center/ontology-system/ [confirmed]
+2. Palantir, *Core concepts*: "An object type is the schema definition of a real-world
+   entity or event"; "A link type is the schema definition of a relationship between two
+   object types"; actions, functions and interfaces defined the same way.
+   palantir.com/docs/foundry/ontology/core-concepts/ [confirmed]
+3. Palantir, *Action types overview*: an action is "the definition of a set of changes or
+   edits to objects, property values, and links that a user can take at once", with side
+   effects such as notifications, and edits written to a writeback dataset.
+   palantir.com/docs/foundry/action-types/overview/ [confirmed]. The detail on submission
+   criteria sits on pages not read here [unverified].
+4. Wilczynski, Gregoire-Wright and Jackson, *Concept-centric Software Development*,
+   arXiv:2304.14975 (2023). The first author is from Palantir. Software is organised
+   around shared, governed "concepts". [confirmed that it exists and who wrote it; only
+   the abstract was read]
+5. ModernRelay, Omnigraph README and docs (github.com/ModernRelay/omnigraph, version 0.14,
+   MIT licence). Branchable graph on the Lance format; `.pg` schemas with `@key`,
+   `@unique`, `@index`, `@range`, `@check` and `@card`, enforced on every write; stored
+   `.gq` queries; three-way merges that refuse on seven kinds of conflict; Cedar policy
+   enforced server-side on every mutation; graph, BM25 and vector search fused in one
+   query; MCP endpoint. [confirmed from the README and docs site. The docs give no full
+   grammar, so `schema.pg` here is a best reading of it.]
+6. *The Ontological Intelligence Stack*: **not found**. A search turned up a Substack post
+   called "What a Modern Ontology Stack Actually Looks Like" and an INCOSE 2024 paper,
+   *Towards a Systems Engineering Ontology Stack* (Gregory and Salado). Neither has that
+   title, so it isn't relied on here.
+
+## 4. What the audit found: where meaning is ambiguous today
+
+All found by building the graph from the committed files. Nothing has been changed in
+those files; each is an open question in section 9.
+
+- **Findings live in site view files, not in one table.** There are 10 findings in
+  `site/views/*.json`, each with a label, scope, caveats and the write-up it is stated
+  in. Ten is fine, but the many bold findings in READMEs and ledgers are not objects at
+  all.
+- **Checks are prose.** Five `VALIDATION.md` logs exist. No finding is linked to a check
+  of it **by name**: each log covers a folder. Before today, the graph shows 0 of 10
+  findings as checked by name. I recomputed five findings' headline figures from their
+  committed datasets with the site's own code (branch `verify-stats-2026-12-18`, now
+  merged). Four had at least one figure stated in their text, and every stated figure
+  matched. `radar-world` states none of its three figures as numbers ("nearly a
+  quarter" for 25.5%), so it reads "not stated", not "pass".
+- **Sources are free text, spelled several ways.** The same catalogue appears as
+  "Microsoft Planetary Computer, Sentinel-1 GRD catalogue", "Sentinel-1 on Microsoft
+  Planetary Computer" and "Microsoft Planetary Computer (Sentinel-1)". `ingest.py` now
+  maps each spelling to one source id by hand, and stops on any spelling it has not seen.
+- **The fire finding's sources are too wide.** `sudan-fire` lists the whole
+  `sudan_radar/data/sources.csv` as its dataset, so the graph credits the CIR South
+  Kordofan report too, which the finding doesn't use. Its counts come from per-village
+  results kept out of git on purpose, so the graph can't link it to the event tables it
+  was computed from.
+- **The event tables still say "burned".** All 41 North Darfur rows in
+  `events_yale_hrl_2024.csv` have kind `burned`. The Dec 17 correction says Yale's report
+  calls them razed. The schema allows `razed`; the data file hasn't been changed.
+- **One column carries a relation.** Control rows put "same sites as yhrl24-01" in
+  `source_org`. The graph turns that into a `CONTROL_FOR` link. A column of its own would
+  be cleaner.
+- **"Likely" means two things.** It is used both for "consistent sources" and for "a
+  novelty claim that rests on a search" (`site/site.json`).
+
+## 5. Nouns: object types
+
+Every property is typed. A write with an unknown property is refused, as is any
+coordinate or shape. Keys are the ids the repository already uses.
+
+| Type | Key | Required properties | Notes |
+|---|---|---|---|
+| Source | `id` | kind (investigation, data_catalogue, official, reference), name, label | publisher, published date and https address are optional. A source registered as confirmed must carry the address it was read at. |
+| Dataset | `path` | columns | One committed file. Row count is recorded for CSVs. |
+| Area | `id` (ISO3, or ISO3/region) | level (country, admin1), name | Never a point or a shape. |
+| Event | `id` | kind (burned, razed, control), window_start, window_end, label, data_file | Ids and windows only; positions stay outside git. |
+| Finding | `id` (view id) | tool, title, text, label, doc, digest | `digest` is a hash of text, label and scope. A check records the digest it saw. |
+| Correction | `id` | date, kind (corrected, retired), text, doc | |
+| Validation | `id` | date, method, result (pass, fail, not_stated, area_checked), scope (finding, area), note | `finding_digest` makes a check go stale when the finding changes. |
+| Preregistration | `path` | title | |
+| PostDraft | `path` | title, status (draft, approved_by_owner) | There is no "published" status, because publishing isn't an action here. |
+
+## 6. Relationships: link types
+
+Cardinality is per source object and checked after each whole action.
+
+| Link | From → To | Count per source |
+|---|---|---|
+| DRAWS_ON | Finding → Dataset | at least 1 |
+| FROM_SOURCE | Dataset → Source | any |
+| STATED_IN | Finding → Source | any |
+| CORRECTS | Correction → Finding | exactly 1 |
+| VALIDATES | Validation → Finding | exactly 1 |
+| REPORTED_BY | Event → Source | exactly 1 |
+| IN_AREA | Event → Area | exactly 1 |
+| LISTED_IN | Event → Dataset | exactly 1 |
+| CONTROL_FOR | Event → Event | at most 1 |
+| TESTS | Finding → Preregistration | any |
+| STATES | PostDraft → Finding | any |
+
+Built today from committed files: 243 objects and 671 links, including the 5
+validations merged today.
+
+## 7. Verbs: actions, preconditions and policy
+
+An action takes typed parameters and checks that any object it names exists. It checks
+its own preconditions, then **returns** edits. Nothing is written until those edits
+pass the schema and cardinality checks on a copy of the graph.
+
+| Action | Preconditions | Edits |
+|---|---|---|
+| `register_source` | New lower-case id. A confirmed source needs its address. | Source |
+| `record_validation` | Finding exists; any cited doc is a file in the repository | Validation (scope finding, with the finding's current digest) + VALIDATES |
+| `verify_stats` | The finding's view has figures. Each is recomputed from the committed dataset with `site/build.py`'s own code; a stated figure must appear in the text. | as above, method `recomputed_from_dataset` |
+| `record_correction` | The cited doc exists | Correction + CORRECTS |
+| `link_preregistration` | Both exist | TESTS |
+| `attach_claim_to_post` | The post is a draft. The finding is not unverified, has a **finding-level pass made since its text last changed**, has **no correction dated after that pass**, and has **at least one source** behind its datasets. | STATES |
+| `approve_post` | Every claim in the post still meets the rule above | PostDraft status `approved_by_owner` |
+
+Policy (`policy.py`). Nothing is allowed unless a permit rule matches, and a forbid rule
+always wins:
+
+- agents and the owner may run actions on a branch;
+- nothing writes to main except a merge;
+- only the owner may run `approve_post`, and agents and reviewers are refused it;
+- reviewers and the owner may merge.
+
+The CLI takes the role as a flag, so this is a guard against an agent's mistakes, not
+security. Real identity is GitHub's: who merged the pull request.
+
+**Branch workflow.** `stage` records each action as its parameters, role, edits and the
+digest of every object it read. `diff` shows what would change on main. `merge`
+(reviewer or owner) refuses if any object read has changed on main. It reruns each
+action on today's main and refuses if the edits differ, then appends to
+`log/main.jsonl`. Merges are all or nothing. CI (`check`) fails if the log no longer
+replays onto today's files or a staged branch no longer applies. An agent therefore
+works like this: branch, stage, open a pull request showing `branches/*.jsonl`, review,
+merge with the CLI, commit the log, merge the pull request.
+
+Tried on real data today: the agent was refused `approve_post`; `attach_claim_to_post`
+was refused for `sudan-fire` (no check of it by name); a note holding a coordinate
+pair was refused; and a merge was refused when a finding changed under a staged
+branch (in tests).
+
+## 8. Context traversals agents should use
+
+Each returns ids, so an agent can cite exactly what it read.
+
+1. `query claim <finding>`: the finding, caveats, datasets, sources (through datasets
+   and directly), checks marked stale or current, corrections, pre-registrations, posts
+   that state it, and whether a post may state it now and if not, why. **Run this
+   before restating any finding anywhere.**
+2. `query ready`: every finding and what stands between it and a post. Today 4 of 10
+   are ready: conflict-dark, nisar, people-dark and radar-crisis.
+3. `query source <source>`: if this source turned out wrong, which datasets, findings
+   and posts would need rechecking. Today Sentinel-1 on Planetary Computer feeds 9
+   datasets and 6 findings.
+4. `query area <area>`: events in a country and its regions, by kind, monitor and file,
+   with any reported event lacking a control window. For Sudan: 55 reported and 110
+   control windows, from 2 Yale reports, and every reported event has a control.
+5. `query search <words>`: BM25 over findings, sources, corrections and posts. It only
+   picks where to start; each hit names the typed query to run next.
+
+## 9. Open questions for you
+
+These are business rules I would rather not guess. Today the code takes the strict
+side of each.
+
+1. **What counts as checked?** Today only a check of a finding by name, made since its
+   text last changed, lets it go into a post. The area-level `VALIDATION.md` logs don't
+   count. Should a log entry that names the finding's figure count too?
+2. **Is "figure recomputed and found in the text" a pass?** It shows the stated numbers
+   match the committed data. It doesn't show the data is right. I'd keep both kinds of
+   check and require a source reread for anything going into a post. Your call.
+3. **Should `events_yale_hrl_2024.csv` say razed?** The data file hasn't been changed.
+   Changing the kind changes what the radar and fire studies call their ground truth.
+4. **Should the site views name their sources per finding**, instead of a whole sources
+   table? That would fix the over-wide sources on `sudan-fire`.
+5. **Split "likely" into two labels?** For example "likely" for consistent sources and
+   "searched" for novelty claims.
+6. **Try real Omnigraph?** It's worth it only if the graph grows past what plain files
+   handle, or if the aid proposal below goes ahead. It needs your yes to install the
+   binary.
+
+## 10. Proposal only: the same model for aid work, through a US and allied lens
+
+Nothing here is built. It follows your Dec 18 rule: humanitarian work that matters to
+US strategy abroad and to its allies, with Asia-Pacific and China welcome. It uses
+public data only.
+
+**Why the model fits.** US aid data is now fragmented and moving. USAID stopped
+administering awards on 1 July 2025, and State now manages the roughly $52.1 billion of
+remaining active awards. GAO (GAO-26-108607, 30 September 2026) found State "lacks
+complete and accurate data about foreign assistance awards, grants, and staffing"
+[confirmed]. A typed graph that joins the same award across public datasets, and
+records where they disagree, is the kind of reconciliation this repository already
+does for satellite archives.
+
+**Added types.** Funder (government or multilateral), Award (one obligation, by its
+public award id), Implementer (organisations only, never people), Activity, Sector,
+Transaction (obligation or disbursement, by fiscal year), Plan (OCHA response plan),
+Presence (an organisation working in an Area, from 3W tables), and Mismatch (two
+sources disagree on the same award or figure). Links: Award FUNDED_BY Funder,
+IMPLEMENTED_BY Implementer, IN_AREA Area, IN_SECTOR Sector, REPORTED_IN Source; Mismatch
+BETWEEN Source and Source.
+
+**Sources to ingest, in order.**
+
+- ForeignAssistance.gov, the US government's public foreign assistance data. Its
+  download page could not be read here, so the files and fields still need confirming
+  [unverified].
+- IATI, where US agencies and many allies publish activity-level data [likely].
+- OCHA's Financial Tracking Service and HDX 3W tables, for who is funding and working
+  where in each crisis [likely].
+- For China, AidData's *Global Chinese Development Finance Dataset* 3.0: 20,985
+  projects in 165 countries, $1.34 trillion, commitments 2000 to 2021, published
+  6 November 2023 [confirmed]. Its page states no licence, so reuse terms need checking
+  before anything is published.
+
+**Questions it could answer.**
+
+- Where did US-funded awards stop after January 2025, and in which crises did another
+  donor's funding rise or not?
+- Where does the same award differ between the US government's own data and IATI?
+- In Pacific island and Southeast Asian states, where do US and allied projects sit
+  beside Chinese-financed ones, by country and sector, and how did that change after
+  2025?
+
+Each would join the existing coverage ledgers by country and quarter: did the
+satellites go dark where aid also stopped?
+
+**Guardrails before any of it is public.**
+
+- No private individuals.
+- Implementers by organisation only. Naming small local partners in conflict areas can
+  put staff at risk, so local partner names stay out of anything public even when a
+  dataset carries them.
+- Country and region level only.
+- Nothing leaked, hacked or restricted.
+- **Anything about US government programmes or China should go to you for
+  prepublication review before it is posted**, given your background. Your earlier
+  answer on prepublication review is still open.
+
+## 11. How to run it
+
+```
+pip install -e ./common -e "./ontology[test]"
+python -m hontology check            # CI: log replays, branches apply, schema.pg current
+python -m hontology query ready
+python -m hontology stage my-branch verify_stats '{"finding":"radar-world","date":"2026-12-18"}'
+python -m hontology diff my-branch
+python -m hontology merge my-branch --role reviewer
+python -m hontology export-pg        # after changing schema.py
+```
