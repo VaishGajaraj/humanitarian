@@ -12,7 +12,7 @@ Footnotes 2 to 4 were read on 16 December 2026; footnote 1 on 15 December.
 graphic images.*
 
 Between the end of March and the middle of June 2024, dozens of farming communities
-around El Fasher in North Darfur were razed. Yale's Humanitarian Research Lab
+around El Fasher in North Darfur were burned. Yale's Humanitarian Research Lab
 documented the destruction of 41 of them in a report published this March, using
 fire detections from NASA's satellites and high-resolution optical imagery from
 commercial providers and from Europe's Sentinel-2 [confirmed].[^1]
@@ -59,7 +59,7 @@ question, and that is the question.
 
 ## The test
 
-I am comparing radar change at the 41 razed communities with radar change at nearby
+I am comparing radar change at the 41 burned communities with radar change at nearby
 villages that no monitor reported as damaged over the same dates. If radar is useful,
 burned places should look more changed than the controls. The standard measure of how
 well a score separates two groups is the AUC: 0.5 is a coin flip, 1.0 is perfect. <!-- not a claim -->

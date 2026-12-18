@@ -18,7 +18,8 @@ unlabelled findings and numbers that are not in the cited documents.
   Sudan fire page said burned), and the Euphrates and Tigris rain link was retired (the
   climate page said so only in its fourth caveat). A reader of an old link had no way to
   see either change.
-- **Corrected this session.** The Sudan fire page now says razed for the Yale set and
+- **Corrected this session.** The Sudan fire page now says razed for the Yale set (changed
+  back to burned on 18 Dec, the field's usual word; see `research/2026-12-18-burned-not-razed.md`) and
   burned for Kutum, as `sudan_radar/docs/fire_flags.md` does. Pages can carry dated
   notices (`corrected` or `retired`), each tied to the log that records it, shown above
   the finding and tagged on the index card; the two pages above carry one each. A full

@@ -2,11 +2,11 @@
   "id": "sudan-fire",
   "tool": "sudan_radar",
   "group": "Tests against confirmed harm",
-  "title": "Did the fire satellites flag the razed villages of North Darfur?",
-  "question": "Of the villages that human rights researchers confirmed razed or burned in 2024, how many carried a VIIRS fire flag during the weeks of the attacks?",
+  "title": "Did the fire satellites flag the burned villages of North Darfur?",
+  "question": "Of the villages that human rights researchers confirmed burned in 2024, how many carried a VIIRS fire flag during the weeks of the attacks?",
   "finding": {
-    "text": "About half. In North Darfur, 23 of the 41 villages Yale's Humanitarian Research Lab confirmed razed had a flag (56%), against 18 of 164 discs of the same size 5 km away (11%) and 4 of the same 41 places over the same weeks of 2025 (10%). In Kutum, 8 of 14 burned villages (57%). The misses were not caused by cloud.",
-    "short": "About half of the confirmed razed or burned villages carried a fire flag, against about a tenth of nearby control places.",
+    "text": "About half. In North Darfur, 23 of the 41 villages Yale's Humanitarian Research Lab confirmed burned had a flag (56%), against 18 of 164 discs of the same size 5 km away (11%) and 4 of the same 41 places over the same weeks of 2025 (10%). In Kutum, 8 of 14 burned villages (57%). The misses were not caused by cloud.",
+    "short": "About half of the confirmed burned villages carried a fire flag, against about a tenth of nearby control places.",
     "label": "confirmed",
     "scope": "for this product and these 55 villages",
     "from": "sudan_radar/docs/fire_flags.md"
@@ -17,6 +17,12 @@
       "date": "2026-12-17",
       "from": "gapwatch/VALIDATION.md",
       "text": "This page called the 41 North Darfur villages burned. Yale's report says they were razed between 31 March and 12 June 2024, and 28 show no sign of life since. The counts and the result did not change."
+    },
+    {
+      "kind": "corrected",
+      "date": "2026-12-18",
+      "from": "research/2026-12-18-burned-not-razed.md",
+      "text": "This page now says burned again, the word Human Rights Watch, Sudan Witness and Yale's own report text use for these villages. Yale's report title says razed. The counts and the result did not change."
     }
   ],
   "caveats": [

@@ -110,10 +110,10 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
 - **Unconfirmed.** Whether that single image is usable over the city.
 - **Safety.** City level only; no imagery of the city in the post.
 
-### D. The first faint signal: razed villages may go dark in cross-polarised radar
+### D. The first faint signal: burned villages may go dark in cross-polarised radar
 
 - **Hook.** After a failed pre-registered test, one exploratory number stood out:
-  in 23 of 37 razed villages the cross-polarised (VH) radar return fell relative to
+  in 23 of 37 burned villages the cross-polarised (VH) radar return fell relative to
   the land around them, against 8 and 5 of 39 in normal years.
 - **Evidence (exploratory).** `sudan_radar/docs/critique.md`, amendment 5 result.
 - **Why it is honest to write about now.** As a story about method: how a researcher
@@ -127,7 +127,7 @@ what is still unconfirmed. Strongest first. A, B and C are drafted together as
 
 ### E. When a pre-registered test fails twice
 
-- **Hook.** Two pre-registered radar tests on 41 villages that Yale confirmed razed,
+- **Hook.** Two pre-registered radar tests on 41 villages that Yale confirmed burned,
   two failures. What that says about free C-band radar on thatched villages.
 - **Evidence (confirmed).** First run (AUC 0.21) and the dry-months step test (VV AUC
   0.46 and 0.38), both in the critique.
@@ -256,7 +256,7 @@ only.
 
 Investigators use satellite fire flags to date and back up village burnings in Sudan,
 and treat a missing flag as weak evidence. Measured against the 55 villages Yale HRL
-confirmed razed or burned in 2024, NOAA's VIIRS fire product flagged 56% in North Darfur (23 of
+confirmed burned in 2024, NOAA's VIIRS fire product flagged 56% in North Darfur (23 of
 41) and 57% in Kutum (8 of 14) within 1 km during their windows, against about one in ten
 places 5 km away or the same places a year later. The missed villages were seen through
 clear sky hundreds of times over the window, as often as the flagged ones; a flagged
@@ -326,7 +326,7 @@ of the worst killing outside Darfur's west. Country-year counts only.
 - **Question.** Why are rural Darfur villages hard for C-band radar, and why might
   L-band do better?
 - **Evidence.** Radar physics (double bounce from walls, little return from grass
-  roofs), and the real Sentinel-1 test that missed all 41 razed villages (AUC 0.21).
+  roofs), and the real Sentinel-1 test that missed all 41 burned villages (AUC 0.21).
 - **Honest to claim now.** The physical argument, and that C-band failed on real
   villages. Why it failed is unverified.
 - **Not yet.** That thatch is the reason; that needs NISAR's L-band on real villages.
@@ -348,7 +348,7 @@ of the worst killing outside Darfur's west. Country-year counts only.
 
 ### 4. The first real score (after footprints, controls and the Sentinel-1 run)
 
-- **Question.** Did Sentinel-1 separate the 41 razed communities from control
+- **Question.** Did Sentinel-1 separate the 41 burned communities from control
   villages in the 2024 dry season, at the pre-registered bar (AUC of at least 0.70)?
 - **Evidence.** The aggregate summary the scoring script prints, nothing per site.
 - **Honest to claim.** The pre-registered test passed or failed, with its numbers

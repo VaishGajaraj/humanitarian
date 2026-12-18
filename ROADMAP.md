@@ -89,7 +89,7 @@ sources against our findings (`research/2026-12-17-reading-list/`,
 
 `sudan_radar/`. Tests Sentinel-1 (C-band, free) and NISAR (L-band, free for passes
 from 17 June 2026, released from 20 July) against 41 North Darfur communities that Yale's Humanitarian Research Lab
-confirmed razed between 31 March and 12 June 2024, plus control villages.
+confirmed burned between 31 March and 12 June 2024, plus control villages.
 
 | Step | State |
 |---|---|
@@ -100,7 +100,7 @@ confirmed razed between 31 March and 12 June 2024, plus control villages.
 | NISAR readers | moved to the Understory repo (PR #8, merged); this study will call them from there |
 | Footprints and controls | done: 200 m discs kept private; controls are the same sites in 2021 and 2020 |
 | Coverage probe | partly done: Planetary Computer covers the 2024 sites on track 138 in every year tested |
-| First real scores (Sentinel-1, March to June 2024 razings) | done 16 Dec: no detection (AUC 0.21, nothing above threshold); see the critique |
+| First real scores (Sentinel-1, March to June 2024 burnings) | done 16 Dec: no detection (AUC 0.21, nothing above threshold); see the critique |
 | Dry-season event table | tried on Kutum, October 2024: no Sentinel-1 coverage there in 2022 to 2024 |
 | Coverage gap, 2022 to 2024 | found and recorded; a coverage check now comes before any new test |
 | Dry-season test on 2025 or later events | blocked: Yale's 2025 North Darfur reports give no locations |
@@ -518,24 +518,24 @@ it says nothing about other machines.
    - Data: Sentinel-2 L2A, Esri io-lulc annual and ESA WorldCover on Planetary Computer
      (reachable); Dynamic World itself is served only through Earth Engine (not usable
      here), so the test rebuilds the crop signal from Sentinel-2 and states the difference.
-   - Test: H1, the razed-minus-control difference is at least half the reported fall and
+   - Test: H1, the burned-minus-control difference is at least half the reported fall and
      its interval excludes zero; H2, no placebo year (2019 to 2022) shows a difference as
      large. Our planted_area result (a year-only rule matched the season signal) is the
      reason to expect H1 could fail.
    - Why: it is the main published remote-sensing evidence for an alleged starvation
      campaign. A test that confirms it makes it stronger; one that does not shows how much
-     is season and map. We do not dispute the razing.
+     is season and map. We do not dispute the burning.
 
 3. **Explain our reversed Sentinel-1 AUC.**
    (sudan_radar)
    - Question: does the 0.21 come from vegetation change around the controls, and does
      separation rise with a village's built-up area? (Dropped 17 Dec: rescoring an
-     "in-window subset". The report itself puts all 41 razings in 31 March to 12 June
+     "in-window subset". The report itself puts all 41 burnings in 31 March to 12 June
      2024; the 28 on Yale's news page are the communities with no sign of life
      afterwards. Possible extra cut: the 28 against the 13 with some life back.)
    - Data: Sentinel-1 RTC and Sentinel-2 on Planetary Computer, Google Open Buildings and
      Microsoft building outlines (all reachable). The report gives no per-community
-     dates; its appendix gives razing counts and life-afterwards status.
+     dates; its appendix gives burning counts and life-afterwards status.
    - Test: H1, AUC with land-cover-matched controls is closer to 0.5 than 0.21; H2, AUC in
      the top built-up tercile exceeds the bottom tercile by 0.1 or more.
    - Why: a reversed signal is a finding, not a null, and it is the first question a

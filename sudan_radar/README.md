@@ -66,7 +66,7 @@ These are enforced in code, not just written down.
 ```
 data/sources.csv          published reports used as ground truth (no coordinates)
 data/events_yale_hrl_2024.csv
-                          41 communities Yale HRL's Mar 2026 report found razed
+                          41 communities Yale HRL's Mar 2026 report found burned
                           31 Mar to 12 Jun 2024 (burned structures), by id only
 src/sudan_radar/
   guardrails.py           location scanner, claim labels, safe wording
@@ -137,7 +137,7 @@ the misses were not cloud. See `docs/fire_flags.md`.
 - [x] Controls: the same sites in 2021 and 2020 over the same dates (amendment 3)
 - [ ] Coverage probe and run plan on a machine that can reach ASF
 - [x] Raster loading (GeoTIFF for Sentinel-1 RTC and coherence, NISAR GCOV) and an end-to-end scoring script
-- [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 razings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
+- [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 burnings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
 - [x] Amendment 7 (18 December 2026): village size explains part of the reversed result (largest third AUC 0.36, smallest 0.12, all below 0.5) [likely]; the vegetation test waits on a blocked image host. See `docs/critique.md`.
 - [x] A dry-season table (Yale's 14 Kutum communities, October 2024), pre-registered: could not run, because Sentinel-1 did not image those sites in 2022 or 2023 and once in 2024. See `docs/critique.md`.
 - [x] Per-site coverage counter (`scripts/pc_site_coverage.py`)

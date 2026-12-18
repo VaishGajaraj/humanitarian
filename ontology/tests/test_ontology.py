@@ -138,5 +138,5 @@ def test_queries_on_real_data(store):
     assert "radar-crisis" in source_impact(g, "mpc-sentinel-1-grd")["findings"]
     sdn = area_events(g, "SDN")
     assert sdn["events"] == {"burned": 55, "control": 110} and sdn["reported_without_a_control"] == []
-    assert search(g, "razed villages fire")[0]["id"] == "sudan-fire"
+    assert search(g, "burned villages fire")[0]["id"] == "sudan-fire"
     json.dumps(ctx)
