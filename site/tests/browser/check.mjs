@@ -7,6 +7,7 @@
 
 import { createServer } from "node:http";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
@@ -14,7 +15,7 @@ import AxeBuilder from "@axe-core/playwright";
 const [root, out] = process.argv.slice(2);
 if (!root || !out) { console.error("usage: node check.mjs <site> <out>"); process.exit(2); }
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".json": "application/json", ".svg": "image/svg+xml" };
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([.][.][/\\])+/, "");
   try {
@@ -26,7 +27,7 @@ const server = createServer(async (req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const pages = ["index.html", "how-to-read.html", ...(await readdir(join(root, "views"))).filter((f) => f.endsWith(".html")).sort().map((f) => "views/" + f)];
+const pages = ["index.html", "how-to-read.html", ...(existsSync(join(root, "data.html")) ? ["data.html"] : []), ...(await readdir(join(root, "views"))).filter((f) => f.endsWith(".html")).sort().map((f) => "views/" + f)];
 const modes = [
   { name: "phone-light", width: 390, height: 844, scheme: "light" },
   { name: "desktop-light", width: 1280, height: 900, scheme: "light" },

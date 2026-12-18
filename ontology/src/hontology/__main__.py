@@ -8,6 +8,13 @@
   diff BRANCH
   merge BRANCH [--role reviewer|owner]
   query claim FINDING | ready | source SOURCE | area AREA | search TEXT...
+
+The public toolkit (only findings that pass the gate; country and quarter level):
+  findings                        checked findings with their sources and checks
+  coverage COUNTRY [PERIOD]       was free radar dark there? e.g. `coverage SDN 2024Q1`
+  countries                       the crisis countries the coverage ledger covers
+  export OUT [--outlines FILE]    write findings.json, coverage.csv/json, coverage/<ISO3>.json
+                                  (and coverage.geojson from Natural Earth outlines if given)
 """
 
 from __future__ import annotations
@@ -18,6 +25,7 @@ from pathlib import Path
 
 from .actions import ACTIONS
 from .queries import area_events, claim_context, readiness, search, source_impact
+from .public import Toolkit
 from .schema import to_pg
 from .store import Refused, Store
 
@@ -66,6 +74,22 @@ def run(cmd, rest, store, root, role) -> int:
         show(store.diff(rest[0]))
     elif cmd == "merge":
         print(f"merged {store.merge(rest[0], role or 'reviewer')} action(s)")
+    elif cmd in ("findings", "coverage", "countries", "export"):
+        kit = Toolkit(root)
+        if cmd == "findings":
+            show(kit.findings())
+        elif cmd == "countries":
+            show(kit.countries())
+        elif cmd == "coverage":
+            show(kit.coverage(rest[0], " ".join(rest[1:]) or None))
+        else:
+            outlines = None
+            if "--outlines" in rest:
+                i = rest.index("--outlines")
+                outlines = Path(rest[i + 1])
+                del rest[i:i + 2]
+            for rel in kit.write(Path(rest[0]), outlines):
+                print(rel)
     elif cmd == "query":
         g = store.main()
         kind, arg = rest[0], " ".join(rest[1:])

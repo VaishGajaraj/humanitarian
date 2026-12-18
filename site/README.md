@@ -14,8 +14,16 @@ python -m pytest -q site/tests
 Open `site/_build/index.html` in a browser. Standard library only; the map needs one
 download of Natural Earth outlines into `site/.cache/` (git-ignored). Use `--no-map` when
 offline. GitHub Actions (`.github/workflows/site.yml`) builds the site on every push and
-pull request and keeps it as an artifact. Publishing to GitHub Pages happens only when
-the workflow is started by hand with `deploy` ticked, after Pages is switched on.
+pull request. The public edition goes to GitHub Pages on every push to main.
+
+```
+python site/build.py --public --out site/_build   # the edition that goes to GitHub Pages
+```
+
+The public edition builds only the findings the ontology gives the full tier (a passing
+rerun and a cited source; `python -m hontology findings`), drops every row on the
+leave-out list in `ontology/public.json`, and adds `data.html` (a coverage lookup) and
+`api/` (the toolkit's exports as plain files, which also serve as a read-only API).
 
 ## Adding a tool
 

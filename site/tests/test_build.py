@@ -167,3 +167,21 @@ def test_scroll_boxes_are_reachable_by_keyboard(repo):
     html = make(view()).html
     assert 'class="scroll">' not in html
     assert 'class="scroll" tabindex="0" role="region" aria-label="Rows, table"' in html
+
+
+def test_public_edition_holds_only_gated_findings_and_leaves_rows_out(tmp_path):
+    kit = build.public_toolkit()
+    gated = set(kit.public_ids())
+    try:
+        built = build.build(tmp_path / "out", use_map=False, public=True)
+    finally:
+        build.LEAVE_OUT = None
+    assert {b.view["id"] for b in built} == gated
+    out = tmp_path / "out"
+    assert (out / "data.html").exists() and (out / "api" / "findings.json").exists()
+    left_codes = {e["iso3"] for e in kit.left_out}
+    for f in (out / "data").rglob("*.csv"):
+        text = f.read_text(encoding="utf-8")
+        assert not any(f"{c}," in text for c in left_codes), f
+    findings = json.loads((out / "api" / "findings.json").read_text())["findings"]
+    assert {f["id"] for f in findings} == gated

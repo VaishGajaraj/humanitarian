@@ -1,0 +1,9 @@
+{
+  "about": "What the public toolkit and site leave out, and why. Applied to every row that names a country by iso3 code or by name.",
+  "exclude": [
+    {"iso3": "PSE", "name": "Palestine", "why": "The owner asked to keep Israel and Gaza out of new work (17 Dec 2026)."},
+    {"iso3": "ISR", "name": "Israel", "why": "The owner asked to keep Israel and Gaza out of new work (17 Dec 2026)."},
+    {"iso3": "CHN", "name": "China", "why": "Held until the owner has reviewed work about China (18 Dec 2026)."}
+  ],
+  "gate": "A finding is public only when the ontology gives it the full tier: a passing rerun and a cited source."
+}
