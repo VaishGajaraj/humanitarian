@@ -327,6 +327,12 @@ def period_key(text: str):
     return (number, 0) if isinstance(number, (int, float)) else (0, str(text))
 
 
+def scroll_box(inner: str, label: str) -> str:
+    """A sideways-scrolling box that keyboard users can reach and scroll with the arrow keys."""
+
+    return f'<div class="scroll" tabindex="0" role="region" aria-label="{esc(label)}">{inner}</div>'
+
+
 def svg_open(width: float, height: float, title: str, desc: str, cls: str, min_width: int = 0, y0: float = 0) -> str:
     style = f' style="min-width:{min_width}px"' if min_width else ""
     return (f'<svg class="{cls}" viewBox="0 {y0:.0f} {width:.0f} {height:.0f}" role="img"'
@@ -376,7 +382,7 @@ def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list
     if hidden:
         note = (f'<p class="note">Showing the {len(shown)} of {len(entities)} rows whose worst quarter'
                 f' reached {fmt(chart["rows_min_peak"], "pct")}. Every row is in the download.</p>')
-    html_out = (f'<div class="scroll">{"".join(parts)}</div>{note}'
+    html_out = (scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'{note}'
                 f'{legend_bins(chart.get("legend", val_col))}')
     headers = [chart.get("row_label", row_col)] + periods
     table = [[e] + [fmt(cells.get((e, p)), kind) for p in periods] for e in shown]
@@ -649,7 +655,7 @@ class WorldMap:
         note = (f'<p class="note">Hatched: not in this ledger ({len(missing)} map outlines). '
                 'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
         out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
-               f'{control}<div class="scroll">{"".join(parts)}</div></div>{note}'
+               f'{control}' + scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'</div>{note}'
                f'{legend_bins(chart.get("legend", val_col))}')
         return out, headers, table
 
@@ -684,8 +690,8 @@ def render_table(spec: dict, data: Dataset, table_id: str) -> str:
     note = f'<p class="note">Showing {len(rows)} of {len(rows) + cut} rows. Every row is in the download.</p>' if cut else ""
     caption = esc(spec.get("caption", ""))
     return (f'<figure class="table-figure"><figcaption><strong>{esc(spec["title"])}</strong> {caption}</figcaption>'
-            f'{filter_box}<div class="scroll"><table id="{table_id}" class="data"><thead><tr>{head}</tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div>{note}'
+            f'{filter_box}' + scroll_box(f'<table id="{table_id}" class="data"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table>', spec["title"] + ", table") + f'{note}'
             f'{source_line(data)}</figure>')
 
 
@@ -732,8 +738,9 @@ def data_table_details(headers: list[str], rows: list[list], label: str = "Show 
         return ""
     head = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>" for row in rows)
-    return (f'<details class="as-table"><summary>{esc(label)}</summary><div class="scroll"><table class="data">'
-            f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></details>')
+    return (f'<details class="as-table"><summary>{esc(label)}</summary>'
+            + scroll_box(f'<table class="data"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>', "Numbers as a table")
+            + '</details>')
 
 
 # ---------------------------------------------------------------- prose checks

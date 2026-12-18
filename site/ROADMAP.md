@@ -23,8 +23,12 @@ unlabelled findings and numbers that are not in the cited documents.
   notices (`corrected` or `retired`), each tied to the log that records it, shown above
   the finding and tagged on the index card; the two pages above carry one each. A full
   file read by two tables on one page is now linked once.
-- **Still weak.** No browser can be installed here, so the new browser check runs only in
-  CI; its first results decide the next fixes. Notices
+- **First browser run.** The new CI check opened all 12 pages in four modes. No script
+  errors, no page wider than a phone, sorting and the map slider worked, and axe found
+  no contrast problems. It found one real fault: the sideways-scrolling charts on the
+  three radar pages could not be reached by keyboard at phone width. Fixed by making
+  every scroll box focusable and labelled.
+- **Still weak.** Notices
   are written by hand from the validation logs; a page whose cited document changes
   could still drift without one. Next step on that: fail the build when a cited
   document's newest commit is newer than the view file and the view has no notice or

@@ -161,3 +161,9 @@ def test_full_file_linked_once_when_two_tables_read_it(repo):
                        {"id": "e", "path": "a.csv", "columns": ["iso3"]}])
     html = make(v).html
     assert html.count(">full file</a>") == 1 and "full file linked above" in html
+
+
+def test_scroll_boxes_are_reachable_by_keyboard(repo):
+    html = make(view()).html
+    assert 'class="scroll">' not in html
+    assert 'class="scroll" tabindex="0" role="region" aria-label="Rows, table"' in html
