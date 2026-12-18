@@ -37,6 +37,34 @@ jobs:
         with:
           path: site/_build
 
+  browser:
+    # Opens every built page in Chromium: accessibility (axe), phone-width overflow,
+    # script errors, and the sort and map controls. Screenshots and report.md are kept
+    # as an artifact. Publishes nothing.
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: artifact
+      - name: Unpack the built site
+        run: mkdir -p built && tar -xf artifact/artifact.tar -C built
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install the browser check
+        working-directory: site/tests/browser
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Check every page in a browser
+        run: node site/tests/browser/check.mjs built browser-check
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-check
+          path: browser-check
+
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy
     needs: build

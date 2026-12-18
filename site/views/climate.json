@@ -11,11 +11,18 @@
     "scope": "with five pairs only",
     "from": "climate_extremism/results/tests.md"
   },
+  "notices": [
+    {
+      "kind": "retired",
+      "date": "2026-12-17",
+      "from": "climate_extremism/VALIDATION.md",
+      "text": "Part two of this study once found a link between rainfall and conflict events in the Euphrates and Tigris area. A retest fixed in advance found no link in any rainfall record, so that link is retired and is not shown here."
+    }
+  ],
   "caveats": [
     "This measures the rainfall records, not whether climate causes extremism. It makes no causal claim.",
     "Why the Mali and Euphrates gauges stopped is unverified. Conflict is one explanation; a change in which stations a country sends to NOAA is another.",
     "The two controls outside the Sahel have no open daily gauge data at all since 1998, so those pairs compare a treated area with zero.",
-    "Part two of the study, on conflict events and rainfall, once found a link in the Euphrates and Tigris area. A retest fixed in advance found no link in any rainfall record, so that link is retired and not shown here.",
     "Each area is a group of first-level regions. No coordinates or cell values are published."
   ],
   "datasets": [
