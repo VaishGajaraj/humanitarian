@@ -17,7 +17,7 @@
     "Dark means fewer than three passes in a quarter over a cell of 0.25 degrees. It is a statement about the free Sentinel-1 archive, not about commercial or military satellites.",
     "Country level only. The ledger stores no positions.",
     "Land areas are approximate: grid cells counted on Natural Earth outlines.",
-    "Each 0.25 degree square counts alike. Weighed by the land inside each square, Russia reads 65 to 66% dark in 2022 rather than 60 to 64%, so the world share is, if anything, low. The figures here stand until the world ledger is rerun with land weights."
+    "Each 0.25 degree square counts alike. Weighed by the land inside each square instead, the share is about a point higher: 26.5% in 2022 Q1 against 25.5%, and Russia 64 to 67% dark against 60 to 64%. Both versions are in the ledger."
   ],
   "datasets": [
     {
