@@ -938,3 +938,22 @@ def test_default_transport_retries_a_cut_off_read(monkeypatch):
     monkeypatch.setattr(catalogue.time, "sleep", lambda s: None)
     assert catalogue.default_transport("https://example.org", b"{}") == b"{}"
     assert len(calls) == 2
+
+
+def test_global_share_weights_countries_by_area(tmp_path):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("global_share", Path(__file__).resolve().parents[1] / "scripts" / "global_share.py")
+    gs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gs)
+    outlines = tmp_path / "outlines.geojson"
+    outlines.write_text(json.dumps(__import__("conftest").ATLANTIC))
+    led = tmp_path / "ledger.csv"
+    led.write_text("iso3,year,quarter,share_below_minimum,area_share_below_minimum\n"
+                   "AAA,2022,1,0.5,0.4\nBBB,2022,1,0.0,\n")
+    rows = gs.rows([led], outlines, "share_below_minimum")
+    assert rows[0]["countries"] == 2 and rows[0]["countries_at_least_25pct_dark"] == 1
+    assert 0.24 < rows[0]["share_dark"] < 0.26  # two squares of about the same area
+    # a country without the area column is left out of the area figure, not counted as zero
+    rows = gs.rows([led], outlines, "area_share_below_minimum")
+    assert rows[0]["countries"] == 1 and rows[0]["share_dark"] == 0.4

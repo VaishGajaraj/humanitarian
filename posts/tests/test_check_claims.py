@@ -52,3 +52,12 @@ def test_findings_mode_wants_a_label_on_bold_figures_only(tmp_path):
                       "**Nine in ten cities kept it, 90%.** [confirmed in two archives]\n", encoding="utf-8")
     problems = cc.check_findings(readme)
     assert [p.rule for p in problems] == ["finding"] and problems[0].line == 1
+
+
+def test_findings_mode_catches_a_bold_sentence_opening_a_list_item(tmp_path):
+    path = tmp_path / "README.md"
+    path.write_text("Intro.\n\n- **Sudan's worst quarter left 91% of its land dark.** More text.\n", encoding="utf-8")
+    assert [p.rule for p in cc.check_findings(path)] == ["finding"]
+    # a short name for the item is not a finding
+    path.write_text("Intro.\n\n- **Libya (2024 Q3):** text.\n- **Option 2** - text.\n", encoding="utf-8")
+    assert cc.check_findings(path) == []
