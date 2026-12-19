@@ -12,9 +12,9 @@
     "from": "gapwatch/ledger/nisar/README.md"
   },
   "caveats": [
-    "January to March 2026 had only a test subset of products, and public products started on 17 June, so the first two quarters look dark for reasons that have nothing to do with the crisis countries.",
-    "A pass is a catalogue entry. It does not say whether the image is usable for a given purpose.",
-    "Country level only."
+    "January to March 2026 had only a test batch of data, and public data started on 17 June. So the first two quarters look dark for reasons that have nothing to do with the crisis countries.",
+    "A pass is a listing in the satellite's catalogue. It does not say whether the picture is useful for a given job.",
+    "Results are by country only."
   ],
   "datasets": [
     {
@@ -69,7 +69,7 @@
       "format": "int"
     },
     {
-      "label": "Highest share of a country below three NISAR looks, July to September 2026",
+      "label": "Highest share of a country with fewer than three NISAR passes, July to September 2026",
       "dataset": "q3",
       "col": "nisar_share_dark",
       "agg": "max",
@@ -85,7 +85,7 @@
       "value": "nisar_share_dark",
       "default_period": "2026 Q3",
       "legend": "Share of land below three NISAR looks",
-      "title": "Share of each crisis country below three NISAR looks",
+      "title": "Share of each crisis country with fewer than three NISAR passes",
       "caption": "Move the slider to see how coverage grew through 2026."
     }
   ],
@@ -94,7 +94,7 @@
       "dataset": "q3",
       "title": "NISAR and Sentinel-1 passes, July to September 2026",
       "sort": "-nisar_passes",
-      "caption": "Two free radars over the same countries in the same quarter.",
+      "caption": "Two free radar satellites over the same countries in the same quarter.",
       "columns": [
         {
           "col": "name",

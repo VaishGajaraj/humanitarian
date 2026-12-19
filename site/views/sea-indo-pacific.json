@@ -17,10 +17,10 @@
   ],
   "caveats": [
     "This counts where the satellite looked, not where ships were.",
-    "One archive only. NASA's copy could not be reached, and the two archives have not been compared at sea.",
-    "Zones are coarse boxes of whole degrees, drawn for this study, not legal or claimed boundaries. Open-ocean corners of a box pull its share up.",
-    "Sentinel-1's open-ocean wave mode, NISAR, Japan's radar satellites and commercial radar are not counted.",
-    "Zone level only. No positions are published here."
+    "One archive only. NASA's copy could not be reached, and the two copies have not been compared at sea.",
+    "Zones are rough boxes drawn for this study, not legal or claimed borders. Open ocean in the corners of a box pushes its share up.",
+    "Not counted: Sentinel-1's open-ocean wave setting, NISAR, Japan's radar satellites and commercial radar.",
+    "Results are by zone only. No locations are published."
   ],
   "datasets": [
     {
@@ -110,14 +110,14 @@
       "row_label": "Sea zone",
       "legend": "Share of sea squares with fewer than three passes",
       "title": "Share of each sea zone with fewer than three free radar passes, by quarter",
-      "caption": "One row per zone, one column per quarter, the darkest zones first. A stronger blue means more of the zone got fewer than three passes."
+      "caption": "One row per zone, one column per quarter, darkest zones first. A stronger blue means more of the zone got fewer than three passes."
     }
   ],
   "tables": [
     {
       "dataset": "spells",
       "title": "Dark spells at sea",
-      "caption": "Runs of quarters with at least 25% of a zone's sea squares below three passes.",
+      "caption": "Runs of quarters in which at least 25% of a zone's sea squares had fewer than three passes.",
       "sort": "-worst_share",
       "columns": [
         {

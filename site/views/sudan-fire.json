@@ -27,10 +27,10 @@
   ],
   "checked": "2026-12-19",
   "caveats": [
-    "The confirmed set is not independent of the fire satellites: Yale's analysts used VIIRS thermal anomalies, alongside imagery, to find possible destruction and narrow dates.",
-    "A flagged village was usually flagged once. Fires too small or too short to coincide with an overpass are the likely reason for the misses.",
-    "This page reports totals only. Nothing is published per village, and no positions.",
-    "The test was fixed in a pre-registration before any fire data for the sites was read."
+    "The confirmed villages are not independent of the fire satellite. Yale's analysts used its heat detections, along with photos, to find possible destruction and narrow down dates.",
+    "A flagged village was usually flagged only once. The misses are probably fires too small or too short to happen while the satellite passed overhead.",
+    "This page reports totals only. Nothing is published per village, and no locations.",
+    "The test was written down and fixed before any fire data for these villages was read."
   ],
   "datasets": [
     {
@@ -110,15 +110,15 @@
       "category_label": "Places",
       "group_label": "Area",
       "value_label": "Share with a fire flag",
-      "title": "Share of places with a VIIRS fire flag in their window",
-      "caption": "Burned villages against two kinds of control place, in North Darfur and Kutum. Totals only; no village is shown."
+      "title": "Share of places where VIIRS, a US satellite fire sensor, spotted a fire in their time window",
+      "caption": "Burned villages next to two kinds of comparison place, in North Darfur and Kutum. Totals only. No village is shown."
     }
   ],
   "tables": [
     {
       "dataset": "sources",
       "title": "The investigations the confirmed villages come from",
-      "caption": "What each report says it used. Radar used records whether the report names a radar satellite.",
+      "caption": "What each report says it used. Radar used shows whether the report names a radar satellite.",
       "columns": [
         {
           "col": "source_org",
