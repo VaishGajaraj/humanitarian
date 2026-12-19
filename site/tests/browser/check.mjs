@@ -74,6 +74,40 @@ for (const mode of modes) {
       });
       if (redrawn === false) errors.push("map slider did not redraw");
 
+      // a map's quarter and a table's sort must survive a copied link
+      const state = await page.evaluate(() => {
+        const wrap = document.querySelector(".map-wrap[data-map]");
+        const table = document.querySelector("table.data[id]");
+        const out = {};
+        if (wrap) out.period = JSON.parse(wrap.getAttribute("data-map")).periods[0];
+        if (table) {
+          const ths = Array.from(table.querySelectorAll("thead th"));
+          const i = ths.findIndex((th) => th.querySelector("button.sort"));
+          if (i >= 0) { out.table = table.id; out.col = i; }
+        }
+        return out;
+      });
+      if (state.period || state.table) {
+        const parts = [];
+        if (state.period) parts.push("q1=" + state.period.replace(" ", "-"));
+        if (state.table) parts.push("s-" + state.table + "=" + state.col + "d");
+        await page.goto(base + rel + "#" + parts.join("&"), { waitUntil: "load" });
+        await page.reload({ waitUntil: "load" });
+        const got = await page.evaluate((st) => {
+          const r = {};
+          if (st.period) {
+            const wrap = document.querySelector(".map-wrap[data-map]");
+            r.output = wrap.querySelector("output").textContent;
+            r.valuetext = wrap.querySelector("input[type=range]").getAttribute("aria-valuetext");
+          }
+          if (st.table) r.sort = document.getElementById(st.table).querySelectorAll("thead th")[st.col].getAttribute("aria-sort");
+          return r;
+        }, state);
+        if (state.period && (got.output !== state.period || got.valuetext !== state.period))
+          errors.push(`map did not open on ${state.period} from the address (shows ${got.output}, reads ${got.valuetext})`);
+        if (state.table && got.sort !== "descending") errors.push("table sort was not restored from the address");
+      }
+
       // the lookup must answer the page's question the right way round, from the
       // address, and keep a new choice in the address (Sudan's quarters from the ledger)
       if (rel === "data.html" && (await page.$('#lk-country option[value="SDN"]'))) {

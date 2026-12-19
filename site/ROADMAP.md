@@ -25,7 +25,9 @@ unlabelled findings and numbers that are not in the cited documents.
   on the page, `stale:` lines, CI warnings, `--strict`). The five pages were re-read: the
   world page gains the land-weighting caveat (Russia 65 to 66% by area), the geolocation
   page the sign-reading result, the other three were unchanged and marked checked.
-- **Still weak.** The map's quarter and table sorts are not yet in the address. There is
+- **Also fixed.** The map's quarter and table sorts are now kept in the address; the map
+  slider reads its quarter aloud to screen readers (it read a bare position before), and
+  moving the slider stops Play. **Still weak.** There is
   no page for the US aid channel ontology (PR 151) or the China rows in the lookup yet;
   both wait on their threads' data landing.
 
@@ -81,8 +83,8 @@ unlabelled findings and numbers that are not in the cited documents.
 2. Done 17 December: dated notices for corrected or retired findings. Done 19 December:
    the build flags pages whose cited documents changed after them.
 3. Pages for the planted-area test and the access ledger when their results are committed.
-4. Quarter and sort kept in the page address (done for the lookup, 19 December; the map
-   slider and table sorts next).
+4. Done 19 December: the lookup, the map's quarter and table sorts are kept in the page
+   address (`#q1=2023-Q1&s-<table>=2d`), tested in the browser check.
 5. Done 17 December: downloads link each full file once.
 6. A committed, position-free summary for the Sudan fire check, then a chart for it.
 

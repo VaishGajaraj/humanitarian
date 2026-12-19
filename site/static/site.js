@@ -31,6 +31,28 @@
   document.addEventListener("scroll", hideTip, { passive: true });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
 
+  // ---------------------------------------------------------------- address state
+  // The map's quarter and a table's sort are kept in the address (#q1=2024-Q1&s-id=2d),
+  // so a copied link opens the page as the reader left it.
+  function readState() {
+    var out = {};
+    location.hash.replace(/^#/, "").split("&").forEach(function (pair) {
+      var i = pair.indexOf("=");
+      if (i > 0) out[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+    });
+    return out;
+  }
+  function writeState(key, value) {
+    var state = readState();
+    if (value === null) delete state[key]; else state[key] = value;
+    var parts = Object.keys(state).sort().map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(state[k]);
+    });
+    var h = parts.length ? "#" + parts.join("&") : location.pathname + location.search;
+    if (history.replaceState) history.replaceState(null, "", h);
+  }
+  var startState = readState();
+
   // ---------------------------------------------------------------- tables
   function cellValue(td) {
     var raw = td.getAttribute("data-sort");
@@ -39,27 +61,37 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll("table.data"), function (table) {
     var headers = table.querySelectorAll("thead th");
+    function sortBy(index, ascending) {
+      var th = headers[index];
+      Array.prototype.forEach.call(headers, function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      var body = table.tBodies[0];
+      var rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, b) {
+        var x = cellValue(a.cells[index]), y = cellValue(b.cells[index]);
+        var missingX = a.cells[index].textContent.trim() === "no data";
+        var missingY = b.cells[index].textContent.trim() === "no data";
+        if (missingX !== missingY) return missingX ? 1 : -1;  // no data always last
+        if (typeof x !== typeof y) return typeof x === "number" ? -1 : 1;
+        var c = x < y ? -1 : x > y ? 1 : 0;
+        return ascending ? c : -c;
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+    }
     Array.prototype.forEach.call(headers, function (th, index) {
       var button = th.querySelector("button.sort");
       if (!button) return;
       button.addEventListener("click", function () {
         var ascending = th.getAttribute("aria-sort") !== "ascending";
-        Array.prototype.forEach.call(headers, function (h) { h.removeAttribute("aria-sort"); });
-        th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
-        var body = table.tBodies[0];
-        var rows = Array.prototype.slice.call(body.rows);
-        rows.sort(function (a, b) {
-          var x = cellValue(a.cells[index]), y = cellValue(b.cells[index]);
-          var missingX = a.cells[index].textContent.trim() === "no data";
-          var missingY = b.cells[index].textContent.trim() === "no data";
-          if (missingX !== missingY) return missingX ? 1 : -1;  // no data always last
-          if (typeof x !== typeof y) return typeof x === "number" ? -1 : 1;
-          var c = x < y ? -1 : x > y ? 1 : 0;
-          return ascending ? c : -c;
-        });
-        rows.forEach(function (r) { body.appendChild(r); });
+        sortBy(index, ascending);
+        if (table.id) writeState("s-" + table.id, index + (ascending ? "a" : "d"));
       });
     });
+    var saved = table.id && startState["s-" + table.id];
+    var m = saved && /^(\d+)([ad])$/.exec(saved);
+    if (m && headers[Number(m[1])] && headers[Number(m[1])].querySelector("button.sort")) {
+      sortBy(Number(m[1]), m[2] === "a");
+    }
   });
   Array.prototype.forEach.call(document.querySelectorAll("input[data-table]"), function (input) {
     var table = document.getElementById(input.getAttribute("data-table"));
@@ -90,7 +122,7 @@
     }
     return v.toLocaleString();
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".map-wrap[data-map]"), function (wrap) {
+  Array.prototype.forEach.call(document.querySelectorAll(".map-wrap[data-map]"), function (wrap, mapIndex) {
     var payload;
     try { payload = JSON.parse(wrap.getAttribute("data-map")); } catch (err) { return; }
     var range = wrap.querySelector("input[type=range]");
@@ -102,6 +134,7 @@
       var period = payload.periods[i];
       var values = payload.values[period] || {};
       output.textContent = period;
+      range.setAttribute("aria-valuetext", period);  // read the quarter aloud, not its position
       Array.prototype.forEach.call(paths, function (p) {
         var v = values[p.getAttribute("data-iso")];
         var b = bin(v);
@@ -112,7 +145,16 @@
         if (title) title.textContent = text;
       });
     }
-    range.addEventListener("input", function () { draw(Number(range.value)); });
+    var key = "q" + (mapIndex + 1);
+    function remember(i) { writeState(key, payload.periods[i].replace(" ", "-")); }
+    range.addEventListener("input", function () {
+      if (timer) stop();  // a reader who moves the slider takes over from Play
+      draw(Number(range.value));
+      remember(Number(range.value));
+    });
+    var wanted = startState[key] ? payload.periods.indexOf(startState[key].replace("-", " ")) : -1;
+    if (wanted >= 0) { range.value = wanted; draw(wanted); }
+    else range.setAttribute("aria-valuetext", payload.periods[Number(range.value)]);
     var timer = null;
     function stop() {
       if (timer) clearInterval(timer);
@@ -133,6 +175,7 @@
           if (next >= payload.periods.length) { stop(); return; }
           range.value = next;
           draw(next);
+          remember(next);
         }, still ? 1600 : 700);
       });
     }
