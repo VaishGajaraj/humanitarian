@@ -140,3 +140,18 @@ def test_corrected_claims_keep_their_original_text_in_the_recheck_log():
     for c in checks:
         if c["result"] == "corrected":
             assert c["original"] and c["original"] != ""
+
+
+def test_activity_totals_count_each_activity_once():
+    import csv
+    from collections import defaultdict
+    with (ROOT / "aid_rebuild/fa_ledger/activities.csv").open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    total = {(r["country_code"], r["fiscal_year"], r["transaction"]): int(r["activities"]) for r in rows if r["managing_agency"] == "ALL"}
+    biggest, summed = defaultdict(int), defaultdict(int)
+    for r in rows:
+        if r["managing_agency"] != "ALL":
+            k = (r["country_code"], r["fiscal_year"], r["transaction"])
+            biggest[k] = max(biggest[k], int(r["activities"]))
+            summed[k] += int(r["activities"])
+    assert total and all(biggest[k] <= v <= summed[k] for k, v in total.items())

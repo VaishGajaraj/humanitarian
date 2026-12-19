@@ -47,6 +47,26 @@ in FY2025; Indonesia $14M to $19M). This changes three round-2 statements:
    Timor-Leste, Kiribati, Solomon Islands). Of all US channels in the region, MCC compacts
    are the ones the 2025 freeze paused but did not end (see case `case:nepal-mcc-2025`).
 
+## Which programs were still running (round 4)
+
+`../fa_ledger/activities.csv` counts the distinct activities that received any money each
+year (names and ids are not kept). Two readings:
+
+- **FY2025 hides the cut.** Activities with a disbursement barely moved in FY2025 (the
+  Philippines 291 to 293, Bangladesh 290 to 280), while activities with a new obligation
+  fell by about half (the Philippines 222 to 155, Bangladesh 233 to 106). Terminated
+  awards keep receiving close-out payments, so disbursement counts lag the decision.
+- **FY2026 shows it.** In the six largest cuts (the Philippines, Bangladesh, Nepal,
+  Myanmar, Sri Lanka, Indonesia), USAID-managed activities with any disbursement went
+  from 1,015 in FY2024 to 907 in FY2025 and 85 in FY2026 to about August. State's held
+  up (255, 315, 185), as did MCC's (40, 46, 38) and the Peace Corps' (43, 49, 42).
+  FY2026 is partial and reporting lags, so these are floors. State's count fell far less
+  over the same partial year, so reporting lag alone does not explain USAID's drop.
+
+For a rebuild this means the State-managed, MCC and Peace Corps activities still running
+in each country are the live channels to build on; `summary.md` lists the counts by
+country.
+
 ## The crosswalk
 
 `../fa_ledger/crosswalk.csv` links each US category and sector to the OECD DAC sector and

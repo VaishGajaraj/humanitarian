@@ -13,6 +13,10 @@ repository. One pass writes, next to this file:
   partner category and sub-category. Partner **names** are not kept: the categories
   (government, NGO, multilateral, enterprise ...) are what a rebuild needs, and names can
   identify people.
+- activities.csv: for the same countries and years, how many distinct activities had a
+  positive obligation or disbursement, by country, fiscal year, managing agency, US
+  category and partner category, plus one "ALL" row per country, year and transaction
+  type that counts each activity once. Activity names and ids are not kept.
 - complete_provenance.json: row counts and the SHA-256 of the bytes read.
 
 Amounts are the "Constant Dollar Amount" column.
@@ -59,6 +63,7 @@ def main(argv: list[str]) -> int:
 
     cross: dict[tuple, float] = defaultdict(float)
     parts: dict[tuple, float] = defaultdict(float)
+    acts: dict[tuple, set] = defaultdict(set)
     rows = kept = bad_year = 0
     for r in csv.DictReader(text):
         rows += 1
@@ -79,6 +84,10 @@ def main(argv: list[str]) -> int:
             kept += 1
             parts[(code, r["Country Name"], tracked[code], year, r["US Category Name"], r["Managing Agency Acronym"],
                    r["Implementing Partner Category Name"], r["Implementing Partner Sub-category Name"], kind)] += amount
+            if amount > 0:
+                aid = r["Activity ID"]
+                acts[(code, year, r["Managing Agency Acronym"], r["US Category Name"], r["Implementing Partner Category Name"], kind)].add(aid)
+                acts[(code, year, "ALL", "ALL", "ALL", kind)].add(aid)
 
     with (HERE / "crosswalk.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
@@ -97,6 +106,12 @@ def main(argv: list[str]) -> int:
         for k, v in sorted(merged.items()):
             if round(v["obligations"]) or round(v["disbursements"]):
                 w.writerow([*k, round(v["obligations"]), round(v["disbursements"])])
+    with (HERE / "activities.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["country_code", "fiscal_year", "managing_agency", "us_category", "partner_category", "transaction",
+                    "activities"])
+        for k, v in sorted(acts.items()):
+            w.writerow([*k, len(v)])
     prov = {"file": "us_foreign_aid_complete.csv", "rows_read": rows, "rows_kept_for_partners": kept,
             "rows_without_a_fiscal_year": bad_year,
             "bytes": hashed.n, "sha256": hashed.h.hexdigest()}

@@ -81,3 +81,54 @@ All tracked: baseline 3,279, FY2025 1,983 (-40%). Without the three Compact stat
 | Church and Faith Based - Non United States | 3 | -0 | -104% | 0 |
 | Multilateral - World Bank Group | 3 | 0 | -100% | 0 |
 | Multilateral - Regional Development Banks | 2 | 0 | -100% | 0 |
+
+## Activities still receiving money (all agencies, MCC included)
+
+Distinct activities with any positive disbursement in the year (obligations in brackets). FY2025 still
+includes close-out payments on terminated awards; FY2026 is partial and lags.
+
+| Country | FY2022 | FY2023 | FY2024 | FY2025 | FY2026 |
+|---|---:|---:|---:|---:|---:|
+| Indonesia | 283 (238) | 341 (274) | 316 (252) | 304 (143) | 91 (26) |
+| Philippines | 267 (222) | 313 (224) | 291 (222) | 293 (155) | 84 (37) |
+| Bangladesh | 267 (211) | 302 (217) | 290 (233) | 280 (106) | 51 (8) |
+| Vietnam | 282 (210) | 279 (201) | 271 (204) | 233 (110) | 68 (15) |
+| Nepal | 181 (139) | 206 (167) | 210 (161) | 194 (84) | 64 (16) |
+| Cambodia | 204 (162) | 203 (163) | 179 (151) | 183 (97) | 46 (9) |
+| Thailand | 174 (141) | 191 (133) | 168 (115) | 151 (72) | 41 (12) |
+| Laos | 117 (97) | 120 (86) | 134 (103) | 104 (57) | 29 (6) |
+| Burma (Myanmar) | 155 (114) | 152 (119) | 133 (110) | 147 (57) | 35 (2) |
+| Sri Lanka | 139 (95) | 126 (93) | 123 (92) | 117 (50) | 26 (14) |
+| Micronesia, Federated States of | 92 (72) | 100 (73) | 119 (92) | 96 (42) | 5 (1) |
+| Timor-Leste | 96 (94) | 110 (82) | 99 (75) | 102 (42) | 23 (10) |
+| Mongolia | 84 (60) | 102 (66) | 86 (58) | 70 (46) | 42 (14) |
+| Marshall Islands | 57 (47) | 74 (53) | 79 (53) | 60 (29) | 8 (1) |
+| Papua New Guinea | 52 (44) | 58 (51) | 67 (64) | 68 (41) | 25 (6) |
+| Fiji | 39 (33) | 42 (36) | 60 (65) | 57 (48) | 23 (18) |
+| Malaysia | 57 (45) | 64 (43) | 59 (46) | 58 (14) | 16 (3) |
+| Palau | 26 (22) | 23 (17) | 56 (28) | 34 (19) | 15 (7) |
+| Solomon Islands | 17 (18) | 24 (10) | 25 (15) | 18 (8) | 7 (3) |
+| Maldives | 26 (22) | 35 (23) | 22 (16) | 25 (12) | 12 (3) |
+| Vanuatu | 10 (8) | 24 (19) | 18 (14) | 13 (7) | 6 (5) |
+| Tonga | 13 (12) | 33 (20) | 14 (10) | 12 (9) | 7 (6) |
+| Kiribati, Republic of | 2 (4) | 5 (8) | 10 (5) | 8 (1) | 5 (0) |
+| Samoa | 8 (8) | 19 (12) | 6 (6) | 7 (7) | 7 (5) |
+| Tuvalu | 0 (1) | 1 (0) | 1 (2) | 1 (0) | 1 (1) |
+| Bhutan | 3 (1) | 6 (2) | 1 (1) | 1 (1) | 0 (0) |
+
+In the six largest cuts (Philippines, Bangladesh, Nepal, Burma (Myanmar), Sri Lanka, Indonesia), activities with a disbursement,
+by managing agency (an activity is counted once per agency, category and partner type it touches):
+
+| Agency | FY2022 | FY2023 | FY2024 | FY2025 | FY2026 |
+|---|---:|---:|---:|---:|---:|
+| USAID | 957 | 1036 | 1015 | 907 | 85 |
+| STATE | 262 | 298 | 255 | 315 | 185 |
+| PC | 38 | 84 | 43 | 49 | 42 |
+| MCC | 33 | 36 | 40 | 46 | 38 |
+| TDA | 15 | 11 | 25 | 22 | 0 |
+| DOI | 31 | 33 | 23 | 24 | 1 |
+| TREAS | 21 | 17 | 19 | 15 | 16 |
+| AGR | 15 | 16 | 17 | 27 | 2 |
+| HHS | 12 | 12 | 11 | 16 | 0 |
+| DOL | 5 | 4 | 6 | 5 | 0 |
+| DOT | 0 | 0 | 6 | 6 | 1 |

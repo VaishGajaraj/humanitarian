@@ -8,10 +8,9 @@ Built 19 December 2026 from 260 claims, each tied to the page it was read in (17
 sources): official records (GAO, CRS, inspectors general, statute, appropriations),
 public joint and DoD doctrine, budget documents, aid-tracking datasets, think-tank
 analysis from across the spectrum, and news. 184 claims were read in the primary page;
-76 rest on reputable secondary sources. A second reader reopened the source of 158 claims
-(every one the ontology rested on before round 3, plus all China comparisons): 138
-matched, 19 had one detail wrong and were rewritten to what the page says, and 1 was only
-partly re-read. Alongside the claims is a ledger of US obligations and disbursements from
+76 rest on reputable secondary sources. A second reader reopened the source of 201
+claims, every one a channel, change, case or lesson rests on: 176 matched, 24 had one
+detail wrong and were rewritten to what the page says, and 1 was only partly re-read. Alongside the claims is a ledger of US obligations and disbursements from
 ForeignAssistance.gov's own data (`fa_ledger/`), down to agency and partner type.
 
 ## What the research found
@@ -39,8 +38,10 @@ ForeignAssistance.gov's own data (`fa_ledger/`), down to agency and partner type
    Asia-Pacific countries fell 40% in FY2025, 54% without the Compact states. Health held
    up best (-15%); governance (-81%) and education (-78%) fell furthest. UN agencies lost
    least among partners (-18%); local NGOs lost 56% and universities 84-98%. MCC compacts
-   kept spending everywhere. Only about $49M of other new aid was obligated in FY2026 to
-   about August (a floor, because reporting lags).
+   kept spending everywhere. About $71M of other new aid was obligated in FY2026 to about
+   August (a floor, because reporting lags). In the six largest cuts, USAID activities
+   still receiving money fell from 1,015 (FY2024) to 85 (FY2026 so far); State, MCC and
+   Peace Corps activities held up, and they are the live channels to restart from.
 6. **Past restarts after coups and sanctions** (Cambodia 1997-2007, Thailand 2006 and
    2014, Fiji 2006-2014, Indonesia 1992-2005, Pakistan 1990-2001, Myanmar 2021) came by an
    executive certification soon after an election, started smaller than before, and rode
@@ -87,7 +88,7 @@ python -m hontology query channels terminated  # every channel with one status
 | `data/cases.json` | Seven cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |
 | `data/rechecks.json` | Claims a second reader reopened at the source, with the result and any original text |
-| `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names) and `crosswalk.csv` (US categories to DAC codes). `measure.py` writes `measured_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
+| `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names), `activities.csv` (how many activities received money each year, no names or ids) and `crosswalk.csv` (US categories to DAC codes). `measure.py` writes `measured_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
 | `research/cases.md` | Eight cut-and-restore cases checked at source: Cambodia, Myanmar, Thailand twice, Fiji, Indonesia, Nepal's MCC compact, Pakistan |
 | `research/china.md` | What China actually disbursed versus pledged, against US aid, by country |
 | `research/ledger.md` | What the ledger shows, and where it disagrees with CGD and Lowy estimates |

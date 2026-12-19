@@ -654,10 +654,10 @@
   "id": "tha:2014-suspended",
   "channel": "tha:security-2014",
   "kind": "paused",
-  "when": "2014-05",
+  "when": "2014",
   "actor": "United States",
   "amount_usd": 3585000,
-  "note": "$3.5M FMF and $85K IMET (State testimony: more than $4.7M); non-military aid and Cobra Gold continued.",
+  "note": "$3.5M FMF and $85K IMET suspended after the 2014 coup (State testimony in June 2014: more than $4.7M); non-military aid and Cobra Gold continued.",
   "evidence": [
    "e-023",
    "e-024"
@@ -840,9 +840,9 @@
   "id": "npl:mcc-select-2025",
   "channel": "npl:mcc-compact",
   "kind": "waived",
-  "when": "2025-03-23",
+  "when": "2025-03",
   "actor": "United States",
-  "note": "Select activities allowed to resume during the review.",
+  "note": "Select activities allowed to resume during the review (reported 23 March 2025).",
   "evidence": [
    "e-037"
   ]
@@ -851,11 +851,12 @@
   "id": "npl:mcc-continued-2025",
   "channel": "npl:mcc-compact",
   "kind": "restarted",
-  "when": "2025-07-02",
+  "when": "2025-07",
   "actor": "United States",
   "evidence": [
    "e-038"
-  ]
+  ],
+  "note": "Continued implementation under an exception to the freeze (reported 2 July 2025)."
  },
  {
   "id": "npl:mcc-extended",
