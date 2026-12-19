@@ -4,6 +4,14 @@
 repository's own findings, sources and Sudan event tables. Labels as elsewhere:
 **confirmed** (read in a primary source today), **likely**, **unverified**.
 
+## Short version
+
+This folder is a bookkeeping layer. It lists each finding the repository has made, the
+data and sources behind it, and the checks done on it. A finding may go into a public post
+only after two checks pass: its numbers are recomputed from the saved data, and its cited
+sources are read again. As of 19 December 2026, 12 of 13 findings pass. The rest of this
+document explains the design in more detail.
+
 ## 1. The idea in one paragraph
 
 A typed graph tells an agent what exists (findings, sources, datasets, checks) and how
