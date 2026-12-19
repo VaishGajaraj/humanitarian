@@ -1,0 +1,41 @@
+name: coverage watch
+
+# Flags Indo-Pacific and allied places, and sea zones, whose free radar coverage crossed
+# the dark line (25% of squares below three passes) or moved 15 points in the latest
+# finished quarter. Writes the alerts to the run summary and keeps them as an artifact.
+# Counts per place and quarter only.
+on:
+  schedule:
+    - cron: "0 8 5 1,4,7,10 *"  # 08:00 UTC on the 5th, after each quarter ends
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ./common -e "./gapwatch[test]"
+      - name: Watch tests
+        run: python -m pytest -q gapwatch/tests/test_watch.py
+      - name: Watch
+        run: |
+          python gapwatch/scripts/watch.py --watchlist gapwatch/data/indo_pacific_watchlist.csv --outlines 10m \
+            --zones gapwatch/data/sea_zones.csv --local gapwatch/local --out watch
+      - name: Summary
+        if: always()
+        run: cat watch/alerts.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-watch
+          path: |
+            watch/alerts.md
+            watch/alerts.csv

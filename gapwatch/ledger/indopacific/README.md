@@ -34,6 +34,15 @@ Nauru, Niue and the Cook Islands. The archive holds no Sentinel-1 scene over the
 Philippines and New Zealand under 1%. Taiwan, Vietnam, Thailand and the rest of Southeast
 Asia stayed fully covered. All were back near 0% by 2025 Q3. [confirmed for this archive]
 
+## The quarterly watch
+
+`gapwatch/scripts/watch.py` reruns this list and the sea zones for the last two years and
+lists any place whose latest finished quarter crossed the dark line or moved 15 points; the
+`coverage watch` workflow runs it on the 5th of January, April, July and October and puts the
+list in the run's summary. First run, 19 December 2026 (2026 Q3 against 2026 Q2): the Luzon
+Strait went dark (16% to 28% of its sea squares below three passes); Palau (90% to 30%) and
+Palau's waters (44% to 25%) got lighter. Nothing else crossed. [confirmed for this archive]
+
 ## Checked
 
 `tools/reproduce.py --only indo-pacific-pacific-states` reran Guam, the Marshall Islands,
