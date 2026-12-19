@@ -1,10 +1,21 @@
-# ontology: typed objects, links and checked actions over this repository (`hontology`)
+# ontology: a checked list of what this repository has found (`hontology`)
 
-The repository's findings, sources, datasets, Sudan event tables, checks, corrections,
-pre-registrations and draft posts as one typed graph, built from the committed files.
-Agents change it only through named actions, on a branch, and merges into main are
-refused when the inputs changed. The design, the sources behind it and the open questions
-are in [`DESIGN.md`](DESIGN.md).
+## What this is, in plain words
+
+This repository studies when free satellites stopped watching places in crisis. It has
+made 13 findings, such as "from 2022 to 2024, 4.5% to 4.9% of the world's people lived
+where free radar satellites took almost no pictures".
+
+Before a finding goes into a public post, two things must be true:
+
+1. Its numbers come out the same when recomputed from the data saved here.
+2. The sources it cites still say what the finding says they say.
+
+This folder keeps a record of every finding, the data and sources behind it, and every
+check done on it. It answers one question: may this finding be used in a post yet, and
+if not, what is missing? Changes go through named steps (for example "record a check"),
+are saved on a separate branch first, and are only accepted if nothing they depended on
+changed in the meantime. The longer design notes are in [`DESIGN.md`](DESIGN.md).
 
 ```
 pip install -e ./common -e "./ontology[test]"
