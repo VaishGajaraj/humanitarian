@@ -15,11 +15,23 @@ widens its search by that 35 m; `photo_eval.py`, `sign_eval.py` and `text_eval.p
 too, and the photo test's cached masks are named by radius so old ones are not reused.
 [confirmed: the mechanism]
 
-Effect on published numbers: the found counts (5 of 110 photos within ten sites; the
-sign and caption tests) can only stay the same or rise, and the chance baseline moves
-with them. The rerun needs the photo models and the run folder, which this session does
-not have, so the committed figures stand as computed and are marked for a rerun.
-[unverified until rerun]
+Rerun the same day from scratch: OpenStreetView-5M's test list and five photo zips
+downloaded again from Hugging Face, fresh Overture boxes, both image models run again.
+The sample came out the same (200 photos, 90 outside their box, 110 kept, 300
+calibration) and so did every model output (country picks 46% and 36%, the photo rows).
+[confirmed for this run]
+
+- **Photo test:** unchanged where it matters, 5 of 110 photos (4.5%) within ten sites.
+  The best case now finds 35 of 35 (was 34) and 28 photos (25.5%, was 24.5%) within ten
+  sites; the chance rows keep their counts.
+- **Caption test (527 events, Bellingcat/CIR table re-downloaded):** found rose from 121
+  to 128 of 221 with clues, within ten sites from 32 (6.1%) to 34 (6.5%); names alone
+  from 25 to 28 within ten sites. Conclusions unchanged: captions place few events.
+- **Sign test:** not rerun. No line read off a sign matched any name in its own box, so
+  a wider radius cannot change its zero counts.
+
+The photo rerun's result files went into main with pull request 168 (a workflow change)
+by mistake; this note and the README corrections came with the next one.
 
 ## Pass 2, 17 December 2026 (photo test, PR #120)
 

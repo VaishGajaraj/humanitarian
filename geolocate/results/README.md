@@ -131,15 +131,19 @@ captions), `TEXT_RUN.md`. All 527 events:
 
 | Clues used | Events whose caption gives them | True spot inside a candidate | Median sites when found | Placed within 10 sites (of all 527) |
 |---|---|---|---|---|
-| Kinds only | 166 (31%) | 113 (68%) | 75 | 10 (2%) |
-| Names only | 124 (24%) | 62 (50%) | 15 | 25 (5%) |
-| Both | 221 (42%) | 121 (55%) | 57 | 32 (6%) |
+| Kinds only | 166 (31%) | 122 (73%) | 72 | 10 (2%) |
+| Names only | 124 (24%) | 63 (51%) | 13 | 28 (5%) |
+| Both | 221 (42%) | 128 (58%) | 51 | 34 (6.5%) |
 
-By city, both: Kharkiv 148 captions with clues, 47% found, 23 events (6%) within 10
-sites; Kyiv 50, 66%, 4 (4%); Mykolaiv 23, 83%, 5 (11%).
+(Rerun 19 Dec 2026 with the search widened to 185 m around cell centres, so a clue within
+150 m of the true point always leaves its cell a candidate; before: kinds 113 found, names
+62 and 25 within ten sites, both 121 and 32. [confirmed for this run])
+
+By city, both: Kharkiv 148 captions with clues, 49% found, 24 events (6%) within 10
+sites; Kyiv 50, 72%, 5 (5%); Mykolaiv 23, 83%, 5 (11%).
 
 Allowing one clue to be missing (78 events with two or more clues): the true spot was
-found for 54 instead of 28, but the median rose to 58 sites and only 6 were within 10.
+found for 59 instead of 31, but the median rose to 54 sites and only 7 were within 10 (19 Dec rerun; before: 54 instead of 28, median 58, 6 within 10).
 
 Which caption clues were mapped within 150 m of the true point: government building
 9 of 9, tram 7 of 7, university 16 of 20, school 31 of 45, shopping mall 9 of 14,
@@ -224,11 +228,11 @@ was drawn.
 | The photo (CLIP, score at least 1.5 above usual) | 37 (34%) | 6 of 37 (16%) | 5 (4.5%) |
 | Same, one clue allowed missing | 29 | 3 of 29 | 3 (2.7%) |
 | Chance (same number of kinds, any in the box) | 37 | 2 of 37 (5%) | 0 |
-| Best case (kinds the map shows at the true spot) | 35 | 34 of 35 | 27 (24.5%) |
+| Best case (kinds the map shows at the true spot) | 35 | 35 of 35 (34 before 19 Dec) | 28 (25.5%; 27, 24.5%, before 19 Dec) |
 
 **Likely, for photos like these:** reading clue kinds from a street photo with an
 off-the-shelf image model narrows a 12 km box far less than a perfect reader would
-(4.5% of photos within ten sites, against 24.5%), though more than guessing (0%). The
+(4.5% of photos within ten sites, against 25.5%), though more than guessing (0%). The
 sample is small and the gap between the photo and chance rests on six photos.
 
 **Which kinds the model gets right.** For each kind the model reported, how often the
@@ -258,6 +262,10 @@ apart.
 **Limits found in the run.** The best case missed one photo it should not: the true
 point is checked at its own position but the map grid at cell centres up to 35 m away.
 The first test avoided this with a 135 m search for 100 m clues; this one did not.
+(Fixed 19 Dec 2026: the search is now 185 m for 150 m clues. Rerun from scratch, same
+200 photos, fresh Overture download and image models: the photo rows are unchanged, 5
+photos (4.5%) within ten sites; the best case now finds 35 of 35, 28 (25.5%) within ten
+sites. [confirmed for this run])
 The map shows a major road within 150 m of 70% of the true spots, which is why major
 roads dominate.
 

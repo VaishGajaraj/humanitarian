@@ -71,8 +71,9 @@ airborne positions had low integrity, against days when at most 2% did. 284 squa
 qualify. The typical square is heard just as fully on jammed days (median difference
 -0.000), mostly because many squares are heard in full every day, so the test's rule of a
 median drop of at least two points fails. More squares dip than rise (142 against 108;
-permutation p 0.002, which here measures that tilt, not its size; float noise at a
-difference of zero may account for part of that p, so it waits on a rerun, 19 Dec 2026).
+permutation p 0.002, which here measures that tilt, not its size; rechecked 19 Dec 2026
+on the 35 days downloaded again: no float noise, the median is a real -0.0000015, and the
+p stands).
 
 The dips are concentrated. A quarter of squares lose 5 points of heard share or more on
 jammed days and a tenth lose 12 or more; the mean is -3.2 points. Inside EASA's named
@@ -132,9 +133,9 @@ or higher a gap over 60 seconds is rare: 0.5% of intervals in the check.
   0.45 on clean days.
 - A quarter of squares did see at least twice the rate on jammed days. Squares mainly
   inside EASA's named regions have a median of +0.205 (1.15 times), squares elsewhere
-  -0.182. (Correction, 19 Dec 2026: "elsewhere" also held open-sea squares with no
-  country, some in EASA's regions; that figure is withdrawn until rerun. See
-  `../VALIDATION.md`.)
+  on land -0.272 (107 squares). (Corrected 19 Dec 2026: the first count, -0.182 over 125
+  squares, also held 18 open-sea squares with no country, some in EASA's regions. Rerun
+  on the 35 days downloaded again; see `../VALIDATION.md`.)
 - Limits: the day label still needs the square's own 200 judged positions, so days when
   jamming removed nearly all positions drop out, as in O. Receivers are not in the
   archive, so a receiver going offline can make a gap. Gaps crossing several squares are
