@@ -1,14 +1,19 @@
 # Plan of big improvements, repo-wide (19 December 2026)
 
+This note looks at every project in the repository and ranks the biggest improvements
+worth making next. It decides where effort goes, so it says plainly which lines of work
+are strong, which are weak, and which should stop.
+
 Asked for on 19 December 2026: scan every project in this repository, judge what is
 solid, what is weak or unproven, what a big step forward would be, and whether each is
 worth continuing; then rank the big improvements across the whole repository.
 
-The bar is the manifesto's (novel, actionable, reproducible, honest, safe) and the
-owner's lens of 18 December 2026: what matters to US strategic efforts abroad, allies
-included, with the Asia-Pacific and China of interest, and nothing that could get him
-in trouble. Prior-art checks are logged under "Reading list" at the end; each was opened
-on 19 December 2026. Labels follow the repository's rule: confirmed, likely, unverified.
+The bar is the manifesto's (new, useful to someone, repeatable by others, honest, safe)
+and the owner's focus as of 18 December 2026: what matters to US strategic efforts
+abroad, allies included, with the Asia-Pacific and China of interest, and nothing that
+could get him in trouble. Checks on earlier work by others (prior art) are logged under
+"Reading list" at the end; each source was opened on 19 December 2026. Labels follow the
+repository's rule: confirmed, likely, unverified.
 
 Nothing in this plan was run as a new analysis. Figures quoted from committed files are
 labelled as such and have not been rerun for this note.
@@ -17,29 +22,33 @@ labelled as such and have not been rerun for this note.
 
 1. **What is strongest here is the denominators**: per-country, per-quarter counts of
    what free radar and open flight tracking could see at all (gapwatch, adsb_ledger),
-   with the lookup and exports built on them. Nobody we found publishes these as a
-   ledger [likely; see `2026-12-17-findings-in-context.md`].
-2. **What is weakest is the share of results that are null, small, or not yet rerun.**
-   The village radar test (AUC 0.21), planted area, three flight tests (O, P, Q), the
-   climate link and the photo tests all came back negative or tiny. That is honest work,
-   but it is not yet a body of findings anyone outside can use, and the code review of
-   19 December left a rerun queue that gates anything public.
-3. **Almost all of it is still private in practice.** No post is published, the site's
-   Pages deploy waits on a settings step, and the repository has no licence.
-4. **The US and allied lens is barely in the data yet.** The ledgers cover the Indo-Pacific
-   as land quarters only, the ocean (where US and allied interest in the region sits) is
-   not counted at all, and the public toolkit still leaves out China by a rule written
-   before the owner's 18 December words welcoming work that investigates China.
+   with the lookup and exports built on them. A denominator is the "out of how much"
+   behind any count of what was seen. Nobody we found publishes these as a ledger (a
+   running public record) [likely; see `2026-12-17-findings-in-context.md`].
+2. **What is weakest is how many results are null, small, or not yet rerun.**
+   The village radar test (AUC 0.21; AUC is a score from 0 to 1 where 0.5 means no better
+   than a coin flip), planted area, three flight tests (O, P, Q), the climate link and the
+   photo tests all came back negative or tiny. That is honest work, but it is not yet a
+   body of findings anyone outside can use, and the code review of 19 December left a
+   list of reruns that must pass before anything goes public.
+3. **Almost all of it is still private in practice.** No post is published, the website's
+   GitHub Pages launch waits on a settings step, and the repository has no licence.
+4. **The US and allied focus is barely in the data yet.** The ledgers cover the
+   Indo-Pacific as land quarters only, the ocean (where US and allied interest in the
+   region sits) is not counted at all, and the public toolkit still leaves out China by a
+   rule written before the owner's 18 December words welcoming work that investigates
+   China.
 
-So the ranking puts solidifying first, going public second, and the Indo-Pacific and
-maritime expansions of the strongest tool third and fourth. It parks or retires the lines
-that have failed their own pre-registered tests.
+So the ranking puts making things solid first, going public second, and the
+Indo-Pacific and sea expansions of the strongest tool third and fourth. It parks or
+retires the lines that failed their own tests written down in advance (pre-registered
+tests).
 
 ## Ranked big improvements
 
 Impact: how much the result would change what an investigator, analyst or funder does.
 Effort: S about a session, M a few sessions, L more. Strategic value: fit to the owner's
-US and allied lens. "Needs Vaish" marks anything only he can do.
+US and allied focus. "Needs Vaish" marks anything only he can do.
 
 | # | Improvement | Kind | Impact | Effort | Strategic | Needs Vaish |
 |---|---|---|---|---|---|---|
@@ -59,11 +68,11 @@ US and allied lens. "Needs Vaish" marks anything only he can do.
 | 14 | Ontology: freeze new types outside the aid layer; automate stale-citation notices | solidify | medium | S | low | yes: Omnigraph install |
 
 Why this order. Item 1 comes first because the gate the repository built for itself (a
-passing rerun and a cited source) is what decides what can go public, and four flagged
-reruns sit in front of it. Item 2 is cheap and the manifesto's "actionable" bar cannot be
-met while nothing is public. Items 3 and 4 put the repository's strongest, most novel tool
-where the owner's lens points. Items 5 to 8 deepen lines that already work. Items 10 to 13
-stop spending on lines whose own tests failed.
+passing rerun and a cited source) decides what can go public, and four flagged reruns
+sit in front of it. Item 2 is cheap, and the manifesto's "useful to someone" bar cannot
+be met while nothing is public. Items 3 and 4 put the repository's strongest and most
+original tool where the owner's focus points. Items 5 to 8 deepen lines that already
+work. Items 10 to 13 stop spending on lines whose own tests failed.
 
 ## Per project
 
@@ -75,12 +84,13 @@ whether to continue. "Thread" names the work session that owns it, where one exi
 - **Solid.** Two archives agree in 1,115 of 1,116 crisis country-quarters; the Sudan
   numbers were rerun byte for byte on 17 December (`gapwatch/VALIDATION.md`); the conflict
   ledger and the swath-edge image check hold [confirmed; committed files].
-- **Weak or unproven.** The world headline counts 0.25 degree squares alike; the code
-  review (PR 152) found that by area Russia is 65 to 66% dark (published 60 to 63%) and the
-  world share is likely about a point low. Published tables stand until the world job
-  reruns with the area columns. The ledger is land only. Runs are quarterly and need a
-  person to start the world job. Conflict and people layers lean on UCDP and Natural
-  Earth cities, so rural people are missing.
+- **Weak or unproven.** The world headline counts every 0.25 degree grid square the
+  same, whatever its real size. The code review (PR 152) found that by area Russia is 65
+  to 66% dark (published 60 to 63%) and the world share is likely about a point low.
+  Published tables stand until the world job reruns with the area columns. The ledger
+  covers land only. Runs are quarterly and need a person to start the world job. The
+  conflict and people layers lean on the Uppsala Conflict Data Program (UCDP) and on
+  Natural Earth's list of cities, so rural people are missing.
 - **Big step (items 3 and 4).**
   1. Rerun the world job with area-weighted shares and republish (item 1).
   2. An allied and Indo-Pacific watchlist beside the INFORM crisis list: Philippines,
@@ -88,45 +98,50 @@ whether to continue. "Thread" names the work session that owns it, where one exi
      Korean peninsula. The committed world ledger already hints at questions worth a
      check, none rerun for this note [unverified until rerun]: Solomon Islands shows
      100% of its land below three looks in every quarter of 2023, North Korea 53 to 61%,
-     Mongolia 70 to 82%, Australia 33 to 38%, China 13 to 16%. Solomon Islands may be an
-     artefact of small islands on a 0.25 degree grid; that check comes before anything
+     Mongolia 70 to 82%, Australia 33 to 38%, China 13 to 16%. Solomon Islands may be a
+     side effect of small islands on a 0.25 degree grid; that check comes before anything
      is said about it.
-  3. First-image latency per event (direction 5 in `ROADMAP.md`).
+  3. First-image latency per event: how many days passed before the first free image
+     (direction 5 in `ROADMAP.md`).
   4. Plan against archive (direction 4): was the dark chosen or lost? The plan host
      answered on 17 December.
-  5. A maritime ledger (item 4): the same counts over sea zones, quarter by quarter,
+  5. A sea ledger (item 4): the same counts over sea zones, quarter by quarter,
      starting with the South China Sea, Taiwan Strait and Pacific zones. Global Fishing
-     Watch already publishes Sentinel-1 vessel detections with the footprint of each
+     Watch already publishes Sentinel-1 vessel detections with the outline of each
      scene where detections were made, so the new part is the per-zone, per-quarter
-     denominator and its gaps, built on their footprints where their terms allow,
+     denominator and its gaps, built on their outlines where their terms allow,
      not a new detector [likely]. Zone-level counts only; no vessel names or tracks.
-  6. A monthly unattended refresh that opens a pull request when a watched country or
-     zone goes dark or comes back. This is the "coverage-gap alerts" path in
-     `MONETIZATION.md`, run free first.
+  6. A monthly refresh that runs with nobody watching and opens a pull request when a
+     watched country or zone goes dark or comes back. This is the "coverage-gap alerts"
+     path in `MONETIZATION.md`, run free first.
 - **Who else.** ESA's plans and per-place forecasters (swathcast, overpass-planner) are
   already logged in `ROADMAP.md` 2c; Purdue's Khartoum study names the two-year gap for
-  one city; CSIS AMTI tracks outposts in the South China Sea with commercial imagery,
-  which is a different question (what is there, not what free radar could see).
+  one city; CSIS AMTI (the Asia Maritime Transparency Initiative at the Center for
+  Strategic and International Studies) tracks outposts in the South China Sea with
+  commercial images, which is a different question (what is there, not what free radar
+  could see).
 - **Continue?** Yes. This is the repository's core.
 
 ### sudan_radar: can free radar see a burned village?
 
 - **Solid.** The pre-registered null (AUC 0.21) and the radar blind spot of 2022 to 2025;
-  VIIRS flags on 31 of 55 villages (`docs/fire_flags.md`), reproduced in validation.
+  fire flags from the VIIRS satellite sensor on 31 of 55 villages (`docs/fire_flags.md`),
+  reproduced in validation.
 - **Weak or unproven.** The reversed AUC is only partly explained (size, H7b, AUC 0.36
   against 0.12, 13 sites a group); H7a waits on the Sentinel-2 image host. The code review
-  of 19 December found three burned rows whose placebo windows do not match (effect at
-  most about 0.05 on the AUC) and two figures counted by hand with no committed code (the
-  "22 of 41 by 31 May" split and the size terciles), both marked unverified until rerun
-  (`docs/critique.md`). The fire rate is an upper bound because the set was partly found
-  with fire data.
-- **Big step (item 6).** Direction 1 in `ROADMAP.md`: a fire-independent set from optical
-  change, to put a number on how much a fire-found set flatters the fire record. This is
-  the result that sets the repository apart: CIR's Sudan Witness fire map and the
-  PlanetScope fire paper (arXiv 2512.07925) both detect fires; neither measures the bias
-  of using fire data to build the confirmed set [likely]. Rerun the AUC without the three
-  mismatched pairs first (item 1). NISAR L-band waits on the owner's Earthdata login.
-- **Continue?** Yes, narrowly: the calibration of what free instruments miss, not a
+  of 19 December found three burned rows whose comparison (placebo) windows do not match
+  (effect at most about 0.05 on the AUC) and two figures counted by hand with no committed
+  code (the "22 of 41 by 31 May" split and the size terciles), both marked unverified until
+  rerun (`docs/critique.md`). The fire rate is an upper bound because the set was partly
+  found with fire data.
+- **Big step (item 6).** Direction 1 in `ROADMAP.md`: a set of burnings found without
+  fire data, from optical change, to put a number on how much a fire-found set flatters
+  the fire record. This is the result that sets the repository apart: CIR's Sudan Witness
+  fire map and the PlanetScope fire paper (arXiv 2512.07925) both detect fires; neither
+  measures the bias of using fire data to build the confirmed set [likely]. Rerun the AUC
+  without the three mismatched pairs first (item 1). NISAR L-band waits on the owner's
+  Earthdata login.
+- **Continue?** Yes, narrowly: measuring what free instruments miss, not building a
   detector. Stop new radar-detection variants until H7a is in.
 
 ### adsb_ledger: where open flight tracking cannot hear
@@ -135,39 +150,42 @@ whether to continue. "Thread" names the work session that owns it, where one exi
   dark to both radar and flight data) [confirmed for these archives].
 - **Weak or unproven.** Three pre-registered tests that jamming silences aircraft (O, P,
   Q) were not supported. The code review withdrew the "elsewhere -0.182" line and flagged
-  finding O's p 0.002 for rerun (PR 152). Sample is 35 days.
+  finding O's p 0.002 for rerun (PR 152). The sample is 35 days.
 - **Big step (item 7).** Stop the silencing line: three nulls answer it. Use the ledger for
   what it is good at: the denominator under jamming maps. GPSJam shows areas with no
   aircraft as blank, not as "cannot judge", so the ledger still adds the missing number
-  [confirmed for GPSJam's own FAQ]. Next: radio occultation where flight data is deaf
-  (direction 6), and judgeability over allied hotspots (Korean peninsula, Baltic, Taiwan
+  [confirmed for GPSJam's own FAQ]. Next: radio occultation (a second satellite method
+  that measures GPS signal strength from space) where flight data is deaf (direction 6),
+  and whether flight data can judge allied hotspots (Korean peninsula, Baltic, Taiwan
   Strait), country totals only.
 - **Continue?** Yes, retargeted.
 
 ### access_ledger: who decided what Earth observation may see
 
-- **Solid.** 37 dated, sourced, labelled rows; two measured counterfactuals.
-- **Weak.** Hand-kept table, 25 lines of code, no schedule; the Indo-Pacific has two rows
+- **Solid.** 37 dated, sourced, labelled rows; two measured counterfactuals (counts of
+  what the free archives still saw while a restriction was in place).
+- **Weak.** A hand-kept table, 25 lines of code, no schedule; the Indo-Pacific has two rows
   (China's export assessment, Google blurring in South Korea).
 - **Big step (item 8).** Make it a dataset with a schema and a check, add Indo-Pacific and
   China rules systematically (export controls, licensing, blurring, commercial holds), and
   direction 13: did open commercial releases go where free radar was dark? No new rows on
   Israel or Gaza (his rule of 17 December); existing rows stay as they are.
-- **Continue?** Yes, cheap and on-lens.
+- **Continue?** Yes, cheap and on focus.
 
 ### aid_rebuild: restarting US aid where it was removed (thread in flight)
 
-- **Solid.** 175 sourced claims, seven rechecked at source, a channel model tested against
-  four real cases (PR 151).
-- **Weak.** Hand-entered claims; country figures lean on CGD and Lowy summaries rather than
-  the underlying data; China's role is mostly pledges read from news.
+- **Solid.** 175 sourced claims, seven rechecked at source, a model of aid channels
+  (the routes aid takes) tested against four real cases (PR 151).
+- **Weak.** Claims are entered by hand; country figures lean on CGD (Center for Global
+  Development) and Lowy summaries rather than the underlying data; China's role is mostly
+  pledges read from news.
 - **Big step (item 5).** Load real datasets where their terms and hosts allow: the Lowy
   Institute Pacific Aid Map (14 Pacific countries, 2008 to 2024, China and the US among
   donors) and AidData's Global Chinese Development Finance dataset 3.0 (20,985 projects,
-  commitments 2000 to 2021, a geocoded subset). Then measure pledge against delivery per
-  channel, and join channels to the coverage ledger (could free imagery verify a restarted
-  programme's work in that place?). AidData stops at 2021, so it is a baseline, not a
-  record of the 2025 gap.
+  commitments 2000 to 2021, a subset with locations). Then measure pledge against delivery
+  per channel, and join channels to the coverage ledger (could free imagery check a
+  restarted programme's work in that place?). AidData stops at 2021, so it is a baseline,
+  not a record of the 2025 gap.
 - **Who else.** Lowy and CGD publish the cut estimates; AidData the Chinese baseline. The
   channel ontology with doctrine and inspector-general lessons joined to it was not found
   elsewhere [likely].
@@ -175,32 +193,33 @@ whether to continue. "Thread" names the work session that owns it, where one exi
 
 ### ontology and the public toolkit (thread in flight)
 
-- **Solid.** The readiness gate (rerun plus cited source), checked actions, replayable log,
-  exports; the code review tightened its checks (PR 149).
-- **Weak.** The infrastructure is ahead of the findings it gates: three of ten pass the
+- **Solid.** The readiness gate (rerun plus cited source), checked actions, a log that can
+  be replayed, exports; the code review tightened its checks (PR 149).
+- **Weak.** The machinery is ahead of the findings it gates: three of ten pass the
   stricter gate. `ontology/public.json` still leaves out China "until the owner has
   reviewed work about China", written the day he said work investigating China is welcome.
 - **Big step (item 14).** No new object types outside the aid layer until more findings
-  pass the gate. Automate the stale-citation notice (`site/ROADMAP.md`, "Still weak").
-  Ask the owner whether China's coverage rows may go into public output.
+  pass the gate. Automate the notice when a citation goes stale (`site/ROADMAP.md`, "Still
+  weak"). Ask the owner whether China's coverage rows may go into public output.
 - **Continue?** Yes, as plumbing.
 
 ### site (UI thread)
 
 - **Solid.** Builds only from committed files, refuses unsourced numbers, browser and
-  accessibility checks in CI.
+  accessibility checks in CI (the automatic checks run on every change).
 - **Weak.** Not yet public: Pages waits on the owner setting Pages source to GitHub Actions
   (asked 18 December). No licence on the repository.
-- **Big step (item 2).** Go live, then add the allied watch and maritime pages as they land.
+- **Big step (item 2).** Go live, then add the allied watch and sea pages as they land.
   See `site/ROADMAP.md`.
 
 ### climate_extremism
 
 - **Solid.** Pre-registered tests, honest retirements; `hcommon.gdelt` and the panel
-  bootstrap are reusable; GDELT barely tracks UCDP in southern Somalia (correlation 0.01).
-- **Weak.** The causal question cannot be answered at this size; its own verdict
+  bootstrap (a resampling method for error ranges) are reusable; GDELT, a news-based event
+  database, barely tracks UCDP in southern Somalia (correlation 0.01).
+- **Weak.** The question of cause cannot be answered at this size; its own verdict
   (`research/claim_origins.md` section 4) says retire it.
-- **Big step (item 10).** Retire the causal line. Keep two cheap, reusable pieces: a
+- **Big step (item 10).** Retire the cause line. Keep two cheap, reusable pieces: a
   rain-gauge coverage ledger (direction 9) in gapwatch's shape, and the GDELT-against-UCDP
   check rerun for Sudan, which the radar work leans on. Do not build a Mekong water
   monitor: Stimson's Mekong Dam Monitor already estimates reservoir and river levels with
@@ -210,9 +229,10 @@ whether to continue. "Thread" names the work session that owns it, where one exi
 
 ### planted_area
 
-- **Solid.** The honest null (a year-only rule matches the signal) and the finding that
-  FAO's own mission reports disagree.
-- **Weak.** No working signal for hand-sown fields; cropland masks undercount Darfur.
+- **Solid.** The honest null (a rule that knows only the year matches the signal) and the
+  finding that FAO's own mission reports disagree.
+- **Weak.** No working signal for hand-sown fields; cropland masks (maps of which land is
+  farmed) undercount Darfur.
 - **Big step (item 11).** Park, with one exception: direction 2, the controlled test of the
   Yale and NASA Harvest 82% crop-loss figure. It bears on an alleged starvation campaign,
   so any write-up goes to Vaish for review before anything public; the mask-agreement
@@ -221,7 +241,7 @@ whether to continue. "Thread" names the work session that owns it, where one exi
 
 ### geolocate
 
-- **Solid.** Reproducible tests on 527 pieces of footage others geolocated; `OpenMap` and
+- **Solid.** Repeatable tests on 527 pieces of footage others geolocated; `OpenMap` and
   `hcommon.imagetext` are reusable.
 - **Weak.** 4.5 to 6% of events end within ten sites; the map is thin in Sudan; sign reading
   could not be judged. The code review flagged the photo, sign and text counts for rerun.
@@ -235,9 +255,9 @@ whether to continue. "Thread" names the work session that owns it, where one exi
 
 - **Solid.** Every draft line is checked against its finding; `posts/check_claims.py`
   holds drafts and findings to the label rule.
-- **Weak.** Reels paused by the owner for quality (18 December). Two written drafts
-  unpublished; draft 2 predates corrections (first post-war Khartoum image 6 April 2025,
-  not 18 April; Sudan 90%, not 91%).
+- **Weak.** Short videos (reels) paused by the owner for quality (18 December). Two
+  written drafts unpublished; draft 2 predates corrections (first post-war Khartoum image
+  6 April 2025, not 18 April; Sudan 90%, not 91%).
 - **Big step (items 2 and 13).** Refresh draft 2 against the validation logs and the
   readiness gate, then put the full text to Vaish. Reels stay paused; if they restart,
   lead with the site's own charts rather than voiced text cards.
@@ -248,7 +268,7 @@ whether to continue. "Thread" names the work session that owns it, where one exi
   with tests; guards tightened in PR 150.
 - **Big step (item 9).** Finish the moves listed in `ROADMAP.md` (gapwatch's catalogue
   transports, the flight ledger's grid and quarters, the radar downloaders), one project at
-  a time, tests before and after. Add a `reproduce` entry point that regenerates each
+  a time, tests before and after. Add a `reproduce` entry point that rebuilds each
   project's headline table and fails CI on any difference (item 1).
 
 ## Next steps per work session
@@ -267,7 +287,7 @@ of their files.
 - **Radar (Sudan).** After item 1's reruns: direction 1 once the Sentinel-2 image host is
   allowed; until then, the plan-against-archive test (direction 4) is the radar-side work
   that needs no new host.
-- **UI.** Item 2 once Pages is set; allied watch and maritime pages later.
+- **UI.** Item 2 once Pages is set; allied watch and sea pages later.
 - **Climate, geolocate, planted area, reels.** Paused as above.
 
 ## What needs Vaish
