@@ -869,5 +869,61 @@
   "evidence": [
    "e-039"
   ]
+ },
+ {
+  "id": "wsm:pc-evacuated",
+  "channel": "wsm:peace-corps",
+  "kind": "paused",
+  "when": "2020-03",
+  "actor": "Peace Corps",
+  "note": "Global evacuation of all volunteers for COVID-19.",
+  "evidence": [
+   "f-001"
+  ]
+ },
+ {
+  "id": "wsm:pc-pledge",
+  "channel": "wsm:peace-corps",
+  "kind": "agreement",
+  "when": "2022-09",
+  "actor": "United States and Samoa",
+  "note": "Samoa announced the return planned for February 2023, after the US pledge at the Pacific Islands Forum in July 2022.",
+  "evidence": [
+   "f-002",
+   "f-003"
+  ]
+ },
+ {
+  "id": "wsm:pc-restarted",
+  "channel": "wsm:peace-corps",
+  "kind": "restarted",
+  "when": "2023-04-28",
+  "actor": "Peace Corps",
+  "note": "Seven volunteers sworn in after arriving in February.",
+  "evidence": [
+   "f-001"
+  ]
+ },
+ {
+  "id": "ton:pc-evacuated",
+  "channel": "ton:peace-corps",
+  "kind": "paused",
+  "when": "2020-03",
+  "actor": "Peace Corps",
+  "note": "Global evacuation of all volunteers for COVID-19.",
+  "evidence": [
+   "f-004"
+  ]
+ },
+ {
+  "id": "ton:pc-restarted",
+  "channel": "ton:peace-corps",
+  "kind": "restarted",
+  "when": "2023-06",
+  "actor": "Peace Corps",
+  "note": "Nine volunteers arrived for two-year service.",
+  "evidence": [
+   "f-004"
+  ]
  }
 ]

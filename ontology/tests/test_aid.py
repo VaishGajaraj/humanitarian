@@ -201,8 +201,10 @@ def test_brief_figures_come_from_the_ledger(g):
 
 
 def test_brief_without_matched_lessons_says_so(g):
-    text = aidbrief.brief(g, "TON", ROOT)
-    assert "No lesson is linked to this place yet" in text
+    bare = [a for a in g.all("Area") if g.into("CHANNEL_IN", a)
+            and not aid.rebuild_dossier(g, a, ROOT)["lessons"]]
+    assert bare
+    assert "No lesson is linked to this place yet" in aidbrief.brief(g, bare[0], ROOT)
 
 
 def _section(text, start):
@@ -257,3 +259,17 @@ def test_brief_has_no_coordinates_or_ruled_out_topics(g):
 def test_brief_unknown_place_is_refused(g):
     with pytest.raises(KeyError):
         aidbrief.brief(g, "XXX", ROOT)
+
+
+def test_brief_puts_cases_of_this_place_first(g):
+    text = aidbrief.brief(g, "TON", ROOT)
+    cases = text.split("## Similar past cases")[1].split("\n## ")[0].strip().splitlines()
+    assert cases[0].startswith("- Here: Samoa and Tonga")
+    assert any(l.startswith("- In the region: Fiji") for l in cases)
+
+
+def test_pacific_peace_corps_channels_rest_on_claims_about_their_place(g):
+    for chid, area in (("wsm:peace-corps", "WSM"), ("ton:peace-corps", "TON")):
+        assert g.out("CHANNEL_IN", chid) == [area]
+        for cid in g.out("CHANNEL_EVIDENCE", chid):
+            assert area in g.out("CLAIM_ABOUT", cid)

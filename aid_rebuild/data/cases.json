@@ -233,5 +233,22 @@
   "channels": [
    "pak:aid-1990"
   ]
+ },
+ {
+  "id": "case:pacific-peace-corps-2020-2023",
+  "area": "REGION/pacific-islands",
+  "title": "Samoa and Tonga: all Peace Corps volunteers evacuated in 2020, back in 2023",
+  "removed": "2020-03",
+  "returned": "2023-04",
+  "outcome": "returned",
+  "first_channel": "Volunteer teachers in primary schools, at the education ministry's invitation, after a public US pledge at the Pacific Islands Forum",
+  "conditions": [
+   "Removal was global and for health reasons, not a political break",
+   "The country offices kept a small local staff while no volunteers served"
+  ],
+  "channels": [
+   "wsm:peace-corps",
+   "ton:peace-corps"
+  ]
  }
 ]

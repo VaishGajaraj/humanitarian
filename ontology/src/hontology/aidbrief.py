@@ -192,14 +192,18 @@ def brief(g: Graph, area: str, root: Path) -> str:
     regions = set(d["regions"])
     def near(cid: str) -> bool:
         area_id = g.out("CASE_IN", cid)[0]
-        return any(area_id in aid.REGIONS[r][1] for r in regions)
-    analogues = sorted(d["analogue_cases"], key=lambda c: (not near(c["id"]), c["id"]))[:5]
+        return area_id in regions or any(area_id in aid.REGIONS[r][1] for r in regions)
+    mine = {x["id"] for x in d["channels"]}
+    def rank(cid: str) -> int:
+        return 0 if mine & set(g.out("CASE_OF", cid)) else 1 if near(cid) else 2
+    analogues = sorted(d["analogue_cases"], key=lambda c: (rank(c["id"]), c["id"]))[:5]
     if here or analogues:
         out += ["## Similar past cases", ""]
         for c in here:
             out.append(f"- Here: {c['title']}. First step back: {c['first_channel']}.")
         for c in analogues:
-            out.append(f"- Elsewhere: {c['title']}. First step back: {c['first_channel']}.")
+            where = ("Here", "In the region", "Elsewhere")[rank(c["id"])]
+            out.append(f"- {where}: {c['title']}. First step back: {c['first_channel']}.")
         out.append("")
 
     oq = d["open_questions"]

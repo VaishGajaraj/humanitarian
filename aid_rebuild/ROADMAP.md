@@ -41,6 +41,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
   points: still-paid health or humanitarian work through NGOs, the UN or faith-based groups,
   and still-paid MCC or Peace Corps channels. A test keeps the committed briefs equal to the
   generator's output. Samoa and Tonga added; amounts under $10M now show one decimal.
+- Round 6: Samoa and Tonga now have sourced Peace Corps channels: all volunteers left in
+  March 2020 and came back in 2023, after the US promised at the Pacific Islands Forum in
+  July 2022 to return them. This is recorded as a past case, so it shows up in briefs.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -48,9 +51,10 @@ works?" Asia-Pacific allies and partners first. Public data only.
 2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-3. **Hand-built channels for the Pacific** (Peace Corps, faith-based humanitarian grants) so
-   lessons and capability needs attach to Samoa and Tonga, whose briefs now rest on the
-   ledger alone.
+3. **Solomon Islands, Vanuatu and Fiji.** Peace Corps planned to return to the Solomon
+   Islands and Vanuatu in 2023. Find out from public sources whether it did, and what the
+   2025 cuts changed there. The Solomon Islands signed a security pact with China in 2022,
+   so this matters for US policy.
 
 ## Not planned
 - Anything about Israel or Gaza.

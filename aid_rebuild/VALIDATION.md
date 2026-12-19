@@ -76,6 +76,15 @@ a test checks that each country-year total counts every activity once.
   not explained. Tests now cover each.
 - Committed briefs must equal the generator's output (`test_committed_briefs_match_the_generator`).
 
+## Round 6 (19 December 2026, scheduled run): Pacific Peace Corps
+
+- Five new claims (f-001 to f-005) from Samoa's government, the Peace Corps, Newsline Samoa
+  and Matangi Tonga. Two come from official pages and are marked confirmed. Three are news
+  reports from one source each and are marked likely. None has a second check yet.
+- The quotes came through a tool that summarises pages. Open each page again before
+  quoting it in public.
+- A brief now lists past cases about the same place first, then cases in the same region.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

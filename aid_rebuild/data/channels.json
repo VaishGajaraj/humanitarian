@@ -733,5 +733,43 @@
    "e-042",
    "e-043"
   ]
+ },
+ {
+  "id": "wsm:peace-corps",
+  "area": "WSM",
+  "name": "Peace Corps volunteers, Samoa (primary-school English)",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2023",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-001",
+   "f-002"
+  ]
+ },
+ {
+  "id": "ton:peace-corps",
+  "area": "TON",
+  "name": "Peace Corps volunteers, Tonga (English education, environment)",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2023",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-004",
+   "f-005"
+  ]
  }
 ]
