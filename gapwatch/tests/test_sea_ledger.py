@@ -46,3 +46,17 @@ def test_an_empty_box_is_refused(tmp_path):
         assert "Z-X" in str(error)
     else:
         raise AssertionError("an empty box was accepted")
+
+
+def test_passes_count_only_scenes_over_the_sea(tmp_path):
+    zones = tmp_path / "zones.csv"
+    # A scene over the land square only (inside zone A's box) must not count as a pass at sea.
+    zones.write_text("id,name,west,south,east,north,why\nZ-A,Alpha sea,-21,-41,-19,-39,test\n")
+    table = {("sentinel-1-grd", 2021): every_month(2021, (-19.9, -39.9, -19.1, -39.1))}
+    out = tmp_path / "out"
+    sea_ledger.main(["--zones", str(zones), "--from-year", "2021", "--to-year", "2021",
+                     "--local", str(tmp_path / "local"), "--out", str(out)],
+                    transport=FakeCatalogue(table), fetch_boundaries=lambda url: json.dumps(ATLANTIC).encode(),
+                    today=date(2022, 1, 5))
+    rows = list(csv.DictReader((out / "ledger.csv").open()))
+    assert all(r["passes"] == "0" for r in rows)
