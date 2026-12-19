@@ -101,6 +101,7 @@ code { font-size: 0.88em; overflow-wrap: anywhere; }
 .notice p { margin: 0.3rem 0; }
 .notice-head { font-size: 0.95rem; }
 .notice-head time { color: var(--ink-2); margin-left: 0.3rem; }
+.stale { margin: 0 0 0.6rem; padding-left: 0.6rem; border-left: 3px solid var(--empty-edge); font-size: 0.9rem; }
 .notice-from { font-size: 0.85rem; color: var(--ink-2); }
 .eyebrow { margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); }
 

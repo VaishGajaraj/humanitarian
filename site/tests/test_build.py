@@ -195,6 +195,55 @@ def test_whole_numbers_keep_their_zeros(repo):
     make(view(finding={"text": "Share was 40.0%.", "label": "likely", "from": "doc.md"}))
 
 
+def _commit(repo, when: str, *paths: str) -> None:
+    import os
+    import subprocess
+    env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when, GIT_AUTHOR_NAME="t",
+               GIT_AUTHOR_EMAIL="t@example.com", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.com")
+    subprocess.run(["git", "add", *paths], cwd=repo, check=True, env=env)
+    subprocess.run(["git", "commit", "-qm", "x"], cwd=repo, check=True, env=env)
+
+
+@pytest.fixture
+def git_repo(repo):
+    import subprocess
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    (repo / "site" / "views").mkdir(parents=True)
+    (repo / "site" / "views" / "v.json").write_text("{}", encoding="utf-8")
+    _commit(repo, "2026-01-01T10:00:00Z", ".")
+    return repo
+
+
+def test_doc_changed_after_the_view_is_stale(git_repo):
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-05T10:00:00Z", "doc.md")
+    b = make(view())
+    assert [d["path"] for d in b.stale] == ["doc.md"]
+    assert 'class="stale"' in b.html and "5 Jan 2026" in b.html
+
+
+def test_checked_after_the_change_clears_stale(git_repo):
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-05T10:00:00Z", "doc.md")
+    b = make(view(checked="2026-01-05"))
+    assert b.stale == [] and "Page last checked against its sources 5 Jan 2026" in b.html
+    assert make(view(checked="2026-01-04")).stale
+
+
+def test_unchanged_doc_is_not_stale(git_repo):
+    assert make(view()).stale == []
+
+
+def test_refuses_bad_checked_date(repo):
+    with pytest.raises(build.ViewError, match="checked"):
+        make(view(checked="19 Dec"))
+
+
+def test_public_build_does_not_leave_its_row_filter_behind():
+    build.build(None, public=True)
+    assert build.LEAVE_OUT is None
+
+
 def test_stat_where_lists_rules_mean_and_grouped_ratio(repo):
     (repo / "c.csv").write_text("iso3,quarter,flown,seen\nAAA,2024Q1,100,10\nBBB,2024Q1,300,50\n"
                                 "AAA,2024Q2,100,40\nBBB,2024Q2,100,0\n", encoding="utf-8")

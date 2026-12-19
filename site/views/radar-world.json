@@ -11,11 +11,13 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/world/README.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "Counting only the land-imaging mode used to map damage, the share was about 28% of the land of 139 countries, the same in both archives.",
     "Dark means fewer than three passes in a quarter over a cell of 0.25 degrees. It is a statement about the free Sentinel-1 archive, not about commercial or military satellites.",
     "Country level only. The ledger stores no positions.",
-    "Land areas are approximate: grid cells counted on Natural Earth outlines."
+    "Land areas are approximate: grid cells counted on Natural Earth outlines.",
+    "Each 0.25 degree square counts alike. Weighed by the land inside each square, Russia reads 65 to 66% dark in 2022 rather than 60 to 64%, so the world share is, if anything, low. The figures here stand until the world ledger is rerun with land weights."
   ],
   "datasets": [
     {

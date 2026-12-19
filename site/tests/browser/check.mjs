@@ -73,6 +73,20 @@ for (const mode of modes) {
         return output ? output.textContent !== before || Number(range.min) === Number(range.max) : true;
       });
       if (redrawn === false) errors.push("map slider did not redraw");
+
+      // the lookup must answer the page's question the right way round, from the
+      // address, and keep a new choice in the address (Sudan's quarters from the ledger)
+      if (rel === "data.html" && (await page.$('#lk-country option[value="SDN"]'))) {
+        await page.goto(base + "data.html#SDN/2024-Q1", { waitUntil: "load" });
+        await page.waitForFunction(() => !/^(Reading|Pick)/.test(document.getElementById("lk-answer").textContent));
+        const dark = await page.textContent("#lk-answer");
+        if (!/^Not well\. .*Sudan in 2024 Q1/.test(dark)) errors.push("lookup answer for a dark quarter reads: " + dark.slice(0, 80));
+        await page.selectOption("#lk-period", "2019 Q1");
+        await page.waitForFunction(() => /2019 Q1/.test(document.getElementById("lk-answer").textContent));
+        const seen = await page.textContent("#lk-answer");
+        if (!/^Yes\. /.test(seen)) errors.push("lookup answer for a covered quarter reads: " + seen.slice(0, 80));
+        if (!page.url().endsWith("#SDN/2019-Q1")) errors.push("lookup did not keep the choice in the address: " + page.url());
+      }
     }
 
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

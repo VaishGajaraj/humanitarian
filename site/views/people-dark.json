@@ -11,6 +11,7 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/people/README.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "These are listed cities only, not everyone. Rural people are not counted here.",
     "The chart judges each city by the centre of its grid square, which reads about half a point higher than judging it at the city's own position (6.9% in 2022 and 6.2% in 2023).",

@@ -31,6 +31,7 @@ import html
 import io
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -108,6 +109,25 @@ def history(paths: list[str], limit: int = 6) -> list[dict]:
         commit, day, subject = line.split("|", 2)
         rows.append({"commit": commit, "date": day, "subject": subject})
     return rows
+
+
+def stale_docs(view: dict, docs: list[str]) -> list[dict]:
+    """Cited documents changed in a commit after the view file, and after the view's
+    ``checked`` day. Such a page may now say something its sources no longer do."""
+
+    view_ts = git("log", "-1", "--format=%ct", "--", f"site/views/{view['id']}.json")
+    if not view_ts:
+        return []
+    checked = view.get("checked", "")
+    out = []
+    for rel in docs:
+        line = git("log", "-1", "--format=%ct|%cs|%H", "--", rel)
+        if not line:
+            continue
+        ts, day, commit = line.split("|")
+        if int(ts) > int(view_ts) and (not checked or day > checked):
+            out.append({"path": rel, "date": day, "commit": commit})
+    return out
 
 
 def human_date(day: str) -> str:
@@ -916,6 +936,7 @@ class BuiltView:
     status: str
     as_of: str
     files: list[dict] = field(default_factory=list)
+    stale: list[dict] = field(default_factory=list)
 
 
 def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> BuiltView:
@@ -926,6 +947,8 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
     if view["finding"].get("label") not in LABELS:
         raise ViewError(f"view {vid}: the finding needs a label, one of {', '.join(LABELS)}")
     check_notices(view)
+    if "checked" in view and not DAY.match(str(view["checked"])):
+        raise ViewError(f"view {vid}: checked must be YYYY-MM-DD, not {view['checked']!r}")
     docs = cited_docs(view)
     docs_text = ""
     for rel in docs:
@@ -989,6 +1012,12 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
     changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
                         f'<a href="{repo}/commit/{esc(c["commit"])}">{esc(c["subject"])}</a></li>' for c in changes)
     status = "waiting" if missing else "live"
+    stale = stale_docs(view, docs)
+    checked_html = (f' Page last checked against its sources {esc(human_date(view["checked"]))}.'
+                    if view.get("checked") else "")
+    stale_html = "".join(
+        f'<p class="stale">A document this page cites, <a href="{repo}/commit/{esc(d["commit"])}"><code>{esc(d["path"])}</code></a>, '
+        f'changed on {esc(human_date(d["date"]))}, after this page was last checked against it.</p>' for d in stale)
     body = f"""
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All tools</a> / <span>{esc(view["group"])}</span> / <span>{esc(view["tool"])}</span></nav>
 <article class="view">
@@ -1004,7 +1033,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 <p>{badge(finding["label"], finding.get("scope", ""))}</p>
 <p class="finding-text">{esc(finding["text"])}</p>
 <p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
-Data as of {esc(human_date(as_of))}.</p>
+Data as of {esc(human_date(as_of))}.{checked_html}</p>
 </section>
 <aside class="caveats" aria-labelledby="caveats-h">
 <h2 id="caveats-h" class="kicker">Read this before you use it</h2>
@@ -1018,7 +1047,7 @@ Data as of {esc(human_date(as_of))}.</p>
 <div><h3>Method</h3><ul>{method}</ul></div>
 <div><h3>Upstream data</h3><ul>{sources}</ul></div>
 <div><h3>Download</h3><ul>{downloads or "<li>No data file on this page.</li>"}</ul></div>
-<div><h3>Changes</h3><ul class="changelog">{changelog}</ul></div>
+<div><h3>Changes</h3>{stale_html}<ul class="changelog">{changelog}</ul></div>
 </div>
 </section>
 </article>
@@ -1031,7 +1060,7 @@ Data as of {esc(human_date(as_of))}.</p>
         writer.writeheader()
         writer.writerows(d.rows)
         files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
-    return BuiltView(view, page_html, status, as_of, files)
+    return BuiltView(view, page_html, status, as_of, files, stale)
 
 
 def index_page(built: list[BuiltView], config: dict) -> str:
@@ -1119,6 +1148,15 @@ def public_toolkit():
 def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None,
           public: bool = False) -> list[BuiltView]:
     global LEAVE_OUT
+    try:
+        return _build(out, use_map=use_map, cache=cache, only=only, public=public)
+    finally:
+        # the public edition's row filter must not outlive its build
+        LEAVE_OUT = None
+
+
+def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public: bool) -> list[BuiltView]:
+    global LEAVE_OUT
     config = json.loads((SITE / "site.json").read_text(encoding="utf-8"))
     kit = None
     LEAVE_OUT = None
@@ -1191,6 +1229,7 @@ have been checked.</p>
 <button type="submit">Check</button>
 </form>
 <p id="lk-answer" class="lookup-answer" role="status" aria-live="polite">Pick a country and a quarter.</p>
+<p class="note">The answer updates as you choose, and the page address keeps the choice, so a copied link opens the same answer.</p>
 <noscript><p>The lookup needs JavaScript. The same answers are in the files below.</p></noscript>
 <p>A country counts as dark in a quarter when at least a quarter of its land got fewer than three
 radar passes, the rule in <a href="{esc(config['repo_url'])}/blob/main/{esc(kit.provenance()['method'])}">the
@@ -1231,6 +1270,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-map", action="store_true", help="leave the country map out")
     parser.add_argument("--cache", type=Path, help="where to keep the Natural Earth download")
     parser.add_argument("--view", action="append", help="build only this view (repeatable)")
+    parser.add_argument("--strict", action="store_true",
+                        help="fail when a cited document changed after its page was last checked")
     parser.add_argument("--public", action="store_true",
                         help="the public edition: only gated findings, leave-out list applied, lookup and exports")
     args = parser.parse_args(argv)
@@ -1242,8 +1283,20 @@ def main(argv: list[str] | None = None) -> int:
     except ViewError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    stale = 0
     for b in built:
         print(f"{b.status:8} {b.as_of}  {b.view['id']}")
+        for d in b.stale:
+            stale += 1
+            print(f"  stale: {d['path']} changed {d['date']} ({d['commit'][:7]}), after this view was last checked;"
+                  f" re-read it, then update the view or set \"checked\"")
+            if os.environ.get("GITHUB_ACTIONS"):
+                # shows on the pull request as a warning beside the view file
+                print(f"::warning file=site/views/{b.view['id']}.json::{d['path']} changed {d['date']},"
+                      f" after this page was last checked. Re-read it, then update the view or set checked.")
+    if stale and args.strict:
+        print(f"error: {stale} cited document(s) changed after their pages were checked", file=sys.stderr)
+        return 1
     return 0
 
 
