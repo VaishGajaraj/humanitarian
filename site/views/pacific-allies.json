@@ -1,0 +1,87 @@
+{
+  "id": "pacific-allies",
+  "tool": "gapwatch",
+  "group": "Satellite coverage",
+  "order": 7,
+  "title": "Five Pacific island states got almost no free radar pictures",
+  "question": "Which Pacific islands, US territories and US allies did Europe's free radar satellite picture fewer than three times in three months?",
+  "finding": {
+    "text": "Five Pacific states got no free radar pictures in almost any quarter since 2019: the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands. When Sentinel-1B failed, US territories and Compact states went dark too: Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. US treaty allies on the mainland barely changed in 2022 to 2024: Japan 1%, South Korea 7%.",
+    "short": "Five Pacific states got almost no free radar pictures since 2019, and Guam and Micronesia were 100% dark from 2022 to 2024.",
+    "label": "confirmed",
+    "scope": "for this archive",
+    "from": "gapwatch/ledger/indopacific/README.md"
+  },
+  "checked": "2026-12-19",
+  "caveats": [
+    "Shares on the chart and in the figures are weighted by how much land each map square holds. The table of dark spells counts each square equally, as the ledger does.",
+    "Compact states are Micronesia, the Marshall Islands and Palau. Long-term treaties with the US (the Compacts of Free Association) cover their defence and fund their governments.",
+    "One archive only. NASA's copy could not be reached, and these places were not compared between the two copies.",
+    "Not counted: NISAR, Japan's and other countries' radar satellites, and commercial radar.",
+    "Tiny places sit on few map squares. Nauru and Niue are two squares each, Guam four, so their shares move in big steps.",
+    "This shows where the satellite did not look, not why. Europe's plan serves places outside its priorities only when it has spare capacity.",
+    "Results are by country only. No locations are published."
+  ],
+  "datasets": [
+    {
+      "id": "places",
+      "path": "gapwatch/ledger/indopacific/ledger.csv",
+      "derive": [
+        {"op": "period", "out": "period", "year": "year", "quarter": "quarter"}
+      ],
+      "columns": ["iso3", "name", "year", "period", "cells", "passes", "area_share_below_minimum", "area_share_with_none"],
+      "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
+    },
+    {
+      "id": "spells",
+      "path": "gapwatch/ledger/indopacific/spells.csv",
+      "columns": ["name", "from", "to", "quarters", "worst_share"]
+    }
+  ],
+  "stats": [
+    {"label": "Marshall Islands, share dark, average quarter 2019 to 2021", "dataset": "places", "where": {"iso3": "MHL", "year": [2019, 2020, 2021]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Guam, share dark, average quarter 2022 to 2024", "dataset": "places", "where": {"iso3": "GUM", "year": [2022, 2023, 2024]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Japan, share dark, average quarter 2022 to 2024", "dataset": "places", "where": {"iso3": "JPN", "year": [2022, 2023, 2024]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"}
+  ],
+  "charts": [
+    {
+      "type": "heatmap",
+      "dataset": "places",
+      "row": "name",
+      "col": "period",
+      "value": "area_share_below_minimum",
+      "row_label": "Place",
+      "legend": "Share of land with fewer than three passes",
+      "title": "Share of each place's land with fewer than three free radar passes, by quarter",
+      "caption": "One row per place, one column per quarter from 2019 to 2026, darkest places first. A stronger blue means more of the place got fewer than three passes."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "spells",
+      "title": "Dark spells",
+      "caption": "Runs of quarters in which at least 25% of a place's map squares had fewer than three passes.",
+      "sort": "-worst_share",
+      "columns": [
+        {"col": "name", "label": "Place"},
+        {"col": "from", "label": "From"},
+        {"col": "to", "label": "To"},
+        {"col": "quarters", "label": "Quarters", "format": "int"},
+        {"col": "worst_share", "label": "Worst share dark", "format": "pct"}
+      ]
+    }
+  ],
+  "method": [
+    {"path": "gapwatch/ledger/indopacific/README.md", "text": "Which 44 places are counted, how, and what it leaves out"},
+    {"path": "gapwatch/ledger/indopacific/LEDGER.md", "text": "The dark spells, place by place"}
+  ],
+  "checks": [
+    {"label": "Guam, share dark, average quarter 2019 to 2021", "dataset": "places", "where": {"iso3": "GUM", "year": [2019, 2020, 2021]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Micronesia, share dark, average quarter 2019 to 2021", "dataset": "places", "where": {"iso3": "FSM", "year": [2019, 2020, 2021]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Micronesia, share dark, average quarter 2022 to 2024", "dataset": "places", "where": {"iso3": "FSM", "year": [2022, 2023, 2024]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "South Korea, share dark, average quarter 2022 to 2024", "dataset": "places", "where": {"iso3": "KOR", "year": [2022, 2023, 2024]}, "col": "area_share_below_minimum", "agg": "mean", "format": "pct"}
+  ],
+  "sources": [
+    {"name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer", "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd", "link_text": "catalogue"}
+  ]
+}
