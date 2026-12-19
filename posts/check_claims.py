@@ -35,7 +35,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LABELS = ("confirmed", "likely", "unverified")
-MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
+# Also catches fake_villages, faked, "made up", fabricated, dummy and mock data.
+MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 MONTHS = ("January|February|March|April|May|June|July|August|September|October|"
           "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec")
 

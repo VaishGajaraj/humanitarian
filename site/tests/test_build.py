@@ -185,3 +185,11 @@ def test_public_edition_holds_only_gated_findings_and_leaves_rows_out(tmp_path):
         assert not any(f"{c}," in text for c in left_codes), f
     findings = json.loads((out / "api" / "findings.json").read_text())["findings"]
     assert {f["id"] for f in findings} == gated
+
+
+def test_whole_numbers_keep_their_zeros(repo):
+    # doc.md says 3 areas; "30" must not pass as "3"
+    with pytest.raises(build.ViewError, match="30"):
+        make(view(finding={"text": "Share was 40% across 30 areas.", "label": "likely", "from": "doc.md"}))
+    # but "40.0" may stand for the source's "40"
+    make(view(finding={"text": "Share was 40.0%.", "label": "likely", "from": "doc.md"}))

@@ -57,6 +57,17 @@ def report(name: str, ok: bool, detail: str) -> None:
         FAILS.append(name)
 
 
+def differ(expect, got) -> float:
+    """Largest absolute difference between two values or arrays. Where only one side is
+    missing (NaN) the two disagree, so that counts as an infinite difference; ``max`` and
+    ``np.nanmax`` would otherwise skip it and the check would pass."""
+    a, b = np.asarray(expect, dtype=float), np.asarray(got, dtype=float)
+    if (np.isnan(a) != np.isnan(b)).any():
+        return float("inf")
+    both = ~np.isnan(a)
+    return float(np.abs(a[both] - b[both]).max()) if both.any() else 0.0
+
+
 def _lookup(handle, variable: str, lat_name: str, lon_name: str, lat: float, lon: float) -> float:
     """Value at the file grid point nearest (lat, lon), found from the file's own axes."""
 
@@ -104,7 +115,7 @@ def check_georef(tmp: Path) -> None:
                 got = float(grid[r, c])
                 if np.isnan(expect) and np.isnan(got):
                     continue
-                worst = max(worst, abs(expect - got))
+                worst = max(worst, differ(expect, got))
                 checked += 1
         report(f"georef {product} {day}", worst < 1e-3 and checked > 0,
                f"{checked} cells looked up by the file's own lat/lon, largest difference {worst:.4g} mm")
@@ -118,7 +129,7 @@ def check_refetch(tmp: Path, years: list[int], chirps_year: int | None) -> None:
                     np.load(LOCAL / "rain" / product / f"{year}.npz") as old:
                 files = int(new["files"])
                 same_files = files == int(old["files"])
-                diff = float(np.nanmax(np.abs(new["sums"] - old["sums"])))
+                diff = differ(old["sums"], new["sums"])
                 valid_same = bool((new["valid"] == old["valid"]).all())
             report(f"refetch {product} {year}", same_files and valid_same and diff < 1e-3,
                    f"files {files}, valid days identical {valid_same}, largest sum difference {diff:.3g} mm")
@@ -148,7 +159,7 @@ def check_refetch(tmp: Path, years: list[int], chirps_year: int | None) -> None:
                 block = data[6, rows.min():rows.max() + 1, cols.min():cols.max() + 1].astype(float)
                 if block.size != 25 or (block < 0).any():
                     continue
-                worst = max(worst, abs(block.mean() - float(new["sums"][6, r, c])))
+                worst = max(worst, differ(block.mean(), float(new["sums"][6, r, c])))
                 checked += 1
         report(f"georef chirps {chirps_year}-07", checked > 0 and worst < 1e-2,
                f"{checked} cells averaged from the file's own lat/lon, largest difference {worst:.3g} mm")

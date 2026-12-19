@@ -64,3 +64,27 @@ def test_public_wording_never_attributes_cause():
 
 def test_scan_text_ignores_code_named_polygon():
     assert scan_text('return "POLYGON" + polygon(coords)') == []
+
+
+# Made-up positions in the open South Atlantic.
+@pytest.mark.parametrize(
+    "text",
+    [
+        "-20.123\t-10.456",  # tab-separated
+        "-20.12 -10.45",  # space-separated
+        '    "lat": -20.1234,',  # pretty-printed JSON, one number per line
+        "lon: -10.4567",
+        "<coordinates>-10.45,-20.12,0</coordinates>",
+    ],
+)
+def test_scan_text_catches_other_coordinate_layouts(text):
+    assert scan_text(text)
+
+
+def test_assert_public_safe_rejects_numeric_positions():
+    with pytest.raises(UnsafeOutputError):
+        assert_public_safe({"centre": [-20.123, -10.456]})
+    with pytest.raises(UnsafeOutputError):
+        assert_public_safe({"site": {"x": -20.123, "y": -10.456}})
+    # shares, AUCs and whole counts are not positions
+    assert_public_safe({"auc": [0.21, 0.36], "counts": [23, 41], "share": [12.5, 40.0]})

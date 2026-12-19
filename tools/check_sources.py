@@ -33,7 +33,8 @@ from pathlib import Path
 URL = re.compile(r"https?://[^\s)>\]]+")
 OPENED = re.compile(r"\(opened \d{4}-\d{2}-\d{2}")
 LABEL = re.compile(r"^\s+- Label:\s*(confirmed|likely|unverified)\b", re.I)
-ENTRY = re.compile(r"^- \*\*")
+ENTRY = re.compile(r"^[-*] \*\*")
+BULLET = re.compile(r"^[-*+] ")
 FOUND = re.compile(r"^\s+- Found( \([^)]*\))?:")
 BEARS = re.compile(r"^\s+- Bears on us( \([^)]*\))?:")
 SECTION = re.compile(r"^## ")
@@ -54,8 +55,10 @@ class Entry:
         return self.lines[0][:70]
 
 
-def entries(path: Path, text: str) -> list[Entry]:
-    """The entries of a file's `## Reading list` section, in order."""
+def entries(path: Path, text: str, malformed: list[str] | None = None) -> list[Entry]:
+    """The entries of a file's `## Reading list` section, in order. A top-level bullet that
+    does not open with bold words is not folded into the entry above it: it is reported
+    in ``malformed``, so an entry written in the wrong shape cannot escape the checks."""
     found: list[Entry] = []
     inside = False
     for number, row in enumerate(text.splitlines(), 1):
@@ -66,6 +69,10 @@ def entries(path: Path, text: str) -> list[Entry]:
             continue
         if ENTRY.match(row):
             found.append(Entry(path, number, [row]))
+        elif BULLET.match(row):
+            if malformed is not None:
+                malformed.append(f"{path}:{number}: a reading-list bullet must open with bold words "
+                                 f"(- **Author (year). Title.**): {row[:70]}")
         elif found and row.startswith(" ") and row.strip():
             found[-1].lines.append(row)
         elif found and row.strip() and not row.startswith("#"):
@@ -105,10 +112,9 @@ def problems(lists: list[Path], cited: list[Path]) -> tuple[list[str], int]:
     count = 0
     for path in lists:
         text = path.read_text(encoding="utf-8")
-        if path.name == "README.md":  # an index of reading lists, not one itself
-            known.update(normalise(u) for u in URL.findall(text))
+        if path.name == "README.md":  # an index of reading lists, not one itself; its links log nothing
             continue
-        listed = entries(path, text)
+        listed = entries(path, text, found)
         if not listed:
             found.append(f"{path}: no entries under a '## Reading list' heading")
         count += len(listed)

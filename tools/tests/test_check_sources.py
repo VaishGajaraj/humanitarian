@@ -76,3 +76,18 @@ def test_main_exit_code_counts_problems(tmp_path):
     bad = GOOD.replace("  - Found: what the paper says.\n", "")
     assert check_sources.main([str(write(tmp_path, "a.md", bad))]) == 1
     assert check_sources.main([str(write(tmp_path, "b.md", GOOD))]) == 0
+
+
+def test_a_bullet_without_bold_words_is_not_folded_into_the_entry_above(tmp_path):
+    text = GOOD.replace("## Seen, not read", "- Jones (2025) https://example.org/plain\n* **Star bullet.** https://example.org/star\n\n## Seen, not read")
+    found, _ = check_sources.problems([write(tmp_path, "a.md", text)], [])
+    assert any("must open with bold words" in f for f in found)
+    # a star bullet with bold words is an entry, and is checked like any other
+    assert any("Star bullet" in f and "Found:" in f for f in found)
+
+
+def test_an_index_readme_logs_no_address(tmp_path):
+    readme = write(tmp_path, "README.md", "Index. https://example.org/only-in-the-index\n")
+    cited = write(tmp_path, "w.md", "See https://example.org/only-in-the-index.\n")
+    found, _ = check_sources.problems([write(tmp_path, "a.md", GOOD), readme], [cited])
+    assert any("only-in-the-index" in f for f in found)
