@@ -1,10 +1,19 @@
 # Hypothesis 2 on real radar: the season signal follows the weather, not the fields
 
-Run 16 December 2026, settings as fixed in amendment 1 of
+This test asked whether free radar from satellites can show how much farmland in
+Darfur, Sudan, was planted in a season, as an early warning of famine. The signal
+tested is how much the radar echo from cropland varies over the growing season. It
+passed its pre-set mark by the smallest margin, but land that nobody sows moved the
+same way, so the signal tracks the weather, not planting.
+
+Run 16 December 2026, with settings fixed in amendment 1 of
 [`../../docs/preregistration.md`](../../docs/preregistration.md) before any radar was
-read for scoring. Sentinel-1 VH (Planetary Computer, radiometrically terrain corrected),
-1 May to 15 October, 2019 to 2021, inside ESA WorldCover 2020 cropland, five Darfur
-states, against FAO's traditional sorghum and millet harvested area.
+read for scoring. Data: Sentinel-1 VH (Europe's free radar satellite; VH is one version
+of the echo, called a polarisation), from Planetary Computer (Microsoft's free copy of
+the archive), radiometrically terrain corrected (adjusted for slopes). Dates 1 May to
+15 October, 2019 to 2021, inside the cropland of ESA WorldCover 2020 (a land-cover map
+from the European Space Agency), five Darfur states. The yardstick is FAO's (the UN Food
+and Agriculture Organization's) traditional sorghum and millet harvested area.
 
 ## Pre-registered result: a bare pass that shows little
 
@@ -28,7 +37,8 @@ median season variation (0.5 in 2019 by construction).
   when every state's harvest fell. In 2020, the radar missed the rise in North and
   South Darfur and showed a small rise in Central Darfur, the one state whose harvest
   fell.
-- **Within a year, ranks agree weakly:** rank correlation across the five states 0.3
+- **Within a year, ranks agree weakly:** rank correlation across the five states (how
+  well the order of states by radar matches their order by FAO, from -1 to 1) is 0.3
   for the 2020 change and 0.7 for 2021. Five states are too few for these to mean much.
 
 ## Exploratory check, decided after seeing the first states: unsown land moves the same way
@@ -57,8 +67,9 @@ states, and the cropland-minus-unsown difference points the way FAO's harvest mo
 with no uncertainty estimate].
 
 **Then measured, and it mostly does not survive.** Resampling the squares 2,000 times
-(`scripts/did_noise.py`) gives a 90% interval for each difference. Only 3 of the 10
-exclude zero, and all three are 2021 falls (West, South and East Darfur), the year when
+(`scripts/did_noise.py`) gives a 90% interval for each difference: the range the
+difference falls in when the squares are re-drawn at random. Only 3 of the 10 exclude
+zero, and all three are 2021 falls (West, South and East Darfur), the year when
 everything fell. Every 2020 difference sits inside its noise. So the hint is one more
 year effect, not a field signal that tracks each state [confirmed: resampled
 intervals; one rerun reproduced the scored numbers exactly].
