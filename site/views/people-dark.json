@@ -2,46 +2,40 @@
   "id": "people-dark",
   "tool": "gapwatch exposure",
   "group": "Satellite coverage",
-  "title": "How many city-dwellers lived where free radar went dark",
-  "question": "Of the people in Natural Earth's listed cities, how many lived where free Sentinel-1 radar took fewer than three looks in a quarter?",
+  "title": "How many people lived where free radar went dark",
+  "question": "Of everyone on the EU's population grid, how many lived where free Sentinel-1 radar took fewer than three looks in a quarter?",
   "finding": {
-    "text": "In 2022 and 2023, about 6 to 7% of the world's listed city-dwellers lived where free radar went dark: about 140 to 160 million people in an average quarter, against under 1% in 2021.",
-    "short": "About 6 to 7% of listed city-dwellers, 140 to 160 million people a quarter, lived where free radar went dark in 2022 and 2023.",
+    "text": "From 2022 to 2024, about 4.5% to 4.9% of the world's people lived where free radar went dark: about 350 to 380 million people in an average quarter. In 2025, when only the first quarter was dark, it was 1.5%. China had the largest number in every year.",
+    "short": "From 2022 to 2024, 350 to 380 million people a quarter, about one in twenty, lived where free radar went dark.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/people/README.md"
   },
-  "checked": "2026-12-19",
   "caveats": [
-    "These are listed cities only, not everyone. Rural people are not counted here.",
-    "The chart judges each city by the centre of its grid square, which reads about half a point higher than judging it at the city's own position (6.9% in 2022 and 6.2% in 2023).",
-    "About 9 million of the 2022 figure is Chicago, whose square's centre is in Lake Michigan. That is an artefact of the method, not a gap.",
-    "Country level only. No city positions are published here."
+    "Population is GHSL's residential estimate from census data and UN World Population Prospects 2022. It does not follow people who fled after 2023, so Sudan's figure is where its people lived before the war moved them.",
+    "GHSL publishes 2020 and 2025; the years between are a straight line between the two for each square. The 2025 grid is a projection.",
+    "Each 0.25 degree square is judged at its population-weighted centre. About 2% of people sit in squares whose centre falls outside the coarse country outlines and are not counted.",
+    "Country level only. No square's position is published."
   ],
   "datasets": [
     {
       "id": "global",
-      "path": "gapwatch/ledger/people/global.csv",
+      "path": "gapwatch/ledger/people/ghsl_global.csv",
       "columns": [
         "year",
         "people_per_quarter",
         "people_dark_per_quarter",
-        "share_people_dark",
-        "countries_with_any_dark"
+        "share_people_dark"
       ],
-      "source": "Natural Earth populated places; Sentinel-1 on Microsoft Planetary Computer"
+      "source": "GHSL population grid; Sentinel-1 on Microsoft Planetary Computer"
     },
     {
       "id": "countries",
-      "path": "gapwatch/ledger/people/countries.csv",
+      "path": "gapwatch/ledger/people/ghsl_countries.csv",
       "filter": [
         {
           "column": "share_people_dark",
           "gt": 0
-        },
-        {
-          "column": "year",
-          "gte": 2022
         }
       ],
       "derive": [
@@ -52,33 +46,43 @@
         }
       ],
       "columns": [
+        "iso3",
         "country",
         "year",
         "people_per_quarter",
         "people_dark_per_quarter",
         "share_people_dark"
       ],
-      "source": "Natural Earth populated places; Sentinel-1 on Microsoft Planetary Computer"
+      "source": "GHSL population grid; Sentinel-1 on Microsoft Planetary Computer"
     }
   ],
   "stats": [
     {
-      "label": "People in dark cities, average quarter of 2022",
+      "label": "People dark, average quarter of 2023",
       "dataset": "global",
       "where": {
-        "year": "2022"
+        "year": "2023"
       },
       "col": "people_dark_per_quarter",
       "format": "millions"
     },
     {
-      "label": "Countries with any dark city, 2022",
+      "label": "Share of the world's people dark, 2023",
       "dataset": "global",
       "where": {
-        "year": "2022"
+        "year": "2023"
       },
-      "col": "countries_with_any_dark",
-      "format": "int"
+      "col": "share_people_dark",
+      "format": "pct1"
+    },
+    {
+      "label": "Share dark, 2025",
+      "dataset": "global",
+      "where": {
+        "year": "2025"
+      },
+      "col": "share_people_dark",
+      "format": "pct1"
     }
   ],
   "charts": [
@@ -89,16 +93,16 @@
       "value": "share_people_dark",
       "format": "pct1",
       "category_label": "Year",
-      "value_label": "Share of city population dark",
+      "value_label": "Share of people dark",
       "x_max": 0.1,
-      "title": "Share of listed city-dwellers where free radar was dark",
-      "caption": "Each city judged by the centre of its grid square."
+      "title": "Share of the world's people where free radar was dark",
+      "caption": "Each 0.25 degree square judged at its population-weighted centre."
     }
   ],
   "tables": [
     {
       "dataset": "countries",
-      "title": "Countries with city-dwellers in the dark, 2022 and 2023",
+      "title": "Countries with people in the dark, 2022 to 2025",
       "caption": "Sorted by the number of people. Type a country to filter.",
       "sort": "-people_dark_per_quarter",
       "columns": [
@@ -117,7 +121,7 @@
         },
         {
           "col": "share_people_dark",
-          "label": "Share of its city population",
+          "label": "Share of its people",
           "format": "pct"
         }
       ]
@@ -126,14 +130,14 @@
   "method": [
     {
       "path": "gapwatch/ledger/people/README.md",
-      "text": "Method, the second archive, judging at each city's own position"
+      "text": "Method, limits, and the earlier count of listed city-dwellers"
     }
   ],
   "sources": [
     {
-      "name": "Natural Earth populated places, public domain",
-      "url": "https://www.naturalearthdata.com/",
-      "link_text": "site"
+      "name": "GHSL population grid GHS-POP R2023A, European Commission Joint Research Centre, CC BY 4.0",
+      "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+      "link_text": "GHSL"
     },
     {
       "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
@@ -141,5 +145,52 @@
       "link_text": "catalogue"
     }
   ],
-  "order": 4
+  "order": 4,
+  "notices": [
+    {
+      "kind": "corrected",
+      "date": "2026-12-19",
+      "from": "gapwatch/ledger/people/README.md",
+      "text": "This page now counts everyone, from the EU's GHSL population grids, instead of the people in Natural Earth's listed cities, whose figures are old and of mixed dates. The share is lower (4.5% to 4.9% against 6 to 7%) and the number larger (350 to 380 million a quarter against 140 to 160 million)."
+    }
+  ],
+  "checks": [
+    {
+      "label": "Lowest share dark, 2022 to 2024",
+      "dataset": "global",
+      "where": {
+        "year": [
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "col": "share_people_dark",
+      "agg": "min",
+      "format": "pct1"
+    },
+    {
+      "label": "Highest share dark, 2022 to 2024",
+      "dataset": "global",
+      "where": {
+        "year": [
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "col": "share_people_dark",
+      "agg": "max",
+      "format": "pct1"
+    },
+    {
+      "label": "Share dark, 2025",
+      "dataset": "global",
+      "where": {
+        "year": "2025"
+      },
+      "col": "share_people_dark",
+      "format": "pct1"
+    }
+  ]
 }

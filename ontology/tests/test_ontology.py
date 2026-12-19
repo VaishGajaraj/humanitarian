@@ -87,9 +87,12 @@ def test_checked_means_rerun_plus_cited_source(store):
     g = store.main()
     # radar-world's text now states the figures its checks recompute, and its sources were reread
     assert A.tier(g, "radar-world") == "full"
-    # people-dark's figures pass, but rereading its cited source turned up a missing caveat
-    assert A.tier(g, "people-dark") is None
-    assert "its latest reread of its cited source failed" in A.publishable(g, "people-dark")
+    # people-dark failed its reread on 18 Dec (old city populations). Rewritten on 19 Dec from the
+    # GHSL grid, its new text was rerun and reread: the failure was on the old text, so it no
+    # longer counts, and the new checks decide
+    assert A.tier(g, "people-dark") == "full" and A.publishable(g, "people-dark") == []
+    assert any(v["result"] == "fail" and v["method"] == "citation_reread"
+               for v in (g.get("Validation", vid) for vid in g.into("VALIDATES", "people-dark")))
     # one kind alone counts, at the lower tier, only where the other is recorded as not possible
     edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "citation_reread",
                                         "result": "pass", "note": "test"}, g, ROOT)
