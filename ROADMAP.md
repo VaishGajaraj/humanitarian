@@ -54,8 +54,10 @@ This ranking sits above the older lists below where they differ.
   Tuvalu, Nauru, Niue, Cook Islands) had no free radar scene in 30 or 31 of 31 quarters; Guam
   and Micronesia went fully dark in 2022 to 2024. Direction 4 (plan against archive) is
   closed for 2022 to 2024: ESA's page keeps no plans from those years
-  (`gapwatch/ledger/plans/README.md`). Next: first-image latency (direction 5) and the
-  NASA archive for these places.
+  (`gapwatch/ledger/plans/README.md`). First-image latency (direction 5) done and
+  pre-registered (`gapwatch/ledger/latency/`): 53% of Sudan's 2022 to 2025 events had no
+  free radar image within 120 days, against a 2-day median in Ukraine; optical filled it.
+  Next: the NASA archive for these places, and latency for the Indo-Pacific watchlist.
 - **Item 4, sea ledger:** `gapwatch/ledger/sea/` (PR 162). About half the South China Sea and
   79% of the Spratly area below three passes a quarter in every period since 2019; North Sea
   control never dark. Next: more zones (Strait of Malacca, Andaman Sea, Bashi Channel) and
