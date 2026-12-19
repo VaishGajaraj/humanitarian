@@ -84,6 +84,32 @@ def search_boxes(geometry, *, max_width: float = 60.0) -> list[tuple]:
     return boxes
 
 
+def grouped_search_boxes(geometry, *, max_width: float = 60.0) -> list[tuple]:
+    """Fewer, larger search boxes for a geometry of many parts (an archipelago at fine
+    outlines: Japan has over a hundred). Parts are grouped by which side of the prime
+    meridian their middle lies on, each group's envelope is one box, and a box wider than
+    ``max_width`` is cut into pieces. A group cannot span the date line, so Fiji or
+    Kiribati are not given a box around the globe. The boxes cover more sea than
+    ``search_boxes``; callers should drop scenes that miss the geometry itself."""
+
+    groups: dict[bool, list[float]] = {}
+    for part in parts(geometry):
+        west, south, east, north = part.bounds
+        side = (west + east) / 2 >= 0
+        g = groups.get(side)
+        groups[side] = [west, south, east, north] if g is None else [
+            min(g[0], west), min(g[1], south), max(g[2], east), max(g[3], north)]
+    boxes = []
+    for west, south, east, north in groups.values():
+        pieces = max(1, math.ceil((east - west) / max_width))
+        step = (east - west) / pieces
+        for i in range(pieces):
+            box_ = (west + i * step, south, east if i == pieces - 1 else west + (i + 1) * step, north)
+            if box_ not in boxes:
+                boxes.append(box_)
+    return boxes
+
+
 def grid_cells(geometry, cell: float) -> list:
     """Square cells of ``cell`` degrees on the global grid that share some area with the
     geometry (a cell that only touches the border is left out). Each part of the

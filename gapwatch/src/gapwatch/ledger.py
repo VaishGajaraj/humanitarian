@@ -22,6 +22,11 @@ from . import assess, boundaries, catalogue, coverage, report
 
 # Shared with the other studies; see common/src/hcommon/periods.py.
 from hcommon.periods import QUARTER_MONTHS, quarter_bounds, quarter_of  # noqa: E402,F401
+from hcommon.grid import grouped_search_boxes  # noqa: E402
+
+# More parts than any country has at 110m (Canada, 30): only fine outlines of archipelagos
+# switch to grouped search boxes, so the committed 110m ledgers are searched as before.
+MANY_PARTS = 32
 
 FIELDS = ["iso3", "name", "year", "quarter", "cells", "median", "share_below_minimum",
           "share_with_none", "minimum", "passes", "platforms", "area_share_below_minimum",
@@ -34,7 +39,13 @@ def year_items(geometry, year: int, *, archive: str = "planetary", source=catalo
     search records behind them."""
 
     items, seen, records = [], set(), []
-    for box_ in boundaries.search_boxes(geometry):
+    many = len(boundaries.parts(geometry)) > MANY_PARTS
+    boxes = grouped_search_boxes(geometry) if many else boundaries.search_boxes(geometry)
+    if many:
+        from shapely.geometry import shape
+        from shapely.prepared import prep
+        target = prep(geometry)
+    for box_ in boxes:
         if archive in ("asf", "asf-nisar"):
             found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport,
                                                  mission="nisar" if archive == "asf-nisar" else "sentinel-1")
@@ -45,9 +56,13 @@ def year_items(geometry, year: int, *, archive: str = "planetary", source=catalo
         for item in found:
             # Neighbouring boxes return the same scene; count it once.
             key = (item["pass"], json.dumps(item["geometry"], sort_keys=True))
-            if key not in seen:
-                seen.add(key)
-                items.append(item)
+            if key in seen:
+                continue
+            seen.add(key)
+            # Grouped boxes take in open sea between islands; keep only scenes over the place.
+            if many and not target.intersects(shape(item["geometry"])):
+                continue
+            items.append(item)
     return items, records
 
 

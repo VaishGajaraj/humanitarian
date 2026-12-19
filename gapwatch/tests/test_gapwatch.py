@@ -886,3 +886,31 @@ def test_area_share_weights_cells_by_their_land():
     # a border cell counts only for the part inside the outline
     w = coverage.cell_weights([box_(-30, 0, -29, 1)], box_(-30, 0, -29.5, 1))
     assert w[0] == pytest.approx(cell_area_km2(0, 1.0) / 2)
+
+
+def test_ledger_can_use_finer_outlines_for_small_islands(tmp_path):
+    # 110m outlines hold only Alpha; 10m outlines also hold a small island, Gamma.
+    fine = json.loads(json.dumps(__import__("conftest").ATLANTIC))
+    fine["features"].append({"type": "Feature", "properties": {"ISO_A3": "CCC", "ADM0_A3": "CCC"},
+                             "geometry": {"type": "Polygon", "coordinates": [[[-15, -40], [-14.9, -40], [-14.9, -39.9],
+                                                                            [-15, -39.9], [-15, -40]]]}})
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        return json.dumps(fine if "_10m_" in url else __import__("conftest").ATLANTIC).encode()
+
+    wl = tmp_path / "wl.csv"
+    wl.write_text("iso3,name,stake,stake_label,stake_source\nAAA,Alpha,0,test,test\nCCC,Gamma,0,test,test\n")
+    t = {("sentinel-1-grd", 2021): every_month(2021, AAA) + every_month(2021, (-15.5, -40.5, -14.5, -39.5))}
+    local = tmp_path / "local"
+    for scale, expect in (("110m", {"AAA"}), ("10m", {"AAA", "CCC"})):
+        out = local / scale
+        code = main(["ledger", "--watchlist", str(wl), "--from-year", "2021", "--to-year", "2021",
+                     "--outlines", scale, "--local", str(local), "--out", str(out)],
+                    transport=FakeCatalogue(t), fetch_boundaries=fetch, today=date(2022, 1, 5))
+        assert code == 0
+        rows = list(__import__("csv").DictReader((out / "ledger.csv").open()))
+        assert {r["iso3"] for r in rows} == expect
+        assert json.loads((out / "provenance.json").read_text())["meta"]["outlines"] == scale
+    assert any("_10m_" in url for url in asked)
