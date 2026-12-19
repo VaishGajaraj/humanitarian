@@ -26,18 +26,23 @@ works?" Asia-Pacific allies and partners first. Public data only.
   - 43 claims and 8 cut-and-restore cases from CRS, State, the Federal Register and the
     congressional record (`research/cases.md`); three new lessons.
 
+- **Round 4 (19 Dec 2026, scheduled run):**
+  - Rechecked all 43 case claims: 38 passed, 5 corrected (for example, CRS's Burma FY2012
+    humanitarian line sits inside the $38.1M, not on top of it), none failed.
+  - Counted the activities still receiving money each year (`fa_ledger/activities.csv`):
+    USAID activities with any disbursement in the six largest cuts fell from 1,015
+    (FY2024) to 85 (FY2026 to about August), while State's, MCC's and the Peace Corps'
+    held up (`research/ledger.md`).
+  - Live channels per country (`fa_ledger/live_channels.csv`, `still_funded_fy2026` in
+    the dossier): the programs still receiving money in FY2026, operating costs set apart.
+
 ## Next, in order
-1. **Recheck the 43 case claims (e-001 to e-043)** at their pages; two lessons resting on
-   them are still at the lower tier.
-2. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
+1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
    reports FY2026 by account.
-3. **Award-level view for the six largest cuts** (Philippines, Bangladesh, Myanmar, Sri
-   Lanka, Nepal, Indonesia): which mechanisms ended, from the activity file, by activity
-   counts and partner type only (no partner names).
-4. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
+2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-5. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
+3. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
    policy staff: the first channel the record suggests, what it needs, and what is unknown.
 
 ## Not planned

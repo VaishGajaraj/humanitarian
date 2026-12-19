@@ -49,6 +49,17 @@ activity file by agency exposed the round-2 MCC error described in
 The 43 case claims (e-001 to e-043) have not yet been rechecked; 35 were read in official
 primary pages.
 
+## Round 4 (19 December 2026, scheduled run)
+
+All 43 case claims (e-001 to e-043) were reopened: 38 passed and 5 were corrected (a wrong
+official title, two news dates that were publication dates rather than decision dates,
+a coup date not on the cited page, and a CRS humanitarian figure that sits inside a total
+rather than on top of it). Every claim that a channel, change, case or lesson rests on
+has now been reopened at its page: 201 rechecks, 176 pass, 24 corrected, 1 partial.
+
+The activity counts come from a third pass over the same activity file (same SHA-256);
+a test checks that each country-year total counts every activity once.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

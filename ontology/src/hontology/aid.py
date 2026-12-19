@@ -236,7 +236,19 @@ def lessons(g: Graph, capabilities: set[str] | None = None) -> list[dict]:
     return out
 
 
-def rebuild_dossier(g: Graph, area: str) -> dict:
+def live_channels(root: Path, area: str) -> list[dict]:
+    """Programmatic US aid channels still disbursing in FY2026 here (fa_ledger/live_channels.csv)."""
+    path = root / LEDGER / "live_channels.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["country_code"] == area and r["programmatic"] == "yes"]
+    return sorted(({k: (int(v) if k.startswith("activities") else v) for k, v in r.items()
+                    if k not in ("country_code", "region", "programmatic")} for r in rows),
+                  key=lambda r: (-r["activities_fy2026"], r["managing_agency"], r["us_category"]))
+
+
+def rebuild_dossier(g: Graph, area: str, root: Path | None = None) -> dict:
     """Everything the graph holds for restarting aid in one place."""
     a = g.get("Area", area)
     if a is None:
@@ -275,6 +287,8 @@ def rebuild_dossier(g: Graph, area: str) -> dict:
         "cases_here": [dict(g.get("Case", c), id=c) for c in here],
         "analogue_cases": [{"id": c, "title": g.get("Case", c)["title"], "first_channel": g.get("Case", c)["first_channel"]} for c in analogues],
         "lessons": lessons(g, needs),
+        "still_funded_fy2026": live_channels(root, area) if root else [],
+        "still_funded_note": "Programmatic channels (agency x US category x partner type) with at least one activity receiving money in FY2026 to about August; counts are activities, an activity spanning categories counts in each. A missing row is not proof that nothing runs.",
         "claims": [_claim(g, c) for c in claim_ids],
         "open_questions": open_qs,
     }
