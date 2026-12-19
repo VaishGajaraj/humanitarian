@@ -1,3 +1,4 @@
+import re
 import csv
 import json
 from datetime import date
@@ -69,7 +70,9 @@ def test_report_has_provenance_and_no_shapes(tmp_path):
     assert all("bbox" not in p["query"] for p in alpha["provenance"])
     md = (tmp_path / "local" / "reports" / "gapwatch_2026-03-31.md").read_text()
     assert "Alpha (AAA)" in md and "What may still be used" in md
-    assert "-40" not in md and "-19" not in md
+    # No coordinate of the test squares may leak. Dates and times (2026-12-19T...)
+    # carry "-19" or "-40" too, so match only a minus sign that no digit precedes.
+    assert not re.search(r"(?<![0-9])-(?:40|39|20|19)(?![0-9])", md)
 
 
 def test_paging_is_followed(tmp_path):

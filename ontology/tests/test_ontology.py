@@ -89,7 +89,7 @@ def test_checked_means_rerun_plus_cited_source(store):
     assert A.tier(g, "radar-world") is None
     # people-dark's figures pass, but rereading its cited source turned up a missing caveat
     assert A.tier(g, "people-dark") is None
-    assert "its reread of its cited source failed" in A.publishable(g, "people-dark")
+    assert "its latest reread of its cited source failed" in A.publishable(g, "people-dark")
     # one kind alone counts, at the lower tier, only where the other is recorded as not possible
     edits = A.run("record_validation", {"finding": "geolocate", "date": "2026-12-19", "method": "citation_reread",
                                         "result": "pass", "note": "test"}, g, ROOT)
@@ -140,3 +140,46 @@ def test_queries_on_real_data(store):
     assert sdn["events"] == {"burned": 55, "control": 110} and sdn["reported_without_a_control"] == []
     assert search(g, "burned villages fire")[0]["id"] == "sudan-fire"
     json.dumps(ctx)
+
+
+def test_a_later_failure_takes_checked_away(store):
+    g = store.main()
+    assert A.tier(g, "conflict-dark") == "full"
+    edits = A.run("record_validation", {"finding": "conflict-dark", "date": "2026-12-19", "method": "rerun_from_source",
+                                        "result": "fail", "note": "test"}, g, ROOT)
+    failed = A.apply(g, edits)
+    assert A.tier(failed, "conflict-dark") is None
+    assert "its latest rerun of its figures failed" in A.publishable(failed, "conflict-dark")
+    # a pass on the same day after the failure restores it
+    edits = A.run("record_validation", {"finding": "conflict-dark", "date": "2026-12-19", "method": "rerun_from_source",
+                                        "result": "pass", "note": "test"}, failed, ROOT)
+    assert A.tier(A.apply(failed, edits), "conflict-dark") == "full"
+
+
+def test_figures_match_whole_numbers_only():
+    assert A.figure_in("91%", "Sudan's worst quarter left 91% of its land dark.")
+    assert not A.figure_in("1%", "Sudan's worst quarter left 91% of its land dark.")
+    assert not A.figure_in("4", "41 villages")
+    assert not A.figure_in("4", "4.5 million")
+    assert A.figure_in("143", "NISAR made 143 passes.")
+    assert A.figure_in("5.7%", "about 5.7%, ")
+
+
+def test_merge_rechecks_each_staged_role(store):
+    store.stage("t", "link_preregistration",
+                {"finding": "radar-crisis", "preregistration": "sudan_radar/docs/preregistration.md"}, "agent")
+    path = store.branches / "t.jsonl"
+    call = json.loads(path.read_text(encoding="utf-8"))
+    call["role"] = "reviewer"  # a reviewer may merge but may not stage anything
+    path.write_text(json.dumps(call) + "\n", encoding="utf-8")
+    with pytest.raises(Refused, match="may not run"):
+        store.merge("t", "owner")
+    assert path.exists()
+
+
+def test_a_source_table_counts_only_the_rows_a_finding_names(store):
+    g = store.main()
+    ids = [s["id"] for s in claim_context(g, "sudan-fire")["sources"]]
+    assert "yale-hrl-2026-03-razing" in ids and "yale-hrl-2024-10-kutum" in ids
+    assert "cir-2026-04-south-kordofan" not in ids
+    assert "sudan-fire" not in source_impact(g, "cir-2026-04-south-kordofan")["findings"]

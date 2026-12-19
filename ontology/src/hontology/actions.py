@@ -166,13 +166,19 @@ def verify_stats(g, p, root):
     lines, stated = [], 0
     for s in stats:
         shown = build.fmt(build.stat_value(s, loaded), s.get("format", "auto"))
-        hit = shown in words
+        hit = figure_in(shown, words)
         stated += hit
         lines.append(f"{s['label']}: {shown} ({'in the text' if hit else 'not in the text'})")
     result = "pass" if stated else "not_stated"
     note = f"Recomputed {len(stats)} figure(s) from the committed datasets; {stated} appear in the text. " + "; ".join(lines)
     return record_validation(g, {"finding": p["finding"], "date": p["date"], "method": "recomputed_from_dataset",
                                  "result": result, "note": note, "doc": f"site/views/{p['finding']}.json"}, root)
+
+
+def figure_in(shown: str, words: str) -> bool:
+    """Whether a figure appears in the text as a whole figure: "1%" must not match inside
+    "91%", nor "4" inside "41" or "4.5"."""
+    return re.search(r"(?<![0-9.,])" + re.escape(shown) + r"(?![0-9]|[.,][0-9])", words) is not None
 
 
 @action("record_correction", "Record a dated correction to a finding.", [
@@ -212,13 +218,25 @@ def tier(g: Graph, fid: str) -> str | None:
     single: one of the two passes and the other is recorded as not possible, with the reason.
     None: neither."""
     _, cur = _checks(g, fid)
-    has = lambda methods, result: any(v["method"] in methods and v["result"] == result for v in cur)
-    rerun, cite = has(RERUN, "pass"), has(CITATION, "pass")
-    if rerun and cite:
+    rerun, cite = latest(cur, RERUN), latest(cur, CITATION)
+    if rerun == "pass" and cite == "pass":
         return "full"
-    if (rerun and has(CITATION, "not_possible")) or (cite and has(RERUN, "not_possible")):
+    if (rerun, cite) in (("pass", "not_possible"), ("not_possible", "pass")):
         return "single"
     return None
+
+
+def _order(v: dict) -> tuple[str, int]:
+    """Date, then the running number next_id gave it, so the later of two same-day checks wins."""
+    tail = v["id"].rsplit(":", 1)[-1]
+    return v["date"], int(tail) if tail.isdigit() else 0
+
+
+def latest(checks: list[dict], methods: tuple[str, ...]) -> str | None:
+    """The result of the most recent current check by one of these methods. A later failure
+    takes away an earlier pass; a later pass restores it."""
+    mine = [v for v in checks if v["method"] in methods]
+    return max(mine, key=_order)["result"] if mine else None
 
 
 def publishable(g: Graph, fid: str) -> list[str]:
@@ -239,10 +257,10 @@ def publishable(g: Graph, fid: str) -> list[str]:
         elif stale:
             why.append("corrected after the last passing check")
         for methods, what in ((RERUN, "rerun of its figures"), (CITATION, "reread of its cited source")):
-            mine = [v for v in cur if v["method"] in methods]
-            if not any(v["result"] in ("pass", "not_possible") for v in mine):
-                failed = [v for v in mine if v["result"] == "fail"]
-                why.append(f"its {what} failed" if failed else
+            last = latest(cur, methods)
+            if last not in ("pass", "not_possible"):
+                why.append(f"its latest {what} failed" if last == "fail" else
+                           f"its latest {what} did not find its figures in the text" if last == "not_stated" else
                            f"no passing {what}, and none recorded as not possible")
     sourced = bool(g.out("STATED_IN", fid)) or any(g.out("FROM_SOURCE", d) for d in g.out("DRAWS_ON", fid))
     if not sourced:

@@ -122,6 +122,12 @@ class Store:
         conflicts = []
         g = main
         for i, call in enumerate(staged, 1):
+            # A branch file is plain text: check each staged call against the policy again, so a
+            # hand-edited or old line cannot carry in an action its role may not run.
+            ok, why = decide(call.get("role", ""), call["action"], "branch")
+            if not ok:
+                conflicts.append(f"line {i}: {call.get('role')!r} may not run {call['action']}: {why}")
+                continue
             for ref, was in call["reads"].items():
                 otype, key = ref.split("/", 1)
                 now = main.object_digest(otype, key)

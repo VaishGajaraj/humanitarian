@@ -15,13 +15,24 @@ from .actions import publishable, tier
 from .graph import Graph
 
 
+def finding_sources(g: Graph, fid: str) -> list[str]:
+    """The sources a finding rests on. A dataset that is itself a table of sources (one per row)
+    counts only for the rows the finding names, when it names any."""
+    stated = set(g.out("STATED_IN", fid))
+    found = set(stated)
+    for d in g.out("DRAWS_ON", fid):
+        rows = set(g.out("FROM_SOURCE", d))
+        found |= (rows & stated) or rows
+    return sorted(found)
+
+
 def claim_context(g: Graph, fid: str) -> dict:
     """Everything needed before restating a finding: its data, sources, checks, corrections."""
     f = g.get("Finding", fid)
     if f is None:
         raise KeyError(f"no finding {fid!r}")
     datasets = g.out("DRAWS_ON", fid)
-    sources = sorted({s for d in datasets for s in g.out("FROM_SOURCE", d)} | set(g.out("STATED_IN", fid)))
+    sources = finding_sources(g, fid)
     checks = []
     for vid in g.into("VALIDATES", fid):
         v = g.get("Validation", vid)
@@ -52,7 +63,8 @@ def source_impact(g: Graph, sid: str) -> dict:
     if g.get("Source", sid) is None:
         raise KeyError(f"no source {sid!r}")
     datasets = g.into("FROM_SOURCE", sid)
-    findings = sorted({f for d in datasets for f in g.into("DRAWS_ON", d)} | set(g.into("STATED_IN", sid)))
+    near = {f for d in datasets for f in g.into("DRAWS_ON", d)} | set(g.into("STATED_IN", sid))
+    findings = sorted(f for f in near if sid in finding_sources(g, f))
     return {"source": sid, "datasets": datasets, "findings": findings,
             "posts": sorted({p for f in findings for p in g.into("STATES", f)}),
             "events": len(g.into("REPORTED_BY", sid))}
