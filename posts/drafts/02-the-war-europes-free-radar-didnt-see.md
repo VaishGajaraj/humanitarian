@@ -16,92 +16,93 @@ In 2023 and 2024, Europe's free radar satellites produced 243 image products of 
 and 182 of Gaza. Of Khartoum, they produced none. Not a processed image, not even raw
 data [confirmed].[^1]
 
-Not a few. None. The same is true of Wad Madani, El Obeid and El Fasher, a city
-that spent most of 2024 under siege and appears once in NASA's copy of the archive,
-on 5 October [confirmed].[^1]
-The war in Sudan began on 15 April 2023. The first free radar image of Khartoum
-after that was taken on 6 April 2025, nine days before the war's second
-anniversary, by a satellite that had been in orbit for less than five months
-[confirmed for one archive].[^1][^2]
+Not a few. None. The same is true of Wad Madani, El Obeid and El Fasher. El Fasher
+spent most of 2024 under siege, and it appears once in NASA's copy of the archive, on
+5 October [confirmed].[^1]
 
-I found this by accident. I was testing whether free radar could confirm the burning
-of villages in Darfur that Yale's Humanitarian Research Lab had already documented,
-and I kept running out of images. So I stopped testing the villages and counted the
-archive.
+The war in Sudan began on 15 April 2023. The first free radar image of Khartoum after
+that was taken on 6 April 2025, nine days before the war's second anniversary, by a
+satellite that had been in orbit for less than five months [confirmed for one archive].[^1][^2]
+
+I found this by accident. I was testing whether free radar could confirm the burning of
+villages in Darfur that Yale's Humanitarian Research Lab had already documented, and I
+kept running out of images. So I stopped testing the villages and counted the archive.
 
 ## What radar is for
 
-Most of what we see of wars from space is optical: photographs, taken by satellites
-that need daylight and clear skies. Radar is different. It sends its own signal and
-reads the echo, so it works at night and through cloud and smoke. Europe's two
-Sentinel-1 satellites did this for most of the world's land, every six to twelve days, and
-gave the data away. For anyone who could not buy commercial imagery, they were the
-free all-weather record of what changed on the ground. Researchers
-used them to estimate building damage across Gaza week by week [confirmed].[^8]
+Most of what we see of wars from space is optical: photographs, taken by satellites that
+need daylight and clear skies. Radar is different. It sends its own signal and reads the
+echo, so it works at night and through cloud and smoke.
+
+Europe's two Sentinel-1 satellites did this for most of the world's land, every six to
+twelve days, and gave the data away. For anyone who could not buy commercial pictures,
+they were the free all-weather record of what changed on the ground. Researchers used
+them to estimate building damage across Gaza week by week [confirmed].[^8]
 
 ## What happened
 
-In December 2021, one of the two satellites, Sentinel-1B, stopped working, and ESA
-declared its mission over in July 2022 [confirmed].[^2][^14] Here is the detail that explains everything after it: every
-image of Khartoum, Wad Madani, El Obeid and El Fasher in 2021 came from Sentinel-1B
-[confirmed].[^1] Central Sudan was never on the surviving satellite's plan. ESA said
-Sentinel-1A was already running close to its limit, and used what room it had to add
-earthquake zones (some in Africa), volcanoes, Antarctic ice and some small targets
-[confirmed].[^2] Sudan is not mentioned.
+In December 2021 one of the two satellites, Sentinel-1B, stopped working. The European
+Space Agency (ESA), which runs it, declared its mission over in July 2022
+[confirmed].[^2][^14]
 
-The archive shows what that meant. Across a grid laid over the country, two thirds of
-Sudan had no radar image at all in 2023, and three quarters of Darfur [confirmed].[^1]
-The western and eastern edges kept their passes, around El Geneina, Nyala and Port
-Sudan. The middle, where the war began, went dark.
+Here is the detail that explains everything after it. Every image of Khartoum, Wad
+Madani, El Obeid and El Fasher in 2021 came from Sentinel-1B [confirmed].[^1] Central
+Sudan was never on the surviving satellite's plan. ESA said Sentinel-1A was already
+running close to its limit. It used what room it had to add earthquake zones (some in
+Africa), volcanoes, Antarctic ice and some small targets [confirmed].[^2] Sudan is not
+mentioned.
 
-It was not the Sahel in general. Over the same years Mali, Burkina Faso and Niger
-kept 25 to 30 passes a year. So did Tigray and eastern Congo. But Sudan was not alone
-either. When I counted every country, the hole turned out to be enormous: from
-2022 to early 2025, nearly a quarter of the world's land outside Antarctica got fewer
-than three radar passes a quarter, against 1 to 3% before the satellite failed. Counting
-only the mode used to map damage on land, it was more than a quarter [confirmed in two
-archives].[^13] It covered the interior of southern Africa, the eastern Sahara,
-central South America, Kazakhstan, Mongolia and most of Russia. Luanda, a capital of millions, got no
+The archive shows what that meant. I laid a grid of squares over the country and checked
+each one. Two thirds of Sudan had no radar image at all in 2023, and three quarters of
+Darfur [confirmed].[^1] The western and eastern edges kept their passes, around El
+Geneina, Nyala and Port Sudan. The middle, where the war began, went dark.
+
+It was not the Sahel in general. Over the same years Mali, Burkina Faso and Niger kept
+25 to 30 passes a year. So did Tigray and eastern Congo. But Sudan was not alone either.
+When I counted every country, the hole turned out to be enormous. From 2022 to early
+2025, nearly a quarter of the world's land outside Antarctica got fewer than three radar
+passes a quarter, against 1 to 3% before the satellite failed. Counting only the mode
+used to map damage on land, it was more than a quarter [confirmed in two archives].[^13]
+
+The hole covered the interior of southern Africa, the eastern Sahara, central South
+America, Kazakhstan, Mongolia and most of Russia. Luanda, a capital of millions, got no
 free radar data at all for three years [confirmed in two archives].[^13] Next door to
-Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of
-southern Libya, where the city of Sabha got no data for three years [confirmed for
-Sabha in two archives; the shares in one].[^12]
+Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of southern
+Libya, where the city of Sabha got no data for three years [confirmed for Sabha in two archives; the shares in one].[^12]
 
 ![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
 
-Counted by people instead of land, the hole was smaller and sharper. In 2022 and
-2023 at least 228 to 265 million people in an average quarter lived where free radar
-went dark, against a few million in 2021 [confirmed for one archive; a floor, because
-the best open population map leaves out Sudan, Russia and China, where only
-city-dwellers could be counted].[^15] Most of the hole lay over desert and steppe, but
-where it reached cities it took whole ones: the centre of Rio de Janeiro got no pass
-in any quarter of 2023, and neither did Pyongyang or Harare [confirmed in two
-archives].[^15] The big disasters of those
-years, the Turkey and Syria earthquakes and the flood in Derna among them, all fell
-where radar kept looking [confirmed for one archive].[^15]
+Counted by people instead of land, the hole was smaller and sharper. In 2022 and 2023 at
+least 228 to 265 million people in an average quarter lived where free radar went dark,
+against a few million in 2021 [confirmed for one archive; a floor, because the best open population map leaves out Sudan, Russia and China, where only city-dwellers could be counted].[^15]
 
-Counted by the fighting, the hole was narrow, and nearly all of it was Sudan. Of the
-conflict events the Uppsala Conflict Data Program recorded worldwide from 2022 to 2024,
-about 2% fell where free radar was dark, with about 3% of the deaths in them, while a
-quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria,
-Somalia, Mali and Ethiopia had no dark events at all. Sudan alone holds 85% of the dark
-deaths, and in 2024, 90% of the deaths recorded in Sudan fell where free radar took fewer
-than three looks that quarter [confirmed for one archive].[^19]
+Most of the hole lay over desert and steppe. But where it reached cities it took whole
+ones: the centre of Rio de Janeiro got no pass in any quarter of 2023, and neither did
+Pyongyang or Harare [confirmed in two archives].[^15] The big disasters of those years,
+the Turkey and Syria earthquakes and the flood in Derna among them, all fell where radar
+kept looking [confirmed for one archive].[^15]
 
-Sudan was one of the darkest pieces of that hole, and the only one with a war of
-its size. Being covered only by the dead satellite made a place likely to go dark,
-not certain: Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, and
-the surviving satellite picked them up again [confirmed].[^12][^13] Somebody chose
-which places to pick up; the plans are public, the reasons are not [likely].
+Counted by the fighting, the hole was narrow, and nearly all of it was Sudan. The
+Uppsala Conflict Data Program records conflict events around the world. Of the events
+it recorded from 2022 to 2024, about 2% fell where free radar was dark, with about 3% of
+the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria, Somalia, Mali and Ethiopia had no dark events at
+all. Sudan alone holds 85% of the dark deaths. In 2024, 90% of the deaths recorded in
+Sudan fell where free radar took fewer than three looks that quarter [confirmed for one archive].[^19]
 
-I don't think anyone chose to stop watching Sudan. Nobody took it off a plan; it went
+Sudan was one of the darkest pieces of that hole, and the only one with a war of its
+size. Being covered only by the dead satellite made a place likely to go dark, not
+certain. Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, and the
+surviving satellite picked them up again [confirmed].[^12][^13] Somebody chose which
+places to pick up. The plans are public, the reasons are not [likely].
+
+I don't think anyone chose to stop watching Sudan. Nobody took it off a plan. It went
 dark when the one satellite that covered it died, more than a year before the war
 [likely]. But nobody added it once the war started, and the war happened inside the
 gap.
 
 The last time Sentinel-1 flew alone, in early 2016, it still took an image or two a
-quarter over about four fifths of Sudan; in 2023, also alone, it took none over 82% of
-it [confirmed for one archive].[^18] In between, Europe widened its regular plan: India,
+quarter over about four fifths of Sudan. In 2023, also alone, it took none over 82% of
+it [confirmed for one archive].[^18] In between, Europe widened its regular plan. India,
 DR Congo, Somalia, Mali, Niger and Mauritania went from mostly dark in 2016 to almost
 fully covered in 2023 [confirmed for one archive].[^18] The widening stopped at Sudan's
 western border.
@@ -114,35 +115,41 @@ of the ESA's Sentinel-1 satellite meant that the data required for Sudan was
 unavailable" [confirmed].[^3] A geographer who maps conflict damage told an interviewer
 there were "very clear gaps over a stretch of Africa, which included Sudan"
 [confirmed].[^4] A graduate poster on wartime Khartoum this autumn says its radar
-"was limited by a gap of more than two years in image coverage" [confirmed].[^10] And
-on Europe's own data forum, a user asked in February 2026 why the free monthly radar
-mosaics had holes from 2022 to 2025, and noted that the holes followed national borders.
+"was limited by a gap of more than two years in image coverage" [confirmed].[^10]
+
+On Europe's own data forum, a user asked in February 2026 why the free monthly radar
+maps had holes from 2022 to 2025, and noted that the holes followed national borders.
 The answer came from another user: "First priority has always been for European cover
 (hey, we're paying for this stuff!) and the rest is more or less on a best effort
-basis, with extra focus on 'seismically active' regions" [confirmed that it was
-said].[^11] ESA's own slides from November 2022 put it more formally: Sentinel-1A's
-plan was adjusted "to some extent only", "giving priority to Copernicus Services and
-Participating States to the Copernicus programme" [confirmed].[^14] Six months earlier,
-an ESA talk led by Pierre Potin had listed what the single satellite would add outside Europe:
-"Tectonic areas and priority volcanoes", Antarctic ice sheets and some small targets
-[confirmed].[^17] Earthquakes and ice made the list. No war, conflict or humanitarian
-crisis is named anywhere in the talk. The archive shows
-that rule kept. In the 13 quarters of the gap, not one grid cell of any EU country,
-Norway, Iceland, Britain or Switzerland went without radar, and neither did Ukraine
-[confirmed for one archive].[^13] So the gap was noticed, place by place. Nobody, as far as
-I can tell, had counted it across countries or named where it fell [likely].
+basis, with extra focus on 'seismically active' regions" [confirmed that it was said].[^11]
 
-What filled the hole was money. The UN's assessment of damage to Sudan's museums and
-heritage sites, published in December 2025, names only commercial optical
-satellites [confirmed].[^5] A commercial radar company,
-Capella Space, published a case study in September 2023 that tracked damage at Khartoum's
-airport with its own radar images from before the war and from May 2023 [confirmed].[^6] That is
-good work. It is also work that depends on who can pay, or who can persuade a company
-to point a satellite. Free optical imagery never stopped: Europe's Sentinel-2
-saw almost all of Sudan through 2023, even in the rainy season [confirmed].[^9] But
-at 10 metres a pixel at best [confirmed],[^16] by daylight and only when the sky was clear, it shows burn scars
-and fields, not what happened under smoke or at night. For two years, the free
-all-weather record stopped at Sudan's edges.
+ESA's own slides from November 2022 put it more formally: Sentinel-1A's plan was
+adjusted "to some extent only", "giving priority to Copernicus Services and
+Participating States to the Copernicus programme" [confirmed].[^14] Six months earlier,
+an ESA talk led by Pierre Potin had listed what the single satellite would add outside
+Europe: "Tectonic areas and priority volcanoes", Antarctic ice sheets and some small
+targets [confirmed].[^17] Earthquakes and ice made the list. No war, conflict or
+humanitarian crisis is named anywhere in the talk.
+
+The archive shows that rule kept. In the 13 quarters of the gap, not one grid square of
+any EU country, Norway, Iceland, Britain or Switzerland went without radar, and neither
+did Ukraine [confirmed for one archive].[^13] So the gap was noticed, place by place.
+Nobody, as far as I can tell, had counted it across countries or named where it fell
+[likely].
+
+What filled the hole was money. The United Nations' assessment of damage to Sudan's
+museums and heritage sites, published in December 2025, names only commercial optical
+satellites [confirmed].[^5] A commercial radar company, Capella Space, published a case
+study in September 2023 that tracked damage at Khartoum's airport with its own radar
+images from before the war and from May 2023 [confirmed].[^6] That is good work. It is
+also work that depends on who can pay, or who can persuade a company to point a
+satellite.
+
+Free optical pictures never stopped. Europe's Sentinel-2 saw almost all of Sudan through
+2023, even in the rainy season [confirmed].[^9] But at 10 metres a pixel at best
+[confirmed],[^16] by daylight and only when the sky was clear, it shows burn scars and
+fields, not what happened under smoke or at night. For two years, the free all-weather
+record stopped at Sudan's edges.
 
 ## What it means for my own test
 
@@ -152,19 +159,20 @@ all, because the villages had no images [confirmed].[^7] The test failed twice a
 for reasons I will write about separately. But it would have been a fairer test with
 the images that Ukraine got.
 
-Coverage came back in 2025; around Khartoum, more often than before the war, around
-El Fasher, less [confirmed].[^1] Anything burned, flooded or levelled in central Sudan
-in 2023 and 2024 has a free radar "before" from 2021 and an "after" from 2025, and
-nothing from the time it happened.
+Coverage came back in 2025. Around Khartoum it came back more often than before the
+war; around El Fasher, less [confirmed].[^1] Anything burned, flooded or levelled in
+central Sudan in 2023 and 2024 has a free radar "before" from 2021 and an "after" from
+2025, and nothing from the time it happened.
 
 ## Limits
 
-These are counts of image products (frames), not passes, from two independent
-copies of the archive, Microsoft's and NASA's. The two disagree slightly (Microsoft's
-holds 222 for Kyiv, NASA's 243), and each number names its archive [confirmed].[^1] I could not reach ESA's own catalogue. Commercial and national
-radar satellites may have covered more of Sudan than I found; I only know of the
-case above. And I have not asked ESA whether anyone asked for Sudan to be added. If
-anyone knows, I would like to correct this.
+These are counts of image products (frames), not passes, from two independent copies of
+the archive, Microsoft's and NASA's. The two disagree slightly (Microsoft's holds 222
+for Kyiv, NASA's 243), and each number names its archive [confirmed].[^1] I could not
+reach ESA's own catalogue. Commercial and national radar satellites may have covered
+more of Sudan than I found; I only know of the case above. And I have not asked ESA
+whether anyone asked for Sudan to be added. If anyone knows, I would like to correct
+this.
 
 The counts, the code and the method are in the repository linked below, so you can
 check every number yourself.
