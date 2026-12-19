@@ -97,6 +97,9 @@ def main(argv: list[str] | None = None, *, transport=catalogue.default_transport
     led.add_argument("--source", choices=sorted(catalogue.SOURCES), default="sentinel-1",
                      help="what to count: Sentinel-1 radar (default), or cloud-free Sentinel-2 or Landsat")
     led.add_argument("--shard", default="", help="K/N: run only every Nth country, starting with the Kth (for parallel jobs)")
+    led.add_argument("--outlines", choices=["110m", "50m", "10m"], default="110m",
+                     help="Natural Earth country outlines (110m, the ledgers so far, drops small island states; "
+                          "10m keeps them, e.g. Palau, Tuvalu, Tonga)")
     led.add_argument("--out", type=Path, required=True)
     bl = sub.add_parser("blind", help="per country and quarter: where neither free radar nor cloud-free optical saw")
     bl.add_argument("--watchlist", type=Path, required=True)
@@ -247,9 +250,14 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
     if wanted:
         areas = [a for a in areas if a.iso3 in wanted]
     areas = pick_shard(areas, args.shard)
-    outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
+    resolution = getattr(args, "outlines", "110m")
+    outlines = boundaries.load_countries(args.local / boundaries.cache_name(resolution), fetch=fetch_boundaries,
+                                         resolution=resolution)
     years = range(args.from_year, (args.to_year or today.year) + 1)
     saved_as = args.archive if source is catalogue.RADAR else f"{args.archive}:{source.key}"
+    if resolution != "110m":
+        # Cells differ with the outlines, so saved countries are kept apart by scale.
+        saved_as = f"{saved_as}@{resolution}"
     rows, provenance, skipped, failed = [], [], [], []
     for area in areas:
         geometry = outlines.get(area.iso3)
@@ -284,7 +292,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
                                + (f", {source.mode} mode only" if source.mode is not None else "")
                                + ")"), "source": source.key, "cell_degrees": args.cell,
             "minimum": getattr(args, "minimum", None) or assess.minimum_looks(91), "years": [years.start, years.stop - 1],
-            "skipped_no_outline": skipped, "search_failed": failed}
+            "outlines": resolution, "skipped_no_outline": skipped, "search_failed": failed}
     print(str(ledger.write(rows, spells, meta, provenance, args.out)))
     return 0
 
