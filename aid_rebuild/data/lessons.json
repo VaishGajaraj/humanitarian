@@ -347,5 +347,78 @@
   ],
   "cases": [],
   "basis": "Lowy Southeast Asia Aid Map"
+ },
+ {
+  "id": "lesson:ngo-channels-are-the-bridge",
+  "theme": "sequencing",
+  "text": "In every coup or sanctions case checked, humanitarian, health and NGO channels kept running while government aid stopped, and the return was built on them. Where those channels were cut too, as for many local NGOs in 2025, the bridge back is gone.",
+  "supported_by": [
+   "e-005",
+   "e-008",
+   "e-020",
+   "e-023",
+   "e-040",
+   "e-041",
+   "e-012",
+   "b-050"
+  ],
+  "contested_by": [],
+  "capabilities": [
+   "partners"
+  ],
+  "cases": [
+   "case:cambodia-1997-2007",
+   "case:thailand-2006-2008",
+   "case:pakistan-1990-2001",
+   "case:myanmar-2021"
+  ],
+  "basis": "CRS, State, congressional record; one survey"
+ },
+ {
+  "id": "lesson:certification-after-election",
+  "theme": "authorities_money",
+  "text": "After coups, aid came back by an executive certification weeks to months after an election, and the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.",
+  "supported_by": [
+   "e-021",
+   "e-022",
+   "e-025",
+   "e-028",
+   "e-032",
+   "e-033"
+  ],
+  "contested_by": [],
+  "capabilities": [
+   "authority",
+   "consent"
+  ],
+  "cases": [
+   "case:thailand-2006-2008",
+   "case:thailand-2014-2019",
+   "case:fiji-2006-2014",
+   "case:indonesia-1992-2005"
+  ],
+  "basis": "CRS, State, Federal Register"
+ },
+ {
+  "id": "lesson:restorations-reverse",
+  "theme": "legitimacy",
+  "text": "Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.",
+  "supported_by": [
+   "e-010",
+   "e-011",
+   "e-015",
+   "e-043"
+  ],
+  "contested_by": [],
+  "capabilities": [
+   "partners",
+   "consent"
+  ],
+  "cases": [
+   "case:cambodia-1997-2007",
+   "case:myanmar-2021",
+   "case:pakistan-1990-2001"
+  ],
+  "basis": "White House, State, CRS"
  }
 ]

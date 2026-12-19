@@ -11,15 +11,9 @@ unless --new-release is given (then provenance.json is rewritten).
 Writes, next to this file:
 - ledger.csv: country x US category x fiscal year (FY2019 on), obligations and
   disbursements in constant dollars as the file gives them, for every country.
-- measured_channels.csv: for the countries in countries.json, one row per country and
-  US category with a baseline (mean FY2023-FY2024 obligations), FY2025 obligations, the
-  FY2026 partial year, disbursements, and a status by the rule below.
 
-Status rule (new obligations only; money already obligated can keep flowing):
-  FY2025 obligations >= 75% of baseline   -> operating
-  10% to 75%                              -> reduced
-  under 10%, or net deobligation          -> terminated
-Rows with a baseline under $1M are left out: too small to call a channel.
+The measured channels are built by measure.py from partners.csv, which comes from the
+complete activity file (extract_complete.py) and carries the managing agency.
 """
 
 from __future__ import annotations
@@ -45,7 +39,6 @@ CATEGORY_SLUG = {
     "Multi-sector": "multi_sector",
 }
 TYPES = {"Obligations": "obligations", "Disbursements": "disbursements"}
-MIN_BASELINE = 1_000_000
 
 
 def sha256(path: Path) -> str:
@@ -54,11 +47,6 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: fh.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
-
-
-def status(base: float, now: float) -> str:
-    ratio = now / base
-    return "operating" if ratio >= 0.75 else "reduced" if ratio >= 0.10 else "terminated"
 
 
 def main(argv: list[str]) -> int:
@@ -96,31 +84,10 @@ def main(argv: list[str]) -> int:
             w.writerow([c, names[c], cat, y, round(cells.get((c, cat, y, "obligations"), 0.0)),
                         round(cells.get((c, cat, y, "disbursements"), 0.0))])
 
-    regions = json.loads((HERE / "countries.json").read_text(encoding="utf-8"))["regions"]
-    rows = []
-    for region, codes in regions.items():
-        for c in codes:
-            for cat in CATEGORY_SLUG.values():
-                ob = {y: cells.get((c, cat, y, "obligations"), 0.0) for y in years}
-                db = {y: cells.get((c, cat, y, "disbursements"), 0.0) for y in years}
-                base = (ob.get(2023, 0.0) + ob.get(2024, 0.0)) / 2
-                if base < MIN_BASELINE:
-                    continue
-                rows.append({"country_code": c, "country_name": names.get(c, c), "region": region, "us_category": cat,
-                             "obl_base": round(base), "obl_2025": round(ob.get(2025, 0.0)),
-                             "obl_2026_to_date": round(ob.get(2026, 0.0)),
-                             "disb_2024": round(db.get(2024, 0.0)), "disb_2025": round(db.get(2025, 0.0)),
-                             "change_pct": round(100 * (ob.get(2025, 0.0) - base) / base, 1),
-                             "status": status(base, ob.get(2025, 0.0))})
-    with (HERE / "measured_channels.csv").open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-
     if new_release:
         prov["sha256"] = digest
         prov_path.write_text(json.dumps(prov, indent=1) + "\n", encoding="utf-8")
-    print(f"ledger.csv: {len(keys)} rows, FY{years[0]}-FY{years[-1]}; measured_channels.csv: {len(rows)} rows")
+    print(f"ledger.csv: {len(keys)} rows, FY{years[0]}-FY{years[-1]}")
     return 0
 
 

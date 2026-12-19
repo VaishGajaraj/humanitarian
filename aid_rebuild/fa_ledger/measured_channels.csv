@@ -1,122 +1,126 @@
-country_code,country_name,region,us_category,obl_base,obl_2025,obl_2026_to_date,disb_2024,disb_2025,change_pct,status
-PHL,Philippines,Southeast Asia,peace_security,310612596,45288304,0,559315431,47358465,-85.4,reduced
-PHL,Philippines,Southeast Asia,democracy_governance,14213620,6466215,189074,24023165,10541171,-54.5,reduced
-PHL,Philippines,Southeast Asia,health,45748294,46197147,3027372,47571251,23924010,1.0,operating
-PHL,Philippines,Southeast Asia,education_social,23204058,1029492,571253,28741672,14045401,-95.6,terminated
-PHL,Philippines,Southeast Asia,economic_development,62019026,1523989,20837862,59172362,39539257,-97.5,terminated
-PHL,Philippines,Southeast Asia,environment,1900914,1458320,400731,3438701,1447046,-23.3,operating
-PHL,Philippines,Southeast Asia,humanitarian,12346966,9213105,2568511,8302431,12871875,-25.4,reduced
-PHL,Philippines,Southeast Asia,program_support,39709494,19536843,433842,43544054,35037475,-50.8,reduced
-IDN,Indonesia,Southeast Asia,peace_security,20827114,3700000,0,7012384,5619347,-82.2,reduced
-IDN,Indonesia,Southeast Asia,democracy_governance,18012383,-213103,0,19901104,9012257,-101.2,terminated
-IDN,Indonesia,Southeast Asia,health,72758407,66276980,2125166,68225733,46815582,-8.9,operating
-IDN,Indonesia,Southeast Asia,education_social,5398876,1759613,91717,6926294,4991639,-67.4,reduced
-IDN,Indonesia,Southeast Asia,economic_development,281032410,20385737,10225724,43126280,34837246,-92.7,terminated
-IDN,Indonesia,Southeast Asia,environment,2584848,-710,0,693054,1176831,-100.0,terminated
-IDN,Indonesia,Southeast Asia,humanitarian,9224365,3143820,-514901,9087895,5197972,-65.9,reduced
-IDN,Indonesia,Southeast Asia,program_support,61405625,17199097,222275,65589011,79108048,-72.0,reduced
-IDN,Indonesia,Southeast Asia,multi_sector,62838132,0,0,405406,499534,-100.0,terminated
-VNM,Vietnam,Southeast Asia,peace_security,92363649,20335251,0,127690959,29514903,-78.0,reduced
-VNM,Vietnam,Southeast Asia,democracy_governance,19976044,-2108883,0,19905866,13710419,-110.6,terminated
-VNM,Vietnam,Southeast Asia,health,50756895,28581584,476114,41903115,27131453,-43.7,reduced
-VNM,Vietnam,Southeast Asia,education_social,30942806,24206017,523804,31937730,26681760,-21.8,operating
-VNM,Vietnam,Southeast Asia,economic_development,44242445,153394461,-297860,55824373,38658364,246.7,operating
-VNM,Vietnam,Southeast Asia,humanitarian,1123292,0,1700143,1323151,976748,-100.0,terminated
-VNM,Vietnam,Southeast Asia,program_support,24387959,8654249,-1303365,27249778,16750469,-64.5,reduced
-THA,Thailand,Southeast Asia,peace_security,24331788,13504940,0,17804351,14980186,-44.5,reduced
-THA,Thailand,Southeast Asia,democracy_governance,8177664,3865242,0,9874618,6648783,-52.7,reduced
-THA,Thailand,Southeast Asia,health,9742552,10664966,0,14573679,8436264,9.5,operating
-THA,Thailand,Southeast Asia,education_social,4269864,3211580,419326,3814466,5150211,-24.8,operating
-THA,Thailand,Southeast Asia,economic_development,2778196,92300,0,2561798,1990248,-96.7,terminated
-THA,Thailand,Southeast Asia,environment,1716680,0,0,1123763,1121094,-100.0,terminated
-THA,Thailand,Southeast Asia,humanitarian,39681037,8874304,0,44232534,27271843,-77.6,reduced
-THA,Thailand,Southeast Asia,program_support,8994752,5064669,2057623,14417686,8133054,-43.7,reduced
-KHM,Cambodia,Southeast Asia,peace_security,11588696,9712085,0,11745713,15342751,-16.2,operating
-KHM,Cambodia,Southeast Asia,democracy_governance,27426964,97963,0,29182874,14389631,-99.6,terminated
-KHM,Cambodia,Southeast Asia,health,36625058,37127022,573191,40129455,25990383,1.4,operating
-KHM,Cambodia,Southeast Asia,education_social,8270018,3622520,531702,6898840,4147209,-56.2,reduced
-KHM,Cambodia,Southeast Asia,economic_development,31208466,19454795,0,20421434,28022217,-37.7,reduced
-KHM,Cambodia,Southeast Asia,humanitarian,1039368,0,0,478163,532494,-100.0,terminated
-KHM,Cambodia,Southeast Asia,program_support,17669996,6462486,-762505,16738401,11462864,-63.4,reduced
-LAO,Laos,Southeast Asia,peace_security,32369158,39663697,0,51848384,36499968,22.5,operating
-LAO,Laos,Southeast Asia,democracy_governance,11235049,1184086,0,16006588,6336758,-89.5,reduced
-LAO,Laos,Southeast Asia,health,39755188,12646325,220533,29148058,21098620,-68.2,reduced
-LAO,Laos,Southeast Asia,education_social,12159300,0,0,11674302,6177118,-100.0,terminated
-LAO,Laos,Southeast Asia,economic_development,8233934,4249888,0,11983436,5556156,-48.4,reduced
-LAO,Laos,Southeast Asia,humanitarian,1039368,-33182,777208,1318311,801282,-103.2,terminated
-LAO,Laos,Southeast Asia,program_support,8194303,16599490,-20954,20169675,20393265,102.6,operating
-MMR,Burma (Myanmar),Southeast Asia,peace_security,1447537,539211,0,3070064,542489,-62.7,reduced
-MMR,Burma (Myanmar),Southeast Asia,democracy_governance,44210683,-1148106,0,48816542,33316129,-102.6,terminated
-MMR,Burma (Myanmar),Southeast Asia,health,38716707,45271625,301168,40453321,23202337,16.9,operating
-MMR,Burma (Myanmar),Southeast Asia,education_social,17460874,3255406,0,20493949,21536319,-81.4,reduced
-MMR,Burma (Myanmar),Southeast Asia,economic_development,26118370,242000,0,25348525,16791661,-99.1,terminated
-MMR,Burma (Myanmar),Southeast Asia,humanitarian,107788430,25440234,0,84361119,81822621,-76.4,reduced
-MMR,Burma (Myanmar),Southeast Asia,program_support,17822225,5742733,-436337,18371373,14977449,-67.8,reduced
-TLS,Timor-Leste,Southeast Asia,democracy_governance,10050074,3819893,0,10234679,6646595,-62.0,reduced
-TLS,Timor-Leste,Southeast Asia,health,3749282,-33598,0,15639235,10934453,-100.9,terminated
-TLS,Timor-Leste,Southeast Asia,education_social,1858374,2182090,96615,2114095,2841006,17.4,operating
-TLS,Timor-Leste,Southeast Asia,economic_development,4663382,3464116,0,4627579,2991748,-25.7,reduced
-TLS,Timor-Leste,Southeast Asia,humanitarian,2488489,0,0,2430641,1772945,-100.0,terminated
-TLS,Timor-Leste,Southeast Asia,program_support,7017184,2938100,-139666,10304500,10036968,-58.1,reduced
-MYS,Malaysia,Southeast Asia,peace_security,5940671,6822247,0,3326656,3165441,14.8,operating
-MYS,Malaysia,Southeast Asia,economic_development,2528403,3459000,0,2348098,3584115,36.8,operating
-MYS,Malaysia,Southeast Asia,environment,1294893,0,0,-598682,468188,-100.0,terminated
-MYS,Malaysia,Southeast Asia,humanitarian,2238772,-281213,-1380,2022869,1523964,-112.6,terminated
-MYS,Malaysia,Southeast Asia,program_support,1040636,51609,645,2106290,1291146,-95.0,terminated
-PNG,Papua New Guinea,Pacific Islands,peace_security,7462374,4700000,0,12025686,1661800,-37.0,reduced
-PNG,Papua New Guinea,Pacific Islands,democracy_governance,5299882,-1211620,48460,2285726,1785660,-122.9,terminated
-PNG,Papua New Guinea,Pacific Islands,health,7284939,9869864,1065871,6002373,1123741,35.5,operating
-PNG,Papua New Guinea,Pacific Islands,economic_development,23561645,1891873,0,16395250,14288420,-92.0,terminated
-PNG,Papua New Guinea,Pacific Islands,humanitarian,5888098,43017,0,5972248,2928352,-99.3,terminated
-PNG,Papua New Guinea,Pacific Islands,program_support,7451061,4174452,-282442,6254527,8035289,-44.0,reduced
-SLB,Solomon Islands,Pacific Islands,peace_security,1860444,2500000,0,782564,1055405,34.4,operating
-SLB,Solomon Islands,Pacific Islands,humanitarian,1041972,0,0,802841,458381,-100.0,terminated
-FJI,Fiji,Pacific Islands,peace_security,2026565,290791,0,4006853,695791,-85.7,reduced
-FJI,Fiji,Pacific Islands,education_social,1943363,1858777,419624,1912823,2875162,-4.4,operating
-FJI,Fiji,Pacific Islands,program_support,4294522,1614326,11574133,4376558,4439434,-62.4,reduced
-VUT,Vanuatu,Pacific Islands,peace_security,2999312,0,0,0,0,-100.0,terminated
-VUT,Vanuatu,Pacific Islands,humanitarian,3301530,248655,0,4170475,810528,-92.5,terminated
-VUT,Vanuatu,Pacific Islands,program_support,1263412,-4587,0,1840073,3812,-100.4,terminated
-WSM,Samoa,Pacific Islands,education_social,1174798,1236357,111238,1134075,1243075,5.2,operating
-TON,Tonga,Pacific Islands,peace_security,1413250,400000,0,2463228,400000,-71.7,reduced
-TON,Tonga,Pacific Islands,education_social,1052286,890280,127105,1234814,901826,-15.4,operating
-TON,Tonga,Pacific Islands,humanitarian,1045879,0,0,563347,434931,-100.0,terminated
-KIR,"Kiribati, Republic of",Pacific Islands,economic_development,16394306,0,0,1267629,2914580,-100.0,terminated
-KIR,"Kiribati, Republic of",Pacific Islands,program_support,1978591,-22305,0,111343,199657,-101.1,terminated
-FSM,"Micronesia, Federated States of",Pacific Islands,education_social,8586183,0,0,15621917,217420,-100.0,terminated
-FSM,"Micronesia, Federated States of",Pacific Islands,humanitarian,9007407,-45367,971511,12877518,1244383,-100.5,terminated
-FSM,"Micronesia, Federated States of",Pacific Islands,multi_sector,296103242,389195946,0,342732341,348761394,31.4,operating
-PLW,Palau,Pacific Islands,multi_sector,49068520,80400000,0,99988588,70315952,63.9,operating
-MHL,Marshall Islands,Pacific Islands,peace_security,1683794,0,0,948466,958894,-100.0,terminated
-MHL,Marshall Islands,Pacific Islands,education_social,4286655,0,0,6473778,1208935,-100.0,terminated
-MHL,Marshall Islands,Pacific Islands,multi_sector,277977996,298157733,0,438197639,287635935,7.3,operating
-TUV,Tuvalu,Pacific Islands,environment,1873080,0,0,0,2650000,-100.0,terminated
-BGD,Bangladesh,South Asia,peace_security,30902434,1886100,0,6336363,4580897,-93.9,terminated
-BGD,Bangladesh,South Asia,democracy_governance,33488426,22296261,825093,38084634,16120241,-33.4,reduced
-BGD,Bangladesh,South Asia,health,69748712,104136811,0,53984073,38313608,49.3,operating
-BGD,Bangladesh,South Asia,education_social,34117334,0,0,28452378,15670529,-100.0,terminated
-BGD,Bangladesh,South Asia,economic_development,88033302,33477831,-90350,81733893,67369156,-62.0,reduced
-BGD,Bangladesh,South Asia,humanitarian,261092210,142257465,822580,237240871,209050166,-45.5,reduced
-BGD,Bangladesh,South Asia,program_support,34175014,15364909,-1155688,52125329,42114322,-55.0,reduced
-LKA,Sri Lanka,South Asia,peace_security,19571652,12700000,0,15322304,12750784,-35.1,reduced
-LKA,Sri Lanka,South Asia,democracy_governance,22205436,1773613,77523,24617766,17908528,-92.0,terminated
-LKA,Sri Lanka,South Asia,health,16688891,-1541,0,6915249,9409581,-100.0,terminated
-LKA,Sri Lanka,South Asia,economic_development,40272488,4308947,232706,22373667,35331835,-89.3,reduced
-LKA,Sri Lanka,South Asia,humanitarian,8391510,-16902,2914533,13666002,4348524,-100.2,terminated
-LKA,Sri Lanka,South Asia,program_support,15713506,3802890,-589698,16155795,11550040,-75.8,reduced
-NPL,Nepal,South Asia,peace_security,9930714,1901381,0,4850209,5938841,-80.9,reduced
-NPL,Nepal,South Asia,democracy_governance,11906644,3800502,96535,12061182,7968627,-68.1,reduced
-NPL,Nepal,South Asia,health,76520600,35854324,1817698,48143537,38597231,-53.1,reduced
-NPL,Nepal,South Asia,education_social,22206252,-5588590,123003,13330693,17376146,-125.2,terminated
-NPL,Nepal,South Asia,economic_development,292694296,3426203,48575677,69088538,56478915,-98.8,terminated
-NPL,Nepal,South Asia,environment,1059031,0,46709,-128322,194851,-100.0,terminated
-NPL,Nepal,South Asia,humanitarian,5217520,129618,-41512,2166413,1750896,-97.5,terminated
-NPL,Nepal,South Asia,program_support,55644296,16417393,-2167214,36868552,84116244,-70.5,reduced
-MDV,Maldives,South Asia,peace_security,8113158,500000,0,3872608,1353331,-93.8,terminated
-MDV,Maldives,South Asia,economic_development,1373752,263661,11666,443316,202080,-80.8,reduced
-MDV,Maldives,South Asia,program_support,3092546,-43099,300,2377118,2673669,-101.4,terminated
-MNG,Mongolia,East Asia,peace_security,3470900,5988993,0,7135265,5820311,72.5,operating
-MNG,Mongolia,East Asia,democracy_governance,1921174,4021682,0,2482407,3137233,109.3,operating
-MNG,Mongolia,East Asia,health,4325266,6748632,4336666,87601094,62076378,56.0,operating
-MNG,Mongolia,East Asia,education_social,2005333,2297839,298587,2250912,2400941,14.6,operating
-MNG,Mongolia,East Asia,economic_development,5577808,12941,50294,7597998,3880063,-99.8,terminated
+country_code,country_name,region,us_category,agency,basis,obl_base,obl_2025,obl_2026_to_date,disb_2024,disb_2025,change_pct,status
+PHL,Philippines,Southeast Asia,peace_security,all but MCC,obligations,310612596,45288304,0,559315431,47358465,-85.4,reduced
+PHL,Philippines,Southeast Asia,democracy_governance,all but MCC,obligations,14213620,6466215,189074,24023165,10541171,-54.5,reduced
+PHL,Philippines,Southeast Asia,health,all but MCC,obligations,45748294,46197147,3027372,47571251,23924010,1.0,operating
+PHL,Philippines,Southeast Asia,education_social,all but MCC,obligations,23215083,1029492,571253,28741672,14045401,-95.6,terminated
+PHL,Philippines,Southeast Asia,economic_development,all but MCC,obligations,62040302,1523989,20837862,59133874,39539257,-97.5,terminated
+PHL,Philippines,Southeast Asia,environment,all but MCC,obligations,1900914,1458320,400731,3438701,1447046,-23.3,operating
+PHL,Philippines,Southeast Asia,humanitarian,all but MCC,obligations,12346966,9213105,2568511,8302431,12871875,-25.4,reduced
+PHL,Philippines,Southeast Asia,program_support,all but MCC,obligations,39383949,19528554,416078,43434458,34611797,-50.4,reduced
+IDN,Indonesia,Southeast Asia,peace_security,all but MCC,obligations,20827114,3700000,0,7012384,5619347,-82.2,reduced
+IDN,Indonesia,Southeast Asia,democracy_governance,all but MCC,obligations,17961314,-135886,0,19636576,8996646,-100.8,terminated
+IDN,Indonesia,Southeast Asia,health,all but MCC,obligations,72758407,66281980,2125166,68225733,46815582,-8.9,operating
+IDN,Indonesia,Southeast Asia,education_social,all but MCC,obligations,5403038,1759613,91717,6926294,4991639,-67.4,reduced
+IDN,Indonesia,Southeast Asia,economic_development,all but MCC,obligations,43140362,19357008,9715106,41183634,29459863,-55.1,reduced
+IDN,Indonesia,Southeast Asia,environment,all but MCC,obligations,2638484,-710,0,693054,1176831,-100.0,terminated
+IDN,Indonesia,Southeast Asia,humanitarian,all but MCC,obligations,9224365,3143820,-514901,9087895,5197972,-65.9,reduced
+IDN,Indonesia,Southeast Asia,program_support,all but MCC,obligations,26815182,17186883,200902,54475018,66280994,-35.9,reduced
+IDN,Indonesia,Southeast Asia,economic_development,MCC,disbursements,335313896,958726,531991,13726573,18719582,114.3,operating
+VNM,Vietnam,Southeast Asia,peace_security,all but MCC,obligations,92363649,20335251,0,127690959,29514903,-78.0,reduced
+VNM,Vietnam,Southeast Asia,democracy_governance,all but MCC,obligations,19976044,-2108883,0,19905866,13710419,-110.6,terminated
+VNM,Vietnam,Southeast Asia,health,all but MCC,obligations,50756895,28581584,476114,41903115,27131453,-43.7,reduced
+VNM,Vietnam,Southeast Asia,education_social,all but MCC,obligations,30942806,24206017,523804,31937730,26681760,-21.8,operating
+VNM,Vietnam,Southeast Asia,economic_development,all but MCC,obligations,44242445,153394461,-297860,55824373,38658364,246.7,operating
+VNM,Vietnam,Southeast Asia,humanitarian,all but MCC,obligations,1123292,0,1700143,1323151,976748,-100.0,terminated
+VNM,Vietnam,Southeast Asia,program_support,all but MCC,obligations,24387959,8654249,-1303365,27249778,16750469,-64.5,reduced
+THA,Thailand,Southeast Asia,peace_security,all but MCC,obligations,24331788,13504940,0,17804351,14980186,-44.5,reduced
+THA,Thailand,Southeast Asia,democracy_governance,all but MCC,obligations,8177664,3865242,0,9874618,6648783,-52.7,reduced
+THA,Thailand,Southeast Asia,health,all but MCC,obligations,9742552,10664966,0,14573679,8436264,9.5,operating
+THA,Thailand,Southeast Asia,education_social,all but MCC,obligations,4269864,3211580,419326,3814466,5150211,-24.8,operating
+THA,Thailand,Southeast Asia,economic_development,all but MCC,obligations,2778196,92300,0,2561798,1990248,-96.7,terminated
+THA,Thailand,Southeast Asia,environment,all but MCC,obligations,1716680,0,0,1123763,1121094,-100.0,terminated
+THA,Thailand,Southeast Asia,humanitarian,all but MCC,obligations,39681037,8874304,0,44232534,27271843,-77.6,reduced
+THA,Thailand,Southeast Asia,program_support,all but MCC,obligations,8994752,5064669,2057623,14417686,8133054,-43.7,reduced
+KHM,Cambodia,Southeast Asia,peace_security,all but MCC,obligations,11588696,9712085,0,11745713,15342751,-16.2,operating
+KHM,Cambodia,Southeast Asia,democracy_governance,all but MCC,obligations,27426964,97963,0,29182874,14389631,-99.6,terminated
+KHM,Cambodia,Southeast Asia,health,all but MCC,obligations,36625058,37127022,573191,40129455,25990383,1.4,operating
+KHM,Cambodia,Southeast Asia,education_social,all but MCC,obligations,8270018,3622520,531702,6898840,4147209,-56.2,reduced
+KHM,Cambodia,Southeast Asia,economic_development,all but MCC,obligations,31208466,19454795,0,20421434,28022217,-37.7,reduced
+KHM,Cambodia,Southeast Asia,humanitarian,all but MCC,obligations,1039368,0,0,478163,532494,-100.0,terminated
+KHM,Cambodia,Southeast Asia,program_support,all but MCC,obligations,17669996,6462486,-762505,16738401,11462864,-63.4,reduced
+LAO,Laos,Southeast Asia,peace_security,all but MCC,obligations,32369158,39663697,0,51848384,36499968,22.5,operating
+LAO,Laos,Southeast Asia,democracy_governance,all but MCC,obligations,11235049,1184086,0,16006588,6336758,-89.5,reduced
+LAO,Laos,Southeast Asia,health,all but MCC,obligations,39755188,12646325,220533,29148058,21098620,-68.2,reduced
+LAO,Laos,Southeast Asia,education_social,all but MCC,obligations,12159300,0,0,11674302,6177118,-100.0,terminated
+LAO,Laos,Southeast Asia,economic_development,all but MCC,obligations,8233934,4249888,0,11983436,5556156,-48.4,reduced
+LAO,Laos,Southeast Asia,humanitarian,all but MCC,obligations,1039368,-33182,777208,1318311,801282,-103.2,terminated
+LAO,Laos,Southeast Asia,program_support,all but MCC,obligations,8194303,16599490,-20954,20169675,20393265,102.6,operating
+MMR,Burma (Myanmar),Southeast Asia,peace_security,all but MCC,obligations,1447537,539211,0,3070064,542489,-62.7,reduced
+MMR,Burma (Myanmar),Southeast Asia,democracy_governance,all but MCC,obligations,44210683,-1148106,0,48816542,33316129,-102.6,terminated
+MMR,Burma (Myanmar),Southeast Asia,health,all but MCC,obligations,38716707,45271625,301168,40453321,23202337,16.9,operating
+MMR,Burma (Myanmar),Southeast Asia,education_social,all but MCC,obligations,17460874,3255406,0,20493949,21536319,-81.4,reduced
+MMR,Burma (Myanmar),Southeast Asia,economic_development,all but MCC,obligations,26118370,242000,0,25348525,16791661,-99.1,terminated
+MMR,Burma (Myanmar),Southeast Asia,humanitarian,all but MCC,obligations,107788430,25440234,0,84361119,81822621,-76.4,reduced
+MMR,Burma (Myanmar),Southeast Asia,program_support,all but MCC,obligations,17822225,5742733,-436337,18371373,14977449,-67.8,reduced
+TLS,Timor-Leste,Southeast Asia,democracy_governance,all but MCC,obligations,10050074,3819893,0,10234679,6646595,-62.0,reduced
+TLS,Timor-Leste,Southeast Asia,health,all but MCC,obligations,2832911,1300000,0,10437266,8388096,-54.1,reduced
+TLS,Timor-Leste,Southeast Asia,education_social,all but MCC,obligations,2118576,2182090,96615,2114095,2354700,3.0,operating
+TLS,Timor-Leste,Southeast Asia,economic_development,all but MCC,obligations,4514326,3464116,0,4583619,2974226,-23.3,operating
+TLS,Timor-Leste,Southeast Asia,humanitarian,all but MCC,obligations,2488489,0,0,2430641,1772945,-100.0,terminated
+TLS,Timor-Leste,Southeast Asia,program_support,all but MCC,obligations,7049512,3012855,-139665,6948034,5301551,-57.3,reduced
+TLS,Timor-Leste,Southeast Asia,health,MCC,disbursements,772897,-1408353,-1,8602395,7785602,35.9,operating
+MYS,Malaysia,Southeast Asia,peace_security,all but MCC,obligations,5940671,6822247,0,3326656,3165441,14.8,operating
+MYS,Malaysia,Southeast Asia,economic_development,all but MCC,obligations,2528403,3459000,0,2348098,3584115,36.8,operating
+MYS,Malaysia,Southeast Asia,environment,all but MCC,obligations,1294893,0,0,-598682,468188,-100.0,terminated
+MYS,Malaysia,Southeast Asia,humanitarian,all but MCC,obligations,2238772,-281213,-1380,2022869,1523964,-112.6,terminated
+MYS,Malaysia,Southeast Asia,program_support,all but MCC,obligations,1040636,51609,645,2106290,1291146,-95.0,terminated
+PNG,Papua New Guinea,Pacific Islands,peace_security,all but MCC,obligations,7462374,4700000,0,12025686,1661800,-37.0,reduced
+PNG,Papua New Guinea,Pacific Islands,democracy_governance,all but MCC,obligations,5299882,-1211620,48460,2285726,1785660,-122.9,terminated
+PNG,Papua New Guinea,Pacific Islands,health,all but MCC,obligations,7284939,9869864,1065871,6002373,1123741,35.5,operating
+PNG,Papua New Guinea,Pacific Islands,economic_development,all but MCC,obligations,23561645,1891873,0,16395250,14288420,-92.0,terminated
+PNG,Papua New Guinea,Pacific Islands,humanitarian,all but MCC,obligations,5888098,43017,0,5972248,2928352,-99.3,terminated
+PNG,Papua New Guinea,Pacific Islands,program_support,all but MCC,obligations,7451061,4174452,-282442,6254527,8035289,-44.0,reduced
+SLB,Solomon Islands,Pacific Islands,peace_security,all but MCC,obligations,1860444,2500000,0,782564,1055405,34.4,operating
+SLB,Solomon Islands,Pacific Islands,humanitarian,all but MCC,obligations,1041972,0,0,802841,458381,-100.0,terminated
+SLB,Solomon Islands,Pacific Islands,economic_development,MCC,disbursements,601568,-84118,55675,3060193,2805199,-5.7,operating
+FJI,Fiji,Pacific Islands,peace_security,all but MCC,obligations,2026565,290791,0,4006853,695791,-85.7,reduced
+FJI,Fiji,Pacific Islands,education_social,all but MCC,obligations,1943363,1858777,419624,1912823,2875162,-4.4,operating
+FJI,Fiji,Pacific Islands,program_support,all but MCC,obligations,4294522,1600321,-85533,4376558,4434414,-62.7,reduced
+VUT,Vanuatu,Pacific Islands,peace_security,all but MCC,obligations,2999312,0,0,0,0,-100.0,terminated
+VUT,Vanuatu,Pacific Islands,humanitarian,all but MCC,obligations,3301530,248655,0,4170475,810528,-92.5,terminated
+VUT,Vanuatu,Pacific Islands,program_support,all but MCC,obligations,1263412,-4587,0,1840073,3812,-100.4,terminated
+WSM,Samoa,Pacific Islands,education_social,all but MCC,obligations,1174798,1236357,111238,1134075,1243075,5.2,operating
+TON,Tonga,Pacific Islands,peace_security,all but MCC,obligations,1413250,400000,0,2463228,400000,-71.7,reduced
+TON,Tonga,Pacific Islands,education_social,all but MCC,obligations,1052286,890280,127105,1234814,901826,-15.4,operating
+TON,Tonga,Pacific Islands,humanitarian,all but MCC,obligations,1045879,0,0,563347,434931,-100.0,terminated
+KIR,"Kiribati, Republic of",Pacific Islands,economic_development,all but MCC,obligations,2759537,0,0,0,0,-100.0,terminated
+KIR,"Kiribati, Republic of",Pacific Islands,economic_development,MCC,disbursements,15703692,-22305,0,1394719,3114237,254.4,operating
+FSM,"Micronesia, Federated States of",Pacific Islands,education_social,all but MCC,obligations,8586183,0,0,15621917,217420,-100.0,terminated
+FSM,"Micronesia, Federated States of",Pacific Islands,humanitarian,all but MCC,obligations,9007407,-45367,971511,12877518,1244383,-100.5,terminated
+FSM,"Micronesia, Federated States of",Pacific Islands,multi_sector,all but MCC,obligations,296103242,389195946,0,342732341,348761394,31.4,operating
+PLW,Palau,Pacific Islands,multi_sector,all but MCC,obligations,49068520,80400000,0,99988588,70315952,63.9,operating
+MHL,Marshall Islands,Pacific Islands,peace_security,all but MCC,obligations,1683794,0,0,948466,958894,-100.0,terminated
+MHL,Marshall Islands,Pacific Islands,education_social,all but MCC,obligations,4286655,0,0,6473778,1208935,-100.0,terminated
+MHL,Marshall Islands,Pacific Islands,multi_sector,all but MCC,obligations,277977996,298157733,0,438197639,287635935,7.3,operating
+TUV,Tuvalu,Pacific Islands,environment,all but MCC,obligations,1873080,0,0,0,2650000,-100.0,terminated
+BGD,Bangladesh,South Asia,peace_security,all but MCC,obligations,30902434,1886100,0,6336363,4580897,-93.9,terminated
+BGD,Bangladesh,South Asia,democracy_governance,all but MCC,obligations,33488426,22296261,825093,38084634,16120241,-33.4,reduced
+BGD,Bangladesh,South Asia,health,all but MCC,obligations,69748712,104136811,0,53984073,38313608,49.3,operating
+BGD,Bangladesh,South Asia,education_social,all but MCC,obligations,34117334,0,0,28452378,15670529,-100.0,terminated
+BGD,Bangladesh,South Asia,economic_development,all but MCC,obligations,88033302,33477831,-90350,81733893,67369156,-62.0,reduced
+BGD,Bangladesh,South Asia,humanitarian,all but MCC,obligations,261092210,142257465,822580,237240871,209050166,-45.5,reduced
+BGD,Bangladesh,South Asia,program_support,all but MCC,obligations,34175014,15364909,-1155688,52125329,42114322,-55.0,reduced
+LKA,Sri Lanka,South Asia,peace_security,all but MCC,obligations,19571652,12700000,0,15322304,12750784,-35.1,reduced
+LKA,Sri Lanka,South Asia,democracy_governance,all but MCC,obligations,22246451,1773613,77523,24617766,17908528,-92.0,terminated
+LKA,Sri Lanka,South Asia,health,all but MCC,obligations,16688891,-1541,0,6915249,9409581,-100.0,terminated
+LKA,Sri Lanka,South Asia,economic_development,all but MCC,obligations,40942849,4308947,232706,22373667,35331835,-89.5,reduced
+LKA,Sri Lanka,South Asia,humanitarian,all but MCC,obligations,8391510,-16902,2914533,13666002,4348524,-100.2,terminated
+LKA,Sri Lanka,South Asia,program_support,all but MCC,obligations,15713506,3802890,-589698,16155795,11550040,-75.8,reduced
+NPL,Nepal,South Asia,peace_security,all but MCC,obligations,9930714,1901381,0,4850209,5938841,-80.9,reduced
+NPL,Nepal,South Asia,democracy_governance,all but MCC,obligations,12007965,3800502,96535,12061182,7968627,-68.4,reduced
+NPL,Nepal,South Asia,health,all but MCC,obligations,76520600,35854324,1817698,48143537,38597231,-53.1,reduced
+NPL,Nepal,South Asia,education_social,all but MCC,obligations,22209780,-5588590,123003,13330693,17376146,-125.2,terminated
+NPL,Nepal,South Asia,economic_development,all but MCC,obligations,68308898,2892360,146,51910272,39756361,-95.8,terminated
+NPL,Nepal,South Asia,environment,all but MCC,obligations,1376038,0,46709,-128322,194851,-100.0,terminated
+NPL,Nepal,South Asia,humanitarian,all but MCC,obligations,5217520,129618,-41512,2166413,1750896,-97.5,terminated
+NPL,Nepal,South Asia,program_support,all but MCC,obligations,35863090,16032115,-2641535,32620356,25989574,-55.3,reduced
+NPL,Nepal,South Asia,economic_development,MCC,disbursements,243744749,919121,49049852,21426462,74849224,408.9,operating
+MDV,Maldives,South Asia,peace_security,all but MCC,obligations,8113158,500000,0,3872608,1353331,-93.8,terminated
+MDV,Maldives,South Asia,economic_development,all but MCC,obligations,1373752,263661,11666,443316,202080,-80.8,reduced
+MDV,Maldives,South Asia,program_support,all but MCC,obligations,3092546,-43099,300,2377118,2673669,-101.4,terminated
+MNG,Mongolia,East Asia,peace_security,all but MCC,obligations,3470900,5988993,0,7135265,5820311,72.5,operating
+MNG,Mongolia,East Asia,democracy_governance,all but MCC,obligations,1969220,4021682,0,2482407,3136511,104.2,operating
+MNG,Mongolia,East Asia,education_social,all but MCC,obligations,2005333,2297839,298587,2250912,2400941,14.6,operating
+MNG,Mongolia,East Asia,economic_development,all but MCC,obligations,5703048,12941,50294,7597998,3880063,-99.8,terminated
+MNG,Mongolia,East Asia,program_support,all but MCC,obligations,1169886,2163020,-198008,21806910,1078444,84.9,operating
+MNG,Mongolia,East Asia,health,MCC,disbursements,488801,317062,185963,92680944,67011856,-8.2,operating

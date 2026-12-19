@@ -1,0 +1,16 @@
+# Sea zones for the maritime coverage ledger (gapwatch/scripts/sea_ledger.py). Each is a coarse
+# box of whole degrees, hundreds of km across, with land cut out using Natural Earth 10m outlines.
+# These are study areas drawn for this ledger, not legal boundaries or claimed zones. No sites.
+id,name,west,south,east,north,why
+Z-SCS,South China Sea,105,3,121,23,Waters with overlapping claims; outposts of five claimants (CSIS AMTI Island Tracker, read 2026-12-19)
+Z-SPR,Spratly Islands area,109,6,118,12,Part of the South China Sea with the most outposts (CSIS AMTI Island Tracker, read 2026-12-19)
+Z-PAR,Paracel Islands area,110,15,113,18,Part of the South China Sea
+Z-TWS,Taiwan Strait,117,22,121,26,Waters between China and Taiwan
+Z-ECS,East China Sea,120,25,130,33,Between China, Taiwan, Japan and South Korea
+Z-YEL,Yellow Sea,117,33,127,41,China and the two Koreas
+Z-JAP,Sea of Japan,128,34,142,52,Japan; South Korea; North Korea; Russia
+Z-LUZ,Luzon Strait,119,18,123,22,Between Taiwan and the Philippines
+Z-SLB,Solomon Islands waters,155,-12,163,-5,Pacific Islands Forum member; its land had no free radar 2022 Q1 to 2025 Q1 (world ledger)
+Z-PLW,Palau waters,131,4,136,9,Compact of Free Association (US Interior); recognises Taiwan (Reuters factbox, 2 May 2026)
+Z-GUM,Guam and Northern Marianas waters,143,12,147,21,US territories (US Interior, Office of Insular Affairs)
+Z-NSE,North Sea (control),0,51,9,58,European waters with Copernicus priority; expected to stay covered

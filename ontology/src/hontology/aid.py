@@ -39,7 +39,7 @@ AREA_NAMES = {
     "KHM": "Cambodia", "LAO": "Laos", "LKA": "Sri Lanka", "MMR": "Myanmar (Burma)", "NER": "Niger",
     "NPL": "Nepal", "PHL": "Philippines", "PNG": "Papua New Guinea", "RUS": "Russia", "USA": "United States",
     "VNM": "Vietnam", "THA": "Thailand", "TLS": "Timor-Leste", "SLB": "Solomon Islands", "VUT": "Vanuatu",
-    "MNG": "Mongolia",
+    "MNG": "Mongolia", "PAK": "Pakistan",
 }
 REGIONS = {
     "REGION/southeast-asia": ("Southeast Asia", ("PHL", "IDN", "VNM", "THA", "KHM", "LAO", "MMR", "TLS", "MYS")),
@@ -50,7 +50,7 @@ REGIONS = {
 }
 PLACE_ALIASES = {"Southeast Asia": "REGION/southeast-asia", "Pacific Islands": "REGION/pacific-islands", "South Asia": "REGION/south-asia",
                  "EUR": "REGION/europe", "GLOBAL": "GLOBAL"}
-US_ACTORS = {"United States", "USAID"}
+US_ACTORS = {"United States", "USAID", "US Congress", "MCC"}
 
 
 def read_json(root: Path, name: str):
@@ -169,11 +169,15 @@ def ingest_measured(g: Graph, root: Path) -> None:
     g.link("FROM_SOURCE", MEASURED, FA_SOURCE)
     nums = ("obl_base", "obl_2025", "obl_2026_to_date", "disb_2024", "disb_2025", "change_pct")
     for r in rows:
-        chid = f"{r['country_code'].lower()}:fa:{r['us_category']}"
-        g.put("Channel", {"id": chid, "name": f"US {r['us_category'].replace('_', ' ')} aid, {r['country_name']}",
-                          "sector": r["us_category"], "mechanism": "All US agencies, as reported to ForeignAssistance.gov",
-                          "partner_kind": "mixed", "status": r["status"], "since": "FY2025",
-                          **{k: float(r[k]) for k in nums}})
+        mcc = r["agency"] == "MCC"
+        chid = f"{r['country_code'].lower()}:" + ("mcc" if mcc else f"fa:{r['us_category']}")
+        name = (f"Millennium Challenge Corporation compact or program, {r['country_name']}" if mcc
+                else f"US {r['us_category'].replace('_', ' ')} aid, {r['country_name']}")
+        g.put("Channel", {"id": chid, "name": name, "sector": r["us_category"],
+                          "mechanism": "MCC, as reported to ForeignAssistance.gov" if mcc
+                          else "All US agencies but MCC, as reported to ForeignAssistance.gov",
+                          "partner_kind": "host_government" if mcc else "mixed", "status": r["status"], "since": "FY2025",
+                          "basis": r["basis"], **{k: float(r[k]) for k in nums if r[k] != ""}})
         put_area(g, r["country_code"], r["country_name"])
         g.link("CHANNEL_IN", chid, r["country_code"])
         g.link("MEASURED_IN", chid, MEASURED)
@@ -218,7 +222,7 @@ def _channel(g: Graph, chid: str) -> dict:
     return {"id": chid, "name": ch["name"], "sector": ch["sector"], "status": ch["status"], "since": ch["since"],
             "mechanism": ch["mechanism"], "partner_kind": ch["partner_kind"], "note": ch.get("note"),
             "needs": g.out("NEEDS", chid), "changes": changes, "evidence": g.out("CHANNEL_EVIDENCE", chid),
-            "measured": {k: ch[k] for k in ("obl_base", "obl_2025", "obl_2026_to_date", "disb_2024", "disb_2025", "change_pct") if k in ch} or None}
+            "measured": {k: ch[k] for k in ("basis", "obl_base", "obl_2025", "obl_2026_to_date", "disb_2024", "disb_2025", "change_pct") if k in ch} or None}
 
 
 def lessons(g: Graph, capabilities: set[str] | None = None) -> list[dict]:
@@ -240,6 +244,8 @@ def rebuild_dossier(g: Graph, area: str) -> dict:
         raise KeyError(f"no area {area!r}; areas with aid channels: {', '.join(known)}")
     regions = [r for r, (_, members) in REGIONS.items() if area in members]
     channels = [_channel(g, c) for c in g.into("CHANNEL_IN", area)]
+    built = [c for c in channels if not c["measured"]]
+    measured_all = [c for c in channels if c["measured"]]
     needs = {n for ch in channels for n in ch["needs"]}
     gaps = [dict(x, channel=ch["id"]) for ch in channels for x in ch["changes"] if x["actor"] not in US_ACTORS
             and x["kind"] in ("gap_pledged", "gap_delivered", "reallocated")]
@@ -253,15 +259,18 @@ def rebuild_dossier(g: Graph, area: str) -> dict:
         if cl.get("donor") and cl["donor"] != "USA":
             flows.append({**_claim(g, c), "donor": cl["donor"], "flow": cl.get("flow"), "amount_usd": cl.get("amount_usd"),
                           "years": cl.get("years"), "scope": "region" if area not in g.out("CLAIM_ABOUT", c) else "this place"})
-    measured = [c for c in channels if c["measured"]]
+    measured = [c for c in measured_all if c["measured"]["basis"] == "obligations"]
     totals = {k: round(sum(c["measured"][k] for c in measured)) for k in ("obl_base", "obl_2025", "obl_2026_to_date")} if measured else None
     return {
         "area": {"id": area, **a}, "regions": regions,
-        "channels": sorted(channels, key=lambda c: c["id"]),
-        "status_counts": {s: sum(c["status"] == s for c in channels) for s in sorted({c["status"] for c in channels})},
+        "channels": sorted(built, key=lambda c: c["id"]),
+        "measured_channels": sorted(measured_all, key=lambda c: c["id"]),
+        "measured_status_counts": {s: sum(c["status"] == s for c in measured_all) for s in sorted({c["status"] for c in measured_all})},
+        "channels_note": "channels: hand-built from sourced claims, with their history; they can overlap the measured channels, which split all US money in the place by sector (plus MCC). Count statuses only within one list.",
         "needs": sorted(needs),
         "gap_fillers": gaps,
         "us_obligations_measured": totals,
+        "us_obligations_note": "New obligations by every US agency but MCC, constant dollars; MCC compacts are separate channels measured on disbursements.",
         "other_donor_flows": sorted(flows, key=lambda f: (f["donor"], f["flow"] or "")),
         "cases_here": [dict(g.get("Case", c), id=c) for c in here],
         "analogue_cases": [{"id": c, "title": g.get("Case", c)["title"], "first_channel": g.get("Case", c)["first_channel"]} for c in analogues],

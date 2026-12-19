@@ -42,6 +42,7 @@ ALLOWED = {
     "geolocate/results/rerun_17dec/narrowing.csv",  # shares and counts per city, no coordinates
     "geolocate/tests/test_names_text.py",  # made-up places in the open Atlantic
     "geolocate/scripts/evaluate.py",  # whole-city boxes (tens of km), no sites
+    "gapwatch/data/sea_zones.csv",  # whole-degree sea boxes (hundreds of km), no sites
     "common/tests/test_periods_grid.py",  # a pattern example for the shared coordinate check
     "climate_extremism/tests/test_climex.py",  # a made-up station line, fixed-column format
 }

@@ -123,13 +123,14 @@ node Channel {
   obl_2026_to_date: F64?,
   disb_2024: F64?,
   disb_2025: F64?,
-  change_pct: F64?
+  change_pct: F64?,
+  basis: String? @check(in ["obligations", "disbursements"])
 }
 
 // A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.
 node AidChange {
   id: String @key,
-  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed"]),
+  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified"]),
   when: String,
   actor: String,
   amount_usd: F64?,

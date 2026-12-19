@@ -17,20 +17,27 @@ works?" Asia-Pacific allies and partners first. Public data only.
     and 121 measured channels for 25 Asia-Pacific countries (`fa_ledger/`,
     `research/ledger.md`).
 
+- **Round 3 (19 Dec 2026):**
+  - Rechecked all 42 China claims: 34 passed, 8 corrected, none failed.
+  - Streamed ForeignAssistance.gov's 3.7 GB activity file into a partner-type table and a
+    US-to-DAC crosswalk. Found and fixed a round-2 error: MCC obligates whole compacts in
+    one year, which had made Indonesia's and Nepal's compacts look like cuts. MCC is now
+    measured on disbursements (`research/ledger.md`, "Correction to round 2").
+  - 43 claims and 8 cut-and-restore cases from CRS, State, the Federal Register and the
+    congressional record (`research/cases.md`); three new lessons.
+
 ## Next, in order
-1. **Recheck the China claims (d-001 to d-042) at the live pages.** Many were read from
-   stored copies; the one lesson resting mostly on them is still at the lower tier.
-2. **Dated crosswalk from US categories to DAC purpose codes and the FY2026 accounts**
-   (NSIP, IHA), so channels can be matched to OECD and Lowy figures.
-3. **Award-level channels for the six largest Asia-Pacific cuts** (Indonesia, Philippines,
-   Nepal, Bangladesh, Myanmar, Sri Lanka): which mechanisms and partner types ended, from
-   ForeignAssistance.gov's complete file (3.7 GB; stream it, commit only the extract).
-4. **More return cases checked at source:** Cambodia after 1997, Myanmar after 2021,
-   Indonesia's post-1998 transition, Nepal's MCC pause and resumption.
-5. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
+1. **Recheck the 43 case claims (e-001 to e-043)** at their pages; two lessons resting on
+   them are still at the lower tier.
+2. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
+   reports FY2026 by account.
+3. **Award-level view for the six largest cuts** (Philippines, Bangladesh, Myanmar, Sri
+   Lanka, Nepal, Indonesia): which mechanisms ended, from the activity file, by activity
+   counts and partner type only (no partner names).
+4. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-6. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
+5. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
    policy staff: the first channel the record suggests, what it needs, and what is unknown.
 
 ## Not planned

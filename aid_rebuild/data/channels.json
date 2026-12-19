@@ -566,9 +566,172 @@
    "authority"
   ],
   "evidence": [
+   "d-041",
    "d-042",
-   "d-041"
+   "e-034",
+   "e-035",
+   "e-036",
+   "e-037",
+   "e-038",
+   "e-039"
   ],
   "note": "Nepal said in July 2025 the compact would resume after a US review; China's BRI framework signed in December 2024 had made little progress by mid-2025."
+ },
+ {
+  "id": "khm:g2g",
+  "area": "KHM",
+  "name": "US assistance to Cambodia's central government",
+  "sector": "multi",
+  "mechanism": "Bilateral assistance under annual appropriations conditions",
+  "partner_kind": "host_government",
+  "status": "paused",
+  "since": "2018-02",
+  "needs": [
+   "consent",
+   "authority"
+  ],
+  "evidence": [
+   "e-001",
+   "e-004",
+   "e-007",
+   "e-010"
+  ]
+ },
+ {
+  "id": "khm:ngo-carveouts",
+  "area": "KHM",
+  "name": "Health, HIV and basic education aid through NGOs during the 1998-2007 bar",
+  "sector": "health",
+  "mechanism": "Statutory exceptions to the central-government bar, run through NGOs",
+  "partner_kind": "ngo",
+  "status": "operating",
+  "since": "1998",
+  "needs": [
+   "partners"
+  ],
+  "evidence": [
+   "e-005",
+   "e-008"
+  ]
+ },
+ {
+  "id": "mmr:g2g-2021",
+  "area": "MMR",
+  "name": "US assistance benefiting Burma's government after the 2021 coup",
+  "sector": "multi",
+  "mechanism": "Section 7008 coup restriction; aid redirected to civil society",
+  "partner_kind": "mixed",
+  "status": "terminated",
+  "since": "2021-02",
+  "needs": [
+   "consent",
+   "partners"
+  ],
+  "evidence": [
+   "e-011",
+   "e-012",
+   "e-013",
+   "e-014"
+  ]
+ },
+ {
+  "id": "tha:security-2006",
+  "area": "THA",
+  "name": "US military assistance to Thailand, 2006 coup",
+  "sector": "peace_security",
+  "mechanism": "FMF, IMET and Section 1206 programs",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2008-02",
+  "needs": [
+   "consent",
+   "authority"
+  ],
+  "evidence": [
+   "e-018",
+   "e-019",
+   "e-020",
+   "e-021",
+   "e-022"
+  ]
+ },
+ {
+  "id": "tha:security-2014",
+  "area": "THA",
+  "name": "US military assistance to Thailand, 2014 coup",
+  "sector": "peace_security",
+  "mechanism": "FMF and IMET",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2019-07",
+  "needs": [
+   "consent",
+   "authority"
+  ],
+  "evidence": [
+   "e-023",
+   "e-024",
+   "e-025"
+  ]
+ },
+ {
+  "id": "fji:security-2006",
+  "area": "FJI",
+  "name": "US assistance to Fiji after the 2006 coup",
+  "sector": "peace_security",
+  "mechanism": "Security assistance under section 508",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2014-10",
+  "needs": [
+   "consent",
+   "authority"
+  ],
+  "evidence": [
+   "e-026",
+   "e-027",
+   "e-028",
+   "e-029"
+  ]
+ },
+ {
+  "id": "idn:military-training",
+  "area": "IDN",
+  "name": "US military training and financing for Indonesia",
+  "sector": "peace_security",
+  "mechanism": "IMET and FMF",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2005",
+  "needs": [
+   "consent",
+   "authority"
+  ],
+  "evidence": [
+   "e-030",
+   "e-031",
+   "e-032",
+   "e-033"
+  ]
+ },
+ {
+  "id": "pak:aid-1990",
+  "area": "PAK",
+  "name": "US economic and military aid to Pakistan",
+  "sector": "multi",
+  "mechanism": "Bilateral assistance under Pressler, nuclear-test and coup sanctions",
+  "partner_kind": "host_government",
+  "status": "paused",
+  "since": "2018-01",
+  "needs": [
+   "consent",
+   "authority"
+  ],
+  "evidence": [
+   "e-040",
+   "e-041",
+   "e-042",
+   "e-043"
+  ]
  }
 ]

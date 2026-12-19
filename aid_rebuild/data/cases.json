@@ -1,9 +1,237 @@
 [
- {"id": "case:burma-1988-2012", "area": "MMR", "title": "Burma: aid halted in 1988, mission re-established in 2012", "removed": "1988", "returned": "2012-04", "outcome": "returned", "first_channel": "Limited health programs through NGOs, run from the Bangkok regional mission from 2003", "conditions": ["Funds only through US and international organizations", "Small start: about $600K and 5-7 US direct hires", "Return announced by the Secretary of State as part of a diplomatic opening"], "channels": ["mmr:mission-2012"]},
- {"id": "case:vietnam-1991-2000", "area": "VNM", "title": "Vietnam: humanitarian aid in 1991, USAID office in 2000", "removed": "1975", "returned": "2000-11", "outcome": "returned", "first_channel": "$1M of humanitarian aid, mainly prosthetics, in 1991", "conditions": ["Steps tied to normalization: embargo lifted 1994, embassy 1995", "Programs grew slowly: under $2M (1996) to over $8M (2001)"], "channels": ["vnm:return-1991"]},
- {"id": "case:ecuador-2014-2020", "area": "ECU", "title": "Ecuador: USAID ended in 2014, presence back in November 2020", "removed": "2014", "returned": "2020-11", "outcome": "returned", "first_channel": "Venezuelan migrant response ($30M) before the 2019 MOU", "conditions": ["New bilateral agreement first (MOU, May 2019)", "A change of host government made the return possible"], "channels": ["ecu:mission"]},
- {"id": "case:bolivia-2013", "area": "BOL", "title": "Bolivia: USAID expelled in 2013; diplomatic ties back in 2026", "removed": "2013-05", "outcome": "partial", "first_channel": "Ambassadors and drug-enforcement coordination (February 2026)", "conditions": ["No USAID return recorded as of this research"], "channels": ["bol:mission"]},
- {"id": "case:russia-2012", "area": "RUS", "title": "Russia: USAID ordered out in 2012, never returned", "removed": "2012-10", "outcome": "not_returned", "first_channel": "None", "conditions": ["Host government ended consent"], "channels": ["rus:mission"]},
- {"id": "case:cambodia-demining-2025", "area": "KHM", "title": "Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap", "removed": "2025-01", "returned": "2025-09", "outcome": "partial", "first_channel": "Waiver for scheduled demining money, then a small new grant", "conditions": ["Ally-relevant, war-legacy work survived through waivers", "A rival donor announced money within about two weeks"], "channels": ["khm:demining", "khm:usaid-bilateral"]},
- {"id": "case:myanmar-quake-2025", "area": "MMR", "title": "Myanmar earthquake 2025: no US disaster team; China and others filled the visible gap", "removed": "2025-03", "outcome": "not_returned", "first_channel": "None: $9M pledged, no team deployed", "conditions": ["Disaster team staff had been cut", "China sent rescuers and pledged within days"], "channels": ["mmr:disaster-response"]}
+ {
+  "id": "case:burma-1988-2012",
+  "area": "MMR",
+  "title": "Burma: aid halted in 1988, mission re-established in 2012",
+  "removed": "1988",
+  "returned": "2012-04",
+  "outcome": "returned",
+  "first_channel": "Limited health programs through NGOs, run from the Bangkok regional mission from 2003",
+  "conditions": [
+   "Funds only through US and international organizations",
+   "Small start: about $600K and 5-7 US direct hires",
+   "Return announced by the Secretary of State as part of a diplomatic opening"
+  ],
+  "channels": [
+   "mmr:mission-2012"
+  ]
+ },
+ {
+  "id": "case:vietnam-1991-2000",
+  "area": "VNM",
+  "title": "Vietnam: humanitarian aid in 1991, USAID office in 2000",
+  "removed": "1975",
+  "returned": "2000-11",
+  "outcome": "returned",
+  "first_channel": "$1M of humanitarian aid, mainly prosthetics, in 1991",
+  "conditions": [
+   "Steps tied to normalization: embargo lifted 1994, embassy 1995",
+   "Programs grew slowly: under $2M (1996) to over $8M (2001)"
+  ],
+  "channels": [
+   "vnm:return-1991"
+  ]
+ },
+ {
+  "id": "case:ecuador-2014-2020",
+  "area": "ECU",
+  "title": "Ecuador: USAID ended in 2014, presence back in November 2020",
+  "removed": "2014",
+  "returned": "2020-11",
+  "outcome": "returned",
+  "first_channel": "Venezuelan migrant response ($30M) before the 2019 MOU",
+  "conditions": [
+   "New bilateral agreement first (MOU, May 2019)",
+   "A change of host government made the return possible"
+  ],
+  "channels": [
+   "ecu:mission"
+  ]
+ },
+ {
+  "id": "case:bolivia-2013",
+  "area": "BOL",
+  "title": "Bolivia: USAID expelled in 2013; diplomatic ties back in 2026",
+  "removed": "2013-05",
+  "outcome": "partial",
+  "first_channel": "Ambassadors and drug-enforcement coordination (February 2026)",
+  "conditions": [
+   "No USAID return recorded as of this research"
+  ],
+  "channels": [
+   "bol:mission"
+  ]
+ },
+ {
+  "id": "case:russia-2012",
+  "area": "RUS",
+  "title": "Russia: USAID ordered out in 2012, never returned",
+  "removed": "2012-10",
+  "outcome": "not_returned",
+  "first_channel": "None",
+  "conditions": [
+   "Host government ended consent"
+  ],
+  "channels": [
+   "rus:mission"
+  ]
+ },
+ {
+  "id": "case:cambodia-demining-2025",
+  "area": "KHM",
+  "title": "Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap",
+  "removed": "2025-01",
+  "returned": "2025-09",
+  "outcome": "partial",
+  "first_channel": "Waiver for scheduled demining money, then a small new grant",
+  "conditions": [
+   "Ally-relevant, war-legacy work survived through waivers",
+   "A rival donor announced money within about two weeks"
+  ],
+  "channels": [
+   "khm:demining",
+   "khm:usaid-bilateral"
+  ]
+ },
+ {
+  "id": "case:myanmar-quake-2025",
+  "area": "MMR",
+  "title": "Myanmar earthquake 2025: no US disaster team; China and others filled the visible gap",
+  "removed": "2025-03",
+  "outcome": "not_returned",
+  "first_channel": "None: $9M pledged, no team deployed",
+  "conditions": [
+   "Disaster team staff had been cut",
+   "China sent rescuers and pledged within days"
+  ],
+  "channels": [
+   "mmr:disaster-response"
+  ]
+ },
+ {
+  "id": "case:cambodia-1997-2007",
+  "area": "KHM",
+  "title": "Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018",
+  "removed": "1997-07",
+  "returned": "2007-02",
+  "outcome": "partial",
+  "first_channel": "Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar",
+  "conditions": [
+   "Appropriations bar with sector carve-outs",
+   "Lift tied to release of political prisoners",
+   "Reversed in part in 2018"
+  ],
+  "channels": [
+   "khm:g2g",
+   "khm:ngo-carveouts"
+  ]
+ },
+ {
+  "id": "case:myanmar-2021",
+  "area": "MMR",
+  "title": "Myanmar: 2021 coup determination; aid redirected to civil society; BURMA Act 2022",
+  "removed": "2021-02",
+  "outcome": "not_returned",
+  "first_channel": "Civil society, private sector and humanitarian channels kept",
+  "conditions": [
+   "Section 7008 coup restriction",
+   "Statute authorises aid to non-state groups"
+  ],
+  "channels": [
+   "mmr:g2g-2021"
+  ]
+ },
+ {
+  "id": "case:thailand-2006-2008",
+  "area": "THA",
+  "title": "Thailand: military aid suspended after the 2006 coup, certified back in 2008",
+  "removed": "2006-09",
+  "returned": "2008-02",
+  "outcome": "returned",
+  "first_channel": "Military programs restored by certification 45 days after the election, at lower amounts",
+  "conditions": [
+   "Section 508",
+   "About $9.8M of other programs never stopped"
+  ],
+  "channels": [
+   "tha:security-2006"
+  ]
+ },
+ {
+  "id": "case:thailand-2014-2019",
+  "area": "THA",
+  "title": "Thailand: military aid suspended after the 2014 coup, certified back in 2019",
+  "removed": "2014-05",
+  "returned": "2019-07",
+  "outcome": "returned",
+  "first_channel": "Certification after an elected government took office",
+  "conditions": [
+   "Cobra Gold and non-military aid continued"
+  ],
+  "channels": [
+   "tha:security-2014"
+  ]
+ },
+ {
+  "id": "case:fiji-2006-2014",
+  "area": "FJI",
+  "title": "Fiji: aid frozen after the 2006 coup, certified back in 2014",
+  "removed": "2006-12",
+  "returned": "2014-10",
+  "outcome": "returned",
+  "first_channel": "Certification after elections; arms-sales ban lifted seven months later",
+  "conditions": [
+   "About eight years from coup to certification"
+  ],
+  "channels": [
+   "fji:security-2006"
+  ]
+ },
+ {
+  "id": "case:indonesia-1992-2005",
+  "area": "IDN",
+  "title": "Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005",
+  "removed": "1992-10",
+  "returned": "2005-02",
+  "outcome": "returned",
+  "first_channel": "Expanded IMET limited to human rights and civilian control",
+  "conditions": [
+   "Full restoration by certification and a national-security waiver"
+  ],
+  "channels": [
+   "idn:military-training"
+  ]
+ },
+ {
+  "id": "case:nepal-mcc-2025",
+  "area": "NPL",
+  "title": "Nepal: MCC compact halted in the 2025 freeze, resumed and extended",
+  "removed": "2025-02",
+  "returned": "2025-07",
+  "outcome": "returned",
+  "first_channel": "Select procurements allowed during the review",
+  "conditions": [
+   "Compact ratified only after a long domestic debate (2017 to 2022)",
+   "China's BRI framework made little progress meanwhile"
+  ],
+  "channels": [
+   "npl:mcc-compact"
+  ]
+ },
+ {
+  "id": "case:pakistan-1990-2001",
+  "area": "PAK",
+  "title": "Pakistan: Pressler cutoff in 1990, sanctions waived after 2001, security aid suspended again in 2018",
+  "removed": "1990-10",
+  "returned": "2001-09",
+  "outcome": "partial",
+  "first_channel": "Narcotics and NGO aid never stopped; full restoration only after a security shock",
+  "conditions": [
+   "Waiver authority by statute",
+   "Reversed for security aid in 2018"
+  ],
+  "channels": [
+   "pak:aid-1990"
+  ]
+ }
 ]
