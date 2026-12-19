@@ -11,9 +11,8 @@ Reusable for any study that needs a before/after greenness check around a place:
 crop loss near a settlement, vegetation matching of controls, placebo seasons.
 Positions passed in are never written anywhere by this module.
 
-Status (18 Dec 2026): the catalogue search works from the research sandbox, but the
-image files' storage host is not allowed there yet, so the read step has not run on real
-scenes; unreadable scenes are counted in ``failed`` rather than raising.
+Status (19 Dec 2026): first run on real scenes (H7a). Unreadable scenes are counted in
+``failed`` rather than raising.
 """
 
 from __future__ import annotations
@@ -72,18 +71,35 @@ def scene_pixels(item: dict, tok: str, lon: float, lat: float, radius_m: float):
         scl = _read(item["assets"]["SCL"]["href"], tok, lon, lat, radius_m, (n, n))
     except Exception:  # noqa: BLE001 (a missing or unreadable scene is skipped and counted by the caller)
         return None
-    return clear_ndvi(red, nir, scl, radius_m)
+    return clear_ndvi(red, nir, scl, radius_m, offset=reflectance_offset(item))
 
 
-def clear_ndvi(red, nir, scl, radius_m: float, pixel_m: float = 10.0):
-    """NDVI of pixels inside the centred disc whose scene class is 4 or 5."""
+def reflectance_offset(item: dict) -> float:
+    """Digital-number offset to subtract before NDVI: 1,000 for processing baseline 04.00
+    and later (scenes from 25 January 2022), 0 before. Without it, NDVI from 2021 and 2024
+    scenes is not comparable."""
+    raw = item.get("properties", {}).get("s2:processing_baseline")
+    try:
+        return 1000.0 if raw is not None and float(raw) >= 4.0 else 0.0
+    except ValueError:
+        return 0.0
+
+
+def clear_ndvi(red, nir, scl, radius_m: float, pixel_m: float = 10.0, offset: float = 0.0):
+    """NDVI of pixels inside the centred disc whose scene class is 4 or 5.
+
+    ``offset`` is subtracted from both bands first (see ``reflectance_offset``); raw zeros
+    are no-data and are dropped before that."""
     import numpy as np
 
     n = red.shape[0]
     yy, xx = np.mgrid[0:n, 0:n]
     c = (n - 1) / 2
     inside = np.hypot(yy - c, xx - c) * pixel_m <= radius_m
-    ok = inside & np.isin(scl, CLEAR) & (red + nir > 0)
+    valid = (red > 0) & (nir > 0)
+    red = np.clip(red - offset, 0, None)
+    nir = np.clip(nir - offset, 0, None)
+    ok = inside & valid & np.isin(scl, CLEAR) & (red + nir > 0)
     return ((nir - red) / (nir + red))[ok]
 
 

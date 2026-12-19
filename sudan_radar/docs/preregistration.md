@@ -335,6 +335,8 @@ in the rains (June onwards) may be few. Both tests reuse the 41 sites that produ
 
 **Amendment 7 outcome (18 December 2026).** H7b passed; H7a not run (Sentinel-2 pixel
 host not reachable from this session). Results and deviations in `critique.md`.
+**H7a outcome (19 December 2026):** fails (matched-half AUC 0.34, 0.19 to 0.47). See
+`critique.md`.
 
 **Notes fixed before H7a runs (19 December 2026).** Written after the Sentinel-2 image
 host was allowed and before any Sentinel-2 pixel has been read. (1) Scenes processed with
@@ -397,3 +399,6 @@ date, so they may have been checked in any year to 2010. A village burned before
 burned again later is still in the burned set. Positions may be off by hundreds of metres
 (the metadata says accuracy is not assured), which pushes both rates down alike. Year
 ranges may record when damage was confirmed rather than when it happened.
+
+**Amendment 8 outcome (19 December 2026).** H8a and H8b both pass; 25% of confirmed
+burnings flagged. See `darfur_2003_fire.md`.

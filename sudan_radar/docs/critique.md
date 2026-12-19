@@ -344,3 +344,63 @@ The "22 of 41 first flagged by 31 May" split was counted by hand from the fire r
 For -28 and -29 the fire window starts on the product's first day (22 Feb 2024), so a
 flag before 31 March counts as "by 31 May" for those two. No committed code produces that
 split or the size terciles yet. [unverified until rerun]
+
+## 19 December 2026: H7a run, vegetation does not explain the reversal
+
+The Sentinel-2 image host was allowed on 19 December. Scenes were fetched again (the
+earlier ones are not on this machine) with footprints rebuilt from the Yale report's
+appendix F into `local/`: 120 of 123 site-years have usable stacks on track 138, and the
+primary score reproduces exactly, **0.208 against 2021 and 0.275 against 2020**, 39
+burned and 39 control sites as before. Before reading any pixel, `hcommon.s2ndvi` gained
+the reflectance offset that Sentinel-2 scenes carry from processing baseline 04.00
+(January 2022): without it, 2024 and 2021 NDVI are not comparable. Notes fixed before the
+run are in `preregistration.md`.
+
+**H7a, vegetation matching: fails the pre-registered mark.** All 123 site-years had a
+clear NDVI value in both windows (no scene failed). Vegetation change from the before
+window to the after window: burned sites -0.048 on average, the same sites in 2021
+-0.022. The half of pairs best matched on that change (19 of 39; the largest gap kept
+0.022 NDVI):
+
+| Pairs | AUC | 95% interval | Mark |
+|---|---|---|---|
+| All 39 | 0.21 | | |
+| Matched half, 19 (the test) | **0.34** | 0.19 to 0.47 | 0.35 and lower end above 0.21: **fail** |
+| Check: without the three pairs with other windows (18) | 0.32 | 0.17 to 0.47 | |
+| Check: 2020 controls, matched half (19) | 0.23 | 0.10 to 0.37 | |
+
+Matching on greenness moves the AUC up a little against 2021 and not at all against
+2020, and every interval stays below 0.5. Greening or drying of the ground is not why
+burned villages changed less on radar than the same ground in other years. With H7b
+(size explains part), what is left is something that differs between 2024 and the
+control years and is not vegetation: soil moisture on the scene dates is the next
+candidate (rain wets the ground and raises backscatter for days), testable with CHIRPS
+daily rainfall, whose host is allowed. [likely: one test, 19 pairs]
+
+**Exploratory, pre-registered without a pass mark: pattern of life.** Yale's appendix
+gives a pattern-of-life column per community in the same order as the event ids, so it
+matches without positions: 28 "No", 5 "Reduced", 8 "Yes". AUC against 2021: 0.17 for the
+27 scored villages with no sign of life afterwards, 0.31 for the 12 with some (against
+2020: 0.24 and 0.40). The emptied villages are the most reversed. That points at the
+ground after the burning (no people, no animals, no new building, nothing disturbing the
+soil) rather than at the burning itself. [unverified: exploratory, small groups]
+
+**The three mismatched pairs.** Two of the three (yhrl24-28, -29, -34) were scored; the
+third has no usable stack, as the code review guessed. Leaving the two out moves the
+primary AUC from 0.208 to 0.193, so they were not the cause.
+
+## 19 December 2026: amendment 8, MODIS on the 2003-04 Darfur burnings
+
+Both tests pass: 25% of 1,484 villages the US State Department confirmed destroyed in
+2003-04 had a MODIS fire within 1 km, against 2.5% of undamaged villages in the same
+areas (H8a, 22.5 points, 15.6 to 30.0), and destroyed villages' Terra rate rose from 2.4%
+before the war to 13.1% (H8b, 10.6 points, 6.2 to 15.6). The headline is the miss rate:
+about three in four confirmed burnings left no trace in the only open fire record of
+those years. Full write-up: `darfur_2003_fire.md`.
+
+What to watch:
+- H8b passed by 0.6 points over its mark; at 2 km (exploratory) it passes by 6.
+- The list's method is described only in metadata; if it used fire detections, 25% is
+  an upper bound.
+- The comparison set has no dates. It is a check on background burning near villages,
+  not a matched control.

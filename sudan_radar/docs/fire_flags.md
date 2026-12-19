@@ -114,6 +114,10 @@ names burned communities with positions [confirmed for the reports read]:
 
 ## The older archive: MODIS (exploratory, 17 December)
 
+Follow-up, 19 December: on a test set most likely not found with fire data (the US State
+Department's 2003-04 Darfur list), MODIS flagged 25% of 1,484 confirmed burnings within
+1 km. See `darfur_2003_fire.md`.
+
 Not pre-registered. `scripts/fire_modis.py` runs the same discs through NASA's MODIS daily
 fire mask (MOD14A1 from Terra and MYD14A1 from Aqua, collection 6.1, read from Microsoft's
 Planetary Computer). MODIS matters because it is the only open fire record that reaches
