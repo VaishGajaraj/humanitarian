@@ -2,8 +2,8 @@
   "id": "flight-jamming",
   "tool": "adsb_ledger",
   "group": "Flight tracking",
-  "title": "Where open flight tracking can judge GPS interference",
-  "question": "Over how much of the land that aircraft fly in each crisis country does the open adsb.lol archive hear enough to judge GPS interference?",
+  "title": "Where free flight tracking can spot GPS jamming",
+  "question": "In each crisis country, over how much of the land that planes fly over can free flight-tracking data tell whether GPS was being jammed?",
   "finding": {
     "text": "Crisis countries are almost never measurable. In the median crisis country-quarter, 2% of flown land was measurable, and 282 of 323 country-quarters were below half, against 84% to 93% of flown land in the Copernicus countries in each quarter.",
     "short": "Open flight tracking can judge GPS interference over 2% of flown land in the median crisis country-quarter, against 84 to 93% in Europe.",

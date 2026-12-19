@@ -3,7 +3,7 @@
   "tool": "gapwatch ledger",
   "group": "Satellite coverage",
   "title": "Which crisis countries free radar stopped seeing, 2019 to 2026",
-  "question": "In the 36 countries in the worst humanitarian crises, how much land got fewer than three free Sentinel-1 radar passes in a quarter?",
+  "question": "In the 36 countries with the worst humanitarian crises, how much land got fewer than three free radar pictures in three months?",
   "finding": {
     "text": "Seven dark spells. Sudan, Chad, Libya and South Sudan were dark from 2022 Q1 to 2025 Q1, the years after Sentinel-1B failed and before Sentinel-1C's data opened. Sudan's worst quarter left 91% of its land with fewer than three passes.",
     "short": "Sudan, Chad, Libya and South Sudan went dark from 2022 to early 2025.",

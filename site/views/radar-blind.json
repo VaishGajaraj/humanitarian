@@ -2,8 +2,8 @@
   "id": "radar-blind",
   "tool": "gapwatch blind",
   "group": "Satellite coverage",
-  "title": "Where nothing free looked: radar and clear optical both missing",
-  "question": "In the countries that lost free radar from 2022 to 2024, how much land also had fewer than three clear Sentinel-2 optical pictures in a quarter?",
+  "title": "Where no free satellite saw anything",
+  "question": "In the countries that lost free radar from 2022 to 2024, how much land also had fewer than three clear free photos from space in three months?",
   "finding": {
     "text": "Deserts were seen; the wet tropics were not. Sudan, Chad and Libya lost most of their radar but kept clear optical pictures. At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia had no free look of either kind.",
     "short": "Deserts kept optical pictures; Guyana, Venezuela, Angola and Colombia had land with no free look at all.",

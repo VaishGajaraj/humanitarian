@@ -30,6 +30,11 @@ run), a UCDP country page, the ACLED dashboard, an Our World in Data archive pag
 
 ## Principles
 
+- **Plain English.** Write for a reader with a high school education and no background on
+  the project. Say what a term means the first time (a pass is one satellite picture of a
+  place; a quarter is three months). Keep it short and leave out filler. This is Vaish's
+  rule for all writing in the project (19 December 2026).
+
 1. **Answer first.** Each page opens with the question, the finding in one or two
    sentences, and its label: confirmed, likely or unverified, as defined in `MANIFESTO.md`.
 2. **Limits next to the finding, not at the bottom.** The caveats sit beside the finding
@@ -61,7 +66,7 @@ run), a UCDP country page, the ACLED dashboard, an Our World in Data archive pag
 6. Charts, each with a caption that says how to read it, a legend, a source line and a
    "Show the numbers as a table" disclosure.
 7. Tables, sortable and filterable.
-8. How we know: method documents, validation log, upstream data.
+8. How we got this: method documents, validation log, upstream data.
 9. Download: shown columns and full files with checksums.
 10. Changes: recent commits to the files.
 
