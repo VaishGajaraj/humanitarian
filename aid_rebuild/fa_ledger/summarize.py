@@ -104,6 +104,18 @@ def main() -> int:
     for ag in sorted({a for a, _ in by_agency}, key=lambda a: -by_agency.get((a, 2024), 0)):
         if by_agency.get((ag, 2024), 0) >= 5:
             out.append(f"| {ag} | " + " | ".join(str(by_agency.get((ag, y), 0)) for y in years) + " |")
+    live = [r for r in read("live_channels.csv") if r["programmatic"] == "yes"]
+    per = defaultdict(lambda: [0, 0, defaultdict(int)])
+    for r in live:
+        p = per[r["country_code"]]
+        p[0] += int(r["activities_fy2026"]); p[1] += int(r["activities_fy2024"]); p[2][r["managing_agency"]] += int(r["activities_fy2026"])
+    out += ["", "## Programs still receiving money in FY2026 (live channels, no Program Support)", "",
+            "Activity counts in `live_channels.csv` rows (an activity spanning categories counts in each), FY2026 to",
+            "about August, with the FY2024 count for the same channels. These are the starting points for a restart.", "",
+            "| Country | FY2026 | Same channels FY2024 | By agency, FY2026 |", "|---|---:|---:|---|"]
+    for code, (now, before, ags) in sorted(per.items(), key=lambda kv: -kv[1][0]):
+        top = ", ".join(f"{a} {n}" for a, n in sorted(ags.items(), key=lambda kv: -kv[1]))
+        out.append(f"| {names.get(code, code)} | {now} | {before} | {top} |")
     out.append("")
     (HERE / "summary.md").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))

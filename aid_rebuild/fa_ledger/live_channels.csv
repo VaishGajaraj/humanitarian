@@ -1,0 +1,264 @@
+country_code,region,managing_agency,us_category,partner_category,programmatic,activities_fy2024,activities_fy2026
+BGD,South Asia,STATE,"Democracy, Human Rights, and Governance",NGO,yes,0,1
+BGD,South Asia,STATE,Health,Church and Faith Based,yes,0,1
+BGD,South Asia,STATE,Health,Enterprises,yes,0,2
+BGD,South Asia,STATE,Health,Multilateral,yes,0,2
+BGD,South Asia,STATE,Health,NGO,yes,0,4
+BGD,South Asia,STATE,Humanitarian Assistance,Multilateral,yes,11,4
+BGD,South Asia,STATE,Humanitarian Assistance,NGO,yes,9,5
+BGD,South Asia,STATE,Program Support,Enterprises,no,11,4
+BGD,South Asia,STATE,Program Support,Government,no,5,2
+BGD,South Asia,TREAS,Economic Development,Enterprises,yes,0,5
+BGD,South Asia,TREAS,Economic Development,Government,yes,0,1
+BGD,South Asia,USAID,Economic Development,Enterprises,yes,9,1
+BGD,South Asia,USAID,Economic Development,Multilateral,yes,5,1
+BGD,South Asia,USAID,Health,Enterprises,yes,11,1
+BGD,South Asia,USAID,Health,NGO,yes,19,2
+BGD,South Asia,USAID,Health,Universities and Research Institutes,yes,6,1
+BGD,South Asia,USAID,Humanitarian Assistance,NGO,yes,15,2
+BGD,South Asia,USAID,Program Support,Enterprises,no,84,6
+BGD,South Asia,USAID,Program Support,Government,no,15,6
+FJI,Pacific Islands,MCC,Program Support,Government,no,0,2
+FJI,Pacific Islands,PC,Education and Social Services,Government,yes,6,6
+FJI,Pacific Islands,STATE,Health,NGO,yes,0,1
+FJI,Pacific Islands,STATE,Program Support,Enterprises,no,5,3
+FJI,Pacific Islands,STATE,Program Support,Government,no,2,2
+FJI,Pacific Islands,USAID,Humanitarian Assistance,NGO,yes,1,1
+FJI,Pacific Islands,USAID,Program Support,Enterprises,no,26,5
+FJI,Pacific Islands,USAID,Program Support,Government,no,8,2
+FJI,Pacific Islands,USAID,Program Support,Multilateral,no,0,1
+FSM,Pacific Islands,STATE,"Democracy, Human Rights, and Governance",Multilateral,yes,0,1
+FSM,Pacific Islands,STATE,Health,Enterprises,yes,0,1
+FSM,Pacific Islands,STATE,Humanitarian Assistance,Multilateral,yes,0,2
+FSM,Pacific Islands,STATE,Program Support,Enterprises,no,0,1
+FSM,Pacific Islands,USAID,Program Support,Enterprises,no,8,1
+IDN,Southeast Asia,DOI,Environment,NGO,yes,15,1
+IDN,Southeast Asia,MCC,Economic Development,Government,yes,5,10
+IDN,Southeast Asia,MCC,Multi-sector,Government,yes,1,2
+IDN,Southeast Asia,MCC,Program Support,Government,no,11,6
+IDN,Southeast Asia,PC,Education and Social Services,Government,yes,6,6
+IDN,Southeast Asia,STATE,Health,Enterprises,yes,0,2
+IDN,Southeast Asia,STATE,Health,Multilateral,yes,0,1
+IDN,Southeast Asia,STATE,Health,NGO,yes,0,4
+IDN,Southeast Asia,STATE,Humanitarian Assistance,Multilateral,yes,2,1
+IDN,Southeast Asia,STATE,Peace and Security,NGO,yes,5,1
+IDN,Southeast Asia,STATE,Peace and Security,Universities and Research Institutes,yes,2,1
+IDN,Southeast Asia,STATE,Program Support,Enterprises,no,42,31
+IDN,Southeast Asia,STATE,Program Support,Government,no,10,8
+IDN,Southeast Asia,USAID,Economic Development,Enterprises,yes,12,1
+IDN,Southeast Asia,USAID,Economic Development,Universities and Research Institutes,yes,4,1
+IDN,Southeast Asia,USAID,Education and Social Services,NGO,yes,1,1
+IDN,Southeast Asia,USAID,Health,NGO,yes,19,2
+IDN,Southeast Asia,USAID,Program Support,Enterprises,no,70,9
+IDN,Southeast Asia,USAID,Program Support,Government,no,14,3
+KHM,Southeast Asia,PC,Education and Social Services,Government,yes,6,6
+KHM,Southeast Asia,STATE,Health,Enterprises,yes,0,3
+KHM,Southeast Asia,STATE,Health,Multilateral,yes,0,1
+KHM,Southeast Asia,STATE,Health,NGO,yes,0,3
+KHM,Southeast Asia,STATE,Peace and Security,Multilateral,yes,1,1
+KHM,Southeast Asia,STATE,Peace and Security,NGO,yes,10,3
+KHM,Southeast Asia,STATE,Program Support,Enterprises,no,3,4
+KHM,Southeast Asia,USAID,"Democracy, Human Rights, and Governance",NGO,yes,17,1
+KHM,Southeast Asia,USAID,Economic Development,Enterprises,yes,8,1
+KHM,Southeast Asia,USAID,Education and Social Services,Universities and Research Institutes,yes,1,1
+KHM,Southeast Asia,USAID,Health,Enterprises,yes,9,1
+KHM,Southeast Asia,USAID,Health,NGO,yes,10,1
+KHM,Southeast Asia,USAID,Program Support,Enterprises,no,66,15
+KHM,Southeast Asia,USAID,Program Support,Government,no,11,5
+KIR,Pacific Islands,MCC,Economic Development,Government,yes,3,2
+KIR,Pacific Islands,MCC,Program Support,Government,no,3,3
+LAO,Southeast Asia,STATE,Health,NGO,yes,0,2
+LAO,Southeast Asia,STATE,Humanitarian Assistance,Multilateral,yes,0,1
+LAO,Southeast Asia,STATE,Peace and Security,NGO,yes,11,5
+LAO,Southeast Asia,STATE,Program Support,Enterprises,no,14,7
+LAO,Southeast Asia,STATE,Program Support,Government,no,4,1
+LAO,Southeast Asia,USAID,"Democracy, Human Rights, and Governance",Multilateral,yes,3,1
+LAO,Southeast Asia,USAID,Education and Social Services,NGO,yes,3,1
+LAO,Southeast Asia,USAID,Program Support,Enterprises,no,33,4
+LAO,Southeast Asia,USAID,Program Support,Government,no,16,7
+LKA,South Asia,PC,Education and Social Services,Government,yes,0,6
+LKA,South Asia,STATE,Health,Enterprises,yes,0,1
+LKA,South Asia,STATE,Humanitarian Assistance,Multilateral,yes,0,1
+LKA,South Asia,STATE,Peace and Security,Multilateral,yes,3,1
+LKA,South Asia,STATE,Peace and Security,NGO,yes,8,3
+LKA,South Asia,STATE,Program Support,Enterprises,no,4,3
+LKA,South Asia,STATE,Program Support,Government,no,3,1
+LKA,South Asia,TREAS,Economic Development,Enterprises,yes,3,4
+LKA,South Asia,TREAS,Economic Development,Government,yes,2,1
+LKA,South Asia,USAID,Economic Development,Enterprises,yes,8,1
+LKA,South Asia,USAID,Program Support,Enterprises,no,33,2
+LKA,South Asia,USAID,Program Support,Government,no,5,2
+MDV,South Asia,STATE,Health,Enterprises,yes,0,1
+MDV,South Asia,STATE,Program Support,Enterprises,no,8,6
+MDV,South Asia,STATE,Program Support,Government,no,2,1
+MDV,South Asia,TREAS,Economic Development,Enterprises,yes,4,3
+MDV,South Asia,TREAS,Economic Development,Government,yes,2,1
+MHL,Pacific Islands,STATE,"Democracy, Human Rights, and Governance",Multilateral,yes,0,1
+MHL,Pacific Islands,STATE,Humanitarian Assistance,Multilateral,yes,0,1
+MHL,Pacific Islands,STATE,Peace and Security,NGO,yes,2,1
+MHL,Pacific Islands,STATE,Program Support,Enterprises,no,0,1
+MHL,Pacific Islands,USAID,Program Support,Enterprises,no,10,2
+MHL,Pacific Islands,USAID,Program Support,Government,no,4,2
+MMR,Southeast Asia,STATE,"Democracy, Human Rights, and Governance",Enterprises,yes,0,2
+MMR,Southeast Asia,STATE,Education and Social Services,Enterprises,yes,1,1
+MMR,Southeast Asia,STATE,Health,Enterprises,yes,0,2
+MMR,Southeast Asia,STATE,Health,Multilateral,yes,0,1
+MMR,Southeast Asia,STATE,Health,NGO,yes,0,3
+MMR,Southeast Asia,STATE,Humanitarian Assistance,Church and Faith Based,yes,0,2
+MMR,Southeast Asia,STATE,Humanitarian Assistance,Multilateral,yes,0,3
+MMR,Southeast Asia,STATE,Humanitarian Assistance,NGO,yes,1,5
+MMR,Southeast Asia,STATE,Program Support,Enterprises,no,1,3
+MMR,Southeast Asia,STATE,Program Support,Government,no,4,2
+MMR,Southeast Asia,USAID,Education and Social Services,NGO,yes,4,2
+MMR,Southeast Asia,USAID,Health,Multilateral,yes,4,1
+MMR,Southeast Asia,USAID,Humanitarian Assistance,Enterprises,yes,0,1
+MMR,Southeast Asia,USAID,Program Support,Enterprises,no,27,3
+MMR,Southeast Asia,USAID,Program Support,Government,no,8,5
+MNG,East Asia,DOT,Economic Development,Government,yes,4,2
+MNG,East Asia,MCC,Health,Government,yes,4,4
+MNG,East Asia,MCC,Program Support,Government,no,8,8
+MNG,East Asia,PC,Education and Social Services,Government,yes,6,6
+MNG,East Asia,STATE,Health,NGO,yes,0,1
+MNG,East Asia,STATE,Peace and Security,NGO,yes,2,1
+MNG,East Asia,STATE,Program Support,Enterprises,no,11,5
+MNG,East Asia,STATE,Program Support,Government,no,4,1
+MNG,East Asia,STATE,Program Support,NGO,no,2,1
+MNG,East Asia,TREAS,"Democracy, Human Rights, and Governance",Government,yes,2,1
+MNG,East Asia,TREAS,Economic Development,Enterprises,yes,1,3
+MNG,East Asia,TREAS,Economic Development,Government,yes,0,1
+MNG,East Asia,USAID,Economic Development,Enterprises,yes,1,1
+MNG,East Asia,USAID,Program Support,Enterprises,no,13,5
+MNG,East Asia,USAID,Program Support,Government,no,5,2
+MYS,Southeast Asia,AGR,Economic Development,Universities and Research Institutes,yes,1,1
+MYS,Southeast Asia,DOI,Environment,NGO,yes,5,1
+MYS,Southeast Asia,STATE,Education and Social Services,NGO,yes,2,1
+MYS,Southeast Asia,STATE,Education and Social Services,Universities and Research Institutes,yes,1,1
+MYS,Southeast Asia,STATE,Peace and Security,Enterprises,yes,5,2
+MYS,Southeast Asia,STATE,Peace and Security,Universities and Research Institutes,yes,0,1
+MYS,Southeast Asia,STATE,Program Support,Enterprises,no,14,6
+MYS,Southeast Asia,STATE,Program Support,Government,no,6,2
+MYS,Southeast Asia,USAID,Humanitarian Assistance,NGO,yes,0,1
+NPL,South Asia,AGR,Economic Development,Universities and Research Institutes,yes,2,1
+NPL,South Asia,DOT,Economic Development,Government,yes,0,1
+NPL,South Asia,MCC,Economic Development,Government,yes,8,10
+NPL,South Asia,MCC,Program Support,Government,no,11,8
+NPL,South Asia,PC,"Democracy, Human Rights, and Governance",Government,yes,6,6
+NPL,South Asia,PC,Education and Social Services,Government,yes,6,6
+NPL,South Asia,PC,Environment,Government,yes,0,6
+NPL,South Asia,STATE,Health,Enterprises,yes,0,1
+NPL,South Asia,STATE,Health,Multilateral,yes,0,1
+NPL,South Asia,STATE,Health,NGO,yes,0,3
+NPL,South Asia,STATE,Humanitarian Assistance,NGO,yes,0,1
+NPL,South Asia,STATE,Peace and Security,NGO,yes,4,3
+NPL,South Asia,STATE,Program Support,Enterprises,no,9,10
+NPL,South Asia,STATE,Program Support,Government,no,3,8
+NPL,South Asia,USAID,Economic Development,Church and Faith Based,yes,1,1
+NPL,South Asia,USAID,Economic Development,Enterprises,yes,12,2
+NPL,South Asia,USAID,Education and Social Services,NGO,yes,3,1
+NPL,South Asia,USAID,Humanitarian Assistance,Government,yes,0,1
+NPL,South Asia,USAID,Program Support,Enterprises,no,59,4
+NPL,South Asia,USAID,Program Support,Government,no,6,2
+NPL,South Asia,USAID,Program Support,NGO,no,4,1
+PHL,Southeast Asia,AGR,Economic Development,Universities and Research Institutes,yes,2,1
+PHL,Southeast Asia,DOD,Health,Government,yes,2,2
+PHL,Southeast Asia,MCC,Program Support,Government,no,2,2
+PHL,Southeast Asia,PC,Education and Social Services,Government,yes,6,6
+PHL,Southeast Asia,PC,Environment,Government,yes,6,6
+PHL,Southeast Asia,STATE,Economic Development,Multilateral,yes,0,1
+PHL,Southeast Asia,STATE,Economic Development,Universities and Research Institutes,yes,0,2
+PHL,Southeast Asia,STATE,Health,Church and Faith Based,yes,0,1
+PHL,Southeast Asia,STATE,Health,Enterprises,yes,0,3
+PHL,Southeast Asia,STATE,Health,Multilateral,yes,0,1
+PHL,Southeast Asia,STATE,Health,NGO,yes,0,3
+PHL,Southeast Asia,STATE,Humanitarian Assistance,Enterprises,yes,0,1
+PHL,Southeast Asia,STATE,Humanitarian Assistance,Multilateral,yes,0,4
+PHL,Southeast Asia,STATE,Peace and Security,Enterprises,yes,7,2
+PHL,Southeast Asia,STATE,Peace and Security,Universities and Research Institutes,yes,3,1
+PHL,Southeast Asia,STATE,Program Support,Enterprises,no,37,26
+PHL,Southeast Asia,STATE,Program Support,Government,no,10,5
+PHL,Southeast Asia,TREAS,"Democracy, Human Rights, and Governance",Enterprises,yes,0,4
+PHL,Southeast Asia,TREAS,"Democracy, Human Rights, and Governance",Government,yes,0,1
+PHL,Southeast Asia,USAID,Economic Development,Church and Faith Based,yes,1,1
+PHL,Southeast Asia,USAID,Education and Social Services,NGO,yes,6,3
+PHL,Southeast Asia,USAID,Humanitarian Assistance,Church and Faith Based,yes,5,3
+PHL,Southeast Asia,USAID,Humanitarian Assistance,NGO,yes,6,1
+PHL,Southeast Asia,USAID,Program Support,Enterprises,no,62,6
+PHL,Southeast Asia,USAID,Program Support,Government,no,11,5
+PLW,Pacific Islands,PC,Program Support,Government,no,1,3
+PLW,Pacific Islands,STATE,Environment,Multilateral,yes,1,1
+PLW,Pacific Islands,STATE,Humanitarian Assistance,Multilateral,yes,0,1
+PLW,Pacific Islands,STATE,Peace and Security,Enterprises,yes,0,1
+PLW,Pacific Islands,STATE,Peace and Security,NGO,yes,2,1
+PLW,Pacific Islands,TREAS,"Democracy, Human Rights, and Governance",Enterprises,yes,4,4
+PLW,Pacific Islands,TREAS,"Democracy, Human Rights, and Governance",Government,yes,2,1
+PLW,Pacific Islands,USAID,Program Support,Enterprises,no,8,2
+PLW,Pacific Islands,USAID,Program Support,Government,no,3,1
+PNG,Pacific Islands,STATE,Economic Development,Enterprises,yes,1,1
+PNG,Pacific Islands,STATE,Health,Enterprises,yes,0,1
+PNG,Pacific Islands,STATE,Health,NGO,yes,0,2
+PNG,Pacific Islands,STATE,Humanitarian Assistance,Multilateral,yes,0,2
+PNG,Pacific Islands,STATE,Peace and Security,NGO,yes,1,1
+PNG,Pacific Islands,STATE,Program Support,Enterprises,no,1,4
+PNG,Pacific Islands,STATE,Program Support,Government,no,2,1
+PNG,Pacific Islands,TREAS,"Democracy, Human Rights, and Governance",Enterprises,yes,0,2
+PNG,Pacific Islands,TREAS,"Democracy, Human Rights, and Governance",Government,yes,0,1
+PNG,Pacific Islands,USAID,"Democracy, Human Rights, and Governance",Universities and Research Institutes,yes,1,1
+PNG,Pacific Islands,USAID,Economic Development,Universities and Research Institutes,yes,1,1
+PNG,Pacific Islands,USAID,Program Support,Enterprises,no,25,6
+PNG,Pacific Islands,USAID,Program Support,Government,no,6,3
+SLB,Pacific Islands,MCC,Economic Development,Government,yes,2,2
+SLB,Pacific Islands,MCC,Program Support,Government,no,4,4
+SLB,Pacific Islands,STATE,Peace and Security,NGO,yes,1,1
+THA,Southeast Asia,DOI,Environment,Universities and Research Institutes,yes,3,1
+THA,Southeast Asia,PC,Education and Social Services,Government,yes,6,6
+THA,Southeast Asia,STATE,"Democracy, Human Rights, and Governance",Enterprises,yes,2,1
+THA,Southeast Asia,STATE,"Democracy, Human Rights, and Governance",Multilateral,yes,0,1
+THA,Southeast Asia,STATE,"Democracy, Human Rights, and Governance",NGO,yes,2,1
+THA,Southeast Asia,STATE,Health,Enterprises,yes,0,1
+THA,Southeast Asia,STATE,Health,NGO,yes,0,1
+THA,Southeast Asia,STATE,Humanitarian Assistance,Church and Faith Based,yes,5,1
+THA,Southeast Asia,STATE,Humanitarian Assistance,NGO,yes,14,2
+THA,Southeast Asia,STATE,Peace and Security,Enterprises,yes,1,1
+THA,Southeast Asia,STATE,Peace and Security,Multilateral,yes,2,1
+THA,Southeast Asia,STATE,Peace and Security,NGO,yes,3,1
+THA,Southeast Asia,STATE,Program Support,Enterprises,no,20,10
+THA,Southeast Asia,STATE,Program Support,Government,no,8,4
+THA,Southeast Asia,STATE,Program Support,NGO,no,0,1
+THA,Southeast Asia,USAID,Program Support,Enterprises,no,20,5
+THA,Southeast Asia,USAID,Program Support,Government,no,10,4
+TLS,Southeast Asia,MCC,Health,Government,yes,3,2
+TLS,Southeast Asia,MCC,Program Support,Government,no,8,5
+TLS,Southeast Asia,PC,Education and Social Services,Government,yes,6,6
+TLS,Southeast Asia,STATE,Health,NGO,yes,0,1
+TLS,Southeast Asia,STATE,Program Support,Enterprises,no,2,3
+TLS,Southeast Asia,USAID,Program Support,Enterprises,no,32,1
+TLS,Southeast Asia,USAID,Program Support,Government,no,11,5
+TON,Pacific Islands,MCC,Program Support,Government,no,0,1
+TON,Pacific Islands,PC,Education and Social Services,Government,yes,6,6
+TON,Pacific Islands,PC,Environment,Government,yes,0,6
+TUV,Pacific Islands,STATE,Environment,Multilateral,yes,0,1
+VNM,Southeast Asia,DOD,Health,Government,yes,2,2
+VNM,Southeast Asia,DOI,Environment,NGO,yes,3,1
+VNM,Southeast Asia,PC,Education and Social Services,Government,yes,0,6
+VNM,Southeast Asia,STATE,"Democracy, Human Rights, and Governance",NGO,yes,0,2
+VNM,Southeast Asia,STATE,Economic Development,Enterprises,yes,0,3
+VNM,Southeast Asia,STATE,Education and Social Services,Church and Faith Based,yes,0,1
+VNM,Southeast Asia,STATE,Education and Social Services,NGO,yes,1,3
+VNM,Southeast Asia,STATE,Health,Enterprises,yes,4,3
+VNM,Southeast Asia,STATE,Health,NGO,yes,0,4
+VNM,Southeast Asia,STATE,Peace and Security,NGO,yes,12,7
+VNM,Southeast Asia,STATE,Program Support,Enterprises,no,27,10
+VNM,Southeast Asia,STATE,Program Support,Government,no,8,5
+VNM,Southeast Asia,TREAS,Economic Development,Enterprises,yes,8,3
+VNM,Southeast Asia,TREAS,Economic Development,Government,yes,4,1
+VNM,Southeast Asia,USAID,"Democracy, Human Rights, and Governance",Enterprises,yes,8,1
+VNM,Southeast Asia,USAID,Economic Development,Enterprises,yes,19,1
+VNM,Southeast Asia,USAID,Education and Social Services,Universities and Research Institutes,yes,4,1
+VNM,Southeast Asia,USAID,Health,NGO,yes,11,1
+VNM,Southeast Asia,USAID,Program Support,Enterprises,no,48,6
+VNM,Southeast Asia,USAID,Program Support,Government,no,12,8
+VUT,Pacific Islands,PC,Education and Social Services,Government,yes,0,6
+VUT,Pacific Islands,PC,Health,Government,yes,0,6
+WSM,Pacific Islands,PC,Education and Social Services,Government,yes,6,6
+WSM,Pacific Islands,PC,Environment,Government,yes,6,6
+WSM,Pacific Islands,USAID,Humanitarian Assistance,Church and Faith Based,yes,0,1

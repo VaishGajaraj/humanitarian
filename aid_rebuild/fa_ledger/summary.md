@@ -113,8 +113,8 @@ includes close-out payments on terminated awards; FY2026 is partial and lags.
 | Tonga | 13 (12) | 33 (20) | 14 (10) | 12 (9) | 7 (6) |
 | Kiribati, Republic of | 2 (4) | 5 (8) | 10 (5) | 8 (1) | 5 (0) |
 | Samoa | 8 (8) | 19 (12) | 6 (6) | 7 (7) | 7 (5) |
-| Tuvalu | 0 (1) | 1 (0) | 1 (2) | 1 (0) | 1 (1) |
 | Bhutan | 3 (1) | 6 (2) | 1 (1) | 1 (1) | 0 (0) |
+| Tuvalu | 0 (1) | 1 (0) | 1 (2) | 1 (0) | 1 (1) |
 
 In the six largest cuts (Philippines, Bangladesh, Nepal, Burma (Myanmar), Sri Lanka, Indonesia), activities with a disbursement,
 by managing agency (an activity is counted once per agency, category and partner type it touches):
@@ -132,3 +132,36 @@ by managing agency (an activity is counted once per agency, category and partner
 | HHS | 12 | 12 | 11 | 16 | 0 |
 | DOL | 5 | 4 | 6 | 5 | 0 |
 | DOT | 0 | 0 | 6 | 6 | 1 |
+
+## Programs still receiving money in FY2026 (live channels, no Program Support)
+
+Activity counts in `live_channels.csv` rows (an activity spanning categories counts in each), FY2026 to
+about August, with the FY2024 count for the same channels. These are the starting points for a restart.
+
+| Country | FY2026 | Same channels FY2024 | By agency, FY2026 |
+|---|---:|---:|---|
+| Philippines | 47 | 44 | STATE 19, PC 12, USAID 8, TREAS 5, DOD 2, AGR 1 |
+| Nepal | 44 | 42 | PC 18, MCC 10, STATE 9, USAID 5, AGR 1, DOT 1 |
+| Vietnam | 40 | 76 | STATE 23, PC 6, TREAS 4, USAID 4, DOD 2, DOI 1 |
+| Indonesia | 34 | 72 | MCC 12, STATE 10, PC 6, USAID 5, DOI 1 |
+| Bangladesh | 33 | 85 | STATE 19, USAID 8, TREAS 6 |
+| Burma (Myanmar) | 23 | 10 | STATE 19, USAID 4 |
+| Cambodia | 22 | 62 | STATE 11, PC 6, USAID 5 |
+| Mongolia | 20 | 20 | PC 6, TREAS 5, MCC 4, DOT 2, STATE 2, USAID 1 |
+| Sri Lanka | 18 | 24 | PC 6, STATE 6, TREAS 5, USAID 1 |
+| Thailand | 18 | 38 | STATE 11, PC 6, DOI 1 |
+| Samoa | 13 | 12 | PC 12, USAID 1 |
+| Papua New Guinea | 12 | 4 | STATE 7, TREAS 3, USAID 2 |
+| Tonga | 12 | 6 | PC 12 |
+| Vanuatu | 12 | 0 | PC 12 |
+| Laos | 10 | 17 | STATE 8, USAID 2 |
+| Palau | 9 | 9 | TREAS 5, STATE 4 |
+| Timor-Leste | 9 | 9 | PC 6, MCC 2, STATE 1 |
+| Fiji | 8 | 7 | PC 6, STATE 1, USAID 1 |
+| Malaysia | 8 | 14 | STATE 5, AGR 1, DOI 1, USAID 1 |
+| Maldives | 5 | 6 | TREAS 4, STATE 1 |
+| Micronesia, Federated States of | 4 | 0 | STATE 4 |
+| Marshall Islands | 3 | 2 | STATE 3 |
+| Solomon Islands | 3 | 3 | MCC 2, STATE 1 |
+| Kiribati, Republic of | 2 | 3 | MCC 2 |
+| Tuvalu | 1 | 0 | STATE 1 |

@@ -65,7 +65,29 @@ year (names and ids are not kept). Two readings:
 
 For a rebuild this means the State-managed, MCC and Peace Corps activities still running
 in each country are the live channels to build on; `summary.md` lists the counts by
-country.
+country. One caution: from July 2025 State took over about 1,500 USAID programs (claims
+a-oig-1504, b-022), and some activities are reported under State after that. Part of
+State's steadiness is relabelling, not new programming.
+
+## Live channels per country
+
+`../fa_ledger/live_channels.csv` lists, for each tracked country, every agency, US
+category and partner type with at least one activity that received money in FY2026, and
+`python -m hontology query rebuild PHL` shows them under `still_funded_fy2026`. Operating
+costs ("Program Support") are kept in the file but marked non-programmatic and left out of
+the dossier, because they keep offices running rather than deliver aid; they are a large
+share of what is still being paid.
+
+What the programmatic list shows (activity counts, FY2026 to about August):
+- **The Philippines (47), Nepal (44), Vietnam (40), Indonesia (34) and Bangladesh (33)**
+  have the most live programs. In Bangladesh most are State-managed health and
+  humanitarian grants (19 of 33); in the Philippines State is the largest share (19 of
+  47) with the Peace Corps next (12). In Nepal the Peace Corps (18) and the MCC compact
+  (10) lead; in Indonesia the MCC compact (12) and State (10).
+- **The Peace Corps is the live channel in the small Pacific states** (Samoa and Tonga
+  12 each), and in Mongolia and Sri Lanka alongside Treasury technical assistance.
+- **Myanmar's live programs are almost all State humanitarian and health grants through
+  NGOs and the UN** (19 of 23), the NGO channel the case history says carries a return.
 
 ## The crosswalk
 

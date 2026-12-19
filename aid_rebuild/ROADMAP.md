@@ -33,16 +33,16 @@ works?" Asia-Pacific allies and partners first. Public data only.
     USAID activities with any disbursement in the six largest cuts fell from 1,015
     (FY2024) to 85 (FY2026 to about August), while State's, MCC's and the Peace Corps'
     held up (`research/ledger.md`).
+  - Live channels per country (`fa_ledger/live_channels.csv`, `still_funded_fy2026` in
+    the dossier): the programs still receiving money in FY2026, operating costs set apart.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
    reports FY2026 by account.
-2. **A "live channels" list per country:** the State, MCC and Peace Corps activities still
-   disbursing in FY2026, by sector and partner type, as the starting points for a restart.
-3. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
+2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-4. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
+3. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
    policy staff: the first channel the record suggests, what it needs, and what is unknown.
 
 ## Not planned

@@ -155,3 +155,19 @@ def test_activity_totals_count_each_activity_once():
             biggest[k] = max(biggest[k], int(r["activities"]))
             summed[k] += int(r["activities"])
     assert total and all(biggest[k] <= v <= summed[k] for k, v in total.items())
+
+
+def test_live_channels_are_fy2026_activities_from_the_activity_table(g):
+    import csv
+    fa = ROOT / "aid_rebuild/fa_ledger"
+    with (fa / "activities.csv").open(encoding="utf-8") as fh:
+        acts = {(r["country_code"], r["managing_agency"], r["us_category"], r["partner_category"]): int(r["activities"])
+                for r in csv.DictReader(fh) if r["fiscal_year"] == "2026" and r["transaction"] == "disbursements"}
+    with (fa / "live_channels.csv").open(encoding="utf-8") as fh:
+        live = list(csv.DictReader(fh))
+    assert live
+    for r in live:
+        assert acts[(r["country_code"], r["managing_agency"], r["us_category"], r["partner_category"])] == int(r["activities_fy2026"]) > 0
+        assert (r["programmatic"] == "no") == (r["us_category"] == "Program Support")
+    d = aid.rebuild_dossier(g, "PHL", ROOT)
+    assert d["still_funded_fy2026"] and all(x["us_category"] != "Program Support" for x in d["still_funded_fy2026"])

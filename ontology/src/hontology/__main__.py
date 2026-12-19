@@ -102,7 +102,7 @@ def run(cmd, rest, store, root, role) -> int:
         kind, arg = rest[0], " ".join(rest[1:])
         show({"claim": lambda: claim_context(g, arg), "ready": lambda: readiness(g),
               "source": lambda: source_impact(g, arg), "area": lambda: area_events(g, arg),
-              "search": lambda: search(g, arg), "rebuild": lambda: aid.rebuild_dossier(g, arg),
+              "search": lambda: search(g, arg), "rebuild": lambda: aid.rebuild_dossier(g, arg, root),
               "lessons": lambda: aid.lessons(g), "channels": lambda: aid.channel_index(g, arg or None)}[kind]())
     else:
         print(__doc__)
