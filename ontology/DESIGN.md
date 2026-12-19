@@ -213,6 +213,14 @@ Answered on 18 Dec 2026:
    old, of mixed dates and meant to size labels, and the finding counts people from them
    without saying so. It needs that caveat, or a dated population source, before a post.
    The validation notes in `log/main.jsonl` name each page read.
+
+   Fixed on 19 Dec 2026 after a code review: the most recent check of each kind decides, so a
+   later failure takes `full` away and a later pass restores it (before, any earlier pass
+   counted for ever). Figures must match as whole numbers, so "40" no longer matches inside
+   "140" and "1%" not inside "91%". Rerun that day, people-dark's two figures (167 million,
+   40 countries) are not in its text; the 18 Dec pass had matched "40" inside "140". Its tier
+   was already none, so nothing published changed. A merge now checks each staged line's role
+   against the policy again.
 2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
    field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
    43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information
@@ -226,7 +234,9 @@ Answered on 18 Dec 2026:
 Still open:
 
 3. **Should the site views name their sources per finding**, instead of a whole sources
-   table? That would fix the over-wide sources on `sudan-fire`.
+   table? Done for `sudan-fire` on 19 Dec: a dataset may list the `rows` of a sources table
+   the finding rests on (the two Yale reports), and only those count as its sources. Other
+   views can do the same when they use a sources table.
 4. **Split "likely" into two labels?** For example "likely" for consistent sources and
    "searched" for novelty claims.
 5. **Try real Omnigraph?** It's worth it only if the graph grows past what plain files

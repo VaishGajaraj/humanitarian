@@ -158,8 +158,15 @@ def ingest(root: Path) -> Graph:
                         raise KeyError(f"{rel}: source {name!r} has no entry in SOURCE_ALIASES; map it once by hand")
                     for sid in SOURCE_ALIASES[name]:
                         if sid == "@rows":
+                            # Only the rows the finding rests on, when the view names them;
+                            # otherwise every row of the table.
+                            rows = ds.get("rows")
                             for target in g.out("FROM_SOURCE", path):
-                                g.link("STATED_IN", view["id"], target)
+                                if rows is None or target in rows:
+                                    g.link("STATED_IN", view["id"], target)
+                            missing = set(rows or []) - set(g.out("FROM_SOURCE", path))
+                            if missing:
+                                raise KeyError(f"{rel}: rows {sorted(missing)} are not in {path}")
                         else:
                             g.link("FROM_SOURCE", path, sid)
         for i, n in enumerate(sorted(view.get("notices", []), key=lambda n: n["date"]), 1):
