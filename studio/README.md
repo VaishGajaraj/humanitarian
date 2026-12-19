@@ -1,8 +1,9 @@
-# studio
+# studio: draft videos, threads and newsletter sections from findings
 
-Turns a merged finding into draft content: a vertical reel (1080 x 1920, voiced, with
-captions), a short thread and a newsletter section. It runs on free, open tools on any
-machine with Python and ffmpeg, and it never posts anything. Drafts land in
+studio turns a finding that has been merged into the repository into draft content: a
+vertical reel (a short phone video, 1080 x 1920, voiced, with captions), a short thread
+and a newsletter section. It runs on free, open tools on any machine with Python and
+ffmpeg (a free video tool), and it never posts anything. Drafts land in
 `posts/drafts/auto/`, and each public post still needs V.'s yes on the full text.
 
 ```
@@ -23,33 +24,36 @@ studio new --since origin/main~1 --reel # drafts for findings added or changed s
    the author and any sentence on a topic the author has ruled out (Israel and Gaza, his rule
    of 17 December 2026). No sentence is invented.
 3. **Checks every line against the finding** (`ground.py`). Each number and number word in a
-   draft must appear in the finding; coordinate pairs and ruled-out topics are refused. A draft
-   that fails is not written.
+   draft must appear in the finding. Coordinate pairs and ruled-out topics are refused. A
+   draft that fails is not written.
 4. **Draws the cards** (`frames.py`): the key figure large, counting up when it is a number,
    the sentence under it, the label as a coloured badge and the repository at the bottom. Text
    stays out of the top and bottom strips that the apps cover with their own buttons.
-5. **Voices it** (`voice.py`) with Kokoro-82M, an open model (Apache-2.0) that runs on the
-   CPU through kokoro-onnx. A 35-second reel takes about half a minute on four cores. A small
-   pronunciation table fixes names the model misreads (Sentinel-1B, UCDP, ESA).
-6. **Joins it** (`reel.py`) with ffmpeg: H.264 and AAC, 30 frames a second, loudness set
-   for phones, plus `captions.srt` and a `manifest.json` that records the finding, its digest,
-   the commit and `"published": false`.
+5. **Voices it** (`voice.py`) with Kokoro-82M, an open text-to-speech model (Apache-2.0
+   licence) that runs on the computer's main processor (CPU) through kokoro-onnx. A
+   35-second reel takes about half a minute on four cores. A small pronunciation table
+   fixes names the model misreads (Sentinel-1B, UCDP, ESA).
+6. **Joins it** (`reel.py`) with ffmpeg: H.264 video and AAC audio (standard formats), 30
+   frames a second, loudness set for phones. It also writes `captions.srt` (the subtitle
+   file) and a `manifest.json` that records the finding, its digest (a fingerprint of the
+   text), the commit and `"published": false`.
 7. **Optionally rewords** the lines with a language model (`llm.py`, `--rewrite`, off by
    default). Every rewritten line goes back through the same check; a line that adds anything
-   keeps the template wording. It uses the Anthropic API with server-side fallbacks enabled,
+   keeps the template wording. It uses the Anthropic API (an API is a way for programs to call a service) with server-side fallbacks enabled,
    and the model is set by `STUDIO_MODEL`.
 
 Every draft file passes `posts/check_claims.py` (labels and footnotes) and
-`tools/check_real_data.py`, which CI runs on `posts/drafts/` including `auto/`.
+`tools/check_real_data.py`. CI (the automatic checks run on every change) runs both on
+`posts/drafts/`, including `auto/`.
 
 The `studio` workflow runs the same steps in GitHub Actions when a findings file changes on
-main and keeps the result as a downloadable artifact for 30 days. It only reads the
+main, and keeps the result as a downloadable artifact for 30 days. It only reads the
 repository; it cannot post or schedule.
 
 ## Tools compared, prices checked 17 December 2026
 
-The stack here costs nothing to run. The table is what else exists, so that any paid step is
-a choice and not a default.
+The tools used here cost nothing to run. The table shows what else exists, so that any
+paid step is a choice and not a default.
 
 | Job | Used here (free) | Paid option | Price on the vendor's page | Notes |
 |---|---|---|---|---|
@@ -66,7 +70,7 @@ What publishing a reel would take, from each platform's developer pages:
 - **Instagram**: the Graph API publishes reels for professional accounts through a registered Meta
   app, with a daily cap on posts made through the API.
 - **TikTok**: until an app passes TikTok's audit, posts made through its API are private to the
-  account; it can instead upload a draft that the owner finishes in the TikTok app.
+  account. It can instead upload a draft that the owner finishes in the TikTok app.
 - **YouTube Shorts**: an upload through the YouTube Data API, with a Google Cloud project.
 
 None of these is set up, and none will be without the owner's say.
@@ -74,7 +78,7 @@ None of these is set up, and none will be without the owner's say.
 ## Why no generated footage
 
 Image and video generators make pictures of things that did not happen. For reporting on real
-harm that breaks the repository's first rule, that everything comes from real public data.
+harm, that breaks the repository's first rule: everything comes from real public data.
 The visuals here are text and figures from the finding itself. The next step is charts and
 maps drawn from the ledgers' own tables (counts per country and quarter), never imagery of a
 place or a person.
@@ -85,5 +89,5 @@ place or a person.
 cd studio && python -m pytest -q
 ```
 
-They run on the repository's real findings and on short inline strings; a reel renders with a
+They run on the repository's real findings and on short inline strings. A reel renders with a
 silent voice when the Kokoro model is not installed.

@@ -1,7 +1,11 @@
 # common: shared parts for every project in this repository (`hcommon`)
 
-Small, tested modules that more than one research question needs. Each takes its
-network access as an argument, so tests run offline and callers choose how to fetch.
+This folder is a small Python package, `hcommon`, that every research project here
+shares. It holds the pieces more than one project needs (time periods, map grids,
+downloads, safety checks, statistics), so each is written and tested once.
+
+Each module takes its network access as an argument. So tests run offline, and the
+calling code chooses how to fetch.
 
 ```
 pip install -e ./common            # standard library only
@@ -26,8 +30,17 @@ pip install -e "./common[vision]"  # torch, transformers, pillow, for text in ph
 | `hcommon.compare` | Join two country-by-quarter ledgers and mark where both were dark (free radar and flight tracking, coverage and events). |
 | `hcommon.stats` | Treated-minus-control gaps, difference in differences, a year-resampling bootstrap, rank correlation, within-group slopes with a permutation test, two-way fixed-effect slopes with a unit bootstrap, and a within-unit permutation test of treated days against a unit's own control days. |
 
+Words in the table: S3 is Amazon's file storage, where AWS (Amazon Web Services) hosts
+free public datasets. netCDF4 is a common file format for gridded climate data. CHIRPS is
+an open rainfall record (Climate Hazards Group InfraRed Precipitation with Station data).
+UCDP is the Uppsala Conflict Data Program, which keeps a hand-checked record of armed
+conflict events. "Atomically" means a file is either fully written or not written at
+all, never left half-done. A ledger here is a table by country and quarter; "dark"
+means a place and quarter that a source did not cover.
+
 Used by [`gapwatch/`](../gapwatch/), [`climate_extremism/`](../climate_extremism/) and [`adsb_ledger/`](../adsb_ledger/).
 
 A note for anyone adding a project: do not list `hcommon` as a dependency in a
-`pyproject.toml`. It is not on PyPI, and naming it there would let pip look for a
-package of that name on the public index. Install it from this folder instead.
+`pyproject.toml`. It is not on PyPI (the public Python package index), and naming it
+there would let pip look for a package of that name on the public index. Install it
+from this folder instead.
