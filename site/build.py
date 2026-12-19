@@ -721,10 +721,43 @@ def render_table(spec: dict, data: Dataset, table_id: str) -> str:
             f'{source_line(data)}</figure>')
 
 
+def where_holds(row: dict, where: dict) -> bool:
+    """A stat's `where`: a plain value must be equal, a list means any of these, and a rule
+    such as {"lte": 2021} is read as a dataset filter on that column."""
+    for column, want in where.items():
+        if isinstance(want, list):
+            if str(row.get(column)) not in {str(v) for v in want}:
+                return False
+        elif isinstance(want, dict):
+            if not matches(row, {"column": column, **want}):
+                return False
+        elif str(row.get(column)) != str(want):
+            return False
+    return True
+
+
 def stat_value(item: dict, datasets: dict[str, Dataset]):
+    """One headline figure from a dataset. `agg` is first (default), min, max, sum, mean, count
+    or count_distinct. With `ratio` ({"num": col, "den": col, "by": col}) the rows are grouped
+    by `by`, each group gives sum(num) / sum(den), and `agg` picks among the groups: the
+    area-weighted share of each quarter, then its lowest or highest, for example."""
     data = datasets[item["dataset"]]
-    rows = [r for r in data.rows if all(str(r.get(k)) == str(v) for k, v in item.get("where", {}).items())]
+    rows = [r for r in data.rows if where_holds(r, item.get("where", {}))]
     agg = item.get("agg", "first")
+    if "ratio" in item:
+        spec, groups = item["ratio"], {}
+        for r in rows:
+            num, den = r.get(spec["num"]), r.get(spec["den"])
+            if isinstance(num, (int, float)) and isinstance(den, (int, float)):
+                pair = groups.setdefault(str(r.get(spec["by"])), [0.0, 0.0])
+                pair[0] += num
+                pair[1] += den
+        values = [a / b for a, b in groups.values() if b]
+        if not values:
+            raise ViewError(f"stat {item['label']!r}: no groups with a denominator in {data.path}")
+        if agg == "first":
+            raise ViewError(f"stat {item['label']!r}: a ratio over groups needs agg min, max or mean")
+        return {"max": max, "min": min, "mean": lambda v: sum(v) / len(v)}[agg](values)
     if agg in ("count", "count_distinct"):
         present = [r.get(item["col"]) for r in rows if r.get(item["col"]) not in (None, "")]
         if not present:
@@ -737,7 +770,7 @@ def stat_value(item: dict, datasets: dict[str, Dataset]):
         if len(values) != 1:
             raise ViewError(f"stat {item['label']!r}: {len(values)} rows match; narrow 'where'")
         return values[0]
-    return {"max": max, "min": min, "sum": sum, "count": len}[agg](values)
+    return {"max": max, "min": min, "sum": sum, "count": len, "mean": lambda v: sum(v) / len(v)}[agg](values)
 
 
 def render_stats(items: list[dict], datasets: dict[str, Dataset]) -> str:
@@ -783,7 +816,7 @@ def check_prose(view: dict, docs_text: str) -> None:
               *view.get("caveats", [])]
     fields += [c.get("title", "") + " " + c.get("caption", "") for c in view.get("charts", [])]
     fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
-    fields += [s["label"] for s in view.get("stats", [])]
+    fields += [s["label"] for s in view.get("stats", []) + view.get("checks", [])]
     fields += [n["text"] for n in view.get("notices", [])]
     for text in fields:
         assert_no_coordinates_in_text(text, f"view {view['id']}")
@@ -940,6 +973,9 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
                       f'<p>Missing: {", ".join(f"<code>{esc(m)}</code>" for m in missing)}</p></div>')
     if view.get("stats") and not missing:
         blocks.append(render_stats(view["stats"], datasets))
+    if not missing:
+        for item in view.get("checks", []):
+            stat_value(item, datasets)  # a check that no longer computes fails the build
     for n, chart in enumerate(view.get("charts", [])):
         data = datasets.get(chart["dataset"])
         if data is None:

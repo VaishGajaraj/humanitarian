@@ -17,10 +17,10 @@ from hcommon.safety import FORBIDDEN_KEYS, assert_no_coordinates_in_text
 LABELS = ("confirmed", "likely", "unverified")
 SOURCE_KINDS = ("investigation", "data_catalogue", "official", "reference",
                 "news", "advocacy", "analysis", "doctrine", "law", "history")
-# The US foreign-assistance framework objectives (State, 2006), used as the sector facet
-# for aid channels; "multi" is a whole-country program that spans several.
-AID_SECTORS = ("peace_security", "governing_justly", "investing_in_people", "economic_growth",
-               "humanitarian", "multi")
+# Sector facet for aid channels: ForeignAssistance.gov's US categories (the current
+# Standardized Program Structure), plus "multi" for a whole-country program.
+AID_SECTORS = ("peace_security", "democracy_governance", "health", "education_social", "economic_development",
+               "environment", "humanitarian", "program_support", "multi_sector", "multi")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL = re.compile(r"^https://\S+$")
 PATH = re.compile(r"^[\w./-]+$")
@@ -142,7 +142,12 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("quote", "text", required=False),
         P("note", "text", required=False),
         P("rechecked", "date", required=False, doc="Day a second reader reopened the source and compared the claim."),
-        P("recheck_result", "enum", required=False, values=("pass", "partial", "fail")),
+        P("recheck_result", "enum", required=False, values=("pass", "corrected", "partial", "fail"),
+          doc="corrected: the recheck found a detail wrong and the claim text was rewritten to what the page says."),
+        P("donor", "str", required=False, doc="For a flow claim: the donor, ISO3 (CHN, USA, AUS ...)."),
+        P("flow", "enum", required=False, values=("disbursed", "committed", "pledged", "announced")),
+        P("amount_usd", "float", required=False),
+        P("years", "text", required=False),
     )),
     ObjectType("Capability", "Something aid needs that is hard to rebuild once lost: staff, partners, data, consent ...", (
         P("id", "str", key=True),
@@ -155,9 +160,15 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("sector", "enum", values=AID_SECTORS),
         P("mechanism", "text"),
         P("partner_kind", "enum", values=("ngo", "un_multilateral", "host_government", "us_direct", "dod", "mixed")),
-        P("status", "enum", values=("operating", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted")),
+        P("status", "enum", values=("operating", "reduced", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted")),
         P("since", "text", doc="When the current status began: YYYY, YYYY-MM or YYYY-MM-DD."),
         P("note", "text", required=False),
+        P("obl_base", "float", required=False, doc="Measured channels: mean FY2023-FY2024 obligations, constant dollars."),
+        P("obl_2025", "float", required=False),
+        P("obl_2026_to_date", "float", required=False, doc="Partial fiscal year."),
+        P("disb_2024", "float", required=False),
+        P("disb_2025", "float", required=False),
+        P("change_pct", "float", required=False, doc="FY2025 obligations against the baseline."),
     )),
     ObjectType("AidChange", "A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.", (
         P("id", "str", key=True),
@@ -203,7 +214,8 @@ LINKS: dict[str, LinkType] = {l.name: l for l in [
     LinkType("DISAGREES", "Claim", "Claim", "Another claim that gives a different figure or verdict."),
     LinkType("CHANNEL_IN", "Channel", "Area", "", min_out=1, max_out=1),
     LinkType("NEEDS", "Channel", "Capability", "What restarting this channel depends on."),
-    LinkType("CHANNEL_EVIDENCE", "Channel", "Claim", "Claims that show the channel and its status.", min_out=1),
+    LinkType("CHANNEL_EVIDENCE", "Channel", "Claim", "Claims that show the channel and its status. A channel needs this or MEASURED_IN."),
+    LinkType("MEASURED_IN", "Channel", "Dataset", "The committed table a measured channel's numbers and status come from.", max_out=1),
     LinkType("CHANGE_OF", "AidChange", "Channel", "", min_out=1, max_out=1),
     LinkType("CHANGE_EVIDENCE", "AidChange", "Claim", "", min_out=1),
     LinkType("CASE_IN", "Case", "Area", "", min_out=1, max_out=1),

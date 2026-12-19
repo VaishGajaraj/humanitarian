@@ -5,7 +5,7 @@
   "title": "How far a clue search narrows a city",
   "question": "If an analyst names every landmark visible in a piece of verified footage, how many places in the city match them all on open map data?",
   "finding": {
-    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of verified events and ten or fewer for a fifth to a half. It turns a city into a short list to check on imagery, not into coordinates.",
+    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of verified events and ten or fewer for a fifth to a half (8% to 22% and 28% to 71% with the current version of the tool). It turns a city into a short list to check on imagery, not into coordinates.",
     "short": "A clue search turns a city into a short list to check; it rarely places footage on its own.",
     "label": "confirmed",
     "scope": "for these three cities",
@@ -20,116 +20,39 @@
     "A fourth test read names off signs in 110 street photos. 18 gave a line worth looking up, all dashcam overlays, photo credits or short codes, and none matched a place, so sign reading neither helped nor was ruled out."
   ],
   "datasets": [
-    {
-      "id": "events",
-      "path": "geolocate/results/rerun_17dec/all_clues.csv",
-      "filter": [
-        {
-          "column": "source",
-          "equals": "event"
-        }
-      ],
-      "derive": [
-        {
-          "op": "rename",
-          "out": "clues",
-          "column": "vocab",
-          "values": {
-            "all": "Physical and signed",
-            "physical": "Physical only"
-          }
-        }
-      ],
-      "columns": [
-        "city",
-        "clues",
-        "points",
-        "with_a_clue",
-        "median_clues",
-        "median_sites",
-        "share_1",
-        "share_le10",
-        "share_le100"
-      ],
-      "source": "Overture Maps release 2026-12-16.0; footage geolocated by Bellingcat and the Centre for Information Resilience"
-    }
+    {"id": "events", "path": "geolocate/results/rerun_17dec/all_clues.csv",
+     "filter": [{"column": "source", "equals": "event"}],
+     "derive": [{"op": "rename", "out": "clues", "column": "vocab", "values": {"all": "Physical and signed", "physical": "Physical only"}}],
+     "columns": ["city", "clues", "points", "with_a_clue", "median_clues", "median_sites", "share_1", "share_le10", "share_le100"],
+     "source": "Overture Maps release 2026-12-16.0; footage geolocated by Bellingcat and the Centre for Information Resilience"}
   ],
   "charts": [
-    {
-      "type": "bars",
-      "dataset": "events",
-      "category": "city",
-      "group": "clues",
-      "value": "share_le10",
-      "x_max": 1,
-      "category_label": "City",
-      "group_label": "Clues",
-      "value_label": "Events narrowed to 10 or fewer sites",
-      "title": "Share of verified events narrowed to ten or fewer candidate sites",
-      "caption": "Kharkiv, Kyiv and Mykolaiv, with every clue a perfect analyst could name."
-    }
+    {"type": "bars", "dataset": "events", "category": "city", "group": "clues", "value": "share_le10", "x_max": 1,
+     "category_label": "City", "group_label": "Clues", "value_label": "Events narrowed to 10 or fewer sites",
+     "title": "Share of verified events narrowed to ten or fewer candidate sites",
+     "caption": "Kharkiv, Kyiv and Mykolaiv, with every clue a perfect analyst could name."}
   ],
   "tables": [
-    {
-      "dataset": "events",
-      "title": "Every measure, by city and clue set",
-      "columns": [
-        {
-          "col": "city",
-          "label": "City"
-        },
-        {
-          "col": "clues",
-          "label": "Clues"
-        },
-        {
-          "col": "points",
-          "label": "Events",
-          "format": "int"
-        },
-        {
-          "col": "median_sites",
-          "label": "Median sites left",
-          "format": "num1"
-        },
-        {
-          "col": "share_1",
-          "label": "One site",
-          "format": "pct"
-        },
-        {
-          "col": "share_le10",
-          "label": "10 or fewer",
-          "format": "pct"
-        },
-        {
-          "col": "share_le100",
-          "label": "100 or fewer",
-          "format": "pct"
-        }
-      ]
-    }
+    {"dataset": "events", "title": "Every measure, by city and clue set",
+     "columns": [{"col": "city", "label": "City"}, {"col": "clues", "label": "Clues"},
+                 {"col": "points", "label": "Events", "format": "int"},
+                 {"col": "median_sites", "label": "Median sites left", "format": "num1"},
+                 {"col": "share_1", "label": "One site", "format": "pct"},
+                 {"col": "share_le10", "label": "10 or fewer", "format": "pct"},
+                 {"col": "share_le100", "label": "100 or fewer", "format": "pct"}]}
   ],
   "method": [
-    {
-      "path": "geolocate/README.md",
-      "text": "How the clue search works and what it is for"
-    },
-    {
-      "path": "geolocate/results/rerun_17dec/RUN.md",
-      "text": "Settings of the current run"
-    }
+    {"path": "geolocate/README.md", "text": "How the clue search works and what it is for"},
+    {"path": "geolocate/results/rerun_17dec/RUN.md", "text": "Settings of the current run"}
+  ],
+  "checks": [
+    {"label": "One site left, lowest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_1", "agg": "min", "format": "pct"},
+    {"label": "One site left, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_1", "agg": "max", "format": "pct"},
+    {"label": "Ten or fewer sites, lowest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "min", "format": "pct"},
+    {"label": "Ten or fewer sites, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "max", "format": "pct"}
   ],
   "sources": [
-    {
-      "name": "Overture Maps, release 2026-12-16.0",
-      "url": "https://overturemaps.org/",
-      "link_text": "site"
-    },
-    {
-      "name": "Geolocated footage, Bellingcat and the Centre for Information Resilience",
-      "url": "https://www.bellingcat.com/",
-      "link_text": "Bellingcat"
-    }
+    {"name": "Overture Maps, release 2026-12-16.0", "url": "https://overturemaps.org/", "link_text": "site"},
+    {"name": "Geolocated footage, Bellingcat and the Centre for Information Resilience", "url": "https://www.bellingcat.com/", "link_text": "Bellingcat"}
   ]
 }

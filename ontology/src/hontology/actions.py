@@ -146,16 +146,16 @@ def _site_build(root: Path):
     return mod
 
 
-@action("verify_stats", "Recompute a finding's headline figures from its committed datasets, with the site's own code, "
-        "and record whether each figure appears in the finding's text.", [P("finding", "str"), P("date", "date")],
+@action("verify_stats", "Recompute a finding's headline figures (its view's stats and checks) from its committed datasets, "
+        "with the site's own code, and record whether each figure appears in the finding's text.", [P("finding", "str"), P("date", "date")],
         refs={"finding": "Finding"})
 def verify_stats(g, p, root):
     import json
     view_path = root / "site" / "views" / f"{p['finding']}.json"
     repo_file(root, f"site/views/{p['finding']}.json")
     view = json.loads(view_path.read_text(encoding="utf-8"))
-    stats = view.get("stats", [])
-    if not stats:
+    stats, checks = view.get("stats", []), view.get("checks", [])
+    if not stats and not checks:
         raise PreconditionError(f"{p['finding']} has no figures to recompute")
     build = _site_build(root)
     names, loaded = build.Names(), {}
@@ -163,14 +163,18 @@ def verify_stats(g, p, root):
         loaded[ds["id"]] = build.load_dataset(ds, names, loaded)
     f = g.get("Finding", p["finding"])
     words = " ".join([f["text"]] + f.get("caveats", []))
-    lines, stated = [], 0
-    for s in stats:
+    lines, stated, missed = [], 0, 0
+    # A stat is a page tile the text may or may not quote; a check is a figure the finding
+    # states, so every check must be found, and a missing one means text and data disagree.
+    for s, kind in [(s, "stat") for s in stats] + [(c, "check") for c in checks]:
         shown = build.fmt(build.stat_value(s, loaded), s.get("format", "auto"))
         hit = figure_in(shown, words)
         stated += hit
+        missed += kind == "check" and not hit
         lines.append(f"{s['label']}: {shown} ({'in the text' if hit else 'not in the text'})")
-    result = "pass" if stated else "not_stated"
-    note = f"Recomputed {len(stats)} figure(s) from the committed datasets; {stated} appear in the text. " + "; ".join(lines)
+    result = "fail" if missed else "pass" if stated else "not_stated"
+    note = (f"Recomputed {len(stats) + len(checks)} figure(s) from the committed datasets; {stated} appear in the "
+            f"text" + (f", and {missed} of the {len(checks)} it states do not" if missed else "") + ". " + "; ".join(lines))
     return record_validation(g, {"finding": p["finding"], "date": p["date"], "method": "recomputed_from_dataset",
                                  "result": result, "note": note, "doc": f"site/views/{p['finding']}.json"}, root)
 

@@ -94,7 +94,11 @@ node Claim {
   quote: String?,
   note: String?,
   rechecked: Date?,
-  recheck_result: String? @check(in ["pass", "partial", "fail"])
+  recheck_result: String? @check(in ["pass", "corrected", "partial", "fail"]),
+  donor: String?,
+  flow: String? @check(in ["disbursed", "committed", "pledged", "announced"]),
+  amount_usd: F64?,
+  years: String?
 }
 
 // Something aid needs that is hard to rebuild once lost: staff, partners, data, consent ...
@@ -108,12 +112,18 @@ node Capability {
 node Channel {
   id: String @key,
   name: String,
-  sector: String @check(in ["peace_security", "governing_justly", "investing_in_people", "economic_growth", "humanitarian", "multi"]),
+  sector: String @check(in ["peace_security", "democracy_governance", "health", "education_social", "economic_development", "environment", "humanitarian", "program_support", "multi_sector", "multi"]),
   mechanism: String,
   partner_kind: String @check(in ["ngo", "un_multilateral", "host_government", "us_direct", "dod", "mixed"]),
-  status: String @check(in ["operating", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted"]),
+  status: String @check(in ["operating", "reduced", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted"]),
   since: String,
-  note: String?
+  note: String?,
+  obl_base: F64?,
+  obl_2025: F64?,
+  obl_2026_to_date: F64?,
+  disb_2024: F64?,
+  disb_2025: F64?,
+  change_pct: F64?
 }
 
 // A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.
@@ -189,8 +199,11 @@ edge CHANNEL_IN: Channel -> Area @card(1..1)
 // What restarting this channel depends on.
 edge NEEDS: Channel -> Capability @card(0..)
 
-// Claims that show the channel and its status.
-edge CHANNEL_EVIDENCE: Channel -> Claim @card(1..)
+// Claims that show the channel and its status. A channel needs this or MEASURED_IN.
+edge CHANNEL_EVIDENCE: Channel -> Claim @card(0..)
+
+// The committed table a measured channel's numbers and status come from.
+edge MEASURED_IN: Channel -> Dataset @card(0..1)
 
 edge CHANGE_OF: AidChange -> Channel @card(1..1)
 

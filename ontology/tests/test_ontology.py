@@ -85,20 +85,20 @@ def test_post_guardrail_needs_a_current_passing_check(store):
 
 def test_checked_means_rerun_plus_cited_source(store):
     g = store.main()
-    # radar-world's figures were recomputed but are not stated in its text, and no source was reread
-    assert A.tier(g, "radar-world") is None
+    # radar-world's text now states the figures its checks recompute, and its sources were reread
+    assert A.tier(g, "radar-world") == "full"
     # people-dark's figures pass, but rereading its cited source turned up a missing caveat
     assert A.tier(g, "people-dark") is None
     assert "its latest reread of its cited source failed" in A.publishable(g, "people-dark")
     # one kind alone counts, at the lower tier, only where the other is recorded as not possible
-    edits = A.run("record_validation", {"finding": "geolocate", "date": "2026-12-19", "method": "citation_reread",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "citation_reread",
                                         "result": "pass", "note": "test"}, g, ROOT)
     one = A.apply(g, edits)
-    assert A.tier(one, "geolocate") is None
-    assert "no passing rerun of its figures, and none recorded as not possible" in A.publishable(one, "geolocate")
-    edits = A.run("record_validation", {"finding": "geolocate", "date": "2026-12-19", "method": "rerun_from_source",
+    assert A.tier(one, "sudan-fire") is None
+    assert "no passing rerun of its figures, and none recorded as not possible" in A.publishable(one, "sudan-fire")
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "rerun_from_source",
                                         "result": "not_possible", "note": "test"}, one, ROOT)
-    assert A.tier(A.apply(one, edits), "geolocate") == "single"
+    assert A.tier(A.apply(one, edits), "sudan-fire") == "single"
 
 
 def test_branch_stage_diff_merge(store):
@@ -183,3 +183,16 @@ def test_a_source_table_counts_only_the_rows_a_finding_names(store):
     assert "yale-hrl-2026-03-razing" in ids and "yale-hrl-2024-10-kutum" in ids
     assert "cir-2026-04-south-kordofan" not in ids
     assert "sudan-fire" not in source_impact(g, "cir-2026-04-south-kordofan")["findings"]
+
+
+def test_a_stated_figure_the_data_no_longer_gives_fails_the_rerun(store):
+    g = store.main()
+    edits = A.run("verify_stats", {"finding": "geolocate", "date": "2026-12-19"}, g, ROOT)
+    assert [e["props"]["result"] for e in edits if e["op"] == "put"] == ["pass"]
+    # same data, but a text that no longer states the figures its checks recompute
+    changed = g.copy()
+    changed.objects[("Finding", "geolocate")]["text"] = "A clue search rarely places footage on its own."
+    changed.objects[("Finding", "geolocate")]["caveats"] = []
+    edits = A.run("verify_stats", {"finding": "geolocate", "date": "2026-12-19"}, changed, ROOT)
+    put = [e["props"] for e in edits if e["op"] == "put"][0]
+    assert put["result"] == "fail" and "4 of the 4 it states do not" in put["note"]

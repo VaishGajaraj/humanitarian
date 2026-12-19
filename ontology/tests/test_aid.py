@@ -33,7 +33,7 @@ def test_every_claim_has_one_source_with_an_https_address(g):
 def test_every_channel_change_and_lesson_rests_on_claims(g):
     assert g.validate() == []
     for chid in g.all("Channel"):
-        assert g.out("CHANNEL_EVIDENCE", chid)
+        assert g.out("CHANNEL_EVIDENCE", chid) or g.out("MEASURED_IN", chid)
     for xid in g.all("AidChange"):
         assert g.out("CHANGE_EVIDENCE", xid)
     for lid in g.all("Lesson"):
@@ -45,7 +45,7 @@ def test_rechecks_name_real_claims_and_raise_tiers(g):
     for c in checks:
         claim = g.get("Claim", c["claim"])
         assert claim["rechecked"] == c["date"]
-        read, rerun = claim["label"] == "confirmed", c["result"] == "pass"
+        read, rerun = claim["label"] == "confirmed", c["result"] in ("pass", "corrected")
         expected = "standard" if read and rerun else "lower" if read or rerun else "unchecked"
         assert aid.claim_tier(g, c["claim"]) == expected
 
@@ -80,3 +80,29 @@ def test_no_claim_touches_topics_the_owner_ruled_out():
     text = (DATA / "claims.jsonl").read_text(encoding="utf-8").lower()
     for word in ("israel", "gaza", "west bank"):
         assert word not in text
+
+
+def test_measured_channels_match_the_committed_table(g):
+    import csv
+    with (ROOT / "aid_rebuild/fa_ledger/measured_channels.csv").open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    measured = [c for c in g.all("Channel") if g.out("MEASURED_IN", c)]
+    assert len(measured) == len(rows)
+    for r in rows:
+        ch = g.get("Channel", f"{r['country_code'].lower()}:fa:{r['us_category']}")
+        ratio = float(r["obl_2025"]) / float(r["obl_base"])
+        want = "operating" if ratio >= 0.75 else "reduced" if ratio >= 0.10 else "terminated"
+        assert ch["status"] == r["status"] == want
+
+
+def test_dossier_reports_other_donors_and_measured_us_obligations(g):
+    d = aid.rebuild_dossier(g, "PHL")
+    assert d["us_obligations_measured"]["obl_base"] > d["us_obligations_measured"]["obl_2025"] > 0
+    assert any(f["donor"] == "CHN" for f in d["other_donor_flows"])
+
+
+def test_corrected_claims_keep_their_original_text_in_the_recheck_log():
+    checks = json.loads((DATA / "rechecks.json").read_text(encoding="utf-8"))
+    for c in checks:
+        if c["result"] == "corrected":
+            assert c["original"] and c["original"] != ""

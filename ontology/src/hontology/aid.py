@@ -19,6 +19,7 @@ for an outside claim the "rerun" is a second reader reopening the source.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -28,20 +29,26 @@ from .graph import Graph
 from .schema import DAY
 
 DATA = "aid_rebuild/data"
+LEDGER = "aid_rebuild/fa_ledger"
+MEASURED = f"{LEDGER}/measured_channels.csv"
+FA_SOURCE = "foreignassistance-gov-usg-sector"
 
 AREA_NAMES = {
     "AFG": "Afghanistan", "BEL": "Belgium", "BGD": "Bangladesh", "BOL": "Bolivia", "ECU": "Ecuador",
     "FJI": "Fiji", "HTI": "Haiti", "IDN": "Indonesia", "IRQ": "Iraq", "JAM": "Jamaica", "JPN": "Japan",
     "KHM": "Cambodia", "LAO": "Laos", "LKA": "Sri Lanka", "MMR": "Myanmar (Burma)", "NER": "Niger",
     "NPL": "Nepal", "PHL": "Philippines", "PNG": "Papua New Guinea", "RUS": "Russia", "USA": "United States",
-    "VNM": "Vietnam",
+    "VNM": "Vietnam", "THA": "Thailand", "TLS": "Timor-Leste", "SLB": "Solomon Islands", "VUT": "Vanuatu",
+    "MNG": "Mongolia",
 }
 REGIONS = {
-    "REGION/southeast-asia": ("Southeast Asia", ("PHL", "IDN", "VNM", "KHM", "MMR", "LAO")),
-    "REGION/pacific-islands": ("Pacific Islands", ("PNG", "FJI")),
+    "REGION/southeast-asia": ("Southeast Asia", ("PHL", "IDN", "VNM", "THA", "KHM", "LAO", "MMR", "TLS", "MYS")),
+    "REGION/pacific-islands": ("Pacific Islands", ("PNG", "SLB", "FJI", "VUT", "WSM", "TON", "KIR", "FSM", "PLW", "MHL", "TUV", "NRU")),
+    "REGION/south-asia": ("South Asia", ("BGD", "LKA", "NPL", "MDV", "BTN")),
+    "REGION/east-asia": ("East Asia", ("MNG",)),
     "REGION/europe": ("Europe", ()),
 }
-PLACE_ALIASES = {"Southeast Asia": "REGION/southeast-asia", "Pacific Islands": "REGION/pacific-islands",
+PLACE_ALIASES = {"Southeast Asia": "REGION/southeast-asia", "Pacific Islands": "REGION/pacific-islands", "South Asia": "REGION/south-asia",
                  "EUR": "REGION/europe", "GLOBAL": "GLOBAL"}
 US_ACTORS = {"United States", "USAID"}
 
@@ -64,13 +71,13 @@ def area_id(place: str) -> str:
     raise KeyError(f"{DATA}/claims.jsonl: place {place!r} has no area; add it to AREA_NAMES or PLACE_ALIASES")
 
 
-def put_area(g: Graph, aid: str) -> None:
+def put_area(g: Graph, aid: str, name: str | None = None) -> None:
     if aid == "GLOBAL":
         g.put("Area", {"id": aid, "level": "global", "name": "Worldwide"})
     elif aid in REGIONS:
         g.put("Area", {"id": aid, "level": "region", "name": REGIONS[aid][0]})
     elif g.get("Area", aid) is None:
-        g.put("Area", {"id": aid, "level": "country", "name": AREA_NAMES[aid]})
+        g.put("Area", {"id": aid, "level": "country", "name": AREA_NAMES.get(aid) or name})
 
 
 def source_id(url: str) -> str:
@@ -95,9 +102,12 @@ def ingest_aid(g: Graph, root: Path) -> None:
     checks = {c["claim"]: c for c in read_json(root, "rechecks.json")}
     for r in rows:
         chk = checks.get(r["id"], {})
+        amount = r.get("amount_usd")
         g.put("Claim", {"id": r["id"], "text": r["text"], "kind": r["kind"], "label": r["label"], "period": r["period"] or "undated",
                         "sector": r.get("sector"), "quote": r.get("quote"), "note": r.get("note"),
-                        "rechecked": chk.get("date"), "recheck_result": chk.get("result")})
+                        "rechecked": chk.get("date"), "recheck_result": chk.get("result"),
+                        "donor": r.get("donor"), "flow": r.get("flow"), "years": r.get("years"),
+                        "amount_usd": float(amount) if amount is not None else None})
         g.link("CLAIM_FROM", r["id"], source_id(r["url"]))
         for place in r["place"].split(";"):
             aid = area_id(place)
@@ -107,6 +117,7 @@ def ingest_aid(g: Graph, root: Path) -> None:
         for other in r.get("disagrees_with", []):
             g.link("DISAGREES", r["id"], other)
 
+    ingest_measured(g, root)
     for c in read_json(root, "capabilities.json"):
         g.put("Capability", {"id": c["id"], "name": c["name"], "rebuild_note": c["rebuild_note"]})
     for ch in read_json(root, "channels.json"):
@@ -117,6 +128,9 @@ def ingest_aid(g: Graph, root: Path) -> None:
             g.link("NEEDS", ch["id"], cap)
         for cid in ch["evidence"]:
             g.link("CHANNEL_EVIDENCE", ch["id"], cid)
+    for chid in g.all("Channel"):
+        if not g.out("CHANNEL_EVIDENCE", chid) and not g.out("MEASURED_IN", chid):
+            raise ValueError(f"channel {chid!r} has neither a claim nor a measured table behind it")
     for x in read_json(root, "changes.json"):
         g.put("AidChange", {"id": x["id"], "kind": x["kind"], "when": x["when"], "actor": x["actor"],
                             "amount_usd": float(x["amount_usd"]) if "amount_usd" in x else None, "note": x.get("note")})
@@ -141,11 +155,35 @@ def ingest_aid(g: Graph, root: Path) -> None:
             g.link("DRAWN_FROM", l["id"], case)
 
 
+def ingest_measured(g: Graph, root: Path) -> None:
+    """Channels measured from ForeignAssistance.gov's own data (aid_rebuild/fa_ledger)."""
+    path = root / MEASURED
+    if not path.exists():
+        return
+    prov = json.loads((root / LEDGER / "provenance.json").read_text(encoding="utf-8"))
+    g.put("Source", {"id": FA_SOURCE, "kind": "data_catalogue", "name": prov["dataset"], "publisher": prov["publisher"],
+                     "url": prov["url"], "label": "confirmed"})
+    with path.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    g.put("Dataset", {"path": MEASURED, "columns": list(rows[0]), "rows": len(rows)})
+    g.link("FROM_SOURCE", MEASURED, FA_SOURCE)
+    nums = ("obl_base", "obl_2025", "obl_2026_to_date", "disb_2024", "disb_2025", "change_pct")
+    for r in rows:
+        chid = f"{r['country_code'].lower()}:fa:{r['us_category']}"
+        g.put("Channel", {"id": chid, "name": f"US {r['us_category'].replace('_', ' ')} aid, {r['country_name']}",
+                          "sector": r["us_category"], "mechanism": "All US agencies, as reported to ForeignAssistance.gov",
+                          "partner_kind": "mixed", "status": r["status"], "since": "FY2025",
+                          **{k: float(r[k]) for k in nums}})
+        put_area(g, r["country_code"], r["country_name"])
+        g.link("CHANNEL_IN", chid, r["country_code"])
+        g.link("MEASURED_IN", chid, MEASURED)
+
+
 # ---------------------------------------------------------------------- tiers
 def claim_tier(g: Graph, cid: str) -> str:
     c = g.get("Claim", cid)
     read = c["label"] == "confirmed"
-    rerun = c.get("recheck_result") == "pass"
+    rerun = c.get("recheck_result") in ("pass", "corrected")
     return "standard" if read and rerun else "lower" if read or rerun else "unchecked"
 
 
@@ -179,7 +217,8 @@ def _channel(g: Graph, chid: str) -> dict:
     changes = sorted((dict(g.get("AidChange", x), id=x) for x in g.into("CHANGE_OF", chid)), key=lambda x: x["when"])
     return {"id": chid, "name": ch["name"], "sector": ch["sector"], "status": ch["status"], "since": ch["since"],
             "mechanism": ch["mechanism"], "partner_kind": ch["partner_kind"], "note": ch.get("note"),
-            "needs": g.out("NEEDS", chid), "changes": changes, "evidence": g.out("CHANNEL_EVIDENCE", chid)}
+            "needs": g.out("NEEDS", chid), "changes": changes, "evidence": g.out("CHANNEL_EVIDENCE", chid),
+            "measured": {k: ch[k] for k in ("obl_base", "obl_2025", "obl_2026_to_date", "disb_2024", "disb_2025", "change_pct") if k in ch} or None}
 
 
 def lessons(g: Graph, capabilities: set[str] | None = None) -> list[dict]:
@@ -208,12 +247,22 @@ def rebuild_dossier(g: Graph, area: str) -> dict:
     analogues = sorted(cid for cid, c in g.all("Case").items() if cid not in here and c["outcome"] in ("returned", "partial"))
     claim_ids = sorted(set(g.into("CLAIM_ABOUT", area)) | {c for r in regions for c in g.into("CLAIM_ABOUT", r)})
     open_qs = [_claim(g, c) for c in claim_ids if g.get("Claim", c)["label"] != "confirmed" or g.out("DISAGREES", c)]
+    flows = []
+    for c in claim_ids:
+        cl = g.get("Claim", c)
+        if cl.get("donor") and cl["donor"] != "USA":
+            flows.append({**_claim(g, c), "donor": cl["donor"], "flow": cl.get("flow"), "amount_usd": cl.get("amount_usd"),
+                          "years": cl.get("years"), "scope": "region" if area not in g.out("CLAIM_ABOUT", c) else "this place"})
+    measured = [c for c in channels if c["measured"]]
+    totals = {k: round(sum(c["measured"][k] for c in measured)) for k in ("obl_base", "obl_2025", "obl_2026_to_date")} if measured else None
     return {
         "area": {"id": area, **a}, "regions": regions,
         "channels": sorted(channels, key=lambda c: c["id"]),
         "status_counts": {s: sum(c["status"] == s for c in channels) for s in sorted({c["status"] for c in channels})},
         "needs": sorted(needs),
         "gap_fillers": gaps,
+        "us_obligations_measured": totals,
+        "other_donor_flows": sorted(flows, key=lambda f: (f["donor"], f["flow"] or "")),
         "cases_here": [dict(g.get("Case", c), id=c) for c in here],
         "analogue_cases": [{"id": c, "title": g.get("Case", c)["title"], "first_channel": g.get("Case", c)["first_channel"]} for c in analogues],
         "lessons": lessons(g, needs),

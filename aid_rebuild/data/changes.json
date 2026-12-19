@@ -448,5 +448,86 @@
   "evidence": [
    "a-ocha-2b"
   ]
+ },
+ {
+  "id": "lka:ditwah-china",
+  "channel": "lka:cyclone-ditwah",
+  "kind": "gap_delivered",
+  "when": "2025-12-04",
+  "actor": "China",
+  "amount_usd": 1000000,
+  "note": "Cash handed over, plus relief goods worth RMB 10M.",
+  "evidence": [
+   "d-036"
+  ]
+ },
+ {
+  "id": "lka:ditwah-us",
+  "channel": "lka:cyclone-ditwah",
+  "kind": "restarted",
+  "when": "2025-12",
+  "actor": "United States",
+  "amount_usd": 4000000,
+  "note": "US$4M announced by 13 January 2026 through WFP and an NGO.",
+  "evidence": [
+   "d-037"
+  ]
+ },
+ {
+  "id": "bgd:china-food-2025",
+  "channel": "bgd:rohingya-food",
+  "kind": "gap_delivered",
+  "when": "2025-06",
+  "actor": "China",
+  "note": "2,100 metric tons of food in kind to WFP, about three months of rations for 45,000 refugees.",
+  "evidence": [
+   "d-038"
+  ]
+ },
+ {
+  "id": "bgd:china-gas-2025",
+  "channel": "bgd:rohingya-food",
+  "kind": "gap_pledged",
+  "when": "2025-12",
+  "actor": "China",
+  "amount_usd": 2500000,
+  "note": "Contribution to UNHCR for cooking gas; not food.",
+  "evidence": [
+   "d-040"
+  ]
+ },
+ {
+  "id": "mmr:quake-china-delivered",
+  "channel": "mmr:disaster-response",
+  "kind": "gap_delivered",
+  "when": "2025-05-10",
+  "actor": "China",
+  "note": "Thirteenth batch handed over (prefabricated houses); no cumulative value published. WFP also bought rice with a Chinese contribution.",
+  "evidence": [
+   "d-033",
+   "d-034"
+  ]
+ },
+ {
+  "id": "npl:mcc-paused",
+  "channel": "npl:mcc-compact",
+  "kind": "paused",
+  "when": "2025",
+  "actor": "United States",
+  "evidence": [
+   "d-042"
+  ]
+ },
+ {
+  "id": "npl:mcc-resumed",
+  "channel": "npl:mcc-compact",
+  "kind": "restarted",
+  "when": "2025-07",
+  "actor": "United States",
+  "amount_usd": 500000000,
+  "note": "Resumption announced by Nepal after a US review.",
+  "evidence": [
+   "d-042"
+  ]
  }
 ]

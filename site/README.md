@@ -55,6 +55,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 | `notices` | Changes made after a check: `kind` (`corrected` or `retired`), `date` (YYYY-MM-DD), `text`, and `from`, the validation log or retest that records it. Shown above the finding, newest first, and as a tag on the index card, so a reader of an old link sees the change first |
 | `datasets` | Files to read, see below |
 | `stats` | Up to three headline numbers |
+| `checks` | Figures the finding states, written like `stats` but not shown on the page: the ontology's `verify_stats` recomputes `stats` and `checks` together and looks for each in the finding's text and caveats |
 | `charts`, `tables` | See below |
 | `method`, `sources` | Links to method documents in the repository, and upstream data |
 | `waiting_for` | What the page says while a file is missing |
@@ -82,8 +83,11 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 ### Stats
 
 `{"label": ..., "dataset": ..., "col": ..., "where": {...}, "agg": ..., "format": ...}`.
-`agg` is `first` (exactly one row must match), `max`, `min`, `sum`, `count` or
-`count_distinct`. `format` is `pct`, `pct1`, `int`, `millions`, `num2` (any number of places), `signed4`, `text`
+`agg` is `first` (exactly one row must match), `max`, `min`, `sum`, `mean`, `count` or
+`count_distinct`. In `where`, a plain value must be equal, a list means any of these, and a
+rule such as `{"lte": 2021}` is read like a dataset filter. `"ratio": {"num": ..., "den": ...,
+"by": ...}` groups the rows by `by`, takes sum(num) / sum(den) in each group, and `agg` (`min`,
+`max` or `mean`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `num2` (any number of places), `signed4`, `text`
 or `auto`.
 
 ### Charts

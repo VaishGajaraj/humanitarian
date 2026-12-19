@@ -242,3 +242,24 @@ def test_refuses_bad_checked_date(repo):
 def test_public_build_does_not_leave_its_row_filter_behind():
     build.build(None, public=True)
     assert build.LEAVE_OUT is None
+
+
+def test_stat_where_lists_rules_mean_and_grouped_ratio(repo):
+    (repo / "c.csv").write_text("iso3,quarter,flown,seen\nAAA,2024Q1,100,10\nBBB,2024Q1,300,50\n"
+                                "AAA,2024Q2,100,40\nBBB,2024Q2,100,0\n", encoding="utf-8")
+    spec = {"id": "d", "path": "c.csv", "columns": ["iso3", "quarter", "flown", "seen"]}
+    data = {"d": build.load_dataset(spec, build.Names(), {})}
+    value = lambda **item: build.stat_value({"label": "x", "dataset": "d", "col": "seen", **item}, data)
+    assert value(where={"quarter": ["2024Q1"]}, agg="sum") == 60
+    assert value(where={"seen": {"gt": 5}}, agg="count") == 3
+    assert value(agg="mean") == 25
+    # area-weighted share per quarter: 60/400 = 0.15 and 40/200 = 0.2
+    ratio = {"num": "seen", "den": "flown", "by": "quarter"}
+    assert value(ratio=ratio, agg="min") == 0.15 and value(ratio=ratio, agg="max") == 0.2
+    with pytest.raises(build.ViewError):
+        value(ratio=ratio)
+
+
+def test_a_check_that_no_longer_computes_fails_the_build(repo):
+    with pytest.raises(build.ViewError):
+        make(view(checks=[{"label": "Share", "dataset": "d", "col": "share", "where": {"iso3": "ZZZ"}}]))

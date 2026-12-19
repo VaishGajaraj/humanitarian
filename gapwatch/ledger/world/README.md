@@ -13,8 +13,9 @@ only.
 
 Redraw it with `gapwatch chart gapwatch/ledger/world/global.csv --out gapwatch/ledger/world/chart.svg`.
 
-**From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica got
-fewer than three free radar passes a quarter.** In 2019 to 2021 it was 1 to 3%.
+**From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (21% to
+25%, depending on the quarter) got fewer than three free radar passes a quarter.** In 2019 to
+2021 it was between 0.7% and 2.9%.
 [confirmed for this archive] Counting only the land-imaging mode used to map damage, it
 was more than a quarter: about 28% of the land of 139 countries, the same in both
 archives (below). [confirmed in two archives]
