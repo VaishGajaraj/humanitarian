@@ -1,0 +1,452 @@
+[
+ {
+  "id": "phl:terminated-2025",
+  "channel": "phl:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 104000000,
+  "note": "CGD estimate of cancelled FY24-25 obligations, about 95% of the program.",
+  "evidence": [
+   "a-cgd-phl"
+  ]
+ },
+ {
+  "id": "phl:health-mou-2026",
+  "channel": "phl:health-mou",
+  "kind": "agreement",
+  "when": "2026",
+  "actor": "United States",
+  "amount_usd": 685000000,
+  "note": "Strategic Objective Agreement under the America First health strategy, per KFF's tracker.",
+  "evidence": [
+   "a-af-health-mou"
+  ]
+ },
+ {
+  "id": "phl:australia-hiv",
+  "channel": "phl:usaid-bilateral",
+  "kind": "reallocated",
+  "when": "2025-03",
+  "actor": "Australia",
+  "note": "Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money.",
+  "evidence": [
+   "a-aus-119m"
+  ]
+ },
+ {
+  "id": "idn:terminated-2025",
+  "channel": "idn:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 108000000,
+  "note": "CGD estimate, about 98% of the program.",
+  "evidence": [
+   "a-cgd-idn"
+  ]
+ },
+ {
+  "id": "vnm:terminated-2025",
+  "channel": "vnm:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 64000000,
+  "note": "CGD estimate, about 65% of the program.",
+  "evidence": [
+   "a-cgd-vnm"
+  ]
+ },
+ {
+  "id": "vnm:legacy-resumed",
+  "channel": "vnm:war-legacy",
+  "kind": "restarted",
+  "when": "2025-03-20",
+  "actor": "United States",
+  "note": "Vietnam's foreign ministry said the projects resumed after a brief halt.",
+  "evidence": [
+   "a-vnm-legacy"
+  ]
+ },
+ {
+  "id": "vnm:prosthetics-1991",
+  "channel": "vnm:return-1991",
+  "kind": "restarted",
+  "when": "1991-04",
+  "actor": "United States",
+  "amount_usd": 1000000,
+  "note": "Humanitarian aid, mainly prosthetics.",
+  "evidence": [
+   "a-vnm-return"
+  ]
+ },
+ {
+  "id": "vnm:embargo-1994",
+  "channel": "vnm:return-1991",
+  "kind": "agreement",
+  "when": "1994-02-03",
+  "actor": "United States",
+  "note": "Trade embargo ended.",
+  "evidence": [
+   "a-vnm-return"
+  ]
+ },
+ {
+  "id": "vnm:office-2000",
+  "channel": "vnm:return-1991",
+  "kind": "reopened",
+  "when": "2000-11",
+  "actor": "USAID",
+  "note": "USAID opened an office in Hanoi; programs grew from under $2M (1996) to over $8M (2001).",
+  "evidence": [
+   "a-vnm-return"
+  ]
+ },
+ {
+  "id": "khm:terminated-2025",
+  "channel": "khm:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 59000000,
+  "note": "CGD estimate, about 98% of the program.",
+  "evidence": [
+   "a-cgd-khm"
+  ]
+ },
+ {
+  "id": "khm:demining-freeze",
+  "channel": "khm:demining",
+  "kind": "paused",
+  "when": "2025-01-24",
+  "actor": "United States",
+  "evidence": [
+   "a-khm-freeze"
+  ]
+ },
+ {
+  "id": "khm:china-pledge",
+  "channel": "khm:demining",
+  "kind": "gap_pledged",
+  "when": "2025-02",
+  "actor": "China",
+  "amount_usd": 4400000,
+  "note": "Announced about two weeks after the US freeze; disbursement not confirmed.",
+  "evidence": [
+   "a-chn-khm"
+  ]
+ },
+ {
+  "id": "khm:demining-waiver",
+  "channel": "khm:demining",
+  "kind": "waived",
+  "when": "2025-02",
+  "actor": "United States",
+  "amount_usd": 6360000,
+  "note": "Waiver let scheduled aid continue to November 2025.",
+  "evidence": [
+   "a-khm-waiver"
+  ]
+ },
+ {
+  "id": "khm:demining-new-grant",
+  "channel": "khm:demining",
+  "kind": "restarted",
+  "when": "2025-09-29",
+  "actor": "United States",
+  "amount_usd": 675000,
+  "note": "New money for November 2025 to April 2026.",
+  "evidence": [
+   "a-khm-waiver"
+  ]
+ },
+ {
+  "id": "mmr:aid-halted-1988",
+  "channel": "mmr:mission-2012",
+  "kind": "removed",
+  "when": "1988",
+  "actor": "USAID",
+  "note": "All economic assistance halted; no mission inside Burma after that.",
+  "evidence": [
+   "a-mmr-2012"
+  ]
+ },
+ {
+  "id": "mmr:health-2003",
+  "channel": "mmr:mission-2012",
+  "kind": "restarted",
+  "when": "2003",
+  "actor": "USAID",
+  "note": "Limited health programs through NGOs, managed from the regional mission in Bangkok.",
+  "evidence": [
+   "a-mmr-2012"
+  ]
+ },
+ {
+  "id": "mmr:mission-2012",
+  "channel": "mmr:mission-2012",
+  "kind": "reopened",
+  "when": "2012-04-04",
+  "actor": "United States",
+  "amount_usd": 600000,
+  "note": "Start-up cost; 5-7 US direct hires and 8-10 local staff planned; about $38M a year through US and international organizations only.",
+  "evidence": [
+   "a-mmr-2012"
+  ]
+ },
+ {
+  "id": "mmr:terminated-2025",
+  "channel": "mmr:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 52000000,
+  "note": "CGD estimate, about 34% of the program.",
+  "evidence": [
+   "a-cgd-mmr"
+  ]
+ },
+ {
+  "id": "mmr:quake-no-dart",
+  "channel": "mmr:disaster-response",
+  "kind": "not_deployed",
+  "when": "2025-04",
+  "actor": "United States",
+  "amount_usd": 9000000,
+  "note": "US pledged $2M then $7M more; no disaster team was on the ground about ten days after the quake.",
+  "evidence": [
+   "a-mmr-quake-us",
+   "c-046"
+  ]
+ },
+ {
+  "id": "mmr:quake-china",
+  "channel": "mmr:disaster-response",
+  "kind": "gap_pledged",
+  "when": "2025-04-10",
+  "actor": "China",
+  "amount_usd": 137000000,
+  "note": "1 billion yuan pledged after a first batch of about $13.9M; CSIS counted $13.8M and 135+ rescuers. Pledge, not confirmed disbursement.",
+  "evidence": [
+   "a-chn-mmr",
+   "a-csis-chn"
+  ]
+ },
+ {
+  "id": "bgd:wfp-73m",
+  "channel": "bgd:rohingya-food",
+  "kind": "restarted",
+  "when": "2025-03-27",
+  "actor": "United States",
+  "amount_usd": 73000000,
+  "evidence": [
+   "a-bgd-73m"
+  ]
+ },
+ {
+  "id": "bgd:terminated-2025",
+  "channel": "bgd:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 229000000,
+  "note": "CGD estimate, about 56% of the program.",
+  "evidence": [
+   "a-cgd-bgd"
+  ]
+ },
+ {
+  "id": "npl:terminated-2025",
+  "channel": "npl:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 128000000,
+  "evidence": [
+   "a-cgd-npl"
+  ]
+ },
+ {
+  "id": "lka:terminated-2025",
+  "channel": "lka:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 53000000,
+  "evidence": [
+   "a-cgd-lka"
+  ]
+ },
+ {
+  "id": "png:terminated-2025",
+  "channel": "png:usaid-bilateral",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 23000000,
+  "evidence": [
+   "a-cgd-png"
+  ]
+ },
+ {
+  "id": "png:australia-hiv",
+  "channel": "png:usaid-bilateral",
+  "kind": "reallocated",
+  "when": "2025-03",
+  "actor": "Australia",
+  "note": "A$5M for HIV programs in PNG, Fiji and the Philippines within a A$119M shift.",
+  "evidence": [
+   "a-aus-119m"
+  ]
+ },
+ {
+  "id": "pacific:terminated-2025",
+  "channel": "pacific:usaid-small",
+  "kind": "terminated",
+  "when": "2025-03",
+  "actor": "United States",
+  "amount_usd": 6000000,
+  "note": "Palau $2M, Vanuatu $2M, Solomon Islands $1M, Fiji $1M (CGD).",
+  "evidence": [
+   "a-cgd-pacific"
+  ]
+ },
+ {
+  "id": "afg:terminated-2025",
+  "channel": "afg:all-awards",
+  "kind": "terminated",
+  "when": "2025",
+  "actor": "United States",
+  "evidence": [
+   "a-afg-terminated"
+  ]
+ },
+ {
+  "id": "ecu:ended-2014",
+  "channel": "ecu:mission",
+  "kind": "removed",
+  "when": "2014",
+  "actor": "Ecuador",
+  "note": "New or extended programs barred pending a new bilateral agreement.",
+  "evidence": [
+   "a-bol-ecu-2013"
+  ]
+ },
+ {
+  "id": "ecu:mou-2019",
+  "channel": "ecu:mission",
+  "kind": "agreement",
+  "when": "2019-05-15",
+  "actor": "Ecuador and USAID",
+  "note": "MOU over eight areas; USAID had already given $30M for the Venezuelan migrant response.",
+  "evidence": [
+   "a-ecu-mou-2019"
+  ]
+ },
+ {
+  "id": "ecu:presence-2020",
+  "channel": "ecu:mission",
+  "kind": "reopened",
+  "when": "2020-11",
+  "actor": "USAID",
+  "evidence": [
+   "a-ecu-2020"
+  ]
+ },
+ {
+  "id": "bol:expelled-2013",
+  "channel": "bol:mission",
+  "kind": "removed",
+  "when": "2013-05",
+  "actor": "Bolivia",
+  "evidence": [
+   "a-bol-ecu-2013"
+  ]
+ },
+ {
+  "id": "bol:ties-2026",
+  "channel": "bol:mission",
+  "kind": "agreement",
+  "when": "2026-02",
+  "actor": "Bolivia and the United States",
+  "note": "Ambassadors exchanged and drug-enforcement coordination resumed.",
+  "evidence": [
+   "a-bol-2026"
+  ]
+ },
+ {
+  "id": "rus:ordered-out-2012",
+  "channel": "rus:mission",
+  "kind": "removed",
+  "when": "2012-10-01",
+  "actor": "Russia",
+  "note": "About $50M a year of programs ended.",
+  "evidence": [
+   "a-rus-2012"
+  ]
+ },
+ {
+  "id": "ner:paused-2023",
+  "channel": "ner:g2g",
+  "kind": "paused",
+  "when": "2023-08-05",
+  "actor": "United States",
+  "evidence": [
+   "a-ner-2023"
+  ]
+ },
+ {
+  "id": "global:fews-offline",
+  "channel": "global:fews-net",
+  "kind": "paused",
+  "when": "2025-01",
+  "actor": "United States",
+  "evidence": [
+   "b-027"
+  ]
+ },
+ {
+  "id": "global:fews-back",
+  "channel": "global:fews-net",
+  "kind": "restarted",
+  "when": "2025-06",
+  "actor": "United States",
+  "evidence": [
+   "b-027",
+   "b-028"
+  ]
+ },
+ {
+  "id": "global:dhs-terminated",
+  "channel": "global:dhs-surveys",
+  "kind": "terminated",
+  "when": "2025",
+  "actor": "United States",
+  "evidence": [
+   "b-029"
+  ]
+ },
+ {
+  "id": "global:tpm-stopped",
+  "channel": "global:tpm",
+  "kind": "paused",
+  "when": "2025-02",
+  "actor": "United States",
+  "evidence": [
+   "b-019"
+  ]
+ },
+ {
+  "id": "global:ocha-pledge",
+  "channel": "global:ocha-fund",
+  "kind": "agreement",
+  "when": "2025-12-29",
+  "actor": "United States",
+  "amount_usd": 2000000000,
+  "note": "Initial 17 countries; Afghanistan excluded; conditioned on UN consolidation.",
+  "evidence": [
+   "a-ocha-2b"
+  ]
+ }
+]

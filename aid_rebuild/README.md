@@ -1,0 +1,93 @@
+# aid_rebuild: where US aid was cut, and what it takes to restart it
+
+A sourced research base and a working ontology for re-establishing US humanitarian and
+development aid in places where it was removed, with weight on US allies, the
+Asia-Pacific and competition with China. Public, unclassified sources only.
+
+Built 19 December 2026 from 175 claims, each tied to the page it was read in (119
+sources): official records (GAO, CRS, inspectors general, statute, appropriations),
+public joint and DoD doctrine, budget documents, think-tank analysis from across the
+spectrum, and news. 118 claims were read in the primary page; 57 rest on reputable
+secondary sources. Seven of the claims that carry the most weight were reopened at their
+source by a second reader, and all matched (one only partly re-read).
+
+## What the research found
+
+1. **Money is not the limit; delivery is.** Congress kept foreign aid near prior levels
+   for FY2026 (about $35.0B, down 3.6%) under new account names, but USAID staff went
+   from about 13,600 to 241 and about 6,780 of 7,510 awards were terminated (GAO,
+   September 2026). A rebuild is limited by people, partners and award mechanisms.
+2. **Every return in the record started with one narrow channel.** Burma 2012
+   (health through NGOs from Bangkok, then a small mission), Vietnam 1991 to 2000
+   (prosthetics, then an office nine years later), Ecuador 2014 to 2020 (migrant
+   response, then an MOU, then a presence). Each was tied to a diplomatic step.
+3. **The Asia-Pacific was hit nearly to zero, except where ally interests bought
+   waivers.** CGD estimates 95-100% of the country programs in the Philippines,
+   Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea were cut. Demining in
+   Cambodia, war-legacy work in Vietnam and Rohingya food survived through waivers or
+   quick restarts. Those are the cheapest footholds for a wider return.
+4. **China pledged fast and visibly, but most of it is pledges.** $4.4M for Cambodian
+   demining within about two weeks; about $137M pledged for the Myanmar earthquake,
+   against a first batch of about $13.9M. Other large donors cut too (OECD aid fell 23.1%
+   in real terms in 2025), so most gaps stayed open rather than being filled by rivals.
+5. **Military doctrine assumes a civilian aid agency exists.** JP 3-29 names USAID as
+   lead for foreign disaster relief, and DoD Directive 3000.05 makes it the lead
+   implementer for stabilization. DoD's own humanitarian money (OHDACA) fell from
+   $225.8M in FY2024 to a $78.2M request for FY2027, and its laws need a civilian partner
+   to assess and distribute. After the 2025 Myanmar earthquake no US disaster team
+   deployed.
+6. **What is hardest to rebuild:** experienced people (every civilian surge corps since
+   2004 went underfunded), local partners (closed first), unbroken data series (famine
+   early warning and health surveys went dark in 2025; the gap months are lost), and
+   commodities in the pipeline.
+
+Each point is a Lesson in the graph with its tier, the claims behind it and the claims
+that contest it. Where sources disagree (for example five different counts of terminated
+awards, by date and definition), the disagreement is recorded, not averaged.
+
+## The ontology
+
+The unit is the **channel**: one way US aid reached one place (place x sector x
+mechanism x partner), with a status and a dated history of changes, including other
+donors' pledges in the gap. Places, sectors and capabilities are facets. The comparison
+of shapes and the case tests that chose it are in [`DESIGN.md`](DESIGN.md).
+
+It lives in the existing `hontology` package (no second graph). Today: 29 channels, 40
+dated changes, 7 cut-and-return cases, 10 capabilities and 15 lessons.
+
+```
+pip install -e ./common -e "./ontology[test]"
+python -m hontology query rebuild PHL          # one place: channels, history, gap fillers, analogues, lessons
+python -m hontology query rebuild REGION/southeast-asia
+python -m hontology query lessons              # every lesson with its computed tier
+python -m hontology query channels terminated  # every channel with one status
+```
+
+| Path | What it is |
+|---|---|
+| `data/claims.jsonl` | 175 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/channels.json`, `data/changes.json` | Aid channels and their dated changes, each tied to claims |
+| `data/cases.json` | Seven cut-and-return cases used as analogues |
+| `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |
+| `data/rechecks.json` | Claims a second reader reopened at the source, with the result |
+| `research/cuts.md` | Where and when aid was cut, by country and sector; who filled gaps; data standards |
+| `research/lessons.md` | Inspector-general, GAO and institutional-history lessons, and the debate on where aid should sit |
+| `research/doctrine.md` | Joint and Army doctrine, DoD's own aid authorities, Indo-Pacific practice, CORDS and the Marshall Plan |
+| `VALIDATION.md` | What was rechecked and what could not be verified |
+
+## Limits
+
+- Country figures for 2025 cuts are estimates by CGD and the Lowy Institute from award
+  lists; they measure different things (obligations, disbursements, program counts) and
+  are not compared directly.
+- Some doctrine (current JP 3-07, JP 3-57, JP 3-08) could not be opened; older editions
+  were read and are labelled as such.
+- Nothing here is classified, restricted or leaked, and no private individual is named.
+  One item touches contingency planning: public commentary on Taiwan and Ryukyu disaster
+  scenarios is mentioned in `research/doctrine.md` as public analysis only. Nothing was
+  found that needs prepublication review, but that line should be kept framed as
+  commentary if anything is published from it.
+- Next steps: dated crosswalks from the channel sectors to DAC purpose codes and the new
+  FY2026 accounts; channel records from ForeignAssistance.gov's own award data rather
+  than secondary estimates; more Asia-Pacific cut-and-return cases (Cambodia after 1997,
+  Myanmar after 2021) checked at the source.

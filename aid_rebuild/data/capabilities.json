@@ -1,0 +1,12 @@
+[
+ {"id": "people", "name": "Experienced staff and surge capacity", "rebuild_note": "Every standing civilian surge corps since 2004 was underfunded; the 2025 cut removed about 98% of USAID staff."},
+ {"id": "partners", "name": "Implementing-partner networks, local organizations above all", "rebuild_note": "Closed organizations do not reopen when money returns; local groups were hit hardest."},
+ {"id": "data", "name": "Shared data systems and unbroken time series", "rebuild_note": "Missed survey rounds and early-warning months cannot be collected later."},
+ {"id": "supply", "name": "Commodity pipelines and funded assets", "rebuild_note": "Food and medicines spoil or expire while ownership is unclear."},
+ {"id": "monitoring", "name": "Third-party monitoring and partner vetting", "rebuild_note": "Has to be designed in from the start in restricted places."},
+ {"id": "authority", "name": "Legal authorities and funding accounts", "rebuild_note": "FY2026 law kept money near prior levels under new account names; spending capacity, not authority, binds."},
+ {"id": "consent", "name": "Host-government consent and bilateral agreements", "rebuild_note": "Every historical return started from a negotiated, narrow first channel."},
+ {"id": "presence", "name": "An in-country mission or office", "rebuild_note": "Returns began small: Burma 2012 planned 5-7 US direct hires and 8-10 local staff."},
+ {"id": "disaster_response", "name": "Disaster assessment teams and civil-military tasking", "rebuild_note": "Doctrine assumes a civilian team validates requests to the military; DoD's own authorities are narrow."},
+ {"id": "coordination", "name": "Unity of effort across State, aid staff and DoD", "rebuild_note": "The 2018 split (State leads, USAID implements, DoD supports) lost its implementer in 2025."}
+]
