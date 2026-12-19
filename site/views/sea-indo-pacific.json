@@ -6,12 +6,15 @@
   "title": "Half the South China Sea is outside free radar's regular view",
   "question": "Over which Indo-Pacific waters could Europe's free Sentinel-1 radar, the source of open radar ship detections, not look at least three times a quarter?",
   "finding": {
-    "text": "About half of the South China Sea's sea squares had fewer than three passes a quarter in every period: 53% on average in 2019 to 2021 and 52% in 2022 to 2024. Around the Spratly Islands it was 79%, and around the Paracels 98 to 100%. The North Sea, the control, was never dark. Waters around Guam and the Solomon Islands lost the most when Sentinel-1B failed.",
+    "text": "About half of the South China Sea's sea squares had fewer than three passes a quarter in every period: 53% on average in 2019 to 2021 and 52% in 2022 to 2024. Around the Spratly Islands it was 79%, and around the Paracels 98% to 100%. The North Sea, the control, was never dark. When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% to 99%; around Guam, already 73%, it reached 90%.",
     "short": "About half of the South China Sea, and 79% of the Spratly area, got fewer than three free radar passes a quarter, before and after the 2022 satellite loss.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/sea/README.md"
   },
+  "notices": [
+    {"kind": "corrected", "date": "2026-12-19", "from": "gapwatch/ledger/sea/README.md", "text": "This page said the waters around Guam and the Solomon Islands lost the most when Sentinel-1B failed. The Solomon Islands did (54% to 99%), but Guam's rise (73% to 90%) was smaller than the Korea Strait's, the Sea of Japan's and the East China Sea's."}
+  ],
   "caveats": [
     "This counts where the satellite looked, not where ships were.",
     "One archive only. NASA's copy could not be reached, and the two archives have not been compared at sea.",
@@ -151,6 +154,17 @@
       "path": "gapwatch/ledger/sea/LEDGER.md",
       "text": "The ledger, zone by zone"
     }
+  ],
+  "checks": [
+    {"label": "South China Sea, share dark, average quarter 2019 to 2021", "dataset": "sea", "where": {"iso3": "Z-SCS", "year": [2019, 2020, 2021]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "South China Sea, share dark, average quarter 2022 to 2024", "dataset": "sea", "where": {"iso3": "Z-SCS", "year": [2022, 2023, 2024]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Spratly Islands area, share dark, average quarter 2022 to 2024", "dataset": "sea", "where": {"iso3": "Z-SPR", "year": [2022, 2023, 2024]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Paracel Islands area, share dark, average quarter 2019 to 2021", "dataset": "sea", "where": {"iso3": "Z-PAR", "year": [2019, 2020, 2021]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Paracel Islands area, share dark, average quarter 2022 to 2024", "dataset": "sea", "where": {"iso3": "Z-PAR", "year": [2022, 2023, 2024]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Solomon Islands waters, share dark, average quarter 2019 to 2021", "dataset": "sea", "where": {"iso3": "Z-SLB", "year": [2019, 2020, 2021]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Solomon Islands waters, share dark, average quarter 2022 to 2024", "dataset": "sea", "where": {"iso3": "Z-SLB", "year": [2022, 2023, 2024]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Guam and Northern Marianas waters, share dark, average quarter 2019 to 2021", "dataset": "sea", "where": {"iso3": "Z-GUM", "year": [2019, 2020, 2021]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"},
+    {"label": "Guam and Northern Marianas waters, share dark, average quarter 2022 to 2024", "dataset": "sea", "where": {"iso3": "Z-GUM", "year": [2022, 2023, 2024]}, "col": "share_below_minimum", "agg": "mean", "format": "pct"}
   ],
   "sources": [
     {

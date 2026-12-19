@@ -186,7 +186,9 @@
         "obl_2026_to_date"
       ],
       "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"
-    }
+    },
+    {"id": "category_change", "path": "aid_rebuild/fa_ledger/measured_channels.csv", "filter": [{"column": "basis", "equals": "obligations"}], "derive": [{"op": "rename", "out": "category", "column": "us_category", "values": {"health": "Health", "democracy_governance": "Democracy and governance", "education_social": "Education and social"}}], "aggregate": {"by": ["category"], "sum": ["obl_base", "obl_2025"]}, "then_derive": [{"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["category", "change"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
+    {"id": "without_compact", "path": "aid_rebuild/fa_ledger/measured_channels.csv", "filter": [{"column": "basis", "equals": "obligations"}, {"column": "country_code", "not_in": ["FSM", "MHL", "PLW"]}], "aggregate": {"by": [], "sum": ["obl_base", "obl_2025"]}, "then_derive": [{"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["change"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"}
   ],
   "stats": [
     {
@@ -287,6 +289,15 @@
       "path": "aid_rebuild/fa_ledger/provenance.json",
       "text": "Where the ledger file came from, its date and checksum"
     }
+  ],
+  "checks": [
+    {"label": "Countries counted", "dataset": "by_country", "col": "country_name", "agg": "count_distinct", "format": "int"},
+    {"label": "Fall in obligations, FY2023-24 average to FY2025", "dataset": "totals", "col": "change", "format": "fall"},
+    {"label": "Fall without the three Compact states", "dataset": "without_compact", "col": "change", "format": "fall"},
+    {"label": "Change in health obligations", "dataset": "category_change", "where": {"category": "Health"}, "col": "change", "format": "change"},
+    {"label": "Change in democracy and governance obligations", "dataset": "category_change", "where": {"category": "Democracy and governance"}, "col": "change", "format": "change"},
+    {"label": "Change in education obligations", "dataset": "category_change", "where": {"category": "Education and social"}, "col": "change", "format": "change"},
+    {"label": "Obligated in FY2026 to date", "dataset": "totals", "col": "obl_2026_to_date", "format": "usd_m"}
   ],
   "sources": [
     {

@@ -254,6 +254,14 @@ Answered on 18 Dec 2026:
    15% range mixed a different set of countries each quarter (15 to 35). Claims a check
    cannot test (such as "China had the largest number in every year") still rest on the
    README and the review, and the validation note says which figures were checked.
+
+   Later on 19 Dec the three findings other work had added (aid-asia-pacific, first-image,
+   sea-indo-pacific) got checks for every figure they state and a reread of their sources;
+   all three pass in full, so 12 of 13 findings are ready and only sudan-fire is not. The
+   checks found one wrong claim: sea-indo-pacific said Guam's waters were among those that
+   lost the most when Sentinel-1B failed, but Guam's rise (73% to 90%) was smaller than the
+   Korea Strait's, the Sea of Japan's and the East China Sea's. The page now says so, with a
+   dated correction.
 2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
    field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
    43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information
