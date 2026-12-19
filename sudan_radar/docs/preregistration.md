@@ -335,3 +335,65 @@ in the rains (June onwards) may be few. Both tests reuse the 41 sites that produ
 
 **Amendment 7 outcome (18 December 2026).** H7b passed; H7a not run (Sentinel-2 pixel
 host not reachable from this session). Results and deviations in `critique.md`.
+
+**Notes fixed before H7a runs (19 December 2026).** Written after the Sentinel-2 image
+host was allowed and before any Sentinel-2 pixel has been read. (1) Scenes processed with
+baseline 04.00 or later (from 25 January 2022) carry a reflectance offset of 1,000 that
+earlier scenes do not; it is subtracted before NDVI, or the 2024 and 2021 values are not
+comparable. (2) The disc is the 200 m disc around each community's appendix point, as
+the radar footprints. (3) The radar scores are recomputed from scenes fetched again
+(primary VV, track 138, threshold 3.0) because the earlier scenes are not on this
+machine; the primary AUC is reported next to the 0.21 it should reproduce. (4) H7a is
+scored as written on all scored pairs; a second line drops the three pairs whose windows
+differ (yhrl24-28, -29, -34; see `critique.md`, 19 December) and is labelled a check, not
+the test.
+
+## Amendment 8 (19 December 2026): does the MODIS fire record see the 2003-04 Darfur burnings?
+
+Written after downloading the US State Department's "Darfur Damaged and Destroyed
+Villages" list (Humanitarian Data Exchange, CC0, December 2010; 9,183 rows) and reading
+only its column summaries and metadata, and before any MODIS fire data for 2000 to 2004
+has been read.
+
+**Why.** MODIS (Terra from 2000, Aqua from July 2002) is the only open fire record old
+enough for the 2003-04 Darfur burnings. The 2024 test (`fire_flags.md`) could not tell how
+much a fire record flatters itself, because every open list of 2024 burnings was partly
+found with fire data. The 2010 list describes its method only as confirmed with "a high
+degree of confidence", conservative, by year; its metadata names no fire product
+[likely: the list was built from imagery and reports, not fire detections; unverified].
+That makes it the best fire-independent test set open data offers.
+
+**Sets.** Burned: rows with status DESTROYED whose year range lies within 2003 to 2004
+(YR_RANGE1 and YR_RANGE2 both 2003 or 2004). Damaged: the same with status DAMAGED,
+reported separately. Comparison: rows with status NO DAMAGE whose position falls in a
+0.5 degree cell that holds at least one burned row. Positions are the list's decimal
+degrees; rows without a position are dropped and counted.
+
+**Flag.** A village is flagged when any MODIS daily fire mask pixel (MOD14A1 or MYD14A1,
+collection 6.1, Planetary Computer; class 7, 8 or 9) whose centre lies within 1 km of
+the village point shows fire on any day from 1 January 2003 to 31 December 2004. Same
+radius and classes as the 2024 MODIS check.
+
+**H8a, fire record against no damage.** Pass if the burned flag rate exceeds the
+comparison rate by at least 15 points and the lower end of the 95% interval of the
+difference is above zero. Interval: 2,000 resamples of 0.5 degree cells, seed 7.
+
+**H8b, against the same villages before the war.** Terra only (Aqua did not fly before
+July 2002), burned villages, flag rate from 1 January 2003 to 31 December 2004 against
+1 March 2000 to 28 February 2002 (the same length of record, about two years). Pass if
+the war-years rate exceeds the pre-war rate by at least 10 points and the lower end of
+the interval (same settings) is above zero.
+
+**Reported, no pass mark.** The burned flag rate itself with its interval (the share of
+confirmed burnings the open fire record holds); by year confirmed (2003, 2004,
+2003/2004); by size (terciles of the list's upper structure count); damaged rows.
+
+**Publishing.** Rates, counts and intervals for the whole of Darfur only. No village name
+or position, and nothing finer than the whole list, leaves `local/`.
+
+**Known weaknesses.** Dry-season burning of grass and fields near villages flags the
+comparison set too, which is why H8a compares rather than counts. NO DAMAGE rows carry no
+date, so they may have been checked in any year to 2010. A village burned before 2003 or
+burned again later is still in the burned set. Positions may be off by hundreds of metres
+(the metadata says accuracy is not assured), which pushes both rates down alike. Year
+ranges may record when damage was confirmed rather than when it happened.
