@@ -14,6 +14,8 @@ Rebuilding US aid where it was cut (aid_rebuild/):
                                   (ISO3 such as PHL, REGION/southeast-asia, or GLOBAL)
   query lessons                   every lesson with its computed tier and what contests it
   query channels [STATUS]         every aid channel, optionally only one status (terminated, restarted ...)
+  brief AREA                      one-page markdown restart brief for one place (see aidbrief.py)
+  briefs DIR                      write the committed briefs (aid_rebuild/briefs/) to DIR
 
 The public toolkit (only findings that pass the gate; country and quarter level):
   findings                        checked findings with their sources and checks
@@ -29,7 +31,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import aid
+from . import aid, aidbrief
 from .actions import ACTIONS
 from .queries import area_events, claim_context, readiness, search, source_impact
 from .public import Toolkit
@@ -97,6 +99,11 @@ def run(cmd, rest, store, root, role) -> int:
                 del rest[i:i + 2]
             for rel in kit.write(Path(rest[0]), outlines):
                 print(rel)
+    elif cmd == "brief":
+        print(aidbrief.brief(store.main(), rest[0], root))
+    elif cmd == "briefs":
+        for rel in aidbrief.write_briefs(store.main(), root, Path(rest[0])):
+            print(rel)
     elif cmd == "query":
         g = store.main()
         kind, arg = rest[0], " ".join(rest[1:])

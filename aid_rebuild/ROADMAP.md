@@ -36,14 +36,20 @@ works?" Asia-Pacific allies and partners first. Public data only.
   - Live channels per country (`fa_ledger/live_channels.csv`, `still_funded_fy2026` in
     the dossier): the programs still receiving money in FY2026, operating costs set apart.
 
+- Round 5: per-country restart briefs (`aid_rebuild/briefs/`, `python -m hontology brief AREA`)
+  for the six largest cuts plus Vietnam and Cambodia. Two fixed, cited rules name starting
+  points: still-paid health or humanitarian work through NGOs, the UN or faith-based groups,
+  and still-paid MCC or Peace Corps channels. A test keeps the committed briefs equal to the
+  generator's output.
+
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
    reports FY2026 by account.
 2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-3. **A per-country "restart brief" export** from `query rebuild`, for allies' and partners'
-   policy staff: the first channel the record suggests, what it needs, and what is unknown.
+3. **Briefs for the Pacific states** where the Peace Corps is the live channel (Samoa,
+   Tonga); first check that the ledger measures a channel there, since a brief needs one.
 
 ## Not planned
 - Anything about Israel or Gaza.
