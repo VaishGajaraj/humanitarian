@@ -263,3 +263,38 @@ def test_stat_where_lists_rules_mean_and_grouped_ratio(repo):
 def test_a_check_that_no_longer_computes_fails_the_build(repo):
     with pytest.raises(build.ViewError):
         make(view(checks=[{"label": "Share", "dataset": "d", "col": "share", "where": {"iso3": "ZZZ"}}]))
+
+
+def test_aggregate_melt_and_change(repo):
+    (repo / "m.csv").write_text("place,kind,before,after\nA,x,100,50\nA,y,,\nB,x,300,330\n", encoding="utf-8")
+    spec = {"id": "d", "path": "m.csv", "aggregate": {"by": ["place"], "sum": ["before", "after"], "sort_desc": "before"},
+            "then_derive": [{"op": "change", "out": "change", "from": "before", "to": "after"}],
+            "columns": ["place", "before", "after", "change"]}
+    rows = build.load_dataset(spec, build.Names(), {}).rows
+    assert [r["place"] for r in rows] == ["B", "A"]
+    assert rows[0]["change"] == 0.1 and rows[1]["change"] == -0.5
+    long = {"id": "l", "path": "m.csv", "aggregate": {"by": ["kind"], "sum": ["before"]},
+            "melt": {"keep": ["kind"], "columns": {"before": "Before"}, "name": "when", "value": "amount"},
+            "columns": ["kind", "when", "amount"]}
+    rows = build.load_dataset(long, build.Names(), {}).rows
+    assert {(r["kind"], r["amount"]) for r in rows} == {("x", 400), ("y", None)}  # all missing stays missing
+
+
+def test_unknown_derive_op_is_refused_even_with_no_rows(repo):
+    (repo / "e.csv").write_text("a,b\n", encoding="utf-8")
+    with pytest.raises(build.ViewError, match="unknown derive op"):
+        build.load_dataset({"id": "d", "path": "e.csv", "derive": [{"op": "nope"}], "columns": []}, build.Names(), {})
+
+
+def test_descending_table_sort_keeps_missing_rows_last(repo):
+    (repo / "n.csv").write_text("iso3,share\nAAA,0.1\nBBB,\nCCC,0.9\n", encoding="utf-8")
+    v = view(datasets=[{"id": "d", "path": "n.csv", "columns": ["iso3", "share"]}],
+             tables=[{"dataset": "d", "title": "Rows", "sort": "-share", "columns": [{"col": "iso3"}, {"col": "share", "format": "pct"}]}])
+    html = make(v).html
+    assert html.index("CCC") < html.index("AAA") < html.index("BBB")
+
+
+def test_money_format():
+    assert build.fmt(3_877_000_000, "usd_m") == "$3,877M"
+    assert build.fmt(-22_305, "usd_m") == "$0M" and build.fmt(240_000, "usd_m") == "under $1M"
+    assert build.fmt(-0.4209, "change") == "-42%" and build.fmt(0.05, "change") == "+5%"

@@ -1,0 +1,271 @@
+{
+  "id": "aid-asia-pacific",
+  "tool": "aid_rebuild",
+  "group": "US aid",
+  "order": 1,
+  "title": "US aid to the Asia-Pacific fell by half in 2025",
+  "question": "How much did new US aid commitments to Asia-Pacific countries fall in FY2025, and which kinds of aid fell furthest?",
+  "finding": {
+    "text": "New US obligations to 25 Asia-Pacific countries fell 49% in FY2025, from about $3,877M a year to $1,988M. Health held up best (-15%). Democracy and governance (-81%), education (-78%) and economic development (-73%) fell furthest. Only $115M was obligated in FY2026 to about August.",
+    "short": "New US aid commitments to 25 Asia-Pacific countries fell 49% in FY2025; health held up best.",
+    "label": "confirmed",
+    "scope": "in ForeignAssistance.gov's data",
+    "from": "aid_rebuild/fa_ledger/summary.md"
+  },
+  "checked": "2026-12-19",
+  "caveats": [
+    "Obligations are money committed in a year, not money spent. The baseline is the mean of FY2023 and FY2024.",
+    "FY2026 is a partial year: the file was last updated on 2 September 2026, and reporting lags, so its figure is a floor.",
+    "Micronesia, the Marshall Islands and Palau rose, because their payments run under the Compacts of Free Association. Without them the fall is 62%.",
+    "Amounts under half a million dollars show as under $1M, and small net amounts taken back show as $0M; the download keeps the exact figures.",
+    "Only country and category pairs with a baseline of $1M or more are counted. Amounts are in 2025 dollars, as published.",
+    "ForeignAssistance.gov itself could not be reached from here. The file came from the host behind its download page, and its all-country totals match those Pew published for FY2024 and FY2025."
+  ],
+  "datasets": [
+    {
+      "id": "totals",
+      "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "aggregate": {
+        "by": [],
+        "sum": [
+          "obl_base",
+          "obl_2025",
+          "obl_2026_to_date"
+        ]
+      },
+      "then_derive": [
+        {
+          "op": "change",
+          "out": "change",
+          "from": "obl_base",
+          "to": "obl_2025"
+        }
+      ],
+      "columns": [
+        "obl_base",
+        "obl_2025",
+        "change",
+        "obl_2026_to_date"
+      ],
+      "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"
+    },
+    {
+      "id": "by_category",
+      "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "derive": [
+        {
+          "op": "rename",
+          "out": "category",
+          "column": "us_category",
+          "values": {
+            "economic_development": "Economic development",
+            "multi_sector": "Multi-sector",
+            "peace_security": "Peace and security",
+            "health": "Health",
+            "humanitarian": "Humanitarian",
+            "program_support": "Program support",
+            "democracy_governance": "Democracy and governance",
+            "education_social": "Education and social",
+            "environment": "Environment"
+          }
+        }
+      ],
+      "aggregate": {
+        "by": [
+          "category"
+        ],
+        "sum": [
+          "obl_base",
+          "obl_2025"
+        ],
+        "sort_desc": "obl_base"
+      },
+      "melt": {
+        "keep": [
+          "category"
+        ],
+        "columns": {
+          "obl_base": "FY2023-24 average",
+          "obl_2025": "FY2025"
+        },
+        "name": "year",
+        "value": "obligations"
+      },
+      "columns": [
+        "category",
+        "year",
+        "obligations"
+      ],
+      "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"
+    },
+    {
+      "id": "by_region",
+      "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "aggregate": {
+        "by": [
+          "region"
+        ],
+        "sum": [
+          "obl_base",
+          "obl_2025"
+        ],
+        "sort_desc": "obl_base"
+      },
+      "melt": {
+        "keep": [
+          "region"
+        ],
+        "columns": {
+          "obl_base": "FY2023-24 average",
+          "obl_2025": "FY2025"
+        },
+        "name": "year",
+        "value": "obligations"
+      },
+      "columns": [
+        "region",
+        "year",
+        "obligations"
+      ],
+      "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"
+    },
+    {
+      "id": "by_country",
+      "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "aggregate": {
+        "by": [
+          "country_name",
+          "region"
+        ],
+        "sum": [
+          "obl_base",
+          "obl_2025",
+          "obl_2026_to_date"
+        ],
+        "sort_desc": "obl_base"
+      },
+      "then_derive": [
+        {
+          "op": "change",
+          "out": "change",
+          "from": "obl_base",
+          "to": "obl_2025"
+        }
+      ],
+      "columns": [
+        "country_name",
+        "region",
+        "obl_base",
+        "obl_2025",
+        "change",
+        "obl_2026_to_date"
+      ],
+      "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"
+    }
+  ],
+  "stats": [
+    {
+      "label": "A year before the cuts (FY2023-24 average)",
+      "dataset": "totals",
+      "col": "obl_base",
+      "agg": "first",
+      "format": "usd_m"
+    },
+    {
+      "label": "FY2025",
+      "dataset": "totals",
+      "col": "obl_2025",
+      "agg": "first",
+      "format": "usd_m"
+    },
+    {
+      "label": "Change",
+      "dataset": "totals",
+      "col": "change",
+      "agg": "first",
+      "format": "change"
+    }
+  ],
+  "charts": [
+    {
+      "type": "bars",
+      "dataset": "by_category",
+      "category": "category",
+      "group": "year",
+      "value": "obligations",
+      "format": "usd_m",
+      "label_width": 180,
+      "category_label": "Kind of aid",
+      "group_label": "Year",
+      "value_label": "New obligations",
+      "title": "New obligations by kind of aid, before and after the cuts",
+      "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Health fell least; democracy, education and economic development fell furthest."
+    },
+    {
+      "type": "bars",
+      "dataset": "by_region",
+      "category": "region",
+      "group": "year",
+      "value": "obligations",
+      "format": "usd_m",
+      "label_width": 140,
+      "category_label": "Region",
+      "group_label": "Year",
+      "value_label": "New obligations",
+      "title": "New obligations by region, before and after the cuts",
+      "caption": "The Pacific Islands total includes the three Compact states, whose payments rose."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "by_country",
+      "title": "By country",
+      "caption": "Sorted by the FY2023-24 average. Click a column to sort.",
+      "columns": [
+        {
+          "col": "country_name",
+          "label": "Country"
+        },
+        {
+          "col": "region",
+          "label": "Region"
+        },
+        {
+          "col": "obl_base",
+          "label": "FY2023-24 average",
+          "format": "usd_m"
+        },
+        {
+          "col": "obl_2025",
+          "label": "FY2025",
+          "format": "usd_m"
+        },
+        {
+          "col": "change",
+          "label": "Change",
+          "format": "change"
+        },
+        {
+          "col": "obl_2026_to_date",
+          "label": "FY2026 to date",
+          "format": "usd_m"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "aid_rebuild/README.md",
+      "text": "What the aid research found and how the claims were checked"
+    },
+    {
+      "path": "aid_rebuild/fa_ledger/provenance.json",
+      "text": "Where the ledger file came from, its date and checksum"
+    }
+  ],
+  "sources": [
+    {
+      "name": "ForeignAssistance.gov sector summary, US Department of State (file last updated 2 September 2026, downloaded 19 December 2026)"
+    }
+  ]
+}

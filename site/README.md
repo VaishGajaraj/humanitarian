@@ -78,6 +78,13 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 - `derive`: `period` (from `year` and `quarter` columns, or `from` a "2024Q1" style
   column), `ratio`, `one_minus`, `name` (country name from an ISO3 code), `concat`,
   `rename` (map values to labels).
+- `aggregate`: `{"by": [...], "sum": [...], "sort_desc": col}` turns rows into one row per
+  value of `by` (an empty list gives one total row). A sum over only missing values stays
+  missing.
+- `melt`: `{"keep": [...], "columns": {"col": "Label"}, "name": ..., "value": ...}` turns
+  columns into rows, for grouped bars such as before and after.
+- `then_derive`: derive steps run after `aggregate` and `melt`. `change` gives
+  (to - from) / from.
 - `columns`: the columns kept. Only these are shown and offered for download.
 
 ### Stats
@@ -87,7 +94,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 `count_distinct`. In `where`, a plain value must be equal, a list means any of these, and a
 rule such as `{"lte": 2021}` is read like a dataset filter. `"ratio": {"num": ..., "den": ...,
 "by": ...}` groups the rows by `by`, takes sum(num) / sum(den) in each group, and `agg` (`min`,
-`max` or `mean`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `num2` (any number of places), `signed4`, `text`
+`max` or `mean`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `usd_m` ($3,877M), `change` (-42%), `num2` (any number of places), `signed4`, `text`
 or `auto`.
 
 ### Charts
