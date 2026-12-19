@@ -11,6 +11,7 @@ import re
 import sys
 import time
 import urllib.error
+import http.client
 import urllib.request
 from dataclasses import dataclass
 from datetime import date
@@ -43,7 +44,9 @@ def default_transport(url: str, body: bytes, retries: int = 3) -> bytes:
         try:
             with urllib.request.urlopen(request, timeout=180) as response:  # noqa: S310 (fixed https host)
                 return response.read()
-        except (urllib.error.HTTPError, urllib.error.URLError) as error:
+        except (urllib.error.HTTPError, urllib.error.URLError, http.client.IncompleteRead, ConnectionError,
+                TimeoutError) as error:
+            # A page cut off mid-read (IncompleteRead) is retried like a server error.
             if attempt == retries or (isinstance(error, urllib.error.HTTPError) and error.code < 500):
                 raise
             time.sleep(2 ** attempt)

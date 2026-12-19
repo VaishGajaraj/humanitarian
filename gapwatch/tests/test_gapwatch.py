@@ -914,3 +914,27 @@ def test_ledger_can_use_finer_outlines_for_small_islands(tmp_path):
         assert {r["iso3"] for r in rows} == expect
         assert json.loads((out / "provenance.json").read_text())["meta"]["outlines"] == scale
     assert any("_10m_" in url for url in asked)
+
+
+def test_default_transport_retries_a_cut_off_read(monkeypatch):
+    import http.client
+    from gapwatch import catalogue
+    calls = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            calls.append(1)
+            if len(calls) == 1:
+                raise http.client.IncompleteRead(b"x", 10)
+            return b"{}"
+
+    monkeypatch.setattr(catalogue.urllib.request, "urlopen", lambda *a, **k: Response())
+    monkeypatch.setattr(catalogue.time, "sleep", lambda s: None)
+    assert catalogue.default_transport("https://example.org", b"{}") == b"{}"
+    assert len(calls) == 2

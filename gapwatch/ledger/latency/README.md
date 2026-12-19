@@ -5,7 +5,7 @@ event was matched to any scene). Built with `gapwatch/scripts/latency.py` and
 `gapwatch.latency`.
 
 For every single-day UCDP event (GED 26.1) placed at the spot or within 25 km, in Sudan,
-Ukraine and Myanmar from 2019 to 2025: days from the event to the first Sentinel-1 radar
+Ukraine, Myanmar and the Philippines from 2019 to 2025: days from the event to the first Sentinel-1 radar
 scene, and to the first Sentinel-2 scene at 30% cloud or less, whose footprint holds the
 event's point, on or after its day. Microsoft Planetary Computer, read 19 December 2026.
 An event with no image within 120 days counts as 121 days. Tables: `latency.csv` (per
@@ -32,6 +32,12 @@ days in every year from 2019 to 2025, and its cloud-free optical wait 4 to 6 day
 to 9% of 2025's events getting no clear image within 120 days.
 [confirmed for this archive]
 
+**The Philippines (exploratory, added 19 December 2026) shows the opposite pattern to Sudan:
+radar is the reliable free sensor and optical the slow one.** The median radar wait was 2 to
+4.5 days in every year from 2019 to 2025; the median wait for a cloud-free Sentinel-2 image
+was 8 to 37 days, with 12% of 2022's events getting none within 120 days.
+[confirmed for this archive]
+
 ## What it does not show
 
 - **Recorded events only.** UCDP records what reached its sources; places nobody reported
@@ -49,7 +55,7 @@ to 9% of 2025's events getting no clear image within 120 days.
 ## Rerun
 
 ```
-python gapwatch/scripts/latency.py --events local/ucdp/GEDEvent_v26_1.csv --areas SDN,UKR,MMR \
+python gapwatch/scripts/latency.py --events local/ucdp/GEDEvent_v26_1.csv --areas SDN,UKR,MMR,PHL \
     --from-year 2019 --to-year 2025 --local gapwatch/local --out gapwatch/local/latency
 ```
 
