@@ -102,3 +102,6 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
    `change` steps. Next: the channel statuses once they are a committed table.
 8. The China rows in the lookup, once the toolkit thread commits them; check the answer
    wording reads right for a country outside the crisis list.
+9. Done 19 December: a sea coverage page from the maritime ledger (17 Indo-Pacific zones and
+   a North Sea control). Row labels on grids and bar charts now size to the longest name;
+   long names such as "Central African Republic" were cut off at the left edge before.

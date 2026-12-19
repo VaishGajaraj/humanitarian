@@ -417,6 +417,16 @@ def scroll_box(inner: str, label: str) -> str:
     return f'<div class="scroll" tabindex="0" role="region" aria-label="{esc(label)}">{inner}</div>'
 
 
+def label_width(chart: dict, labels, least: int) -> int:
+    """Room for the longest row label (about 7 px a character at the chart's label size),
+    so a long name is not cut off at the left edge. A view can still set label_width."""
+
+    if "label_width" in chart:
+        return chart["label_width"]
+    longest = max((len(str(x)) for x in labels), default=0)
+    return max(least, min(280, 7 * longest + 16))
+
+
 def svg_open(width: float, height: float, title: str, desc: str, cls: str, min_width: int = 0, y0: float = 0) -> str:
     style = f' style="min-width:{min_width}px"' if min_width else ""
     return (f'<svg class="{cls}" viewBox="0 {y0:.0f} {width:.0f} {height:.0f}" role="img"'
@@ -437,7 +447,7 @@ def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list
     shown = [e for e in entities if worst[e] >= chart.get("rows_min_peak", -1)]
     shown.sort(key=lambda e: (-worst[e], e) if chart.get("sort", "peak") == "peak" else e)
     hidden = len(entities) - len(shown)
-    label_w, cell, gap, top = chart.get("label_width", 150), 14, 2, 34
+    label_w, cell, gap, top = label_width(chart, shown, 150), 14, 2, 34
     width = label_w + len(periods) * (cell + gap) + 8
     height = top + len(shown) * (cell + gap) + 6
     title = chart["title"]
@@ -596,7 +606,7 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
         raise ViewError(f"{chart['title']}: more than three groups")
     values = {(r[cat_col], r[group_col] if group_col else None): r[val_col] for r in data.rows}
     hi = chart.get("x_max") or nice_max(max((v for v in values.values() if isinstance(v, (int, float))), default=1))
-    label_w, bar, gap, top = chart.get("label_width", 130), 14, 10, 8
+    label_w, bar, gap, top = label_width(chart, cats, 130), 14, 10, 8
     width, right = 640, 60
     plot_w = width - label_w - right
     group_h = len(groups) * (bar + 2)

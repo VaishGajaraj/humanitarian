@@ -298,3 +298,9 @@ def test_money_format():
     assert build.fmt(3_877_000_000, "usd_m") == "$3,877M"
     assert build.fmt(-22_305, "usd_m") == "$0M" and build.fmt(240_000, "usd_m") == "under $1M"
     assert build.fmt(-0.4209, "change") == "-42%" and build.fmt(0.05, "change") == "+5%"
+
+
+def test_row_labels_get_room_for_the_longest_name():
+    assert build.label_width({}, ["Guam and Northern Marianas waters"], 150) >= 7 * 33
+    assert build.label_width({}, ["Chad"], 150) == 150
+    assert build.label_width({"label_width": 90}, ["Guam and Northern Marianas waters"], 150) == 90
