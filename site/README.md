@@ -109,6 +109,12 @@ the like.
 `{"dataset": ..., "title": ..., "columns": [{"col": ..., "label": ..., "format": ...}],
 "sort": ..., "max_rows": ...}`. Tables can be sorted by any column and filtered.
 
+## Links that keep their place
+
+The page address keeps what a reader changed, so a copied link opens the same view: the
+lookup's country and quarter (`data.html#SDN/2024-Q1`), each map's quarter (`#q1=2023-Q1`,
+numbered in page order) and a table's sort (`#s-<table id>=<column><a or d>`).
+
 ## Stale pages
 
 A page can fall behind its sources: a thread corrects a README or a validation log and
