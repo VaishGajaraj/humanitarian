@@ -34,7 +34,10 @@ This ranking sits above the older lists below where they differ.
    Zone-level counts only.
 5. **Aid rebuild from claims to data**: Lowy aid maps and AidData's Chinese finance
    dataset where terms and hosts allow; pledge against delivery per channel.
-6. **Sudan fire-record bias** (direction 1) and H7a. Needs the Sentinel-2 image host.
+6. **Sudan fire-record bias** (direction 1) and H7a. H7a ran 19 Dec and fails (vegetation
+   does not explain the reversal); the 2003-04 State Department list gave a likely
+   fire-independent test: MODIS holds 25% of confirmed burnings (amendment 8). Next: rain
+   on scene dates (CHIRPS) as the reversal's remaining candidate; direction 1 for 2024.
 7. **Flight ledger retargeted**: stop the silencing line after three nulls (O, P, Q);
    radio occultation where flight data is deaf; allied hotspots.
 8. **Access ledger as a maintained dataset**, Indo-Pacific rules and direction 13 added.
@@ -178,7 +181,7 @@ confirmed burned between 31 March and 12 June 2024, plus control villages.
 | Coherence | needs an Earthdata login (NISAR) or a reachable Sentinel-1 SLC archive |
 | First NISAR run (events after June 2026) | blocked on an Earthdata login and on whether NISAR acquires over Sudan |
 | Fire flags, VIIRS and MODIS, on the 55 villages of 2024 | done 17 Dec: VIIRS 31 of 55, MODIS 5 of 55 (`docs/fire_flags.md`) |
-| MODIS on the 2003-04 Darfur burnings | blocked: the US State Department's list of villages confirmed damaged or destroyed, 2003 to 2010, is a CSV on the Humanitarian Data Exchange (data.humdata.org), which this machine can't reach. Whether that list leaned on fire data is unverified; check its notes first |
+| MODIS on the 2003-04 Darfur burnings | done 19 Dec (amendment 8, pre-registered): of 1,484 villages the US State Department confirmed destroyed in 2003-04, 25% (18 to 33%) had a MODIS fire within 1 km, against 2.5% of undamaged villages nearby; both tests pass, yet about three in four confirmed burnings left no trace (`sudan_radar/docs/darfur_2003_fire.md`) |
 
 **Blocks only Vaish can lift:** a NASA Earthdata login, and either running the
 search and download steps on his own machine or allowing this cloud machine to reach
@@ -613,6 +616,11 @@ it says nothing about other machines.
      reachable from here (a deviation, recorded in `docs/critique.md`). H7a is not run:
      Sentinel-2 pixels sit on a storage host this session cannot reach; the shared
      reader `hcommon.s2ndvi` is ready. Next: H7a once that host is allowed.
+   - State (19 Dec): H7a ran and fails. The primary score reproduced exactly (0.208, 0.275)
+     from scenes fetched again; matching on vegetation change gives 0.34 (0.19 to 0.47)
+     against a mark of 0.35 with lower end above 0.21. Exploratory: villages with no sign
+     of life afterwards are the most reversed (0.17 against 0.31). Next candidate: soil
+     moisture from rain on scene dates, CHIRPS daily, pre-register first.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published
