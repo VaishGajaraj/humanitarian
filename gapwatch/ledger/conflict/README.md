@@ -1,31 +1,39 @@
 # Conflict deaths under the radar hole (17 December 2026)
 
-**Worldwide, only 1 to 3% of recorded conflict events, and 1 to 7% of their deaths (1 to 6%
-once events the coarse country map left out are counted), happened where free radar was dark, while nearly a quarter of the world's land was dark by the same
-rule. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free
-radar took fewer than three looks that quarter, and Sudan alone holds 85% of all dark deaths
-from 2022 to 2024.** [confirmed for this event list and this archive]
+From 2022 to early 2025, Europe's free Sentinel-1 radar satellites stopped photographing
+large parts of the world (`../world/`). Radar sees through cloud and at night, so it is the
+only free picture record that works in any weather. This page asks: how much recorded
+fighting, and how many deaths, happened in places the free radar was not looking?
 
-So the Sentinel-1 gap of 2022 to early 2025 mostly fell on places where little fighting was
-recorded. Where war and the gap did overlap, it was almost entirely Sudan.
+**Worldwide, only 1 to 3% of recorded conflict events, and 1 to 7% of their deaths (1 to 6%
+once events the coarse country map left out are counted), happened where free radar was
+dark, while nearly a quarter of the world's land was dark by the same rule. Sudan is the
+exception: 90% of its recorded conflict deaths in 2024 fell where free radar took fewer
+than three looks that quarter, and Sudan alone holds 85% of all dark deaths from 2022 to
+2024.** [confirmed for this event list and this archive]
+
+So the Sentinel-1 gap of 2022 to early 2025 mostly fell on places where little fighting
+was recorded. Where war and the gap did overlap, it was almost entirely Sudan.
 
 ## Method
 
-- **Events:** UCDP Georeferenced Event Dataset, version 26.1 (`ucdp.uu.se`, downloaded
-  17 December 2026), 2021 to 2025. 121,587 events read. Events whose location is only a
-  region or a whole country (`where_prec` above 3, 18,444 events) are left out, because their
-  square would be a guess. 8,029 more fall outside every Natural Earth 110m country outline
-  (small territories, islands and coasts the coarse outlines cut, and some at sea) and are
-  left out of the tables below. They were recounted with finer outlines; see "Events the
-  coarse map left out".
+- **Events:** the Uppsala Conflict Data Program's (UCDP's) Georeferenced Event Dataset, a
+  public record of conflict events with dates and places, version 26.1 (`ucdp.uu.se`,
+  downloaded 17 December 2026), 2021 to 2025. 121,587 events read. Events whose location
+  is only a region or a whole country (`where_prec` above 3, 18,444 events) are left out,
+  because their square would be a guess. 8,029 more fall outside every Natural Earth 110m
+  country outline (small territories, islands and coasts the simplified outlines cut, and
+  some at sea) and are left out of the tables below. They were recounted with more
+  detailed outlines; see "Events the coarse map left out".
 - **Deaths:** UCDP's best estimate per event (`best`).
-- **Dark:** each event is judged at its own position: fewer than 3 Sentinel-1 scenes in the
-  Microsoft Planetary Computer archive (`sentinel-1-grd`) covering that point in the event's
-  quarter. That is the same rule as the gapwatch ledgers (one look a month).
-- **Out of git:** the event file and every event position stay in the git-ignored `local/`
-  folder. Only counts per country and year are here.
-- **Run:** six parts, every country searched, no search failures (`meta.json`); joined with
-  `gapwatch exposure-merge`.
+- **Dark:** each event is judged at its own position. It is dark if fewer than 3
+  Sentinel-1 scenes in the Microsoft Planetary Computer archive (`sentinel-1-grd`) covered
+  that point in the event's quarter (three-month period). That is the same rule as the
+  gapwatch ledgers (one look a month).
+- **Out of git:** the event file and every event position stay in the `local/` folder,
+  which git ignores. Only counts per country and year are here.
+- **Run:** six parts, every country searched, no search failures (`meta.json`); joined
+  with `gapwatch exposure-merge`.
 
 ## World, per year
 
@@ -41,9 +49,10 @@ Without Sudan, the dark share of deaths is 0.9% (2022), 0.3% (2023), 0.3% (2024)
 (2025).
 
 For comparison, over 2022 Q1 to 2025 Q1, 23.5% of the world's land outside Antarctica got
-fewer than three free radar looks a quarter, and 21.9% got none (`../world/`). The two numbers measure
-different things (share of events against share of land), so read the gap between them as
-"conflict mostly happened where radar kept looking", not as a precise ratio.
+fewer than three free radar looks a quarter, and 21.9% got none (`../world/`). The two
+numbers measure different things (share of events against share of land). So read the gap
+between them as "conflict mostly happened where radar kept looking", not as an exact
+ratio.
 
 ## Sudan, per year
 
@@ -55,13 +64,13 @@ different things (share of events against share of land), so read the gap betwee
 | 2024 | 645 | 589 (91%) | 6,224 | 5,607 (90%) |
 | 2025 | 666 | 246 (37%) | 74,206 | 6,000 (8%) |
 
-- **2023 is lower than its events suggest because West Darfur was not dark.** The deadliest
-  West Darfur quarters (April to June and October to December 2023, about 10,400 recorded
-  deaths together) got at least three looks, while Khartoum, Gezira and North and South
-  Kordofan were dark through the second to fourth quarters. [confirmed for this archive; that
-  the looks came from passes planned over neighbouring Chad is likely, not checked]
-- **2025** includes the first quarter, before Sentinel-1C began imaging Sudan again in April
-  2025. The deaths recorded later in 2025 fell where radar was looking again.
+- **2023 is lower than its events suggest because West Darfur was not dark.** The
+  deadliest West Darfur quarters (April to June and October to December 2023, about 10,400
+  recorded deaths together) got at least three looks. Khartoum, Gezira and North and South
+  Kordofan were dark through the second to fourth quarters.
+  [confirmed for this archive; that the looks came from passes planned over neighbouring Chad is likely, not checked]
+- **2025** includes the first quarter, before Sentinel-1C began imaging Sudan again in
+  April 2025. The deaths recorded later in 2025 fell where radar was looking again.
 
 ## Other countries with dark deaths, 2022 to 2024
 
@@ -76,23 +85,25 @@ different things (share of events against share of land), so read the gap betwee
 | Chad | 81 | 21% |
 | South Sudan | 53 | 4% |
 
-Ukraine, Gaza and Israel, Syria, Somalia, Mali, Ethiopia and Afghanistan had no dark events at
-all. Nigeria, Burkina Faso and Myanmar had a handful, all in 2024. Russia had 10 of 3,508.
+Ukraine, Gaza and Israel, Syria, Somalia, Mali, Ethiopia and Afghanistan had no dark
+events at all. Nigeria, Burkina Faso and Myanmar had a handful, all in 2024. Russia had 10
+of 3,508.
 
-Argentina's 132 events in 2022 are all dark, and they are one case: UCDP records them as
-one-sided violence by the Los Monos gang against civilians, all in Rosario department of
-Santa Fe province. Rosario is a city the people ledger already found dark in 2022, and there
-the radar image itself had no data at the city on every date checked, so the dark count is
-right and not an outline error (`../people/README.md`, "The second archive"). [confirmed]
+Argentina's 132 events in 2022 are all dark, and they are one case. UCDP records them as
+one-sided violence (attacks on civilians) by the Los Monos gang, all in Rosario department
+of Santa Fe province. Rosario is a city the people ledger already found dark in 2022, and
+there the radar image itself had no data at the city on every date checked. So the dark
+count is right and not an outline error (`../people/README.md`, "The second archive").
+[confirmed]
 
 ## By kind of violence (17 December 2026)
 
 UCDP sorts events into three kinds: fighting between a state and an armed group
 (state-based), fighting between armed groups (non-state) and attacks on civilians
-(one-sided). The 21 countries with any dark event were run again keeping each place's
-verdict in the git-ignored `local/` folder; the rerun reproduced every one of their
-country-year rows above exactly, and `gapwatch/scripts/exposure_split.py` then regrouped
-the events by kind.
+(one-sided). The 21 countries with any dark event were run again, keeping each place's
+verdict in the `local/` folder, which git ignores. The rerun reproduced every one of their
+country-year rows above exactly. `gapwatch/scripts/exposure_split.py` then regrouped the
+events by kind.
 
 **In Sudan in 2024, 92% of the deaths in fighting and 87% of the deaths in attacks on
 civilians fell where free radar was dark.** [confirmed for this archive]
@@ -111,15 +122,15 @@ civilians fell where free radar was dark.** [confirmed for this archive]
 - Outside Sudan, dark deaths from 2022 to 2024 were few and split across the three kinds:
   about 510 in fighting, 500 between armed groups and 360 in attacks on civilians.
 
-Table: `by_type.csv` (country, year, kind; groups under five events are withheld, so rows
-can sum to a little less than `exposure.csv`).
+Table: `by_type.csv` (country, year, kind). Groups under five events are withheld, so rows
+can add up to a little less than `exposure.csv`.
 
 ## Sudan by quarter (17 December 2026)
 
 The same kept verdicts, regrouped by each event's own quarter with
-`exposure_split.py --column quarter` (no new search). **Sudan's dark quarters run from early
-2022 to early 2025: every quarter from 2024 Q1 to 2025 Q1 had 84% to 97% of its recorded
-deaths where free radar was dark.** [confirmed for this archive]
+`exposure_split.py --column quarter` (no new search). **Sudan's dark quarters run from
+early 2022 to early 2025: every quarter from 2024 Q1 to 2025 Q1 had 84% to 97% of its
+recorded deaths where free radar was dark.** [confirmed for this archive]
 
 | Sudan | Deaths recorded | Dark | Share dark |
 |---|---|---|---|
@@ -136,29 +147,29 @@ deaths where free radar was dark.** [confirmed for this archive]
 | 2025 Q3 | 2,740 | 0 | 0% |
 | 2025 Q4 | 62,585 | 0 | 0% |
 
-- The war's first quarter (2023 Q2, the war began on 15 April 2023) was mostly seen: 6% of
+- The war's first quarter (2023 Q2; the war began on 15 April 2023) was mostly seen: 6% of
   its deaths were dark, in line with West Darfur getting passes that year.
 - 2025 Q2 is split because coverage came back during it, in April 2025 (Khartoum's first
   image in this archive was on 6 April).
 - 97% of the deaths UCDP recorded in 2025 Q4 were in El Fasher district, almost all in
-  October [confirmed in UCDP's file], the month the Rapid Support Forces claimed control of
-  El Fasher, North Darfur's capital.[^fasher] Free radar was looking by then: none of that
-  quarter's deaths fell in the dark.
-- 2023 Q1 has fewer than five events and is withheld; other 2022 and 2021 quarters are in the
-  table file.
+  October [confirmed in UCDP's file], the month the Rapid Support Forces (RSF) claimed
+  control of El Fasher, North Darfur's capital.[^fasher] Free radar was looking by then:
+  none of that quarter's deaths fell in the dark.
+- 2023 Q1 has fewer than five events and is withheld. Other 2022 and 2021 quarters are in
+  the table file.
 
 Table: `sudan_by_quarter.csv` (country, year, quarter).
 
 **Exact places only.** The ledger keeps events placed within 25 km or at a district's
-centre (UCDP `where_prec` 2 and 3), and a district centre can sit in another 0.25-degree
-cell than the fighting. Rerun with `--max-precision 1`, keeping only events UCDP places at
-the spot itself, the dark quarters hold: 2024 Q1 to 2025 Q1 were 89% to 98% dark (against
-84% to 97% with every event). [confirmed for this archive] The earlier quarters move up:
-2023 Q2 17% (6%), Q3 59% (44%), Q4 48% (35%), so the vaguely placed events sat in seen
-cells more often than the exactly placed ones, and the 2023 shares above are, if anything,
-low. Exact places hold about seven in ten of 2024's recorded deaths and one in six of
-2025's, since most of the El Fasher deaths are placed within 25 km. Table:
-`sudan_by_quarter_exact_place.csv`.
+centre (UCDP `where_prec` 2 and 3), and a district centre can sit in a different
+0.25-degree square (about 28 km across) than the fighting. Rerun with `--max-precision 1`,
+keeping only events UCDP places at the spot itself, the dark quarters hold: 2024 Q1 to
+2025 Q1 were 89% to 98% dark (against 84% to 97% with every event).
+[confirmed for this archive] The earlier quarters move up: 2023 Q2 17% (6%), Q3 59% (44%), Q4 48% (35%). So the
+vaguely placed events sat in seen squares more often than the exactly placed ones, and the
+2023 shares above are, if anything, low. Exact places hold about seven in ten of 2024's
+recorded deaths and one in six of 2025's, since most of the El Fasher deaths are placed
+within 25 km. Table: `sudan_by_quarter_exact_place.csv`.
 
 [^fasher]: Al Jazeera, "Concerns for civilians high after RSF claims control of Sudan's
     el-Fasher", 27 October 2025,
@@ -166,7 +177,7 @@ low. Exact places hold about seven in ten of 2024's recorded deaths and one in s
 
 ## 2026 so far: UCDP's monthly early data (17 December 2026)
 
-UCDP's Candidate Events Dataset releases events each month before the yearly dataset
+UCDP's Candidate Events Dataset releases events each month, before the yearly dataset
 checks them (file `GEDEvent_v26_01_26_09.csv`, January to September 2026, 16,633 events,
 downloaded 17 December 2026 from `ucdp.uu.se/downloads`). Counted the same way, at each
 event's own point, in the Planetary Computer archive:
@@ -174,8 +185,8 @@ event's own point, in the Planetary Computer archive:
 **From January to September 2026, 5 of 13,644 located events and 10 of 50,738 recorded
 deaths fell where free radar was dark, all of them in Chad in the first quarter.**
 [confirmed for this archive] Sudan had 372 located events and 2,838 deaths in those
-months, none in the dark. With Sentinel-1C delivering since April 2025, the hole that
-held 90% of Sudan's 2024 deaths had closed by 2026.
+months, none in the dark. With Sentinel-1C delivering since April 2025, the hole that held
+90% of Sudan's 2024 deaths had closed by 2026.
 
 - These are early data. UCDP's candidate events can be revised, merged or dropped before
   the yearly release, and the ledger above should be rerun on that release.
@@ -185,10 +196,10 @@ held 90% of Sudan's 2024 deaths had closed by 2026.
 ## Events the coarse map left out (17 December 2026)
 
 The tables above place events in Natural Earth's coarse 110m country outlines, which drop
-small territories, islands and stretches of coast. That left 8,029 events from 2021 to 2025
-(and 782 from 2026) uncounted, and they could have hidden dark events. They were recounted
-with Natural Earth's finest outlines (10m, `gapwatch exposure --outlines 10m`), judged the
-same way at each event's own point:
+small territories, islands and stretches of coast. That left 8,029 events from 2021 to
+2025 (and 782 from 2026) uncounted, and they could have hidden dark events. They were
+recounted with Natural Earth's most detailed outlines (10m, `gapwatch exposure --outlines
+10m`), judged the same way at each event's own point:
 
 **The left-out events were almost all seen. Of 7,680 recovered events from 2021 to 2025,
 with 45,461 recorded deaths, 3 events and 3 deaths fell where free radar was dark (in
@@ -205,20 +216,21 @@ Colombia, 2023 and 2024). In 2026, 1 of 745 recovered events was dark.**
 
 Adding them only lowers the world's dark shares, because the recovered events lay where
 radar kept looking. Counted in full, 1 to 6% of the world's recorded conflict deaths fell
-where free radar was dark in 2021 to 2025, not 1 to 7%. None of the recovered events are in
-Sudan, so Sudan's numbers and its 85% share of dark deaths from 2022 to 2024 stand. 349
-events (37 in 2026) are outside even the finest outlines, at sea. Files:
+where free radar was dark in 2021 to 2025, not 1 to 7%. None of the recovered events are
+in Sudan, so Sudan's numbers and its 85% share of dark deaths from 2022 to 2024 stand. 349
+events (37 in 2026) are outside even the most detailed outlines, at sea. Files:
 `finer_outlines/` (per year only).
 
 ## Caveats
 
-- UCDP records what reached its sources. A place nobody reported from has no events, so this
-  can't count fighting that was both unrecorded and unseen.
+- UCDP records what reached its sources. A place nobody reported from has no events, so
+  this cannot count fighting that was both unrecorded and unseen.
 - UCDP's 2025 data are its first release for that year and may change.
-- One archive only. The NASA archive (ASF) agreed with this one closely on the country
-  ledgers, but this event count has not been repeated there.
-- Events are judged at their own point. A point near a swath edge can fall either way, so a
-  single country-year with few events can move; the totals above rest on thousands of events.
+- One archive only. NASA's copy at the Alaska Satellite Facility (ASF) agreed with this one
+  closely on the country ledgers, but this event count has not been repeated there.
+- Events are judged at their own point. A point near the edge of a satellite's strip of
+  ground can fall either way, so a single country-year with few events can move. The
+  totals above rest on thousands of events.
 
 Files: `exposure.csv` (country, year), `totals.csv` (per year), `meta.json` (settings and
 left-out counts).

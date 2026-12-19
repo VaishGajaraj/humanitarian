@@ -1,15 +1,22 @@
 # Free radar over the Indo-Pacific and US allies (19 December 2026)
 
-The world ledger used Natural Earth's coarse outlines, which drop most Pacific island
-states, so Palau, the Marshall Islands, Tuvalu, Guam and others were in no ledger here.
-This one counts 44 Indo-Pacific and allied places with the fine (10m) outlines: US treaty
-allies, the three Compact of Free Association states, the Pacific Islands Forum, US
-Pacific territories and the rest of East, Southeast and South Asia
-(`../../data/indo_pacific_watchlist.csv`, each group with its source). Same method as the
-other ledgers: the share of each place's 0.25 degree squares with fewer than three
-Sentinel-1 passes over their centre in a quarter, from 2019 Q1 to 2026 Q3, Microsoft
-Planetary Computer, read 19 December 2026. Shares below are the area-weighted ones
-(`area_share_below_minimum`), averaged over the quarters named.
+This ledger asks how often Europe's free Sentinel-1 radar satellites photographed the
+Pacific islands, US territories and US allies in Asia. Radar sees through cloud and at
+night, so where it stops, the only free all-weather record stops too.
+
+The world ledger used Natural Earth's coarse country outlines, which drop most Pacific
+island states, so Palau, the Marshall Islands, Tuvalu, Guam and others were in no ledger
+here. This one counts 44 Indo-Pacific and allied places with Natural Earth's detailed (10m)
+outlines. They are US treaty allies, the three Compact of Free Association states (Pacific
+nations with a special agreement with the US), the Pacific Islands Forum, US Pacific
+territories, and the rest of East, Southeast and South Asia
+(`../../data/indo_pacific_watchlist.csv`, each group with its source).
+
+The method is the same as the other ledgers. For each place and quarter (three-month
+period) from 2019 Q1 to 2026 Q3, it takes the share of the place's 0.25 degree squares
+(about 28 km across) with fewer than three Sentinel-1 passes over their centre. Scenes come
+from Microsoft Planetary Computer, read 19 December 2026. The shares below are weighted by
+the land in each square (`area_share_below_minimum`), averaged over the quarters named.
 
 ## What it shows
 
@@ -30,18 +37,20 @@ Nauru, Niue and the Cook Islands. The archive holds no Sentinel-1 scene over the
 | Kiribati | Pacific Islands Forum | 96% | 100% | 58% |
 
 **On the mainland the 2022 to 2024 gap fell on North Korea (47%), Mongolia (75%), Australia
-(37%) and China (12%),** and barely touched the treaty allies: Japan 1%, South Korea 7%, the
-Philippines and New Zealand under 1%. Taiwan, Vietnam, Thailand and the rest of Southeast
-Asia stayed fully covered. All were back near 0% by 2025 Q3. [confirmed for this archive]
+(37%) and China (12%),** and barely touched the treaty allies: Japan 1%, South Korea 7%,
+the Philippines and New Zealand under 1%. Taiwan, Vietnam, Thailand and the rest of
+Southeast Asia stayed fully covered. All were back near 0% by 2025 Q3.
+[confirmed for this archive]
 
 ## The quarterly watch
 
-`gapwatch/scripts/watch.py` reruns this list and the sea zones for the last two years and
-lists any place whose latest finished quarter crossed the dark line or moved 15 points; the
-`coverage watch` workflow runs it on the 5th of January, April, July and October and puts the
-list in the run's summary. First run, 19 December 2026 (2026 Q3 against 2026 Q2): the Luzon
-Strait went dark (16% to 28% of its sea squares below three passes); Palau (90% to 30%) and
-Palau's waters (44% to 25%) got lighter. Nothing else crossed. [confirmed for this archive]
+`gapwatch/scripts/watch.py` reruns this list and the sea zones for the last two years. It
+lists any place whose latest finished quarter crossed the dark line or moved 15 points. The
+`coverage watch` workflow runs it on the 5th of January, April, July and October and puts
+the list in the run's summary. First run, 19 December 2026 (2026 Q3 against 2026 Q2): the
+Luzon Strait went dark (16% to 28% of its sea squares below three passes). Palau (90% to
+30%) and Palau's waters (44% to 25%) got lighter. Nothing else crossed.
+[confirmed for this archive]
 
 ## Checked
 
@@ -49,21 +58,23 @@ Palau's waters (44% to 25%) got lighter. Nothing else crossed. [confirmed for th
 Micronesia and Palau from the live archive on 19 December 2026 and matched. The Solomon
 Islands, North Korea and Mongolia rows of the coarse world ledger reproduce too
 (`world-asia-pacific` check). The Solomon Islands read 100% dark at the coarse outlines and
-97% at the fine ones, so the earlier note that it was a small-island artefact
-(`../../docs/critique.md`, entry 17) was wrong: the country was dark.
+97% at the detailed ones. So the earlier note that its result was a small-island artefact
+(an error caused by the method) was wrong (`../../docs/critique.md`, entry 17): the country
+was dark.
 
 ## What it does not show
 
-- **One archive.** NASA's copy (ASF) cannot be reached from the machine this ran on. On land
-  the two agreed in 1,115 of 1,116 crisis country-quarters, but these places were not compared.
-- **Not every radar.** NISAR (from mid-2026), Japan's and other national radars and
-  commercial radar are not counted. Free optical is not counted here (`../blind/` does that
-  for the crisis list).
-- **Tiny places sit on few squares.** Nauru and Niue are two squares each, Guam four; their
-  shares move in big steps. The pass counts say the same thing without the grid.
-- **Why** these places were left out of the plan is not shown here; ESA's standing policy
-  serves places outside Copernicus priorities "on a best effort basis"
-  (`../../../access_ledger/`, row 18a).
+- **One archive.** NASA's copy (ASF, the Alaska Satellite Facility) cannot be reached from
+  the machine this ran on. On land the two agreed in 1,115 of 1,116 crisis
+  country-quarters, but these places were not compared.
+- **Not every radar.** NISAR (a NASA and Indian radar satellite, from mid-2026), Japan's
+  and other national radars and commercial radar are not counted. Free camera pictures are
+  not counted here (`../blind/` does that for the crisis list).
+- **Tiny places sit on few squares.** Nauru and Niue are two squares each, Guam four, so
+  their shares move in big steps. The pass counts say the same thing without the grid.
+- **Why** these places were left out of the plan is not shown here. The European Space
+  Agency's standing policy serves places outside the priorities of Copernicus (the EU's
+  Earth-watching programme) "on a best effort basis" (`../../../access_ledger/`, row 18a).
 
 ## Rerun
 
@@ -72,5 +83,5 @@ gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year
     --local gapwatch/local --out gapwatch/local/ip
 ```
 
-About 40 minutes in three shards (`--shard 1/3` and so on); China, Australia and Indonesia
+About 40 minutes in three shards (`--shard 1/3` and so on). China, Australia and Indonesia
 take longest.
