@@ -5,16 +5,16 @@
   "title": "How many people lived where free radar went dark",
   "question": "Of everyone on the EU's population grid, how many lived where free Sentinel-1 radar took fewer than three looks in a quarter?",
   "finding": {
-    "text": "From 2022 to 2024, about 4.5% to 4.9% of the world's people lived where free radar went dark: about 350 to 380 million people in an average quarter. In 2025, when only the first quarter was dark, it was 1.5%. China had the largest number in every year.",
-    "short": "From 2022 to 2024, 350 to 380 million people a quarter, about one in twenty, lived where free radar went dark.",
+    "text": "From 2022 to 2024, 4.5% to 4.9% of the world's people lived where free radar went dark: 352 million to 383 million people in an average quarter. In the first quarter of 2025 it was still 3.9%; by the second half of 2025 it was 0.5%, most of it in China. China had the largest number in every year.",
+    "short": "From 2022 to 2024, 352 to 383 million people a quarter, about one in twenty, lived where free radar went dark.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/people/README.md"
   },
   "caveats": [
-    "Population is GHSL's residential estimate from census data and UN World Population Prospects 2022. It does not follow people who fled after 2023, so Sudan's figure is where its people lived before the war moved them.",
+    "Population is GHSL's residential estimate from census data and UN World Population Prospects 2022. It follows no displacement after that baseline, including Sudan's war from April 2023, so Sudan's figure is where its people lived before the war moved them.",
     "GHSL publishes 2020 and 2025; the years between are a straight line between the two for each square. The 2025 grid is a projection.",
-    "Each 0.25 degree square is judged at its population-weighted centre. About 2% of people sit in squares whose centre falls outside the coarse country outlines and are not counted.",
+    "Each 0.25 degree square is judged at its population-weighted centre. About 2% of people sit in squares whose centre falls outside the coarse country outlines (coasts, islands and some small countries) and are not counted.",
     "Country level only. No square's position is published."
   ],
   "datasets": [
@@ -54,6 +54,28 @@
         "share_people_dark"
       ],
       "source": "GHSL population grid; Sentinel-1 on Microsoft Planetary Computer"
+    },
+    {
+      "id": "quarters2025",
+      "path": "gapwatch/ledger/people/ghsl_2025_quarters.csv",
+      "columns": [
+        "period",
+        "people",
+        "people_dark",
+        "share_people_dark"
+      ],
+      "source": "GHSL population grid; Sentinel-1 on Microsoft Planetary Computer"
+    },
+    {
+      "id": "countries2025",
+      "path": "gapwatch/ledger/people/ghsl_2025_quarter_countries.csv",
+      "columns": [
+        "iso3",
+        "period",
+        "people_dark",
+        "share_people_dark"
+      ],
+      "source": "GHSL population grid; Sentinel-1 on Microsoft Planetary Computer"
     }
   ],
   "stats": [
@@ -76,10 +98,10 @@
       "format": "pct1"
     },
     {
-      "label": "Share dark, 2025",
-      "dataset": "global",
+      "label": "Share dark, first quarter of 2025",
+      "dataset": "quarters2025",
       "where": {
-        "year": "2025"
+        "period": "2025 Q1"
       },
       "col": "share_people_dark",
       "format": "pct1"
@@ -97,6 +119,18 @@
       "x_max": 0.1,
       "title": "Share of the world's people where free radar was dark",
       "caption": "Each 0.25 degree square judged at its population-weighted centre."
+    },
+    {
+      "type": "bars",
+      "dataset": "quarters2025",
+      "category": "period",
+      "value": "share_people_dark",
+      "format": "pct1",
+      "category_label": "Quarter",
+      "value_label": "Share of people dark",
+      "x_max": 0.1,
+      "title": "2025 by quarter: the gap closed after the first quarter",
+      "caption": "Each quarter counted on its own. The yearly figure, 1.5%, is their average."
     }
   ],
   "tables": [
@@ -151,7 +185,7 @@
       "kind": "corrected",
       "date": "2026-12-19",
       "from": "gapwatch/ledger/people/README.md",
-      "text": "This page now counts everyone, from the EU's GHSL population grids, instead of the people in Natural Earth's listed cities, whose figures are old and of mixed dates. The share is lower (4.5% to 4.9% against 6 to 7%) and the number larger (350 to 380 million a quarter against 140 to 160 million)."
+      "text": "This page now counts people in every country, from the EU's GHSL population grids, instead of the people in Natural Earth's listed cities, whose figures are old and of mixed dates. The share is lower (4.5% to 4.9% against 6 to 7%) and the number larger (352 to 383 million a quarter against 140 to 160 million). Later the same day, 2025 was split by quarter, so a dark first quarter no longer hides inside a yearly 1.5%."
     }
   ],
   "checks": [
@@ -184,12 +218,53 @@
       "format": "pct1"
     },
     {
-      "label": "Share dark, 2025",
+      "label": "Fewest people dark, average quarter, 2022 to 2024",
       "dataset": "global",
       "where": {
-        "year": "2025"
+        "year": [
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "col": "people_dark_per_quarter",
+      "agg": "min",
+      "format": "millions"
+    },
+    {
+      "label": "Most people dark, average quarter, 2022 to 2024",
+      "dataset": "global",
+      "where": {
+        "year": [
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "col": "people_dark_per_quarter",
+      "agg": "max",
+      "format": "millions"
+    },
+    {
+      "label": "Share dark, first quarter of 2025",
+      "dataset": "quarters2025",
+      "where": {
+        "period": "2025 Q1"
       },
       "col": "share_people_dark",
+      "format": "pct1"
+    },
+    {
+      "label": "Highest share dark, second half of 2025",
+      "dataset": "quarters2025",
+      "where": {
+        "period": [
+          "2025 Q3",
+          "2025 Q4"
+        ]
+      },
+      "col": "share_people_dark",
+      "agg": "max",
       "format": "pct1"
     }
   ]

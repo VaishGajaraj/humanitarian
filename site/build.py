@@ -195,6 +195,8 @@ def matches(row: dict, rule: dict) -> bool:
         return number >= rule["gte"]
     if "lte" in rule:
         return number <= rule["lte"]
+    if "lt" in rule:
+        return number < rule["lt"]
     raise ViewError(f"unknown filter {rule}")
 
 
@@ -397,8 +399,8 @@ def fmt(value, kind: str = "auto") -> str:
     if kind.startswith("num"):
         places = int(kind[3:] or 2)
         return f"{value:,.{places}f}"
-    if kind == "signed4":
-        return f"{value:+.4f}"
+    if kind.startswith("signed"):
+        return f"{value:+.{int(kind[6:] or 4)}f}"
     if isinstance(value, float):
         return f"{value:,.3g}"
     return f"{value:,}"
@@ -810,6 +812,11 @@ def render_table(spec: dict, data: Dataset, table_id: str) -> str:
             f'{source_line(data)}</figure>')
 
 
+def median(values: list) -> float:
+    ordered, n = sorted(values), len(values)
+    return ordered[n // 2] if n % 2 else (ordered[n // 2 - 1] + ordered[n // 2]) / 2
+
+
 def where_holds(row: dict, where: dict) -> bool:
     """A stat's `where`: a plain value must be equal, a list means any of these, and a rule
     such as {"lte": 2021} is read as a dataset filter on that column."""
@@ -826,8 +833,8 @@ def where_holds(row: dict, where: dict) -> bool:
 
 
 def stat_value(item: dict, datasets: dict[str, Dataset]):
-    """One headline figure from a dataset. `agg` is first (default), min, max, sum, mean, count
-    or count_distinct. With `ratio` ({"num": col, "den": col, "by": col}) the rows are grouped
+    """One headline figure from a dataset. `agg` is first (default), min, max, sum, mean, median,
+    count or count_distinct. With `ratio` ({"num": col, "den": col, "by": col}) the rows are grouped
     by `by`, each group gives sum(num) / sum(den), and `agg` picks among the groups: the
     area-weighted share of each quarter, then its lowest or highest, for example."""
     data = datasets[item["dataset"]]
@@ -844,9 +851,10 @@ def stat_value(item: dict, datasets: dict[str, Dataset]):
         values = [a / b for a, b in groups.values() if b]
         if not values:
             raise ViewError(f"stat {item['label']!r}: no groups with a denominator in {data.path}")
-        if agg == "first":
-            raise ViewError(f"stat {item['label']!r}: a ratio over groups needs agg min, max or mean")
-        return {"max": max, "min": min, "mean": lambda v: sum(v) / len(v)}[agg](values)
+        pick = {"max": max, "min": min, "mean": lambda v: sum(v) / len(v), "median": median}
+        if agg not in pick:
+            raise ViewError(f"stat {item['label']!r}: a ratio over groups needs agg min, max, mean or median")
+        return pick[agg](values)
     if agg in ("count", "count_distinct"):
         present = [r.get(item["col"]) for r in rows if r.get(item["col"]) not in (None, "")]
         if not present:
@@ -859,7 +867,10 @@ def stat_value(item: dict, datasets: dict[str, Dataset]):
         if len(values) != 1:
             raise ViewError(f"stat {item['label']!r}: {len(values)} rows match; narrow 'where'")
         return values[0]
-    return {"max": max, "min": min, "sum": sum, "count": len, "mean": lambda v: sum(v) / len(v)}[agg](values)
+    pick = {"max": max, "min": min, "sum": sum, "count": len, "mean": lambda v: sum(v) / len(v), "median": median}
+    if agg not in pick:
+        raise ViewError(f"stat {item['label']!r}: unknown agg {agg!r}")
+    return pick[agg](values)
 
 
 def render_stats(items: list[dict], datasets: dict[str, Dataset]) -> str:

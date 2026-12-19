@@ -181,8 +181,9 @@ def verify_stats(g, p, root):
 
 def figure_in(shown: str, words: str) -> bool:
     """Whether a figure appears in the text as a whole figure: "1%" must not match inside
-    "91%", nor "4" inside "41" or "4.5"."""
-    return re.search(r"(?<![0-9.,])" + re.escape(shown) + r"(?![0-9]|[.,][0-9])", words) is not None
+    "91%", nor "4" inside "41" or "4.5", and an unsigned "0.020" not inside "-0.020" or
+    "+0.020" (a signed figure must be recomputed with its sign)."""
+    return re.search(r"(?<![0-9.,+\-\u2212])" + re.escape(shown) + r"(?![0-9]|[.,][0-9])", words) is not None
 
 
 @action("record_correction", "Record a dated correction to a finding.", [

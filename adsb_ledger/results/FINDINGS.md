@@ -16,6 +16,12 @@ against 84% to 93% in the Copernicus countries (EU 27, Norway, Iceland). The med
 country-quarter had 2% of its flown land measurable, and 282 of 323 were below half.
 Pre-registered test H1: supported.
 
+The pooled 7% to 15% range is the weakest of these figures: the crisis countries with
+any flown land in a quarter ranged from 15 to 35 (19 in 2024 Q1, the 7% quarter), so each
+quarter pools a different set, and 2026 Q4 has two sample days, not three. The 13 crisis countries with
+flown land in every quarter read 8.6% to 24.2%. The median and the count below half are
+the figures to quote (checked 19 December 2026).
+
 In 2026 Q3, the latest full quarter, Sudan, Ethiopia, Afghanistan, Haiti, Nigeria, Niger,
 Somalia and South Sudan had none of their flown land measurable, and neither did Ecuador,
 Guatemala, the Central African Republic, Mali, Eritrea, Djibouti, Mozambique, Malawi or

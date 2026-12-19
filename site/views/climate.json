@@ -170,7 +170,7 @@
     }
   ],
   "checks": [
-    {"label": "Mean change in disagreement after onset, five pairs", "dataset": "onsets", "col": "did_D", "agg": "mean", "format": "num3"},
+    {"label": "Mean change in disagreement after onset, five pairs", "dataset": "onsets", "col": "did_D", "agg": "mean", "format": "signed3"},
     {"label": "Pairs where disagreement rose", "dataset": "onsets", "where": {"did_D": {"gt": 0}}, "col": "did_D", "agg": "count", "format": "int"},
     {"label": "Central and northern Mali, gauge-days a season before 2012 (1998 to 2011)", "dataset": "areas", "where": {"area_name": "Central and northern Mali", "season_year": {"lte": 2011}}, "col": "station_days", "agg": "mean", "format": "int"},
     {"label": "Central and northern Mali, gauge-days a season after the 2012 onset year (2013 to 2025)", "dataset": "areas", "where": {"area_name": "Central and northern Mali", "season_year": {"gte": 2013}}, "col": "station_days", "agg": "mean", "format": "int"}

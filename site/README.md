@@ -74,7 +74,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 - `path`: one CSV or JSON file, or a list of files with the same columns read as one table,
   or a committed Markdown report with `table` naming the heading above the table to read.
   For JSON, `records` names the list to read (dotted path).
-- `filter`: `equals`, `not_equals`, `in`, `not_in`, `gt`, `gte`, `lte`, or `in_dataset`
+- `filter`: `equals`, `not_equals`, `in`, `not_in`, `gt`, `gte`, `lt`, `lte`, or `in_dataset`
   (keep rows whose value appears in an earlier dataset).
 - `derive`: `period` (from `year` and `quarter` columns, or `from` a "2024Q1" style
   column), `ratio`, `one_minus`, `name` (country name from an ISO3 code), `concat`,
@@ -92,11 +92,11 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 ### Stats
 
 `{"label": ..., "dataset": ..., "col": ..., "where": {...}, "agg": ..., "format": ...}`.
-`agg` is `first` (exactly one row must match), `max`, `min`, `sum`, `mean`, `count` or
+`agg` is `first` (exactly one row must match), `max`, `min`, `sum`, `mean`, `median`, `count` or
 `count_distinct`. In `where`, a plain value must be equal, a list means any of these, and a
 rule such as `{"lte": 2021}` is read like a dataset filter. `"ratio": {"num": ..., "den": ...,
 "by": ...}` groups the rows by `by`, takes sum(num) / sum(den) in each group, and `agg` (`min`,
-`max` or `mean`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `usd_m` ($3,877M), `change` (-42%), `num2` (any number of places), `signed4`, `text`
+`max`, `mean` or `median`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `usd_m` ($3,877M), `change` (-42%), `num2` (any number of places), `signed4` (any number of places, with its sign), `text`
 or `auto`.
 
 ### Charts

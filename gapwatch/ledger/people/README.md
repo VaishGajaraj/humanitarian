@@ -2,13 +2,14 @@
 
 ## Everyone, from the EU's population grids (19 December 2026)
 
-**From 2022 to 2024, about 4.5 to 4.9% of the world's people lived where free radar went
-dark: about 350 to 380 million people in an average quarter. In 2025, when only the first
-quarter was dark, it was 1.5% (121 million).** [confirmed for this archive]
+**From 2022 to 2024, 4.5% to 4.9% of the world's people lived where free radar went dark:
+352 million to 383 million people in an average quarter. In the first quarter of 2025 it was
+still 3.9% (308 million); by the second half of 2025 it was 0.5%, most of it in China.**
+[confirmed for this archive]
 
 This replaces the city count below as the headline. That count rests on Natural Earth's
 list of populated places, whose own description says its populations are old, of mixed
-dates and meant to size map labels. This one counts everyone, in every country, from the
+dates and meant to size map labels. This one counts people in every country on the grid, from the
 European Commission's Joint Research Centre GHSL population grid (GHS-POP R2023A, 30
 arc-seconds, CC BY 4.0), summed into 0.25 degree squares. The grid gives people at five-year
 epochs, rescaled to the UN World Population Prospects 2022; the 2025 epoch is a projection
@@ -24,14 +25,29 @@ than three Sentinel-1 passes in a quarter (Microsoft Planetary Computer).
 | 2024 | 7.95 billion | 370 million | 4.7% |
 | 2025 | 8.01 billion | 121 million | 1.5% |
 
-The share is lower than the 6 to 7% of listed city-dwellers below, because the gap lay over
-less crowded land, but the number is more than twice as large, because the city list left
-out most people. [confirmed for this archive] The largest numbers in 2023, by country
+The 2025 row averages a dark first quarter with three mostly covered ones, so it is
+split by quarter here (`ghsl_2025_quarters.csv`, each quarter counted on its own):
+
+| Quarter | People dark | Share dark | Largest number |
+|---|---|---|---|
+| 2025 Q1 | 308 million | 3.9% | China, 84 million (5.9%) |
+| 2025 Q2 | 100 million | 1.2% | China, 77 million (5.4%) |
+| 2025 Q3 | 38 million | 0.5% | China, 33 million (2.3%) |
+| 2025 Q4 | 38 million | 0.5% | China, 31 million (2.2%) |
+
+The four quarters average to the 2025 row exactly (121 million). [confirmed for this
+archive] In the second half of 2025, China held more than four fifths of the people still
+in the dark.
+
+The share is lower than the 6 to 7% of listed city-dwellers below, and the number is more
+than twice as large; the city list held 2.3 billion people, the grid about 7.9 billion.
+[confirmed for this archive] Why the share differs is not tested here: the city list is a
+different mix of places, not only a smaller one. The largest numbers in 2023, by country
 (people dark in an average quarter, and share of the country's people):
 
-- **China:** 79 million, 5.6%. It is the largest number in every year, and in 2025, after
-  Sentinel-1C restored coverage elsewhere, it was still 56 million (4.0%), more than three
-  times any other country.
+- **China:** 79 million, 5.6%. It is the largest number in every year and every quarter of
+  2025. Over 2025 it averaged 56 million (4.0%), more than three times any other country,
+  after Sentinel-1C restored coverage elsewhere.
 - **Russia:** 55 million, 38%.
 - **Brazil:** 51 million, 24%.
 - **Sudan:** 35 million, 74%.
@@ -41,18 +57,22 @@ out most people. [confirmed for this archive] The largest numbers in 2023, by co
 
 Limits of this count:
 
-- GHSL places people where they lived by census and UN estimates. It does not follow people
-  who fled after 2023, so Sudan's figure is where its people lived before the war moved them.
+- GHSL places people where census and UN estimates put them. It follows no displacement after
+  its 2022 UN baseline, including Sudan's war from April 2023, so Sudan's figure is where
+  its people lived before the war moved them.
 - About 2% of the grid's people (174 million in 2022) sit in squares whose weighted centre
-  falls outside the coarse country outlines used to assign countries (small islands and
-  coasts) and are not counted.
+  falls outside the coarse country outlines used to assign countries (coasts, islands, and
+  some small countries the outlines miss) and are not counted.
 - One archive only. The city count below was checked in NASA's archive too and agreed.
 
-Files: `ghsl_global.csv` (per year) and `ghsl_countries.csv` (per country and year: squares,
-people per quarter, people dark per quarter, share). Made with
+Files: `ghsl_global.csv` (per year), `ghsl_countries.csv` (per country and year: squares,
+people per quarter, people dark per quarter, share), and `ghsl_2025_quarters.csv` and
+`ghsl_2025_quarter_countries.csv` (2025 by quarter). Made with
 `scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025`, then `gapwatch exposure --events
 local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6` and
-`gapwatch exposure-merge`. Country and year totals only: no square's position is published.
+`gapwatch exposure-merge`; the 2025 quarters ran the same way on one events file per quarter
+(19 December 2026, with the grid's first and last columns wrapped onto the globe; before that
+fix, two squares of about 19 people beyond 180 degrees were left out of the yearly run). Country and year totals only: no square's position is published.
 
 ## Listed city-dwellers (Natural Earth), 2021 to 2023
 

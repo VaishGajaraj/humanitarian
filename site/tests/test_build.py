@@ -258,6 +258,10 @@ def test_stat_where_lists_rules_mean_and_grouped_ratio(repo):
     assert value(ratio=ratio, agg="min") == 0.15 and value(ratio=ratio, agg="max") == 0.2
     with pytest.raises(build.ViewError):
         value(ratio=ratio)
+    with pytest.raises(build.ViewError):
+        value(ratio=ratio, agg="sum")
+    assert value(agg="median") == 25 and value(where={"seen": {"lt": 10}}, agg="count") == 1
+    assert build.fmt(0.0003, "signed3") == "+0.000" and build.fmt(-0.25, "signed4") == "-0.2500"
 
 
 def test_a_check_that_no_longer_computes_fails_the_build(repo):

@@ -32,11 +32,14 @@ MID = ("02-15", "05-15", "08-15", "11-15")
 def squares(path: Path) -> tuple[dict, dict]:
     """People per 0.25 degree square, and people times longitude and latitude per square.
     Pixels go to the square that holds their centre, so the grid need not start on a
-    square's edge (GHSL's 30 arc-second grid starts half a pixel west of 180 W)."""
+    square's edge. GHSL's 30 arc-second grid is one pixel wider than the globe, so its
+    first and last columns overhang 180 degrees; their centres are wrapped back onto
+    the globe rather than given squares beyond it."""
     inner = next(n for n in zipfile.ZipFile(path).namelist() if n.endswith(".tif"))
     with rasterio.open(f"/vsizip/{path}/{inner}") as data:
         t = data.transform
         lons = t.c + (np.arange(data.width) + 0.5) * t.a
+        lons = (lons + 180.0) % 360.0 - 180.0
         cols = np.floor(lons / CELL).astype(int)
         starts = np.r_[0, np.flatnonzero(np.diff(cols)) + 1]
         lats_all = t.f + (np.arange(data.height) + 0.5) * t.e
