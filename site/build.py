@@ -44,6 +44,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 sys.path.insert(0, str(ROOT / "common" / "src"))
+from hcommon.mdtable import table_after  # noqa: E402
 from hcommon.safety import FORBIDDEN_KEYS, assert_no_coordinates_in_text  # noqa: E402
 
 LABELS = ("confirmed", "likely", "unverified")
@@ -230,7 +231,8 @@ class Names:
         return self.names.get(code, code)
 
 
-DERIVE_OPS = ("period", "ratio", "change", "one_minus", "name", "concat", "rename")
+DERIVE_OPS = ("period", "ratio", "change", "one_minus", "name", "concat", "rename", "split", "first_number")
+FIRST_NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 
 def apply_derive(rows: list[dict], ops: list[dict], names) -> list[dict]:
@@ -248,6 +250,15 @@ def apply_derive(rows: list[dict], ops: list[dict], names) -> list[dict]:
                 old, new = to_number(row.get(op["from"])), to_number(row.get(op["to"]))
                 ok = isinstance(old, (int, float)) and isinstance(new, (int, float)) and old
                 row[op["out"]] = round(new / old - 1, 4) if ok else None
+            elif op["op"] == "split":
+                parts = [x.strip() for x in str(row.get(op["column"], "")).split(op.get("sep", ","), len(op["out"]) - 1)]
+                if len(parts) != len(op["out"]):
+                    raise ViewError(f"split: {row.get(op['column'])!r} does not have {len(op['out'])} parts")
+                row.update(zip(op["out"], parts))
+            elif op["op"] == "first_number":
+                # "23 (56%)" -> 23: the count in a report cell that also shows its share
+                m = FIRST_NUMBER.search(str(row.get(op["column"], "")))
+                row[op["out"]] = to_number(m.group(0).replace(",", "")) if m else None
             elif op["op"] == "one_minus":
                 value = to_number(row.get(op["column"]))
                 row[op["out"]] = round(1 - value, 4) if isinstance(value, (int, float)) else None
@@ -305,7 +316,15 @@ def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Datase
         if git("ls-files", "--error-unmatch", one) == "" and (ROOT / ".git").exists():
             raise ViewError(f"{one} is not tracked by git; only committed results go on the site")
         text = path.read_text(encoding="utf-8")
-        if path.suffix == ".json":
+        if path.suffix == ".md":
+            # a table already written up in a committed report, found by its heading
+            if "table" not in spec:
+                raise ViewError(f"{one}: a Markdown source needs \"table\", the heading above it")
+            try:
+                rows += table_after(text, spec["table"])
+            except (KeyError, ValueError) as exc:
+                raise ViewError(f"{one}: {exc}") from exc
+        elif path.suffix == ".json":
             rows += [dict(r) for r in json_records(json.loads(text), spec.get("records", ""))]
         else:
             lines = [line for line in text.splitlines() if not line.startswith("#")]
@@ -417,6 +436,16 @@ def scroll_box(inner: str, label: str) -> str:
     return f'<div class="scroll" tabindex="0" role="region" aria-label="{esc(label)}">{inner}</div>'
 
 
+def label_width(chart: dict, labels, least: int) -> int:
+    """Room for the longest row label (about 7 px a character at the chart's label size),
+    so a long name is not cut off at the left edge. A view can still set label_width."""
+
+    if "label_width" in chart:
+        return chart["label_width"]
+    longest = max((len(str(x)) for x in labels), default=0)
+    return max(least, min(280, 7 * longest + 16))
+
+
 def svg_open(width: float, height: float, title: str, desc: str, cls: str, min_width: int = 0, y0: float = 0) -> str:
     style = f' style="min-width:{min_width}px"' if min_width else ""
     return (f'<svg class="{cls}" viewBox="0 {y0:.0f} {width:.0f} {height:.0f}" role="img"'
@@ -437,7 +466,7 @@ def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list
     shown = [e for e in entities if worst[e] >= chart.get("rows_min_peak", -1)]
     shown.sort(key=lambda e: (-worst[e], e) if chart.get("sort", "peak") == "peak" else e)
     hidden = len(entities) - len(shown)
-    label_w, cell, gap, top = chart.get("label_width", 150), 14, 2, 34
+    label_w, cell, gap, top = label_width(chart, shown, 150), 14, 2, 34
     width = label_w + len(periods) * (cell + gap) + 8
     height = top + len(shown) * (cell + gap) + 6
     title = chart["title"]
@@ -596,7 +625,7 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
         raise ViewError(f"{chart['title']}: more than three groups")
     values = {(r[cat_col], r[group_col] if group_col else None): r[val_col] for r in data.rows}
     hi = chart.get("x_max") or nice_max(max((v for v in values.values() if isinstance(v, (int, float))), default=1))
-    label_w, bar, gap, top = chart.get("label_width", 130), 14, 10, 8
+    label_w, bar, gap, top = label_width(chart, cats, 130), 14, 10, 8
     width, right = 640, 60
     plot_w = width - label_w - right
     group_h = len(groups) * (bar + 2)

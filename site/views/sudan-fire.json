@@ -47,6 +47,71 @@
       ],
       "source": "Published investigations, read and logged in this repository",
       "rows": ["yale-hrl-2026-03-razing", "yale-hrl-2024-10-kutum"]
+    },
+    {
+      "id": "flags",
+      "path": "sudan_radar/docs/fire_flags.md",
+      "table": "The numbers",
+      "derive": [
+        {
+          "op": "split",
+          "column": "Set",
+          "sep": ",",
+          "out": [
+            "area",
+            "kind_raw"
+          ]
+        },
+        {
+          "op": "rename",
+          "out": "kind",
+          "column": "kind_raw",
+          "values": {
+            "burned": "Villages confirmed burned",
+            "shifted 5 km": "Same-size places 5 km away",
+            "same weeks 2025": "Same places, same weeks a year later"
+          }
+        },
+        {
+          "op": "first_number",
+          "out": "flagged",
+          "column": "With a flag, any confidence (7 to 9)"
+        },
+        {
+          "op": "first_number",
+          "out": "places",
+          "column": "Discs"
+        },
+        {
+          "op": "ratio",
+          "out": "share_flagged",
+          "num": "flagged",
+          "den": "places"
+        }
+      ],
+      "columns": [
+        "area",
+        "kind",
+        "places",
+        "flagged",
+        "share_flagged"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "type": "bars",
+      "dataset": "flags",
+      "category": "kind",
+      "group": "area",
+      "value": "share_flagged",
+      "format": "pct",
+      "x_max": 1,
+      "category_label": "Places",
+      "group_label": "Area",
+      "value_label": "Share with a fire flag",
+      "title": "Share of places with a VIIRS fire flag in their window",
+      "caption": "Burned villages against two kinds of control place, in North Darfur and Kutum. Totals only; no village is shown."
     }
   ],
   "tables": [

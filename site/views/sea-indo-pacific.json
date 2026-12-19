@@ -1,0 +1,162 @@
+{
+  "id": "sea-indo-pacific",
+  "tool": "gapwatch",
+  "group": "Satellite coverage",
+  "order": 6,
+  "title": "Half the South China Sea is outside free radar's regular view",
+  "question": "Over which Indo-Pacific waters could Europe's free Sentinel-1 radar, the source of open radar ship detections, not look at least three times a quarter?",
+  "finding": {
+    "text": "About half of the South China Sea's sea squares had fewer than three passes a quarter in every period: 53% on average in 2019 to 2021 and 52% in 2022 to 2024. Around the Spratly Islands it was 79%, and around the Paracels 98 to 100%. The North Sea, the control, was never dark. Waters around Guam and the Solomon Islands lost the most when Sentinel-1B failed.",
+    "short": "About half of the South China Sea, and 79% of the Spratly area, got fewer than three free radar passes a quarter, before and after the 2022 satellite loss.",
+    "label": "confirmed",
+    "scope": "for this archive",
+    "from": "gapwatch/ledger/sea/README.md"
+  },
+  "caveats": [
+    "This counts where the satellite looked, not where ships were.",
+    "One archive only. NASA's copy could not be reached, and the two archives have not been compared at sea.",
+    "Zones are coarse boxes of whole degrees, drawn for this study, not legal or claimed boundaries. Open-ocean corners of a box pull its share up.",
+    "Sentinel-1's open-ocean wave mode, NISAR, Japan's radar satellites and commercial radar are not counted.",
+    "Zone level only. No positions are published here."
+  ],
+  "datasets": [
+    {
+      "id": "sea",
+      "path": "gapwatch/ledger/sea/ledger.csv",
+      "derive": [
+        {
+          "op": "period",
+          "out": "period",
+          "year": "year",
+          "quarter": "quarter"
+        }
+      ],
+      "columns": [
+        "iso3",
+        "name",
+        "year",
+        "period",
+        "cells",
+        "median",
+        "share_below_minimum",
+        "share_with_none"
+      ],
+      "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
+    },
+    {
+      "id": "spells",
+      "path": "gapwatch/ledger/sea/spells.csv",
+      "columns": [
+        "name",
+        "from",
+        "to",
+        "quarters",
+        "worst_share"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "label": "South China Sea, share dark, average quarter 2022 to 2024",
+      "dataset": "sea",
+      "where": {
+        "iso3": "Z-SCS",
+        "year": [
+          2022,
+          2023,
+          2024
+        ]
+      },
+      "col": "share_below_minimum",
+      "agg": "mean",
+      "format": "pct"
+    },
+    {
+      "label": "Spratly Islands area, share dark, average quarter 2022 to 2024",
+      "dataset": "sea",
+      "where": {
+        "iso3": "Z-SPR",
+        "year": [
+          2022,
+          2023,
+          2024
+        ]
+      },
+      "col": "share_below_minimum",
+      "agg": "mean",
+      "format": "pct"
+    },
+    {
+      "label": "North Sea control, worst quarter",
+      "dataset": "sea",
+      "where": {
+        "iso3": "Z-NSE"
+      },
+      "col": "share_below_minimum",
+      "agg": "max",
+      "format": "pct"
+    }
+  ],
+  "charts": [
+    {
+      "type": "heatmap",
+      "dataset": "sea",
+      "row": "name",
+      "col": "period",
+      "value": "share_below_minimum",
+      "row_label": "Sea zone",
+      "legend": "Share of sea squares with fewer than three passes",
+      "title": "Share of each sea zone with fewer than three free radar passes, by quarter",
+      "caption": "One row per zone, one column per quarter, the darkest zones first. A stronger blue means more of the zone got fewer than three passes."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "spells",
+      "title": "Dark spells at sea",
+      "caption": "Runs of quarters with at least 25% of a zone's sea squares below three passes.",
+      "sort": "-worst_share",
+      "columns": [
+        {
+          "col": "name",
+          "label": "Zone"
+        },
+        {
+          "col": "from",
+          "label": "From"
+        },
+        {
+          "col": "to",
+          "label": "To"
+        },
+        {
+          "col": "quarters",
+          "label": "Quarters",
+          "format": "int"
+        },
+        {
+          "col": "worst_share",
+          "label": "Worst share dark",
+          "format": "pct"
+        }
+      ]
+    }
+  ],
+  "method": [
+    {
+      "path": "gapwatch/ledger/sea/README.md",
+      "text": "How the sea ledger counts passes, and what it leaves out"
+    },
+    {
+      "path": "gapwatch/ledger/sea/LEDGER.md",
+      "text": "The ledger, zone by zone"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+      "link_text": "catalogue"
+    }
+  ]
+}

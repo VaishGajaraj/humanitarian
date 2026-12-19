@@ -71,13 +71,15 @@ If a file the view names does not exist yet, the page says what it is waiting fo
  "source": "adsb.lol open flight-tracking archive"}
 ```
 
-- `path`: one CSV or JSON file, or a list of files with the same columns read as one table.
+- `path`: one CSV or JSON file, or a list of files with the same columns read as one table,
+  or a committed Markdown report with `table` naming the heading above the table to read.
   For JSON, `records` names the list to read (dotted path).
 - `filter`: `equals`, `not_equals`, `in`, `not_in`, `gt`, `gte`, `lte`, or `in_dataset`
   (keep rows whose value appears in an earlier dataset).
 - `derive`: `period` (from `year` and `quarter` columns, or `from` a "2024Q1" style
   column), `ratio`, `one_minus`, `name` (country name from an ISO3 code), `concat`,
-  `rename` (map values to labels).
+  `rename` (map values to labels), `split` (one cell into several columns on `sep`),
+  `first_number` (the count in a cell such as "23 (56%)").
 - `aggregate`: `{"by": [...], "sum": [...], "sort_desc": col}` turns rows into one row per
   value of `by` (an empty list gives one total row). A sum over only missing values stays
   missing.
@@ -115,6 +117,10 @@ the like.
 
 `{"dataset": ..., "title": ..., "columns": [{"col": ..., "label": ..., "format": ...}],
 "sort": ..., "max_rows": ...}`. Tables can be sorted by any column and filtered.
+
+Changing a finding's `text`, `label` or `scope` takes it out of the public edition until the
+ontology records a new passing check (`ontology/`), so when the finding still stands, put the
+new context in a caveat instead.
 
 ## Links that keep their place
 
