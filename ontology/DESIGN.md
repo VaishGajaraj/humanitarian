@@ -187,9 +187,11 @@ Each returns ids, so an agent can cite exactly what it read.
    and directly), checks marked stale or current, corrections, pre-registrations, posts
    that state it, and whether a post may state it now and if not, why. **Run this
    before restating any finding anywhere.**
-2. `query ready`: every finding, its tier and what stands between it and a post. Today 8 of 10
-   are ready, all in full. people-dark waits on a dated population source, and sudan-fire
-   has no check by name yet (its figures come from village outlines that are kept out of git).
+2. `query ready`: every finding, its tier and what stands between it and a post. On 19 Dec
+   9 of the first 10 are ready, all in full. people-dark passed after its recount from the
+   EU's GHSL population grid; sudan-fire has no check by name yet (its figures come from
+   village outlines that are kept out of git). Findings added later by other work
+   (aid-asia-pacific, first-image, sea-indo-pacific) have no check by name yet.
 3. `query source <source>`: if this source turned out wrong, which datasets, findings
    and posts would need rechecking. Today Sentinel-1 on Planetary Computer feeds 9
    datasets and 6 findings.
@@ -235,6 +237,13 @@ Answered on 18 Dec 2026:
    quarter" and 0.7% to 2.9% in place of the rounded "1 to 3%", and
    geolocate gives the current tool's 8% to 22% and 28% to 71% beside the first version's
    figures, as its results README already did.
+
+   people-dark, 19 Dec 2026: recounted from the EU Joint Research Centre's GHSL population grid
+   (GHS-POP R2023A, 2020 and 2025 epochs, straight-line years between), so it now counts
+   everyone in every country rather than Natural Earth's listed cities. From 2022 to 2024,
+   4.5% to 4.9% of the world's people, 350 to 380 million a quarter, lived where free radar
+   went dark; 1.5% in 2025. Its new text was rerun and its new source reread the same day,
+   so it passes in full; the 18 Dec failure was on the old text and no longer counts.
 2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
    field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
    43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information
