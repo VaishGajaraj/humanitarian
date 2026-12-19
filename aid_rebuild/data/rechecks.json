@@ -1,21 +1,142 @@
 [
  {
-  "claim": "a-gao-staff",
+  "claim": "a-af-health-mou",
   "date": "2026-12-19",
   "result": "pass",
-  "note": "GAO-26-108607 page: 13,600 staff in January 2025 to 241 in April 2026."
+  "note": "KFF (as of 10 Dec 2026): 36 signed agreements, US $15.9B, co-investment $10.3B, 2026-2030; Philippines $685M 'Strategic Objective Agreement'; Vietnam $98.75M US; PNG listed, no amount."
  },
  {
-  "claim": "a-gao-6780",
+  "claim": "a-afg-terminated",
   "date": "2026-12-19",
   "result": "pass",
-  "note": "GAO-26-108607 page: about 6,780 of 7,510 awards; $52.1B active in March 2026."
+  "note": "SIGAR: 'terminated all foreign assistance awards with activities in Afghanistan'; three State-funded exceptions (two scholarships, UNODC opium survey); emergency food aid terminated 8 Apr; WFP funding termination confirmed."
  },
  {
-  "claim": "a-fy26-approps",
+  "claim": "a-aus-119m",
   "date": "2026-12-19",
   "result": "pass",
-  "note": "CRS R48624: P.L. 119-75 signed 3 Feb 2026; $50.07B NSRP; Foreign Operations total $35,002.3M, -3.6%."
+  "note": "SBS (26 Mar 2025): Australia 'will shift $119 million'; extra $5M for HIV in PNG, Fiji, Philippines; shift 'will come from three multilateral institutions'."
+ },
+ {
+  "claim": "a-bgd-73m",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "$73M via WFP, State Dept (Tammy Bruce), 27 Mar 2025, 'more than one million people' all stated. Page mentions two UN agencies warning of ration cuts, not a WFP warning of halving.",
+  "original": "After WFP warned of halving Rohingya rations, the State Department announced $73M to WFP on 27 Mar 2025 for food for more than one million Rohingya refugees."
+ },
+ {
+  "claim": "a-bol-2026",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Al Jazeera (25 Feb 2026): agreed 'earlier this month' to appoint ambassadors 'for the first time in nearly 18 years'; Bolivia reopened doors to the DEA."
+ },
+ {
+  "claim": "a-bol-ecu-2013",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Devex, 16 Dec 2013: Bolivia expelled USAID 'in May'; Ecuador barred new or extended programs until a new agreement; US to 'cancel $32 million in aid to Ecuador'."
+ },
+ {
+  "claim": "a-cfr-cutters",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CFR: Germany 'slashed billions'; Saudi Arabia 'pulled hundreds of millions'; Japan cut $500M from its high; UK cut $1B in 2021, never restored; no donor named as increasing."
+ },
+ {
+  "claim": "a-cgd-accounts",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD table (SF-133, Q4 FY25, % change from 2024): DA -82.26, IDA -67.5, MRA -48.9, GHP -34.42; outlay declines smaller in each of these accounts (shown in table, not stated in text)."
+ },
+ {
+  "claim": "a-cgd-bgd",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Bangladesh | 56 | 0.05 | 229' (absolute cut $m, FY24-25 obligations of cancelled awards)."
+ },
+ {
+  "claim": "a-cgd-idn",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Indonesia | 98 | 0.01 | 108'."
+ },
+ {
+  "claim": "a-cgd-khm",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Cambodia | 98 | 0.14 | 59'."
+ },
+ {
+  "claim": "a-cgd-lka",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Sri Lanka | 100 | 0.07 | 53'."
+ },
+ {
+  "claim": "a-cgd-mmr",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Myanmar | 34 | 0.08 | 52'."
+ },
+ {
+  "claim": "a-cgd-npl",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Nepal | 100 | 0.31 | 128'."
+ },
+ {
+  "claim": "a-cgd-pacific",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: Palau 100%/$2M, Vanuatu 100%/$2M, Solomon Islands 100%/$1M, Fiji 100%/$1M."
+ },
+ {
+  "claim": "a-cgd-phl",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Philippines | 95 | 0.02 | 104'."
+ },
+ {
+  "claim": "a-cgd-png",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Papua New Guinea | 100 | 0.08 | 23'."
+ },
+ {
+  "claim": "a-cgd-vnm",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Table 2: 'Vietnam | 65 | 0.02 | 64'."
+ },
+ {
+  "claim": "a-chn-khm",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "RFA (10 Feb 2025): China to provide $4.4M for a year-long mine/UXO clearance project, notified 'last Wednesday' (~5 Feb), after the 24 Jan US decision; 'two weeks' is derived."
+ },
+ {
+  "claim": "a-chn-mmr",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "RFA (11 Apr 2025): China pledged 1 billion yuan (US$137M) on 'Thursday' (10 Apr, derived); first batch $13.9M; US increased to $9M; UN appealed for $275M."
+ },
+ {
+  "claim": "a-csis-chn",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CSIS: China sent over 135 rescuers and pledged $13.8M; Russia 120 rescuers; European Commission $2.7M; Quad 'combined contribution of over $20 million'."
+ },
+ {
+  "claim": "a-ecu-2020",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Fact sheet: reestablished presence November 2020 after 'six-year absence'; sections: Democracy and Governance, Economic Inclusion, Environment and Energy, Citizen Security."
+ },
+ {
+  "claim": "a-ecu-mou-2019",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Primicias: memorandum signed in Quito 'la mañana del 15 de mayo de 2019', 'ocho ejes'; 'ya se han entregado USD 30 millones' for Venezuelan migrants."
  },
  {
   "claim": "a-fy26-accounts",
@@ -24,10 +145,115 @@
   "note": "CRS R48624: NSIP $6,766.87M carrying DA, ESF and AEECA authorities; IHA $5.40B carrying IDA and MRA."
  },
  {
+  "claim": "a-fy26-approps",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CRS R48624: P.L. 119-75 signed 3 Feb 2026; $50.07B NSRP; Foreign Operations total $35,002.3M, -3.6%."
+ },
+ {
+  "claim": "a-gao-6780",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO-26-108607 page: about 6,780 of 7,510 awards; $52.1B active in March 2026."
+ },
+ {
+  "claim": "a-gao-staff",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO-26-108607 page: 13,600 staff in January 2025 to 241 in April 2026."
+ },
+ {
+  "claim": "a-khm-freeze",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "RFA: 'Jan. 24 decision' from State; CMAC halted operations in eight provinces; plans to furlough 210 of ~1,700 staff; receives about $2M a year from US."
+ },
+ {
+  "claim": "a-khm-waiver",
+  "date": "2026-12-19",
+  "result": "partial",
+  "note": "PBS: $6.36M waiver to November 2025; new funding for November to April 2026; over $220M since 1993. The $675,000 figure was in the claim's summary, not re-read in this fetch."
+ },
+ {
+  "claim": "a-lowy-26of34",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Lowy: 'Record reductions by 26 of 34 members' of DAC in 2025; 'Development partners providing stable support to the region are scarce'."
+ },
+ {
+  "claim": "a-lowy-nofill",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "China 'so far' not rushing to fill gap is stated. Page says China, NZ and Japan 'each contribute roughly $250 million' but gives no trend; it does not report on increases either way.",
+  "original": "Lowy reports China had 'so far' not rushed to fill the Pacific gap, while Japan and New Zealand (~$250M each) showed no reported increases."
+ },
+ {
+  "claim": "a-lowy-pacific",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Lowy: 'Roughly 80%' to three COFA nations, managed mostly by Interior, 'largely insulated'; excluding them US 'ranks only ninth', 1.4%, 'roughly $42 million per year'."
+ },
+ {
+  "claim": "a-lowy-sea",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Lowy: 'a 76% decline in US assistance in 2025'; 'almost US$978 million in projects' terminated; Myanmar and Philippines gaps of US$232M and US$176M."
+ },
+ {
   "claim": "a-mmr-2012",
   "date": "2026-12-19",
   "result": "pass",
   "note": "Senate testimony: mission absent since 1988; Bangkok-managed health from 2003; ~$600K start-up; 5-7 direct hires, 8-10 local staff; ~$38M a year."
+ },
+ {
+  "claim": "a-mmr-quake-us",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CSIS: quake 28 Mar; $2M then $7M more ($9M); three-person USAID team got termination emails Friday 4 Apr; no DARTs on the ground."
+ },
+ {
+  "claim": "a-ner-2023",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "10 Oct 2023 statement: coup determination under section 7008; nearly $200M paused 5 Aug; MCC $302M compact work suspended; humanitarian, food, health aid kept. Page does not give the July 2023 takeover date.",
+  "original": "The State Department designated Niger's July 2023 takeover a coup on 10 Oct 2023 under section 7008, suspending most government-to-government aid (nearly $200M paused 5 Aug) and the MCC $302M compact work, while keeping humanitarian, food and health aid."
+ },
+ {
+  "claim": "a-npr-oct1",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "NPR: October 1 start, originally April 2026, extended six months; MOUs with 35 countries, ~$14B over five years; Ghana, Namibia, Zimbabwe refused."
+ },
+ {
+  "claim": "a-ocha-2b",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PBS (29 Dec 2025, 'on Monday'): $2B pledge; umbrella fund with OCHA controlling distribution; 17 countries initially incl. Bangladesh; Afghanistan not included; UN must consolidate."
+ },
+ {
+  "claim": "a-oecd-23",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "OECD: ODA 'fell in 2025 by 23.1% in real terms'; 'the largest annual drop in the history' of ODA (preliminary data press release)."
+ },
+ {
+  "claim": "a-pew-disb",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Pew: $47.3B in FY2025; chart data ~$73.5B FY2024; inflation-adjusted 2025 dollars; 'just shy of $7 billion' FY2026 as of July 1; ForeignAssistance.gov."
+ },
+ {
+  "claim": "a-rus-2012",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "VOA article dated 18 Sep 2012: 13 USAID diplomats recalled by 1 Oct; $257M (1995) vs ~$50M this year. Page does not state the request was made on 18 Sep.",
+  "original": "Russia asked the US on 18 Sep 2012 to end all USAID programs and recall its 13 USAID diplomats by 1 Oct 2012; funding had fallen from ~$257M (1995) to ~$50M (2012)."
+ },
+ {
+  "claim": "a-vnm-legacy",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Tuoi Tre (21 Mar 2025): MFA confirmed 'Thursday' (20 Mar, derived) projects resuming, incl. UXO clearance and dioxin cleanup at Bien Hoa Airport; disability project 'more than $5.6 million'."
  },
  {
   "claim": "a-vnm-return",
@@ -36,9 +262,448 @@
   "note": "CRS IB98033: $1M prosthetics April 1991; embargo ended 3 Feb 1994; embassy 6 Aug 1995; USAID Hanoi office November 2000."
  },
  {
-  "claim": "a-khm-waiver",
+  "claim": "a-who-tb",
   "date": "2026-12-19",
-  "result": "partial",
-  "note": "PBS: $6.36M waiver to November 2025; new funding for November to April 2026; over $220M since 1993. The $675,000 figure was in the claim's summary, not re-read in this fetch."
+  "result": "pass",
+  "note": "WHO: USG 'about 50%' of international donor TB funding 2015-2024; USAID bilateral share 'over 30%' in Zambia and Cambodia (2024); Philippines reduced community outreach after loss of USAID support."
+ },
+ {
+  "claim": "b-001",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 18-48: spending 'often exacerbated conflicts, enabled corruption, and bolstered support for insurgents'; 'Increased funding alone cannot compensate'."
+ },
+ {
+  "claim": "b-002",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 18-48: successes 'rarely lasted longer than the physical presence of coalition troops and civilians'."
+ },
+ {
+  "claim": "b-003",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 18-48: 'greatly overestimated its ability to build and reform government institutions'; local governance 'is a precondition for effective stabilization programming'."
+ },
+ {
+  "claim": "b-004",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 18-48: 'designate a new civilian response corps of active and standby civilian specialists'."
+ },
+ {
+  "claim": "b-005",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 21-46: 'consistently underestimated the amount of time required'; choices 'increased corruption and reduced the effectiveness'; '20 one-year reconstruction efforts'."
+ },
+ {
+  "claim": "b-006",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 21-46: 'Counterproductive civilian and military personnel policies and practices thwarted the effort'; 'annual lobotomies'."
+ },
+ {
+  "claim": "b-007",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 21-46: projects 'were not sustainable'; agencies 'rarely conducted sufficient monitoring and evaluation'; measured by projects completed and 'dollars spent'."
+ },
+ {
+  "claim": "b-009",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGIR lessons 1-3: integrated civilian-military office; 'Begin rebuilding only after establishing sufficient security'; full host-country engagement incl. cost-sharing and sustainment."
+ },
+ {
+  "claim": "b-011",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGIR: 'wasted at least $8 billion'; Congress 'appropriated just over $60 billion'; US 'failed to consult sufficiently with Iraqi authorities'."
+ },
+ {
+  "claim": "b-012",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Hard Lessons: 'beware of pursuing large-scale reconstruction programs while significant conflict continues'; 'neither the established structure nor the necessary resources' in mid-2003."
+ },
+ {
+  "claim": "b-014",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR final: $148.2B appropriated 2002 through 30 June 2025; 1,327 instances totaling $26.0-29.2B; waste 93 percent."
+ },
+ {
+  "claim": "b-016",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR 21-41: M&E 'more like a compliance exercise'; 'possible to do the wrong thing perfectly'; pressure discouraged candid assessment; spending outpaced oversight personnel."
+ },
+ {
+  "claim": "b-017",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO: 'about 13,600 staff worldwide in January 2025 to 241 staff in April 2026'; 'State was unable to produce data on its staffing levels'."
+ },
+ {
+  "claim": "b-019",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "OIG 10 Feb 2025: controls 'largely nonoperational'; ~90% of BHA workforce; suspended all TPM; 'cannot conduct any partner vetting'; 'more than $489 million' food at risk."
+ },
+ {
+  "claim": "b-020",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "OIG lessons: 'Monitoring gaps in unstable and restrictive environments reduced the effectiveness'; third-party monitor planning; Ebola 'more than $440 million' lacked effective monitoring."
+ },
+ {
+  "claim": "b-021",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "OIG lessons: 'lack of a sustainable workforce undermined' responses; over-reliance on contractors, short-term and rotational assignments; 'loss of institutional knowledge'."
+ },
+ {
+  "claim": "b-023",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "OIG FY2026 TMC: heading 'Closing Out Awards and Ensuring Proper Disposition of Program Assets'; 'effectively shuttering and abandoning Agency-funded assets'; challenges 'reaching cognizant Agency staff and obtaining relevant records'."
+ },
+ {
+  "claim": "b-025",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "OIG audit (13 May 2026): 8 of 32 terminated Haiti awards; $1.4M of ~$4.2M priority assets undisposed (port materials, health commodities); mission closure; unclear responsibilities to State. Page does not mention the Global Fragility Act.",
+  "original": "In Haiti (a Global Fragility Act partner country) OIG reviewed 8 of 32 terminated awards; about $1.4M of $4.2M in priority assets (port materials, health commodities) remained undisposed after mission closure, with unclear responsibilities transferred to State."
+ },
+ {
+  "claim": "b-026",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "OIG: $9.7M stored; $8M 'now largely unviable'; costs over $360,000 table Jan 2025-Mar 2026; no final disposition instructions to Chemonics."
+ },
+ {
+  "claim": "b-027",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Devex 25 Jun 2025: offline since January, 'did publish one report in May', 'officially back'; management to shift fully to State."
+ },
+ {
+  "claim": "b-028",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Relaunch notice: 'brief pause in services'; 'restore full geographic coverage in the coming months'; will fill data-collection gaps."
+ },
+ {
+  "claim": "b-029",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Devex: $236.8M ICF contract 2024-2029 terminated early 2025, 'halting over two dozen active surveys'; reemerges with Gates funds, leaner structure."
+ },
+ {
+  "claim": "b-030",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO-08-39 (Nov 2007): difficulty reaching planned ARC staffing; CRC lacks authority to obligate; Congress did not fund CRC; replaced per 2010 QDDR."
+ },
+ {
+  "claim": "b-031",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO Jun 2010: workforce 'declined 2.7 percent' 2004-2009; funding up 92%; PSCs ~63% in 2009; 1,200-FSO DLI goal uncertain; staffing gaps limit field travel."
+ },
+ {
+  "claim": "b-032",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO-24-106238: 81 positions FY2019 to 125 FY2023; Jan 2024 review: 'not adequately staffed to expand'; funding 'unpredictable'."
+ },
+ {
+  "claim": "b-033",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SAR 2018: 'political endeavor' integrated civil-military, 'typically between one and five years'; State lead, USAID implementer, DoD supporting; 'no public appetite'."
+ },
+ {
+  "claim": "b-034",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Page confirms P.L. 105-277 signed Oct 21 1998, ACDA by Apr 1 1999, USIA by Oct 1 1999, Administrator under Secretary's direct authority. 'Separate agency with own appropriation' describes the 1997 plan, not enacted law.",
+  "original": "The 1998 reorganization (enacted in P.L. 105-277, Oct 21 1998) abolished ACDA (by Apr 1 1999) and folded USIA into State (by Oct 1 1999); USAID stayed a distinct agency with its own appropriation but its Administrator reports to the Secretary of State."
+ },
+ {
+  "claim": "b-035",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CSIS (c. 2017): merger 'crippled U.S. public diplomacy'; skills 'marginalized'; 'last 15 years trying to rebuild'; says State-USAID merger 'would be a huge mistake'."
+ },
+ {
+  "claim": "b-038",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Fact sheet lists Haiti, Libya, Mozambique, PNG, Coastal West Africa (Benin, Cote d'Ivoire, Ghana, Guinea, Togo); 'documented early progress'; 'still in the early phases'."
+ },
+ {
+  "claim": "b-040",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Nov 2026 lists five options; on Option 1 (State home): 'We do not see this option as a desirable long-term solution.'"
+ },
+ {
+  "claim": "b-041",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CSIS 25 Mar 2025 (Runde): clear vision first, reconstitute program cycle and M&E staff, embassy technical teams, simpler procurement for small groups, exit strategy for every program."
+ },
+ {
+  "claim": "b-042",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Heritage 17 Nov 2017: Secretary 'should have undisputed authority' over allocation; health and humanitarian missions into State; development work to MCC."
+ },
+ {
+  "claim": "b-045",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GMF 1 Apr 2025: most donors nest aid in foreign ministries; Marshall Plan; Baker aid within a week of Berlin Wall's fall; 'idling makes it fall into disrepair'."
+ },
+ {
+  "claim": "b-046",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Strategy (Sept 2025) confirms multi-year bilateral agreements with co-financing, 100% of frontline commodity purchases, 100% of ~270,000 workers in FY2026, '<40%' figure. It shifts, not replaces, implementing-partner roles.",
+  "original": "The America First Global Health Strategy (Sept 2025) replaces partner-led programs with multi-year bilateral agreements with co-financing schedules, keeps commodities at 100% during agreements and funds ~270,000 frontline workers at 100% in FY2026, citing <40% of health aid reaching frontline supplies and workers."
+ },
+ {
+  "claim": "b-048",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PWYF: 12.1% FY2024, up from 10.5% (2023) and 11.3% (2022) (footnote: broader base than earlier A&A-only figures); 25% goal; 'local' includes global-brand affiliates; denominator 43% of 2023 resources."
+ },
+ {
+  "claim": "b-049",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Devex: USAID reported 9.6% for 2023; 'true figure may be closer to 5.2%' per Publish What You Fund."
+ },
+ {
+  "claim": "b-050",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Online survey Jul 6-28 2025, 97 respondents; 17% out of funds (of 77 answering); 44% run out by Dec 2025; 55% of local peacebuilding orgs out or will be."
+ },
+ {
+  "claim": "b-051",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CGD Note 392, Oct 2025: no new PEPFAR data all year; 'results.usaid.gov no longer exists'; est. 2.3M on treatment at risk; need data to confirm."
+ },
+ {
+  "claim": "b-054",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Think Global Health 6 Nov 2025: transition 'could create gaps'; no comprehensive cross-country capacity assessment; some non-frontline spending important for transitions."
+ },
+ {
+  "claim": "c-002",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "DoDD 3000.05: State 'overall lead federal agency'; USAID 'lead implementing agency for non-security' stabilization; 'DoD is a supporting element'."
+ },
+ {
+  "claim": "c-003",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "DoDD 3000.05: DoD leads 'in extreme situations and less permissive environments' if directed, within authorities, until lead transitions."
+ },
+ {
+  "claim": "c-006",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SAR: 'rush to initiate high-cost, sectoral programming before there is a foundation'."
+ },
+ {
+  "claim": "c-007",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SAR: 'not an entitlement... should depend on results'; calls for division of labor with national partners and donors, sharing burdens and risks."
+ },
+ {
+  "claim": "c-008",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "JP 3-29 dated 14 May 2019, revises 03 January 2014 edition; USAID 'acts as the lead federal agency (LFA) for USG FDR'."
+ },
+ {
+  "claim": "c-009",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "JP 3-29: military 'normally be asked to provide FDR only when it brings a unique capability'; FHA supplements or complements HN civil authorities."
+ },
+ {
+  "claim": "c-012",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GTA 90-01-030: unique service, civilian capacity overwhelmed, civilian request/acceptance; beyond initial 72 hours needs SecDef authorization."
+ },
+ {
+  "claim": "c-014",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "FY2026 O&M Overview OHDACA ($M): FY2024 Actual 225.8; FY2025 Enacted 115.3; FY2026 request 100.8."
+ },
+ {
+  "claim": "c-015",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "FY2027 O-1 OHDACA ($K): FY2025 Actuals 115,335; FY2026 Enacted 100,793; FY2027 Request 78,187."
+ },
+ {
+  "claim": "c-016",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "10 USC 2561: 'transportation of humanitarian relief and for other humanitarian purposes worldwide', to extent provided in authorization Acts; notice over $5,000,000."
+ },
+ {
+  "claim": "c-017",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "10 USC 401(e): rural/underserved medical, dental, veterinary care; rudimentary transport; wells and sanitation; rudimentary public facility repair; with military operations, readiness skills."
+ },
+ {
+  "claim": "c-018",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "10 USC 402: transport nongovernmental donated supplies without charge, space-available only, after determining adequate distribution arrangements."
+ },
+ {
+  "claim": "c-020",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "10 USC 2557(b)(1): transferred to Secretary of State, 'who shall be responsible for the distribution'."
+ },
+ {
+  "claim": "c-021",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SAMM C12: nominate via OHASIS; coordinated with Country Team and COM; SECSTATE concurrence for other agency's request; EP 'transferred to State, typically via the U.S. Embassy'."
+ },
+ {
+  "claim": "c-022",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "DSCA HA page: DRR/preparedness, health, basic education, basic infrastructure; CCMDs design and execute; 'DSCA approves projects'."
+ },
+ {
+  "claim": "c-023",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR-18-48: successes 'rarely lasted longer than the physical presence of coalition troops and civilians'."
+ },
+ {
+  "claim": "c-024",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR: after 2009 'weapon system', commanders judged on CERP disbursed; 'Increased funding alone cannot compensate' for inherent challenges."
+ },
+ {
+  "claim": "c-025",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGAR: local governance 'is a precondition'; 'Only rarely did USAID and DOD show significant levels of collaboration'."
+ },
+ {
+  "claim": "c-028",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "SIGIR lessons: integrated civ-mil office first; security first and small projects; host-country engagement; uniform systems; oversight from inception."
+ },
+ {
+  "claim": "c-029",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "USIP SR152 Oct 2005 (Afghanistan PRTs): needs agreed concept of operations; USAID relied on PSCs; 'Schools were built without teachers and clinics without doctors.'"
+ },
+ {
+  "claim": "c-030",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "USIP ePRT report (Naland): urges 'concrete goals and objectives, and an integrated chain of command'; 'some units were unsure of how best to employ civilians'."
+ },
+ {
+  "claim": "c-031",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "NSAM 362 (9 May 1967) confirms COMUSMACV under Ambassador's authority, Komer Deputy for Pacification with ambassador rank, 'single manager concept'. Memo body does not call Komer civilian or name CORDS.",
+  "original": "NSAM 362 (9 May 1967) put pacification under COMUSMACV under the ambassador's overall authority, with Robert Komer as civilian deputy with ambassador rank, under a single-manager concept (CORDS)."
+ },
+ {
+  "claim": "c-032",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Komer R-967-ARPA, Aug 1972: 'everybody's business and nobody's'; agencies did more of what they knew; unified management; 'autonomous ad hoc organizations' for tailored programs."
+ },
+ {
+  "claim": "c-033",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Bennett (CFC paper) is mostly favorable: notes SVN 'poor management', questionable 1967 data (but defends HES), Phoenix condemned as 'assassination program', credits APC success. '1968-70' dates not stated.",
+  "original": "Critics of CORDS point to weak South Vietnamese local governance, inflated pacification statistics, and the Phoenix program's reputation for abuses; proponents credit it with the 1968-70 Accelerated Pacification gains."
+ },
+ {
+  "claim": "c-038",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "DTIC Huk case study: 'aid alone did not stop the insurgency'; cites AFP revitalization and Magsaysay as Secretary of National Defense."
+ },
+ {
+  "claim": "c-039",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "NDU: 13,400+ personnel, 66 aircraft, 12 vessels; 2,495+ tons; 21,000+ evacuated; USAID/OFDA LFA; JTF 505 disestablished 1 Dec 2013."
+ },
+ {
+  "claim": "c-041",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CRS R41690: peak ~24,000 personnel, 189 aircraft, 24 Navy vessels; DoD committed est. $88.5M (broader DoD response); years of joint training cited."
+ },
+ {
+  "claim": "c-042",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Trust sentence concerns relief workers' informal networks from 'common training and exercises', not AFP. Separately, article ties Balikatan to combined planning and interoperability.",
+  "original": "Haiyan responders credited trust built through prior exercises and training for fast civil-military coordination with the Armed Forces of the Philippines."
+ },
+ {
+  "claim": "c-043",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Navy release: five-month mission; stops FSM, Palau, PNG, Samoa, Vanuatu; fly-ins Fiji, Philippines, Tonga; 19,810 patients; school shelters; nine partners; no USAID mention."
+ },
+ {
+  "claim": "c-046",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CSIS 7 Apr 2025: quake 28 Mar; no US DARTs on ground; China 135+ rescuers, $13.8M within 72-hour window; DoD can't replace USAID expertise."
+ },
+ {
+  "claim": "c-047",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CSIS 13 Nov 2025: BHA 'more than 1,000' to 'roughly 50' by July; embedded in PRM; capabilities 'not duplicated at the State Department'."
+ },
+ {
+  "claim": "c-048",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "WOTR 11 Aug 2025: humanitarians 'cut by a staggering 94 percent - from 1,600 to 100'; lack of civ-mil planners; advisors at all GCCs; Joint Staff team."
+ },
+ {
+  "claim": "c-049",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "CFR 17 Nov 2025 confirms CH-47s to Kingston 30 Oct, State-led response, regional DART, ~$37M in two weeks, luck (airport, functioning government). Jamaica's request not mentioned.",
+  "original": "Hurricane Melissa (Oct 2025): JTF-Bravo flew CH-47s to Kingston on 30 Oct in a State-led response requested by Jamaica; a regional State DART deployed and about $37M flowed in two weeks; CFR calls it a rebound aided by luck (functioning government, open airport)."
  }
 ]

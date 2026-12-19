@@ -49,8 +49,11 @@ from channels and lessons.
 
 ## The choice
 
-The hybrid. The channel is the unit; place, sector (the US framework objectives of
-2006, which ForeignAssistance.gov cross-walks to DAC codes) and capability are facets.
+The hybrid. The channel is the unit; place, sector (ForeignAssistance.gov's nine US
+categories, which it cross-walks to DAC codes) and capability are facets. Since round 2,
+most channels are **measured**: one per country and US category, with obligations and a
+status computed from ForeignAssistance.gov's own data, so the hand-built channels carry
+the history and conditions that numbers cannot.
 Cases tie channels into whole stories. Lessons tie to capabilities, so a place's dossier
 pulls the lessons that bear on what its channels need. Every channel, change and lesson
 must link to at least one sourced claim, and the schema refuses one that does not.

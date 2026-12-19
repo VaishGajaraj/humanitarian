@@ -1,0 +1,9 @@
+{
+ "note": "Asia-Pacific countries tracked first, under the repository's US-strategic lens. Codes and names as ForeignAssistance.gov writes them.",
+ "regions": {
+  "Southeast Asia": ["PHL", "IDN", "VNM", "THA", "KHM", "LAO", "MMR", "TLS", "MYS"],
+  "Pacific Islands": ["PNG", "SLB", "FJI", "VUT", "WSM", "TON", "KIR", "FSM", "PLW", "MHL", "TUV", "NRU"],
+  "South Asia": ["BGD", "LKA", "NPL", "MDV", "BTN"],
+  "East Asia": ["MNG"]
+ }
+}
