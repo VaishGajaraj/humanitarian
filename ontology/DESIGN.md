@@ -9,7 +9,8 @@ repository's own findings, sources and Sudan event tables. Labels as elsewhere:
 This folder is a bookkeeping layer. It lists each finding the repository has made, the
 data and sources behind it, and the checks done on it. A finding may go into a public post
 only after two checks pass: its numbers are recomputed from the saved data, and its cited
-sources are read again. As of 19 December 2026, 12 of 13 findings pass. The rest of this
+sources are read again. As of 19 December 2026, 13 of 14 findings pass; only the Sudan fire
+finding does not, because its data (village outlines) is kept out of the repository. The rest of this
 document explains the design in more detail.
 
 ## 1. The idea in one paragraph
