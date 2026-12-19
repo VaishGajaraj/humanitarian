@@ -111,3 +111,9 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
    long names such as "Central African Republic" were cut off at the left edge before.
 10. Done 19 December: the crisis page gives Sudan's worst quarter by land as well (92%),
     after the land-area rerun flagged it as stale.
+11. Done 19 December: a first-image page from the pre-registered latency test (Sudan,
+    Ukraine, and exploratory Myanmar and the Philippines): share of recorded events with no
+    free image within 120 days, and median days, by year and sensor.
+12. Next: a page for the Indo-Pacific watch ledger (`gapwatch/ledger/indopacific`).
+13. A local test run failed once twice on 19 December (one test, not captured) and passed
+    on every rerun; CI has not shown it. Next run that fails: keep the output (`-rf`) and fix.
