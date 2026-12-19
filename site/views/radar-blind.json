@@ -109,6 +109,12 @@
       "text": "File format"
     }
   ],
+  "checks": [
+    {"label": "Guyana, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "GUY"}, "col": "blind", "agg": "max", "format": "pct"},
+    {"label": "Venezuela, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "VEN"}, "col": "blind", "agg": "max", "format": "pct"},
+    {"label": "Angola, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "AGO"}, "col": "blind", "agg": "max", "format": "pct"},
+    {"label": "Colombia, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "COL"}, "col": "blind", "agg": "max", "format": "pct"}
+  ],
   "sources": [
     {
       "name": "Sentinel-1 GRD and Sentinel-2 L2A catalogues, Microsoft Planetary Computer",

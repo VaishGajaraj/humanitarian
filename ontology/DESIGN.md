@@ -187,8 +187,9 @@ Each returns ids, so an agent can cite exactly what it read.
    and directly), checks marked stale or current, corrections, pre-registrations, posts
    that state it, and whether a post may state it now and if not, why. **Run this
    before restating any finding anywhere.**
-2. `query ready`: every finding, its tier and what stands between it and a post. Today 3 of 10
-   are ready, all in full: conflict-dark, nisar and radar-crisis.
+2. `query ready`: every finding, its tier and what stands between it and a post. Today 8 of 10
+   are ready, all in full. people-dark waits on a dated population source, and sudan-fire
+   has no check by name yet (its figures come from village outlines that are kept out of git).
 3. `query source <source>`: if this source turned out wrong, which datasets, findings
    and posts would need rechecking. Today Sentinel-1 on Planetary Computer feeds 9
    datasets and 6 findings.
@@ -221,6 +222,19 @@ Answered on 18 Dec 2026:
    40 countries) are not in its text; the 18 Dec pass had matched "40" inside "140". Its tier
    was already none, so nothing published changed. A merge now checks each staged line's role
    against the policy again.
+
+   Added on 19 Dec 2026: a view may list `checks`, the figures its finding states, written
+   like `stats` (a `where` can now take a list or a rule, `agg` can be `mean`, and a `ratio`
+   gives a sum over sum per group, such as an area-weighted share per quarter). `verify_stats`
+   recomputes stats and checks together, and every check must be found in the finding's
+   text or caveats, or the rerun fails: a figure the finding states that its own data no
+   longer gives is a disagreement, not a miss. With checks added, climate, flight-jamming,
+   geolocate, radar-blind and radar-world reproduce every figure they state, and their
+   cited sources were reread the same day, so all five pass in full. Two findings now state
+   the exact figures behind a rounded phrase: radar-world gives 21% to 25% beside "nearly a
+   quarter" and 0.7% to 2.9% in place of the rounded "1 to 3%", and
+   geolocate gives the current tool's 8% to 22% and 28% to 71% beside the first version's
+   figures, as its results README already did.
 2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
    field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
    43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information
