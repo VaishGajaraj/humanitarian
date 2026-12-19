@@ -34,6 +34,21 @@ The ForeignAssistance.gov ledger was cross-checked against Pew's figures, which 
 computed from the same source: $73.46B vs $73.5B disbursed in FY2024 and $47.75B vs $47.3B
 in FY2025. The China comparison claims (d-001 to d-042) have not yet been rechecked.
 
+## Round 3 (19 December 2026)
+
+All 42 China comparison claims were reopened: 34 passed and 8 were corrected (for
+example, a WFP page says China's contribution "will enable WFP to procure" food, not that
+it gave food in kind). Rechecks now cover 158 claims: 138 pass, 19 corrected, 1 partial.
+
+The activity file (3.7 GB, SHA-256 in `fa_ledger/complete_provenance.json`) and the
+sector summary were downloaded separately; their obligations agree to within $2 for every
+tracked country, category and year (`test_partners_and_ledger_agree`). Reading the
+activity file by agency exposed the round-2 MCC error described in
+`research/ledger.md`; it is fixed and the old figures are listed there.
+
+The 43 case claims (e-001 to e-043) have not yet been rechecked; 35 were read in official
+primary pages.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

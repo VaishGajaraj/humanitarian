@@ -453,10 +453,10 @@
   "id": "lka:ditwah-china",
   "channel": "lka:cyclone-ditwah",
   "kind": "gap_delivered",
-  "when": "2025-12-04",
+  "when": "2025-12",
   "actor": "China",
   "amount_usd": 1000000,
-  "note": "Cash handed over, plus relief goods worth RMB 10M.",
+  "note": "US$1M cash plus relief goods worth RMB 10M, reported 4 December 2025.",
   "evidence": [
    "d-036"
   ]
@@ -479,7 +479,7 @@
   "kind": "gap_delivered",
   "when": "2025-06",
   "actor": "China",
-  "note": "2,100 metric tons of food in kind to WFP, about three months of rations for 45,000 refugees.",
+  "note": "Chinese government contribution enabling WFP to buy 2,100 metric tons of food, about three months of rations for 45,000 refugees.",
   "evidence": [
    "d-038"
   ]
@@ -509,16 +509,6 @@
   ]
  },
  {
-  "id": "npl:mcc-paused",
-  "channel": "npl:mcc-compact",
-  "kind": "paused",
-  "when": "2025",
-  "actor": "United States",
-  "evidence": [
-   "d-042"
-  ]
- },
- {
   "id": "npl:mcc-resumed",
   "channel": "npl:mcc-compact",
   "kind": "restarted",
@@ -528,6 +518,355 @@
   "note": "Resumption announced by Nepal after a US review.",
   "evidence": [
    "d-042"
+  ]
+ },
+ {
+  "id": "khm:coup-1997-suspended",
+  "channel": "khm:g2g",
+  "kind": "paused",
+  "when": "1997-07",
+  "actor": "United States",
+  "note": "Assistance suspended for one month after the 5 July 1997 coup.",
+  "evidence": [
+   "e-001"
+  ]
+ },
+ {
+  "id": "khm:1997-humanitarian-back",
+  "channel": "khm:g2g",
+  "kind": "restarted",
+  "when": "1997-08",
+  "actor": "United States",
+  "note": "Humanitarian share of the year's aid restored first (Human Rights Watch).",
+  "evidence": [
+   "e-003"
+  ]
+ },
+ {
+  "id": "khm:1998-bar",
+  "channel": "khm:g2g",
+  "kind": "removed",
+  "when": "1998",
+  "actor": "US Congress",
+  "note": "Appropriations barred most aid to the central government, with health, HIV, education and other exceptions.",
+  "evidence": [
+   "e-004",
+   "e-005"
+  ]
+ },
+ {
+  "id": "khm:2005-fmf",
+  "channel": "khm:g2g",
+  "kind": "waived",
+  "when": "2005-08",
+  "actor": "United States",
+  "note": "Foreign Military Financing allowed for border control and counterterrorism.",
+  "evidence": [
+   "e-006"
+  ]
+ },
+ {
+  "id": "khm:2007-lifted",
+  "channel": "khm:g2g",
+  "kind": "restarted",
+  "when": "2007-02",
+  "actor": "United States",
+  "amount_usd": 56000000,
+  "note": "Ten-year ban on direct bilateral aid lifted; about $56M that year (Cambodia Daily).",
+  "evidence": [
+   "e-007",
+   "e-009"
+  ]
+ },
+ {
+  "id": "khm:2018-curtailed",
+  "channel": "khm:g2g",
+  "kind": "paused",
+  "when": "2018-02-27",
+  "actor": "United States",
+  "note": "Several Treasury, USAID and military programs for the government suspended or curtailed after the Senate elections.",
+  "evidence": [
+   "e-010"
+  ]
+ },
+ {
+  "id": "mmr:coup-determination",
+  "channel": "mmr:g2g-2021",
+  "kind": "removed",
+  "when": "2021-02-02",
+  "actor": "United States",
+  "note": "Coup determination under section 7008.",
+  "evidence": [
+   "e-011"
+  ]
+ },
+ {
+  "id": "mmr:redirect-2021",
+  "channel": "mmr:g2g-2021",
+  "kind": "reallocated",
+  "when": "2021-02-11",
+  "actor": "United States",
+  "amount_usd": 42400000,
+  "note": "$42.4M redirected away from work benefiting the government, toward civil society and the private sector.",
+  "evidence": [
+   "e-012"
+  ]
+ },
+ {
+  "id": "mmr:burma-act",
+  "channel": "mmr:g2g-2021",
+  "kind": "law",
+  "when": "2022-12-23",
+  "actor": "US Congress",
+  "note": "BURMA Act enacted; authorises non-lethal aid to non-state groups for FY2023-2027.",
+  "evidence": [
+   "e-013",
+   "e-014"
+  ]
+ },
+ {
+  "id": "tha:2006-suspended",
+  "channel": "tha:security-2006",
+  "kind": "paused",
+  "when": "2006-09-28",
+  "actor": "United States",
+  "amount_usd": 24000000,
+  "note": "Nearly $24M suspended under section 508 (CRS: over $29M); about $9.8M of other programs continued.",
+  "evidence": [
+   "e-018",
+   "e-019",
+   "e-020"
+  ]
+ },
+ {
+  "id": "tha:2008-certified",
+  "channel": "tha:security-2006",
+  "kind": "certified",
+  "when": "2008-02-06",
+  "actor": "United States",
+  "note": "Certification that an elected government had taken office, 45 days after the election. FY2008 IMET about $1.1M against $2.4M in FY2006.",
+  "evidence": [
+   "e-021",
+   "e-022"
+  ]
+ },
+ {
+  "id": "tha:2014-suspended",
+  "channel": "tha:security-2014",
+  "kind": "paused",
+  "when": "2014-05",
+  "actor": "United States",
+  "amount_usd": 3585000,
+  "note": "$3.5M FMF and $85K IMET (State testimony: more than $4.7M); non-military aid and Cobra Gold continued.",
+  "evidence": [
+   "e-023",
+   "e-024"
+  ]
+ },
+ {
+  "id": "tha:2019-certified",
+  "channel": "tha:security-2014",
+  "kind": "certified",
+  "when": "2019-07-19",
+  "actor": "United States",
+  "evidence": [
+   "e-025"
+  ]
+ },
+ {
+  "id": "fji:2006-frozen",
+  "channel": "fji:security-2006",
+  "kind": "paused",
+  "when": "2006-12",
+  "actor": "United States",
+  "amount_usd": 2000000,
+  "note": "More than $2M of direct aid frozen (VOA).",
+  "evidence": [
+   "e-026",
+   "e-027"
+  ]
+ },
+ {
+  "id": "fji:2014-certified",
+  "channel": "fji:security-2006",
+  "kind": "certified",
+  "when": "2014-10-24",
+  "actor": "United States",
+  "evidence": [
+   "e-028"
+  ]
+ },
+ {
+  "id": "fji:2015-sales",
+  "channel": "fji:security-2006",
+  "kind": "restarted",
+  "when": "2015-05",
+  "actor": "United States",
+  "note": "Ban on military equipment sales rescinded.",
+  "evidence": [
+   "e-029"
+  ]
+ },
+ {
+  "id": "idn:1992-imet-cut",
+  "channel": "idn:military-training",
+  "kind": "removed",
+  "when": "1992-10",
+  "actor": "US Congress",
+  "evidence": [
+   "e-030"
+  ]
+ },
+ {
+  "id": "idn:1996-eimet",
+  "channel": "idn:military-training",
+  "kind": "restarted",
+  "when": "1996",
+  "actor": "US Congress",
+  "note": "Expanded IMET only, limited to human rights, military justice and civilian control.",
+  "evidence": [
+   "e-031"
+  ]
+ },
+ {
+  "id": "idn:1999-sanctions",
+  "channel": "idn:military-training",
+  "kind": "removed",
+  "when": "1999",
+  "actor": "US Congress",
+  "evidence": [
+   "e-032"
+  ]
+ },
+ {
+  "id": "idn:2005-restored",
+  "channel": "idn:military-training",
+  "kind": "certified",
+  "when": "2005-02",
+  "actor": "United States",
+  "note": "IMET restored on a certification; FMF later in 2005 on a national-security waiver. FY2006 FMF about $1M.",
+  "evidence": [
+   "e-032",
+   "e-033"
+  ]
+ },
+ {
+  "id": "pak:1990-pressler",
+  "channel": "pak:aid-1990",
+  "kind": "removed",
+  "when": "1990-10",
+  "actor": "United States",
+  "note": "Most economic and all military aid stopped; narcotics aid of $3-5M a year exempt.",
+  "evidence": [
+   "e-040"
+  ]
+ },
+ {
+  "id": "pak:1998-1999-sanctions",
+  "channel": "pak:aid-1990",
+  "kind": "removed",
+  "when": "1999-10",
+  "actor": "United States",
+  "note": "Further sanctions after the 1998 nuclear tests and the 1999 coup; humanitarian and food aid excepted.",
+  "evidence": [
+   "e-041"
+  ]
+ },
+ {
+  "id": "pak:2001-waived",
+  "channel": "pak:aid-1990",
+  "kind": "law",
+  "when": "2001-09-22",
+  "actor": "United States",
+  "note": "Nuclear-test sanctions removed; P.L. 107-57 gave waiver authority for the coup sanctions.",
+  "evidence": [
+   "e-042"
+  ]
+ },
+ {
+  "id": "pak:2018-security",
+  "channel": "pak:aid-1990",
+  "kind": "paused",
+  "when": "2018-01-04",
+  "actor": "United States",
+  "note": "Security assistance suspended.",
+  "evidence": [
+   "e-043"
+  ]
+ },
+ {
+  "id": "npl:mcc-signed",
+  "channel": "npl:mcc-compact",
+  "kind": "agreement",
+  "when": "2017-09-14",
+  "actor": "MCC and Nepal",
+  "amount_usd": 500000000,
+  "evidence": [
+   "e-034"
+  ]
+ },
+ {
+  "id": "npl:mcc-endorsed",
+  "channel": "npl:mcc-compact",
+  "kind": "agreement",
+  "when": "2022-02",
+  "actor": "Nepal",
+  "note": "House endorsement with an interpretive declaration.",
+  "evidence": [
+   "e-036"
+  ]
+ },
+ {
+  "id": "npl:mcc-in-force",
+  "channel": "npl:mcc-compact",
+  "kind": "reopened",
+  "when": "2023-08-30",
+  "actor": "MCC",
+  "evidence": [
+   "e-035"
+  ]
+ },
+ {
+  "id": "npl:mcc-halted-2025",
+  "channel": "npl:mcc-compact",
+  "kind": "paused",
+  "when": "2025-02-18",
+  "actor": "United States",
+  "evidence": [
+   "e-036"
+  ]
+ },
+ {
+  "id": "npl:mcc-select-2025",
+  "channel": "npl:mcc-compact",
+  "kind": "waived",
+  "when": "2025-03-23",
+  "actor": "United States",
+  "note": "Select activities allowed to resume during the review.",
+  "evidence": [
+   "e-037"
+  ]
+ },
+ {
+  "id": "npl:mcc-continued-2025",
+  "channel": "npl:mcc-compact",
+  "kind": "restarted",
+  "when": "2025-07-02",
+  "actor": "United States",
+  "evidence": [
+   "e-038"
+  ]
+ },
+ {
+  "id": "npl:mcc-extended",
+  "channel": "npl:mcc-compact",
+  "kind": "agreement",
+  "when": "2026-12",
+  "actor": "MCC and Nepal",
+  "amount_usd": 550000000,
+  "note": "Extended to August 2029; US $550M.",
+  "evidence": [
+   "e-039"
   ]
  }
 ]
