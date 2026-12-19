@@ -13,11 +13,11 @@ New obligations by every US agency but MCC: $134M a year (mean of FY2023-24), $7
 |---|---:|---:|---|
 | Health | $37M | $37M | operating |
 | Economic development | $31M | $19M | reduced |
-| Democracy and governance | $27M | $0M | terminated |
-| Program support | $18M | $6M | reduced |
-| Peace and security | $12M | $10M | operating |
-| Education and social services | $8M | $4M | reduced |
-| Humanitarian | $1M | $0M | terminated |
+| Democracy and governance | $27M | $0.1M | terminated |
+| Program support | $18M | $6.5M | reduced |
+| Peace and security | $12M | $9.7M | operating |
+| Education and social services | $8.3M | $3.6M | reduced |
+| Humanitarian | $1.0M | $0.0M | terminated |
 
 ## What is still being paid for in FY2026
 

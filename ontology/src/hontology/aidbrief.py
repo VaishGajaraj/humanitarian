@@ -45,7 +45,8 @@ SECTOR_NAMES = {"peace_security": "Peace and security", "democracy_governance": 
 
 
 def money(x: float) -> str:
-    return f"{'-' if x < 0 else ''}${abs(x) / 1e6:,.0f}M"
+    digits = 1 if abs(x) < 10e6 else 0
+    return f"{'-' if x < 0 else ''}${abs(x) / 1e6:,.{digits}f}M"
 
 
 def acts(n: int) -> str:
@@ -145,6 +146,9 @@ def brief(g: Graph, area: str, root: Path) -> str:
                 out.append("")
 
     out += ["## Lessons that bear on it", ""]
+    if not d["lessons"]:
+        out.append("No hand-built channel here names a capability, so no lesson is matched to this place; "
+                   "every lesson with its tier is in `python -m hontology query lessons`.")
     for l in sorted(d["lessons"], key=lambda l: (l["tier"] != "standard", l["id"])):
         contested = f"; contested by {', '.join(l['contested_by'])}" if l["contested_by"] else ""
         out.append(f"- **{l['id'].removeprefix('lesson:')}** ({l['tier']} tier, {l['sources']} sources{contested}): {l['text']}")
@@ -189,8 +193,9 @@ def brief(g: Graph, area: str, root: Path) -> str:
 
 
 # The six largest cuts in research/ledger.md (fa_ledger/summarize.py), plus Vietnam and Cambodia,
-# which carry the war-legacy channels (demining, dioxin) and the deepest restart case history.
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM")
+# which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
+# plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md).
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:

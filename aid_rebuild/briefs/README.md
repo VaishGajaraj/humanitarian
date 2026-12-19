@@ -13,5 +13,5 @@ every figure and claim carries its id back to `aid_rebuild/data` or `aid_rebuild
 A test fails if a committed brief no longer matches what the generator writes, so rerun the
 command after any data change.
 
-Places: the six largest cuts (Philippines, Bangladesh, Nepal, Burma, Sri Lanka, Indonesia) plus
-Vietnam and Cambodia.
+Places: the six largest cuts (Philippines, Bangladesh, Nepal, Burma, Sri Lanka, Indonesia),
+Vietnam and Cambodia, and Samoa and Tonga, where the Peace Corps is the live US channel.
