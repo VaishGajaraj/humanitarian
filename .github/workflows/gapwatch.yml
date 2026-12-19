@@ -19,7 +19,7 @@ on:
         required: false
         default: "run"
         type: choice
-        options: ["run", "ledger", "world", "people", "people-print", "faults", "nisar", "city-check"]
+        options: ["run", "ledger", "world", "people", "people-print", "ledger-print", "faults", "nisar", "city-check"]
       shards:
         description: "World and nisar jobs: which of the six parts to run, as a JSON list"
         required: false
@@ -365,6 +365,28 @@ jobs:
             gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'gapwatch-people-*' --dir "earlier/$id"
           done
           for f in earlier/*/*/exposure.csv; do
+            echo "=== $f ==="; cat "$f"; echo "=== end ==="
+          done
+
+  ledger-print:
+    # By hand: print the coverage ledgers (country-quarter shares only, no outlines or
+    # places) from earlier ledger and world runs' artifacts, so they can be read from
+    # the log where the artifact store cannot be reached.
+    if: github.event.inputs.job == 'ledger-print'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Print earlier ledgers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ github.event.inputs.parts_from_run }}
+        run: |
+          for id in ${RUNS//,/ }; do
+            case "$id" in (*[!0-9]*|'') echo "not a run id: $id"; exit 1;; esac
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'gapwatch-world-*' --dir "earlier/$id" || true
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'gapwatch-ledger-*' --dir "earlier/$id" || true
+          done
+          find earlier -name ledger.csv | sort | while read -r f; do
             echo "=== $f ==="; cat "$f"; echo "=== end ==="
           done
 
