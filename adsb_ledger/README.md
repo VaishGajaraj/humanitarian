@@ -1,18 +1,24 @@
 # Where open flight tracking cannot hear aircraft
 
-Maps of GPS jamming are built from what open flight-tracking networks hear: aircraft
-broadcast their own GPS position and a number (NIC) saying how much to trust it, and
-volunteer receivers on the ground pick it up. Where the number drops, the map turns red.
-Where nobody is listening, the map shows nothing, and nothing looks the same as no
-jamming. This ledger counts, per country per quarter, how much of the land that aircraft
-actually fly over is heard well enough to be judged at all. It is the denominator under
-the jamming maps.
+This folder measures, country by country, where free flight-tracking data is good enough
+to tell whether GPS was being jammed. It matters because public jamming maps are built
+from this data, and where nobody is listening the map is blank, which looks exactly like
+"no jamming".
 
-Status: pre-registered 16 December 2026 (commit ea1f4b0) before any sample day was
-counted; all 35 days counted the same evening. That commit is kept on the `adsb-ledger`
-branch of this repository, which is not to be deleted; the squash merge into main
-(pull request 89) carries the same rules but not the separate commit. Findings K to N
-are in [`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
+How the maps work. Planes broadcast their own GPS position, along with a number called NIC
+(Navigation Integrity Category) that says how much to trust that position. This broadcast
+is called ADS-B (Automatic Dependent Surveillance-Broadcast). Volunteer receivers on the
+ground pick it up. Where the NIC drops, a jamming map turns red. Where no receiver hears
+the planes, the map shows nothing. This ledger counts, per country per quarter, how much
+of the land that aircraft actually fly over is heard well enough to be judged at all. It
+is the denominator (the bottom of the fraction) under the jamming maps.
+
+Status: the rules were pre-registered (written down and committed before looking at the
+results) on 16 December 2026 (commit ea1f4b0), before any sample day was counted. All 35
+days were counted the same evening. That commit is kept on the `adsb-ledger` branch of
+this repository, which is not to be deleted. The squash merge into main (pull request 89)
+carries the same rules but not the separate commit. Findings K to N are in
+[`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
 
 Revised 17 December 2026 after a review (see "Changes after review" below): the NIC
 counts were tightened and the 35 days recounted. The heard and unheard counts, and so
@@ -20,14 +26,15 @@ H1 and H2, did not change.
 
 ## Data
 
-- Positions: the daily public archive of [adsb.lol](https://adsb.lol), published under
-  the Open Database License at github.com/adsblol/globe_history_2024, _2025 and _2026.
-  It holds what adsb.lol's ground receivers and partners heard. Each day's tally of
-  position types is written beside its counts; in all 35 days there were no satellite
-  (ADS-C) positions, and any that appear would be skipped.
+- Positions: the daily public archive of [adsb.lol](https://adsb.lol), a volunteer
+  flight-tracking network, published under the Open Database License at
+  github.com/adsblol/globe_history_2024, _2025 and _2026. It holds what adsb.lol's ground
+  receivers and partners heard. Each day's tally of position types is written beside its
+  counts. In all 35 days there were no positions relayed by satellite (ADS-C, Automatic
+  Dependent Surveillance-Contract), and any that appear would be skipped.
 - Country outlines: Natural Earth 1:50m, downloaded each run, never stored here.
-- Crisis countries: `../gapwatch/data/watchlist.csv` (INFORM Severity Index, High or
-  Very High, June 2026).
+- Crisis countries: `../gapwatch/data/watchlist.csv`, the countries rated High or Very
+  High on the INFORM Severity Index (a humanitarian crisis rating) in June 2026.
 
 ## Sample
 
@@ -37,21 +44,24 @@ day is recorded beside its counts.
 
 ## Counting (scripts/day_cells.py)
 
-Per 1-degree square per day, counts only, never an aircraft id:
+The world is cut into 1-degree squares (one degree of latitude by one degree of longitude). Per
+square per day, the script keeps counts only, never an aircraft id:
 
 - heard: distinct (aircraft, 15-minute slot) pairs with a position in the square, of
-  any ground-received type: direct ADS-B, multilateration (MLAT) or relayed (TIS-B,
-  ADS-R).
-- unheard: pairs inferred flown through the square but not heard there. An aircraft's
-  trace has a gap of more than 5 minutes and at most 4 hours, both ends at 10,000 ft or
-  higher, implied speed 150 to 600 knots; the great circle across the gap is walked in
-  steps of 20 km or less.
+  any ground-received type: direct ADS-B, multilateration (MLAT, where several receivers
+  work out a position from signal arrival times) or relayed (TIS-B and ADS-R, positions
+  rebroadcast from the ground).
+- unheard: pairs inferred to have flown through the square but not heard there. An
+  aircraft's trace has a gap of more than 5 minutes and at most 4 hours, both ends at
+  10,000 ft or higher, implied speed 150 to 600 knots. The shortest path across the gap
+  (the great circle) is walked in steps of 20 km or less.
 - NIC: airborne direct ADS-B positions with a NIC value, and how many of them had NIC
-  below 7. Positions on the ground are left out.
+  below 7 (low trust). Positions on the ground are left out.
 
 The unheard count only sees aircraft that were heard on both sides of a gap. A flight
 that is never heard (a domestic flight inside a country with no receivers) leaves no
-trace at all, so both "flown" and "unheard" are floors.
+trace at all. So both "flown" and "unheard" are floors: the true numbers can only be
+higher.
 
 ## Ledger (scripts/aggregate.py)
 
@@ -69,16 +79,17 @@ measurable squares, each shared out by the share of the square's area the countr
 
 - H1. In the INFORM High and Very High countries, the median country-quarter has less
   than half of its flown land measurable. Supported if the median share is below 0.50.
-- H2. In the Copernicus countries (EU 27, Norway, Iceland), every country-quarter has at
-  least 0.90 of its flown land measurable.
+- H2. In the Copernicus countries (EU 27, Norway, Iceland: the members of Europe's
+  Copernicus Earth-observation programme), every country-quarter has at least 0.90 of
+  its flown land measurable.
 
 Anything else in `results/` is descriptive, and `results/jamming_check.md` is exploratory.
 
 ## Pre-registered test: does jamming hide aircraft? (17 December 2026)
 
-Written and committed before any square was compared on these terms. The question:
-when satellite positioning is jammed, do aircraft go quiet on open flight tracking, so
-that the tool used to map jamming is blindest where jamming is strongest?
+Written and committed before any square was compared on these terms. The question: when
+GPS is jammed, do aircraft go quiet on open flight tracking? If so, the tool used to map
+jamming is blindest where jamming is strongest.
 
 - Unit: one 1 degree square on one sample day, kept if it had at least 50 flown slots
   and at least 200 airborne direct ADS-B positions with a NIC value.
@@ -86,18 +97,20 @@ that the tool used to map jamming is blindest where jamming is strongest?
   Days in between are left out.
 - A square qualifies with at least 3 jammed and 3 clean days. For each, the difference is
   its mean heard share of flown slots on jammed days minus on clean days.
-- H3. The median difference across qualifying squares is below zero. Tested one-sided by
-  shuffling the jammed and clean labels among each square's own days (5,000 draws,
-  seed 20261217). Supported if p is below 0.05 and the median difference is at most
-  -0.02 (two points of heard share). With fewer than 20 qualifying squares the test is
-  inconclusive.
+- H3. The median difference across qualifying squares is below zero. Tested one-sided
+  with a permutation test: shuffle the jammed and clean labels among each square's own
+  days and see how often the shuffled result is as extreme as the real one (5,000 draws,
+  seed 20261217). That share is p. Supported if p is below 0.05 and the median difference
+  is at most -0.02 (two points of heard share). With fewer than 20 qualifying squares the
+  test is inconclusive.
 - Described, not tested: the same comparison using only days from one calendar year;
-  how often jammed and clean square-days are measurable; squares inside and outside
-  EASA's named regions (by the country holding most of the square).
+  how often jammed and clean square-days are measurable; squares inside and outside the
+  regions named by EASA (the European Union Aviation Safety Agency), by the country
+  holding most of the square.
 - Known bias, stated now: a square-day needs 200 heard positions to enter, so a day when
   jamming silenced aircraft completely drops out. That pushes the test toward no effect.
   The square's own receivers stay the same across its days, which is the point of the
-  design, but receivers are added or lost over the three years, which the same-year
+  design. But receivers are added or lost over the three years, which the same-year
   comparison partly checks.
 - Set when the code was written, after this list and before the run: the same-year
   comparison needs at least 2 jammed and 2 clean days in a year.
@@ -123,8 +136,8 @@ eight squares around it, so the square's own silent days can enter.
   its mean heard share of flown slots on jammed days minus on clean days.
 - H4. The median difference across qualifying squares is below zero. Tested one-sided by
   shuffling the jammed and clean labels among each square's own days (5,000 draws, seed
-  20261218). Supported if p is below 0.05 and the median difference is at most -0.02. With
-  fewer than 20 qualifying squares the test is inconclusive.
+  20261218). Supported if p is below 0.05 and the median difference is at most -0.02.
+  With fewer than 20 qualifying squares the test is inconclusive.
 - Described, not tested: how many qualifying square-days had fewer than 200 positions of
   their own (the days the first test could not use), and the mean heard share on ring
   jammed and ring clean days among just those; how often jammed and clean square-days
@@ -132,7 +145,7 @@ eight squares around it, so the square's own silent days can enter.
   test.
 - Known biases, stated now: a jamming area is usually larger than one square, so a day
   that silenced the square may also have silenced its ring, and that day still drops
-  out; pooling eight squares only reaches part of the way. Neighbouring squares can share
+  out. Pooling eight squares only reaches part of the way. Neighbouring squares can share
   receivers. Both push toward no effect.
 - Output: totals and medians only, in `results/self_blinding_ring.md`, with no square,
   coordinate or list of jammed places. Code: `scripts/self_blinding_ring.py`, using
@@ -142,12 +155,13 @@ eight squares around it, so the square's own silent days can enter.
 
 Written and committed before any gap was counted. Tests O and P count heard 15-minute
 slots, so an aircraft that loses its position for two minutes still counts as heard
-that slot. Aireon reports that jammed aircraft keep transmitting but without positions.
-A check of the archive (4,000 traces, 5.9 million points from 15 November 2026, done
-before this was written) found no points without a position, so the archive keeps
-positions only and a dropout shows as a gap in the trace. At 25,000 ft or higher, 98% of
-the intervals between an aircraft's points were 20 seconds or less and 0.5% were longer
-than 60 seconds, so a gap over 60 seconds is rare in ordinary flight.
+that slot. Aireon (a company that tracks aircraft from satellites) reports that jammed
+aircraft keep transmitting but without positions. A check of the archive (4,000 traces,
+5.9 million points from 15 November 2026, done before this was written) found no points
+without a position. So the archive keeps positions only, and a dropout shows as a gap in
+the trace. At 25,000 ft or higher, 98% of the intervals between an aircraft's points were
+20 seconds or less and 0.5% were longer than 60 seconds, so a gap over 60 seconds is rare
+in ordinary flight.
 
 - Counting (`scripts/day_gaps.py`, the same 35 sample days, the same archive route): for
   each pair of consecutive points of one aircraft, both at barometric altitude 25,000 ft
@@ -162,7 +176,8 @@ than 60 seconds, so a gap over 60 seconds is rare in ordinary flight.
 - Matching: each square is compared with itself on clean days, which holds its receivers
   and routes roughly fixed. A square qualifies with at least 3 jammed and 3 clean days.
 - Value per square-day: log2 of (gaps + 0.5) per cruise hour. Per square, the mean on
-  jammed days minus the mean on clean days.
+  jammed days minus the mean on clean days. On this log2 scale a difference of 1 means
+  twice as many gaps.
 - H5. The median of that difference across qualifying squares is at least 1, that is
   gaps at least twice as frequent on jammed days. Tested one-sided by shuffling jammed and
   clean labels among each square's own days (5,000 draws, seed 20261219, with
@@ -176,20 +191,21 @@ than 60 seconds, so a gap over 60 seconds is rare in ordinary flight.
   jamming removed nearly all positions still drop out, as in test O. A low NIC can come
   from old equipment. A gap can come from a receiver going offline that day; receivers
   are not in the archive. Gaps crossing several squares are credited to one.
-- What a result would mean: supported, finding O's "heard as fully" holds for 15-minute
-  slots but hides short dropouts, and O should say so; not supported, O stands as
-  written for cruise traffic.
+- What a result would mean: if supported, finding O's "heard as fully" holds for
+  15-minute slots but hides short dropouts, and O should say so. If not supported, O
+  stands as written for cruise traffic.
 - Output: totals and medians only, in `results/jamming_gaps.md`.
 
 ## What this will not do
 
 No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
-country-quarter rows are published: the per-square day counts stay in the git-ignored
+country-quarter rows are published. The per-square day counts stay in the git-ignored
 `cache/cells/`, because heard counts in a sparse square can hint at where a receiver
 sits. (The first run's per-square files were committed in pull request 89 and removed
-from the tree on 17 December 2026; they remain in that commit's history.) It does not locate jammers or any other
-emitter. Low-NIC shares are reported only for squares that are measurable, and a low
-NIC can also come from old equipment or a faulty unit, so it is a hint, not a finding.
+from the tree on 17 December 2026; they remain in that commit's history.) It does not
+locate jammers or any other emitter. Low-NIC shares are reported only for squares that
+are measurable. A low NIC can also come from old equipment or a faulty unit, so it is a
+hint, not a finding.
 
 ## Run
 
@@ -205,23 +221,23 @@ NIC can also come from old equipment or a faulty unit, so it is a hint, not a fi
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).
-Quarters and the join of any two country-quarter ledgers on how dark each is come from
-there (`hcommon.periods`, `hcommon.compare`); `scripts/coverage_ledger.py` adds the
-square to country table and the crisis watchlist reader.
+Quarters, and the join of any two country-quarter ledgers on how dark each is, come from
+there (`hcommon.periods`, `hcommon.compare`). `scripts/coverage_ledger.py` adds the
+square-to-country table and the crisis watchlist reader.
 
 ## Changes after review (17 December 2026)
 
-An independent review of this ledger found these problems; each is fixed or disclosed.
+An independent review of this ledger found these problems. Each is fixed or disclosed.
 
 - The NIC counts included positions on the ground and were given in full to every
-  country touching a square. Now airborne only and shared by area; all 35 days
-  recounted. Sharing by area corrects the counts but not a country's low-NIC share,
+  country touching a square. They are now airborne only and shared by area; all 35 days
+  were recounted. Sharing by area corrects the counts but not a country's low-NIC share,
   which is still its squares' share, so Liechtenstein's high figure is still its
   neighbours'. The recount changed finding M from 13, 8 and 8 of the top 15 in EASA's
   regions to 12, 10 and 8. Heard and unheard counts were identical in all 35 days.
 - Northern Cyprus, which Natural Earth maps as its own unit, was missing from the
   Mediterranean list in the jamming check. Added.
-- The counter's description said only direct ADS-B counted as heard; the code counted
+- The counter's description said only direct ADS-B counted as heard. The code counted
   every ground-received type, which is the intended rule. The description now matches,
   and position types are tallied per day.
 - Heavy jamming can itself make a square look unmeasurable, and small countries inherit

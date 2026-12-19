@@ -1,15 +1,24 @@
 # Results: how far a clue search narrows a city (first run, 16 Dec 2026)
 
-Map: Overture Maps release 2026-12-16.0. Ground truth: 527 pieces of public footage
-from Kharkiv (374), Kyiv (108) and Mykolaiv (45) that Bellingcat and the Centre for
-Information Resilience geolocated in 2022. Settings were fixed before the run
-([`../README.md`](../README.md), "Evaluation, as planned"). Files: `narrowing.csv`
-(planned measure, k = 1 to 4 clues), `all_clues.csv` (added after the run: every clue
-at once), `coverage.csv` (how much of each city has any clue mapped near it),
-`per_event.csv` (event ids, no coordinates).
+These are the test results for the geolocate tool. The tool takes clues seen in a photo or
+video (a tram line, a river, a school) and lists every place in a city where those clues
+occur together on an open map. The question tested here: how short is that list, and does
+it contain the right place?
 
-Every figure here is an upper bound: the clues are the map features within 100 m of
-the true point, as if a perfect analyst had named all of them and only them.
+Map: Overture Maps release 2026-12-16.0 (a free, open world map dataset). Ground truth
+(the known right answers): 527 pieces of public footage from Kharkiv (374), Kyiv (108) and
+Mykolaiv (45) that Bellingcat and the Centre for Information Resilience geolocated in 2022.
+Settings were fixed before the run ([`../README.md`](../README.md), "Evaluation, as
+planned"). Files:
+
+- `narrowing.csv`: the planned measure, k = 1 to 4 clues;
+- `all_clues.csv`: added after the run, every clue at once;
+- `coverage.csv`: how much of each city has any clue mapped near it;
+- `per_event.csv`: event ids, no coordinates.
+
+Every figure here is an upper bound (the best the method could possibly do): the clues are
+the map features within 100 m of the true point, as if a perfect analyst had named all of
+them and only them. A "site" is a group of touching 50 m map cells that match every clue.
 
 ## 1. With every clue a perfect analyst could name
 
@@ -19,19 +28,19 @@ the true point, as if a perfect analyst had named all of them and only them.
 | Kyiv (1,343 km2) | 108 | 5 (5%) | 2 | 60 | 3% | 21% | 62% |
 | Mykolaiv (252 km2) | 45 | 1 (2%) | 2 | 11 | 9% | 50% | 100% |
 
-Physical and signed clues together; shares are of events with at least one clue.
-With physical clues only (what looks the same whatever the signs say), Kharkiv falls
-to 21% within 10 sites and Kyiv to 10%.
+Physical and signed clues together; shares are of events with at least one clue. With
+physical clues only (things that look the same whatever the signs say), Kharkiv falls to
+21% within 10 sites and Kyiv to 10%.
 
 **Confirmed, for these three cities:** a clue search over open map data rarely places
 footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of
 verified events and ten or fewer for a fifth to a half (8 to 22% and 28 to 71% with
-the 33 clue kinds of the current version; see the recheck below). It is a way to turn a city
-into a short list to check on imagery, which is how Bellingcat's guide presents its
-own tool, not a way to get coordinates.
+the 33 clue kinds of the current version; see the recheck below). It turns a city into a
+short list to check on imagery, which is how Bellingcat's guide presents its own
+tool. It is not a way to get coordinates.
 
-The true location was inside a candidate site in every search (0 misses), as the
-search radius guarantees; a miss would have been a bug.
+The true location was inside a candidate site in every search (0 misses), as the search
+radius guarantees. A miss would have been a bug.
 
 **Rechecked 17 Dec 2026.** Run again from fresh downloads of the events table and the
 map, with the code that made this table (#88), every number above came out the same.
@@ -61,12 +70,12 @@ Planned measure (`narrowing.csv`), Kharkiv events, physical and signed clues:
 | 3 | 163 | 23 | 13% |
 | 4 | 106 | 10 | 56% |
 
-Only 106 of 374 events (28%) had four different clue kinds mapped within 100 m.
-Events with many clues are in dense central areas, so the rows are not the same
-events and should not be read as a curve for one photo.
+Only 106 of 374 events (28%) had four different clue kinds mapped within 100 m. Events
+with many clues are in dense central areas, so the rows are not the same events. Do not
+read them as a curve for one photo.
 
-Footage locations behaved like the city at large: random cells in Kharkiv gave a
-median of 47 sites with every clue (events: 25.5).
+Footage locations behaved like the city at large: random cells in Kharkiv gave a median
+of 47 sites with every clue (events: 25.5).
 
 ## 3. Where the map is thin, the search has little to work with
 
@@ -84,13 +93,12 @@ places per km2 (Overture confidence 0.5 or more):
 | El Fasher | 8% | 0.2 |
 
 In El Fasher, 92% of the city has no railway, road of note, water, bridge, power line,
-cemetery, pitch or named place mapped within 100 m. Where a clue is mapped there,
-the search leaves few sites (median 4), but that is because almost nothing else is
-mapped, not because the clue is distinctive. **Likely:** for footage from El Fasher or
-Nyala, an analyst who correctly sees a clue that the map lacks will be sent to the
-wrong places, and a clue search over open map data is close to useless there. This
-was not tested against verified Sudanese footage; no geolocated event table for Sudan
-was at hand.
+cemetery, pitch or named place mapped within 100 m. Where a clue is mapped there, the
+search leaves few sites (median 4). But that is because almost nothing else is mapped,
+not because the clue is distinctive. **Likely:** for footage from El Fasher or Nyala, an
+analyst who correctly sees a clue that the map lacks will be sent to the wrong places,
+and a clue search over open map data is close to useless there. This was not tested
+against verified Sudanese footage; no geolocated event table for Sudan was at hand.
 
 Box sizes differ (El Fasher 108 km2, Kyiv 1,343 km2), and site counts grow with area,
 so compare the coverage column across cities, not the site counts.
@@ -106,7 +114,8 @@ so compare the coverage column across cities, not the site counts.
 ## 4. Second test, planned before running (17 Dec 2026): clues from the captions
 
 The first test cannot miss, because its clues come from the map around the true
-point. This one takes clues from what people wrote about the footage.
+point. This one takes clues from what people wrote about the footage. The plan below is
+kept as it was committed before the run.
 
 - **Events:** the same 527 (Kharkiv, Kyiv, Mykolaiv).
 - **Clues:** each event's "brief description" in the CIR/Bellingcat table, read by
@@ -143,7 +152,8 @@ By city, both: Kharkiv 148 captions with clues, 49% found, 24 events (6%) within
 sites; Kyiv 50, 72%, 5 (5%); Mykolaiv 23, 83%, 5 (11%).
 
 Allowing one clue to be missing (78 events with two or more clues): the true spot was
-found for 59 instead of 31, but the median rose to 54 sites and only 7 were within 10 (19 Dec rerun; before: 54 instead of 28, median 58, 6 within 10).
+found for 59 instead of 31, but the median rose to 54 sites and only 7 were within 10
+(19 Dec rerun; before: 54 instead of 28, median 58, 6 within 10).
 
 Which caption clues were mapped within 150 m of the true point: government building
 9 of 9, tram 7 of 7, university 16 of 20, school 31 of 45, shopping mall 9 of 14,
@@ -151,8 +161,8 @@ park 6 of 10, market 2 of 15, memorial or monument 1 of 5. Of 150 names read, 12
 matched something on the map somewhere in the city.
 
 **Confirmed, for these captions:** the clues people actually wrote place far fewer
-events than the best case. 58% of captions give nothing to search; where they do, the
-true spot is missed 45% of the time; 6% of all events end within 10 sites, against 31%
+events than the best case. 58% of captions give nothing to search. Where they do, the
+true spot is missed 45% of the time. 6% of all events end within 10 sites, against 31%
 in Kharkiv in the first test. Names did most of the useful work.
 
 **Likely:** markets miss because open map data lists few of them (about ten in all of
@@ -167,7 +177,9 @@ them may come from the geolocation rather than the image.
 
 The second test read clues from captions written after the footage was placed. This
 one reads them from photos with an open image model, on photos whose place is known
-from the camera's GPS, not from anyone's geolocation.
+from the camera's GPS, not from anyone's geolocation. The image model, CLIP, scores how
+well a photo matches a short text such as "a railway". The plan below is kept as it was
+committed before the run.
 
 - **Photos:** OpenStreetView-5M test split (Astruc et al., CVPR 2024; CC BY-SA 4.0;
   Mapillary street photos with GPS, faces blurred by Mapillary), from 17 countries:
@@ -245,8 +257,8 @@ map shows it within 150 m of the true spot, against how often it does for all 11
   monument 4, pharmacy 2 and others): never right. Cemetery: 1 of 7.
 
 Physical things the eye can see (tracks, water, factories) carry the signal. Signed
-kinds need the sign read, and a general model guessing "university" from a façade is
-noise.
+kinds need the sign read, and a general model guessing "university" from a building's
+front is noise.
 
 **The single highest kind, every photo.** The true spot had that kind within 150 m for
 32 of 110 photos (29%), median 2 sites when found. This flatters the method: the top
@@ -259,8 +271,8 @@ of photos and within its top three for 75%; plain CLIP 36% and 71%. Most photos 
 from Russia, Belarus and Kazakhstan, so these shares mostly measure telling those three
 apart.
 
-**Limits found in the run.** The best case missed one photo it should not: the true
-point is checked at its own position but the map grid at cell centres up to 35 m away.
+**Limits found in the run.** The best case missed one photo it should not have. The true
+point is checked at its own position, but the map grid at cell centres up to 35 m away.
 The first test avoided this with a 135 m search for 100 m clues; this one did not.
 (Fixed 19 Dec 2026: the search is now 185 m for 150 m clues. Rerun from scratch, same
 200 photos, fresh Overture download and image models: the photo rows are unchanged, 5
@@ -274,7 +286,8 @@ roads dominate.
 The third test found that signed places (shops, schools, pharmacies) were never right
 when the image model said it saw one. Its README listed sign reading as the next step:
 read the words on signs and street plates, and look those names up on the map. This
-test measures whether that helps on the same photos.
+test measures whether that helps on the same photos. The plan below is kept as it was
+committed before the run.
 
 - **Photos, boxes, map:** exactly the third test's 110 photos (seed 2026, same 12 km
   boxes, same Overture release 2026-12-16.0). Nothing new is drawn.
@@ -320,19 +333,19 @@ from each photo stays in the git-ignored work folder.
   lone dash. 18 photos (16%) gave a line worth looking up, inside the expected range
   (under 20%). Confirmed.
 - **What those lines were:** dashcam overlays (date and time, speed, a position), photo
-  credits and copyright lines, a few short codes. No shop sign or street plate among
+  credits and copyright lines, a few short codes. No shop sign or street plate was among
   them. (Read from the work folder; not committed, because some overlays carry a
   position.)
 - **Lookup:** none of the 18 matched a place or street name in its own box, and none
   matched in another photo's box. Found: 0 of 110; chance: 0 of 110.
-- **H1:** no photo where sign reading and chance differed, so the test is too small to
-  judge, as the plan set out. Not supported and not refuted.
+- **H1:** there was no photo where sign reading and chance differed, so the test is too
+  small to judge, as the plan set out. Not supported and not refuted.
 - **Check that the lookup itself works:** three names taken from the first box's own
   map (a chain store and a shop, in Cyrillic and Latin letters) were each found again;
   a name made only of a kind word and a number was dropped, as the rules say. This is a
   code check, not part of the test.
 - **What it means:** on street photos taken mostly from cars, often outside towns, a
   general open reader finds almost no sign text. The next attempt needs photos from
-  town centres and a reader built for scene text. The third test's finding (signed
-  places never right from the image model) still stands; this test neither fixes nor
-  explains it.
+  town centres and a reader built for text in street scenes. The third test's finding
+  (signed places never right from the image model) still stands; this test neither
+  fixes nor explains it.
