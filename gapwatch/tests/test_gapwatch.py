@@ -500,6 +500,28 @@ def test_exposure_edge_range_grows_and_shrinks_the_outlines(tmp_path):
     assert json.loads((out / "meta.json").read_text())["edge_km"] == 40.0
 
 
+def test_exposure_wide_outlines_see_a_pass_that_stops_outside_the_square(tmp_path):
+    import csv as csv_
+    # Radar stops at -19.3, about 4 km west of the event's square (-19.25..-19.0) and
+    # about 9 km from the event. Grown by 15 km, that pass reaches the event, but only if
+    # the search itself looked beyond the square.
+    t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19.3, -39))}
+    local = tmp_path / "local"
+    local.mkdir()
+    events = local / "events.csv"
+    with events.open("w", newline="") as handle:
+        w = csv_.writer(handle)
+        w.writerow(["date_start", "latitude", "longitude", "best", "where_prec"])
+        w.writerow(["2022-05-10", "-39.6", "-19.2", "10", "1"])
+    out = local / "exposure"
+    assert main(["exposure", "--events", str(events), "--from-year", "2022", "--to-year", "2022",
+                 "--local", str(local), "--out", str(out), "--edge-km", "15", "--at", "point"],
+                transport=FakeCatalogue(t), fetch_boundaries=lambda url: json.dumps(__import__("conftest").ATLANTIC).encode(),
+                today=date(2023, 1, 5)) == 0
+    row = next(csv_.DictReader((out / "exposure.csv").open()))
+    assert (row["weight_dark"], row["weight_dark_wide"]) == ("10", "0")
+
+
 def test_exposure_at_point_judges_the_event_not_its_square_centre(tmp_path):
     import csv as csv_
     # Radar covers west of -19.64. The event at -19.65 is covered, but its square
@@ -846,3 +868,21 @@ def test_exposure_finer_outlines_keep_an_event_the_coarse_outlines_drop(tmp_path
     assert sorted(served) == ["ne_10m_admin_0_countries.geojson", "ne_110m_admin_0_countries.geojson"]
     with pytest.raises(ValueError):
         exposure.merge_parts([local / "exposure_110m", local / "exposure_10m"])
+
+
+def test_area_share_weights_cells_by_their_land():
+    from shapely.geometry import box as box_
+    from hcommon.grid import cell_area_km2
+    # A made-up country from 45 to 75 degrees north, one degree wide; only its southern
+    # half is seen. Half its cells are dark, but they are the smaller, northern ones.
+    country = box_(-30, 45, -29, 75)
+    cells = [box_(-30, j, -29, j + 1) for j in range(45, 75)]
+    counts = [5 if j < 60 else 0 for j in range(45, 75)]
+    s = coverage.summarise(counts, minimum=3, weights=coverage.cell_weights(cells, country))
+    assert s["share_below_minimum"] == 0.5
+    north = sum(cell_area_km2(j, 1.0) for j in range(60, 75))
+    assert s["area_share_below_minimum"] == round(north / (north + sum(cell_area_km2(j, 1.0) for j in range(45, 60))), 3)
+    assert s["area_share_below_minimum"] < 0.4
+    # a border cell counts only for the part inside the outline
+    w = coverage.cell_weights([box_(-30, 0, -29, 1)], box_(-30, 0, -29.5, 1))
+    assert w[0] == pytest.approx(cell_area_km2(0, 1.0) / 2)

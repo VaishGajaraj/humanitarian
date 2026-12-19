@@ -46,6 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common" / "src"))
 
 from gapwatch import assess, catalogue, coverage, ledger  # noqa: E402
+from hcommon.grid import grown_bounds  # noqa: E402
 
 SEED = 20261217
 DRAWS = 150
@@ -198,7 +199,9 @@ def run(places_path: Path, out: Path, year: int) -> None:
         lon, lat = float(p["longitude"]), float(p["latitude"])
         key = (round(lon, 5), round(lat, 5))
         if key not in cache:
-            items, _ = ledger.year_items(box(lon - 0.01, lat - 0.01, lon + 0.01, lat + 0.01), year,
+            # Search the whole band, so passes whose outline stops up to BAND_KM short of
+            # the city are listed and their images read too (they count as band_out).
+            items, _ = ledger.year_items(box(*grown_bounds(lon, lat, lon, lat, BAND_KM)), year,
                                          transport=catalogue.default_transport)
             cache[key] = {"dist": pass_distances(items, lon, lat), "rtc": None, "read": {}}
         c = cache[key]

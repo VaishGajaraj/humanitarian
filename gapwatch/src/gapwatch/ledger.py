@@ -24,7 +24,8 @@ from . import assess, boundaries, catalogue, coverage, report
 from hcommon.periods import QUARTER_MONTHS, quarter_bounds, quarter_of  # noqa: E402,F401
 
 FIELDS = ["iso3", "name", "year", "quarter", "cells", "median", "share_below_minimum",
-          "share_with_none", "minimum", "passes", "platforms"]
+          "share_with_none", "minimum", "passes", "platforms", "area_share_below_minimum",
+          "area_share_with_none"]
 
 
 def year_items(geometry, year: int, *, archive: str = "planetary", source=catalogue.RADAR,
@@ -56,6 +57,7 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
     because a part-quarter would read as a gap."""
 
     cells = boundaries.grid_cells(geometry, cell)
+    weights = coverage.cell_weights(cells, geometry)
     rows, provenance = [], []
     for year in years:
         if date(year, 1, 1) > today:
@@ -68,7 +70,8 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
                 continue
             in_quarter = [item for item in items if item["day"] and quarter_of(item["day"]) == quarter]
             counts = coverage.looks_per_cell(in_quarter, cells)
-            summary = coverage.summarise(counts, minimum=assess.minimum_looks((end - start).days + 1))
+            summary = coverage.summarise(counts, minimum=assess.minimum_looks((end - start).days + 1),
+                                         weights=weights)
             rows.append({
                 "iso3": area.iso3, "name": area.name, "year": year, "quarter": quarter,
                 "cells": summary["cells"], "median": summary["median"],
@@ -76,6 +79,8 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
                 "share_with_none": summary.get("share_with_none"), "minimum": summary["minimum"],
                 "passes": len({item["pass"] for item in in_quarter}),
                 "platforms": " ".join(sorted({item["platform"] for item in in_quarter if item["platform"]})),
+                "area_share_below_minimum": summary.get("area_share_below_minimum"),
+                "area_share_with_none": summary.get("area_share_with_none"),
             })
     return rows, provenance
 

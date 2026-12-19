@@ -156,3 +156,21 @@ def test_panel_bootstrap_recovers_a_real_slope_with_several_regressors():
     (ea, la, ha), (eb, lb, hb) = stats.panel_bootstrap(y, [a, b], unit_trends=True,
                                                        blocks=[k // 4 for k in range(40)], draws=200)
     assert la > 0.5 and lb < 0 < hb
+
+
+def test_float_noise_does_not_make_a_zero_difference_lower():
+    # 0.1 + 0.2 + 0.3 summed in two orders differ by float noise; the true difference is zero
+    diffs = stats.unit_differences({"a": [(True, 0.1), (True, 0.2), (True, 0.3), (False, 0.2), (False, 0.2), (False, 0.2)]})
+    assert diffs["a"] == 0.0
+    units = {k: [(True, 1.0), (True, 1.0), (True, 1.0), (False, 1.0), (False, 1.0), (False, 1.0)] for k in "abcdefgh"}
+    units["i"] = [(True, 0.1), (True, 0.2), (True, 0.3), (False, 0.2), (False, 0.2), (False, 0.2)]
+    _, p, _ = stats.within_unit_permutation(units, draws=200, seed=0)
+    assert p == 1.0  # every unit is level, so no draw can be higher than what was seen
+
+
+def test_permutation_p_is_never_zero():
+    import numpy as np
+
+    y = np.arange(12, dtype=float)
+    _, p = stats.permutation_within(y, y, [0] * 12, draws=50, seed=0)
+    assert p == 1 / 51

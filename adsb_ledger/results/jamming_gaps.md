@@ -15,4 +15,4 @@ Pre-registered in ../README.md before any gap was counted. Totals and medians on
 - Pooled gaps per cruise hour: 0.398 on jammed square-days (25253 gaps in 63453 hours), 0.454 on clean (38437 gaps in 84740 hours)
 - Squares with a difference of +1 or more (twice the rate): 25%
 - Inside EASA's named regions: 144 squares, median +0.205
-- Elsewhere: 125 squares, median -0.182
+- Elsewhere: 125 squares, median -0.182 (withdrawn 19 Dec 2026: this group also held open-sea squares with no country; rerun pending, see `../VALIDATION.md`)

@@ -97,6 +97,50 @@ sites are unknown]. The step test's failure is not explained by June razings amo
 flagged sites. Recorded in `sudan_radar/docs/critique.md`. Counts only; per-site dates stay
 in the git-ignored `local/` folder.
 
+## Code review, 19 December 2026
+
+**"Share of land" counted grid squares, not land.** The ledger's `share_below_minimum` is
+the share of 0.25 degree squares below three passes, each square counted alike. Squares
+shrink toward the poles, and a border square that holds a sliver of a country counts in
+full. `weigh.land_share` then multiplies that square share by each country's true area,
+so the world figures carried the square count's bias. The ledger now also writes
+`area_share_below_minimum` and `area_share_with_none`, which weigh each square by the
+land inside it (`coverage.cell_weights`); `weigh` reads them when present.
+
+Rerun for 2022 on the live Planetary Computer archive for the four countries where it
+matters most. The square shares came out identical to the committed ledger, row for
+row, so this is the same data. [confirmed for this archive]
+
+| Country | Dark, 2022 Q1-Q4, by square (as published) | By area |
+|---|---|---|
+| Russia | 60.6%, 63.0%, 62.3%, 63.1% | 65.5%, 66.2%, 65.0%, 66.0% |
+| Canada | 20.8%, 18.7%, 14.6%, 15.2% | 25.2%, 22.3%, 17.4%, 18.1% |
+| Kazakhstan | 59.6% each quarter | 58.4% to 58.5% |
+| Mongolia | 75.7%, 66.9%, 73.5%, 78.9% | 76.4%, 66.9%, 74.1%, 79.9% |
+
+The bias runs the other way from what the review guessed: Russia's and Canada's dark
+land lies in their larger, southern squares, and the far north was imaged. Together
+these four add about 1.3 million km² of dark land in 2022 Q1 (about 0.9 points of the
+world's land), so the world headline of 25.5% (34.4 million km²) is, if anything, low,
+not high. Russia reads 65 to 66% by area in 2022, against the published 60 to 64%.
+The published figures stand as computed by square until the world ledger is rerun in
+both archives with the new columns (the six-part `world` job); the low-latitude crisis
+countries, Sudan's 91% included, move by under a point. [likely]
+
+**Searches now reach past the place they judge.** Two searches only listed footprints
+that touched the place itself, so a pass whose outline stopped a few km short was
+never fetched: the conflict and people count's "outlines 15 km wider" column
+(`exposure.py`), and the swath-edge image check (`scripts/edge_image_check.py`, which
+searched about 1 km around each city). Both now search the full 15 km
+(`hcommon.grid.grown_bounds`). The margin-0 counts, which every headline uses, cannot
+change, since a footprint must cover the place to count. Reruns on the live archive:
+
+- The edge image check, 2022 and 2023, same 150 cities: it found 193 and 184 more
+  passes stopping 0 to 15 km outside a city, Microsoft's terrain-corrected image had no
+  scene reaching the city for any of them, and still no city-quarter changed verdict
+  (7.0% and 5.8%). [confirmed for these 150 cities]
+- The people count at each city's own position: see `ledger/people/README.md`.
+
 ## Made-up data
 
 `tools/check_real_data.py`: 0 problems. Every tracked file under `sudan_radar/data/`

@@ -116,7 +116,7 @@ def cmd_score(a) -> int:
     for i, t in enumerate(test):
         gi = t["group"]
         tables, frame, grid = area(gi)
-        own = sign_search(tables, frame, grid, lines[i], pe.NEAR_M)
+        own = sign_search(tables, frame, grid, lines[i], pe.SEARCH_M)
         site = own.result.site_of(t["cell"], grid)
         row = {"group": gi, "country": t["country"], "lines_read": len(lines[i]), "lines_kept": own.lines_kept,
                "lines_matched": own.lines_matched, "top_score": own.top_score,
@@ -125,12 +125,12 @@ def cmd_score(a) -> int:
         j = other[i]
         tj = test[j]
         tables_j, frame_j, grid_j = area(tj["group"])
-        ch = sign_search(tables_j, frame_j, grid_j, lines[i], pe.NEAR_M)
+        ch = sign_search(tables_j, frame_j, grid_j, lines[i], pe.SEARCH_M)
         row["chance_found"] = int(ch.result.site_of(tj["cell"], grid_j) > 0)
         row["chance_sites"] = ch.result.n_sites
         # Combined: sign sites that also have the photo's clue kinds (third test) nearby.
         if own.result.n_sites and kinds[i]:
-            masks = dict(np.load(work / f"masks_{gi}.npz"))
+            masks = dict(np.load(work / f"masks_{gi}_{pe.SEARCH_M:.0f}m.npz"))
             kind_cells = search(masks, kinds[i], grid).labels.ravel() > 0
             sign_cells = own.result.labels.ravel() > 0
             from scipy import ndimage

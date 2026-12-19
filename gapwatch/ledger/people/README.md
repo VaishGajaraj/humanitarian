@@ -159,6 +159,13 @@ treats every outline as 15 km too wide, while the image checks at five towns fou
 outlines wrong in both directions. The count at the city is the best single figure.
 [likely] (Settled the next day by reading the image: see below.)
 
+(Rerun 19 Dec 2026, code review: the "15 km wider" search only listed footprints touching
+each city's own square, so a pass stopping a few km outside it was never fetched. With the
+search widened and rerun on the live archive for the 41 countries with any city dark in
+the wide column, the wide counts moved only for Angola and Russia, by under 20,000 people
+a quarter; the column still reads 0.18%, 5.9% and 5.3%. The other columns are unchanged,
+row for row. [confirmed for this archive])
+
 Where it moved most:
 
 - **United States:** 4.2% to 0.5% in 2022 (Chicago).
@@ -218,8 +225,8 @@ no city-quarter changed verdict in either year.** [confirmed for these 150 citie
 
 | Year | Dark by outline | Dark by image | Dark if edges are not trusted | Quarters the edge decides | Edge passes inside the outline read, with data | Edge passes just outside, with data |
 |---|---|---|---|---|---|---|
-| 2022 | 7.0% | 7.0% | 18.5% | 69 of 600 | 555 of 555 | 17 of 17 |
-| 2023 | 5.8% | 5.8% | 17.3% | 69 of 600 | 568 of 568 | 8 of 8 |
+| 2022 | 7.0% | 7.0% | 18.5% | 73 of 600 | 555 of 555 | 17 of 17 |
+| 2023 | 5.8% | 5.8% | 17.3% | 75 of 600 | 568 of 568 | 8 of 8 |
 
 - The sample reproduces the ledger: 7.0% and 5.8% dark by outline against 6.9% and 6.2%
   for every city, and 18.5% and 17.3% with edges distrusted against 17.7% and 16.7%.
@@ -227,14 +234,25 @@ no city-quarter changed verdict in either year.** [confirmed for these 150 citie
   are, if anything, a little tight. Every pass read just outside an outline (up to 5 km)
   had data too. The count at the city stands as the figure, 6 to 7% [likely for the
   whole ledger, from this sample].
-- With 0 changes in 138 quarters the edge decides, the share that would flip is below
+- With 0 changes in 148 quarters the edge decides (138 before the 19 Dec rerun), the share that would flip is below
   about 2% of those quarters (rule of three), which is under a quarter of a point of
   the headline [likely].
-- 28 edge passes had no terrain-corrected scene and kept the outline's verdict.
+- 28 edge passes had no terrain-corrected scene and kept the outline's verdict (404 after the 19 Dec rerun, which listed passes stopping outside the city too).
 - This settles Microsoft's outlines, not NASA's: the earlier checks found NASA's
   four-corner outlines too wide at Córdoba, Rosario and Gogrial.
 
 Table: `edge_image_check.csv`. Per-city rows stay in `local/edgeimg/`.
+
+**Rerun on 19 December 2026 with a wider search (code review).** The first run searched
+the archive only about 1 km around each city, so it never listed passes whose outline
+stops 1 to 15 km short of it, and those were never read. The search now covers the
+whole 15 km band. Rerun on the same 150 cities and the live Planetary Computer archive:
+it found 193 such passes in 2022 and 184 in 2023, and Microsoft's terrain-corrected image
+had no scene reaching the city for any of them, so none of them imaged it. The edge now
+decides 73 and 75 quarters (was 69 and 69), and still no city-quarter changed verdict:
+7.0% and 5.8% dark by outline and by image, as before. The finding stands.
+[confirmed for these 150 cities] The "no terrain-corrected scene" counts in the table are
+now 199 and 205, almost all of them these outside passes.
 
 ## Counting everyone, not just cities (16 December 2026)
 

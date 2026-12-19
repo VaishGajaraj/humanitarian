@@ -38,6 +38,22 @@ def cell_box(i: int, j: int, cell: float):
     return box(*cell_bounds(i, j, cell))
 
 
+def grown_bounds(west: float, south: float, east: float, north: float, km: float) -> tuple[float, float, float, float]:
+    """A box grown by ``km`` on every side. Longitude is widened at the box's poleward
+    edge, where a degree is shortest, so the grown box covers at least ``km`` everywhere.
+    Use it to search an archive for footprints that stop up to ``km`` short of a place."""
+
+    if km <= 0:
+        return west, south, east, north
+    dlat = km / KM_PER_DEGREE_LAT
+    edge = min(max(abs(south), abs(north)) + dlat, 89.0)
+    dlon = km / (KM_PER_DEGREE_LAT * max(math.cos(math.radians(edge)), 0.05))
+    # Kept inside -180..180: archives refuse a box past the date line (HTTP 400). A place
+    # within km of the date line then misses passes on the far side of it, as before.
+    return (max(west - dlon, -180.0), max(south - dlat, -90.0),
+            min(east + dlon, 180.0), min(north + dlat, 90.0))
+
+
 def cell_area_km2(j: int, cell: float) -> float:
     """True area of a cell in row j, on a sphere (cells shrink toward the poles)."""
 

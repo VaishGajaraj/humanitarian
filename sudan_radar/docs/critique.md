@@ -316,3 +316,31 @@ What to watch:
 - About 13 sites a group; the interval is wide and the lower end sits just above zero.
 - The exploratory 28-against-13 split was not attempted: matching the report's
   appendix to event ids without positions was not done in this session.
+
+## 19 December 2026: three burned sites and their placebo windows (code review)
+
+A review of the scoring code found no error in the AUC, the dB step, the masks or the
+date windows. It did find a mismatch in the event tables. Three burned rows carry their
+own windows instead of the standard 31 Mar to 12 Jun 2024: yhrl24-28 and yhrl24-29 start
+26 Nov 2023, and yhrl24-34 starts 26 May 2024. Their placebo controls (pl21-28, pl21-29,
+pl21-34 and the 2020 set) copy the standard window. The "before" stack is the 180 days
+before the window starts, so for -28 and -29 it falls in the rainy season (June to
+November 2023), while their controls' "before" falls in the dry season. That compares
+the burned site wet-to-wet and its control dry-to-wet, which pushes the burned score
+down and the AUC under 0.5.
+
+Size of the effect: at most two or three sites of 39, so about 0.05 on the primary AUC
+(about 0.15 inside a tercile of 13). It cannot explain 0.21 on its own, and it may be
+zero: the run log says 3 site-years had no usable stack, which may be these. The rerun
+needs the scenes in `local/`, which this session does not have. To do at the next run:
+score without these three pairs and report both, and give the three placebo rows windows
+that match their burned rows.
+
+The dry-months series test (amendment 5) also dropped these three without a message,
+because its series ends 31 May of the window's year; that is why 37 of 41 were scored.
+`scripts/fetch_series.py` now says why each site is skipped.
+
+The "22 of 41 first flagged by 31 May" split was counted by hand from the fire records.
+For -28 and -29 the fire window starts on the product's first day (22 Feb 2024), so a
+flag before 31 March counts as "by 31 May" for those two. No committed code produces that
+split or the size terciles yet. [unverified until rerun]

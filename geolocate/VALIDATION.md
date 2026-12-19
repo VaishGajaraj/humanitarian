@@ -4,6 +4,23 @@ What was checked, how, and what changed. Each pass reruns headline numbers from 
 sources, reads every citation again at its source, and checks that nothing rests on
 made-up data. Claims are labelled confirmed, likely or unverified as elsewhere in the repo.
 
+## Pass 3, 19 December 2026 (code review)
+
+**The photo, sign and text tests searched a slightly smaller circle than they judged.**
+Each photo's "kinds near the truth" are taken within 150 m of its own point, but the
+candidate cells are scored by features within 150 m of each cell's centre, and the
+photo's point can sit up to 35 m from that centre. So a kind 120 to 150 m from the true
+point could leave the true cell out of the candidates. `scripts/evaluate.py` already
+widens its search by that 35 m; `photo_eval.py`, `sign_eval.py` and `text_eval.py` now do
+too, and the photo test's cached masks are named by radius so old ones are not reused.
+[confirmed: the mechanism]
+
+Effect on published numbers: the found counts (5 of 110 photos within ten sites; the
+sign and caption tests) can only stay the same or rise, and the chance baseline moves
+with them. The rerun needs the photo models and the run folder, which this session does
+not have, so the committed figures stand as computed and are marked for a rerun.
+[unverified until rerun]
+
 ## Pass 2, 17 December 2026 (photo test, PR #120)
 
 **Rerun from scratch.** The photo test was run again end to end into a fresh folder:
