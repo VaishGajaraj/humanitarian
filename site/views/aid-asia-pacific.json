@@ -3,11 +3,11 @@
   "tool": "aid_rebuild",
   "group": "US aid",
   "order": 1,
-  "title": "US aid to the Asia-Pacific fell by half in 2025",
+  "title": "US aid to the Asia-Pacific fell by two fifths in 2025",
   "question": "How much did new US aid commitments to Asia-Pacific countries fall in FY2025, and which kinds of aid fell furthest?",
   "finding": {
-    "text": "New US obligations to 25 Asia-Pacific countries fell 49% in FY2025, from about $3,877M a year to $1,988M. Health held up best (-15%). Democracy and governance (-81%), education (-78%) and economic development (-73%) fell furthest. Only $115M was obligated in FY2026 to about August.",
-    "short": "New US aid commitments to 25 Asia-Pacific countries fell 49% in FY2025; health held up best.",
+    "text": "New US obligations to 25 Asia-Pacific countries fell 40% in FY2025, from about $3,279M a year to $1,983M, and 54% without the three Compact states. Health held up best (-15%). Democracy and governance (-81%) and education (-78%) fell furthest. Only about $49M was obligated in FY2026 to about August.",
+    "short": "New US aid commitments to 25 Asia-Pacific countries fell 40% in FY2025, 54% without the Compact states; health held up best.",
     "label": "confirmed",
     "scope": "in ForeignAssistance.gov's data",
     "from": "aid_rebuild/fa_ledger/summary.md"
@@ -16,7 +16,8 @@
   "caveats": [
     "Obligations are money committed in a year, not money spent. The baseline is the mean of FY2023 and FY2024.",
     "FY2026 is a partial year: the file was last updated on 2 September 2026, and reporting lags, so its figure is a floor.",
-    "Micronesia, the Marshall Islands and Palau rose, because their payments run under the Compacts of Free Association. Without them the fall is 62%.",
+    "Micronesia, the Marshall Islands and Palau rose, because their payments run under the Compacts of Free Association. Without them the fall is 54%.",
+    "Every US agency is counted except the Millennium Challenge Corporation, whose compacts in Indonesia, Nepal and elsewhere are tracked apart, on disbursements.",
     "Amounts under half a million dollars show as under $1M, and small net amounts taken back show as $0M; the download keeps the exact figures.",
     "Only country and category pairs with a baseline of $1M or more are counted. Amounts are in 2025 dollars, as published.",
     "ForeignAssistance.gov itself could not be reached from here. The file came from the host behind its download page, and its all-country totals match those Pew published for FY2024 and FY2025."
@@ -25,6 +26,12 @@
     {
       "id": "totals",
       "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "filter": [
+        {
+          "column": "basis",
+          "equals": "obligations"
+        }
+      ],
       "aggregate": {
         "by": [],
         "sum": [
@@ -52,6 +59,12 @@
     {
       "id": "by_category",
       "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "filter": [
+        {
+          "column": "basis",
+          "equals": "obligations"
+        }
+      ],
       "derive": [
         {
           "op": "rename",
@@ -101,6 +114,12 @@
     {
       "id": "by_region",
       "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "filter": [
+        {
+          "column": "basis",
+          "equals": "obligations"
+        }
+      ],
       "aggregate": {
         "by": [
           "region"
@@ -132,6 +151,12 @@
     {
       "id": "by_country",
       "path": "aid_rebuild/fa_ledger/measured_channels.csv",
+      "filter": [
+        {
+          "column": "basis",
+          "equals": "obligations"
+        }
+      ],
       "aggregate": {
         "by": [
           "country_name",
@@ -199,7 +224,7 @@
       "group_label": "Year",
       "value_label": "New obligations",
       "title": "New obligations by kind of aid, before and after the cuts",
-      "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Health fell least; democracy, education and economic development fell furthest."
+      "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Health fell least; democracy and education fell furthest."
     },
     {
       "type": "bars",
