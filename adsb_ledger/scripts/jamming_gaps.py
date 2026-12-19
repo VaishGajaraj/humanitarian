@@ -72,7 +72,8 @@ def main() -> None:
     nc = sum(1 for rows in qual.values() for r in rows if not r[0])
     country = first.main_country()
     inside = [d for k, d in diffs.items() if country.get(k) in first.EASA]
-    outside = [d for k, d in diffs.items() if country.get(k) not in first.EASA]
+    # Open-sea squares have no country: leave them out of both groups, as self_blinding.py does.
+    outside = [d for k, d in diffs.items() if k in country and country[k] not in first.EASA]
     if n_sq < first.MIN_SQUARES:
         verdict = "inconclusive (fewer than 20 qualifying squares)"
     elif p < first.SUPPORT_P and med >= SUPPORT_LOG2:

@@ -40,6 +40,10 @@ COUNTRIES = {
 N_GROUPS, PER_GROUP, MAX_PER_COUNTRY, N_CAL = 40, 5, 12, 300
 HALF_BOX_M, SHIFT_M, EDGE_M = 6000.0, 1500.0, 200.0
 CELL_M, NEAR_M = 50.0, 150.0
+# A cell counts when a feature lies within NEAR_M of its centre, but the photo's own point
+# can sit up to CELL_M/sqrt(2) from that centre. Search that much wider, as evaluate.py
+# does, so a kind within NEAR_M of the true point always leaves the true cell a candidate.
+SEARCH_M = NEAR_M + CELL_M / 2**0.5
 Z, TOP = 1.5, 3
 KINDS = list(ALL_KINDS)
 
@@ -115,9 +119,9 @@ def cmd_sample(a) -> int:
         frame = LocalFrame(*b.centre)
         geoms = kind_geometries(tables, frame, ALL_KINDS)
         grid = Grid.over(frame, b.west, b.south, b.east, b.north, CELL_M)
-        mask_file = Path(a.work) / f"masks_{gi}.npz"
-        if not mask_file.exists():  # same box, same map release: same masks
-            np.savez_compressed(mask_file, **near_masks(geoms, grid, NEAR_M))
+        mask_file = Path(a.work) / f"masks_{gi}_{SEARCH_M:.0f}m.npz"
+        if not mask_file.exists():  # same box, same map release, same radius: same masks
+            np.savez_compressed(mask_file, **near_masks(geoms, grid, SEARCH_M))
         for t in (t for t in test if t["group"] == gi):
             x, y = frame.to_xy(t["lon"], t["lat"])
             inside = abs(x) <= HALF_BOX_M - EDGE_M and abs(y) <= HALF_BOX_M - EDGE_M
@@ -129,7 +133,7 @@ def cmd_sample(a) -> int:
             p = shapely.Point(float(x), float(y))
             t["map_kinds"] = [k for k in KINDS if len(geoms[k]) and float(np.min(shapely.distance(geoms[k], p))) <= NEAR_M]
         print(f"group {gi}: box fetched", flush=True)
-    box_kinds = [[k for k in KINDS if np.load(Path(a.work) / f"masks_{gi}.npz")[k].any()] for gi in range(len(boxes))]
+    box_kinds = [[k for k in KINDS if np.load(Path(a.work) / f"masks_{gi}_{SEARCH_M:.0f}m.npz")[k].any()] for gi in range(len(boxes))]
     json.dump(
         {"test": test, "calibration": calibration, "boxes": [[b.west, b.south, b.east, b.north] for b in boxes], "box_kinds": box_kinds,
          "dropped": dropped, "per_country": per_country},
@@ -182,7 +186,7 @@ def cmd_score(a) -> int:
         b = BBox(*s["boxes"][gi])
         frame = LocalFrame(*b.centre)
         grid = Grid.over(frame, b.west, b.south, b.east, b.north, CELL_M)
-        masks = dict(np.load(work / f"masks_{gi}.npz"))
+        masks = dict(np.load(work / f"masks_{gi}_{SEARCH_M:.0f}m.npz"))
         truth = COUNTRIES[t["country"]]
         row = {"group": gi, "country": t["country"], "n_kinds": len(kinds), "n_map_kinds": len(t["map_kinds"]),
                "kinds_right": sum(k in t["map_kinds"] for k in kinds),
@@ -253,7 +257,7 @@ def cmd_score(a) -> int:
     (out / "PHOTO_RUN.md").write_text(
         f"OpenStreetView-5M test split; seed {SEED}; {n} photos in {len(s['boxes'])} boxes of "
         f"{2 * HALF_BOX_M / 1000:.0f} km ({s['dropped']} photos outside their box dropped); "
-        f"calibration {len(s['calibration'])} photos; Overture release {RELEASE}; cell {CELL_M} m; near {NEAR_M} m; "
+        f"calibration {len(s['calibration'])} photos; Overture release {RELEASE}; cell {CELL_M} m; near {NEAR_M} m; search {SEARCH_M:.0f} m; "
         f"kinds with z >= {Z}, at most {TOP}; models openai/clip-vit-large-patch14 and geolocal/StreetCLIP.\n"
         f"Groups per country: {json.dumps(s['per_country'], sort_keys=True)}\n"
     )

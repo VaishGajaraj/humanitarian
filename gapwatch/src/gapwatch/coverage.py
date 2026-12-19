@@ -52,13 +52,36 @@ def _within_margin(footprint, point, margin_km: float) -> bool:
     return local.contains(origin) and local.boundary.distance(origin) >= -margin_km
 
 
-def summarise(counts: list[int], *, minimum: int) -> dict:
+def cell_weights(cells: list, geometry) -> list[float]:
+    """Each cell's share of the area's land, in km2: the part of the cell inside the
+    outline, at the cell's own latitude. Cells shrink toward the poles and border cells
+    hold only part of a country, so counting cells overstates the far north and the edges."""
+
+    out = []
+    for c in cells:
+        inside = c.intersection(geometry).area / c.area if c.area else 0.0
+        south, north = math.radians(c.bounds[1]), math.radians(c.bounds[3])
+        width = math.radians(c.bounds[2] - c.bounds[0])
+        out.append(6371.0 ** 2 * width * (math.sin(north) - math.sin(south)) * inside)
+    return out
+
+
+def summarise(counts: list[int], *, minimum: int, weights: list[float] | None = None) -> dict:
+    """Counts of looks per cell, summarised. ``share_below_minimum`` counts cells, each
+    alike; with ``weights`` (from ``cell_weights``), ``area_share_below_minimum`` is the
+    share of the land itself, which is what "share of land" means."""
+
     if not counts:
         return {"cells": 0, "median": None, "share_below_minimum": None, "minimum": minimum}
-    return {
+    out = {
         "cells": len(counts),
         "median": statistics.median(counts),
         "share_with_none": round(sum(c == 0 for c in counts) / len(counts), 3),
         "share_below_minimum": round(sum(c < minimum for c in counts) / len(counts), 3),
         "minimum": minimum,
     }
+    if weights is not None and sum(weights) > 0:
+        total = sum(weights)
+        out["area_share_below_minimum"] = round(sum(w for c, w in zip(counts, weights) if c < minimum) / total, 3)
+        out["area_share_with_none"] = round(sum(w for c, w in zip(counts, weights) if c == 0) / total, 3)
+    return out

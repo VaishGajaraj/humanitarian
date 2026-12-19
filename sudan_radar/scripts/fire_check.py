@@ -159,9 +159,35 @@ def discs(sites: list[dict], shift_km: float = SHIFT_KM) -> list[dict]:
                         "start": s["start"], "end": s["end"]})
         ps, pe = s["start"].replace(year=s["start"].year + 1), s["end"].replace(year=s["end"].year + 1)
         out.append({**base, "kind": "placebo", "lon": s["lon"], "lat": s["lat"], "start": ps, "end": pe})
-    for i, d in enumerate(out):
-        d["n"] = i
+    for d in out:
+        # A stable key, not a list position: records.jsonl is appended to across runs, so a
+        # position would point at another site once the events, their order or the
+        # radius changed.
+        d["n"] = f"{d['site']}/{d['kind']}"
     return out
+
+
+def keyed(recs: list[dict], ds: list[dict]) -> list[dict]:
+    """Records written before 19 Dec 2026 carry the disc's list position in ``ds``; give
+    them the disc's key, so old and new records read the same way."""
+    legacy = {i: d["n"] for i, d in enumerate(ds)}
+    return [{**r, "disc": legacy.get(r["disc"])} if isinstance(r["disc"], int) else r for r in recs]
+
+
+def guard_settings(event_files, radius_km: float, shift_km: float) -> None:
+    """Refuse to add to a scan folder made with other events or another disc size, since its
+    granules are already marked done and its records would be mixed with the new ones."""
+    want = {"events": sorted(str(Path(f).name) for f in (event_files or ["default"])),
+            "radius_km": radius_km, "shift_km": shift_km}
+    path = LOCAL / "scan_settings.json"
+    if path.exists():
+        have = json.loads(path.read_text())
+        if have != want:
+            raise SystemExit(f"{LOCAL} holds a scan made with {have}; this run asks for {want}. "
+                             "Use another folder, or move the old one away.")
+    elif (LOCAL / "records.jsonl").exists() and (LOCAL / "records.jsonl").stat().st_size:
+        print(f"note: {LOCAL} predates scan_settings.json; assuming it was made with {want}")
+    path.write_text(json.dumps(want, indent=1))
 
 
 def granule_header(sat, key, size):
@@ -226,6 +252,7 @@ def examine(job):
 
 def scan(event_files=None, aois_path=None, threads: int = 12):
     LOCAL.mkdir(parents=True, exist_ok=True)
+    guard_settings(event_files, RADIUS_KM, SHIFT_KM)
     ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
     days = sorted({d["start"] + timedelta(n) for d in ds for n in range((d["end"] - d["start"]).days + 1)})
     done_path, fail_path, rec_path = LOCAL / "granules_done.txt", LOCAL / "granules_failed.txt", LOCAL / "records.jsonl"
@@ -343,7 +370,7 @@ def read_source_thermal(path) -> dict:
 
 def summary(event_files=None, aois_path=None, source_thermal=None):
     ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
-    recs = [json.loads(l) for l in open(LOCAL / "records.jsonl")]
+    recs = keyed([json.loads(l) for l in open(LOCAL / "records.jsonl")], ds)
     by = {}
     for r in recs:
         by.setdefault(r["disc"], []).append(r["counts"])

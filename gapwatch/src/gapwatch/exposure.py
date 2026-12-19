@@ -16,6 +16,8 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from hcommon.grid import grown_bounds
+
 from . import assess, boundaries, catalogue, coverage, ledger
 
 # Reading and placing events is shared with the other studies; see
@@ -73,8 +75,10 @@ def rows_for_country(iso3: str, events: list[Event], years, *, cell: float, tran
             continue
         keys = sorted({cell_of(e, cell) for e in mine})
         squares = {k: box(k[0] * cell, k[1] * cell, (k[0] + 1) * cell, (k[1] + 1) * cell) for k in keys}
-        items, records = ledger.year_items(unary_union(list(squares.values())), year, archive=archive,
-                                           transport=transport)
+        # With edge_km, search squares grown by that much, so a pass whose outline stops a
+        # few km outside an event's square is fetched and the "wide" count can see it.
+        search = unary_union([box(*grown_bounds(*sq.bounds, edge_km or 0.0)) for sq in squares.values()])
+        items, records = ledger.year_items(search, year, archive=archive, transport=transport)
         provenance += [{"iso3": iso3, "year": year, **record} for record in records]
         # Margin 0 is the ledger itself; with edge_km, footprints grown ("wide", fewer
         # dark) and shrunk ("narrow", more dark) give the range that swath-edge

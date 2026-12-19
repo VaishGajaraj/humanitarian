@@ -161,8 +161,8 @@ def scan(event_files=None, aois_path=None, radius_km: float = RADIUS_KM, threads
     print(f"items read {n}, failed {len(failed)}", flush=True)
 
 
-def flagged_by_disc(recs: list[dict], min_class: int = 7) -> dict[int, bool]:
-    out: dict[int, bool] = {}
+def flagged_by_disc(recs: list[dict], min_class: int = 7) -> dict[str, bool]:
+    out: dict[str, bool] = {}
     for r in recs:
         out[r["disc"]] = out.get(r["disc"], False) or sum(r["counts"][min_class:10]) > 0
     return out
@@ -170,7 +170,7 @@ def flagged_by_disc(recs: list[dict], min_class: int = 7) -> dict[int, bool]:
 
 def summary(event_files=None, aois_path=None, source_thermal=None, viirs_records=None):
     ds = fc.discs(fc.load_sites(event_files, aois_path), fc.SHIFT_KM)
-    recs = [json.loads(l) for l in open(LOCAL / "records.jsonl")]
+    recs = fc.keyed([json.loads(l) for l in open(LOCAL / "records.jsonl")], ds)
     failed = [l for l in (LOCAL / "items_failed.txt").read_text().splitlines() if l]
     print(f"items that failed: {len(failed)}")
     by = defaultdict(list)
@@ -198,7 +198,7 @@ def summary(event_files=None, aois_path=None, source_thermal=None, viirs_records
     sites = {d["n"]: d["site"] for d in ds if d["kind"] == "site"}
     modis = {sites[n]: v for n, v in flagged_by_disc(recs).items() if n in sites}
     if viirs_records:
-        vrec = [json.loads(l) for l in open(viirs_records)]
+        vrec = fc.keyed([json.loads(l) for l in open(viirs_records)], ds)
         vflag: dict[str, bool] = {}
         for r in vrec:
             if r["disc"] in sites:

@@ -17,7 +17,7 @@ import csv
 import json
 from pathlib import Path
 
-COLUMNS = ("share_below_minimum", "share_with_none")
+COLUMNS = ("share_below_minimum", "share_with_none", "area_share_below_minimum", "area_share_with_none")
 
 
 def read_ledgers(paths) -> dict:
@@ -56,8 +56,10 @@ def quarters(y0: int, q0: int, y1: int, q1: int) -> list[tuple[int, int]]:
 
 
 def country_mean(rows: dict, iso3: str, period, column: str) -> float | None:
-    """Mean of a column over the period, or None unless every quarter is present."""
-    got = [float(rows[(iso3, y, q)][column]) for y, q in period if (iso3, y, q) in rows]
+    """Mean of a column over the period, or None unless every quarter is present (with a
+    value: ledgers written before 19 Dec 2026 have no area_share columns)."""
+    got = [float(rows[(iso3, y, q)][column]) for y, q in period
+           if (iso3, y, q) in rows and rows[(iso3, y, q)].get(column) not in (None, "")]
     return sum(got) / len(got) if got and len(got) == len(period) else None
 
 

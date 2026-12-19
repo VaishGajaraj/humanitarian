@@ -27,6 +27,7 @@ from geolocate.textclues import parse  # noqa: E402
 
 CELL_M = 50.0
 NEAR_M = 150.0
+SEARCH_M = NEAR_M + CELL_M / 2**0.5  # cell centres sit up to CELL_M/sqrt(2) from the true point
 MODES = ("kinds", "names", "both")
 
 
@@ -50,14 +51,14 @@ def main() -> int:
         frame = LocalFrame(*b.centre)
         grid = Grid.over(frame, b.west, b.south, b.east, b.north, CELL_M)
         tables = fetch_area(b, a.cache)
-        kind_masks = near_masks(kind_geometries(tables, frame, ALL_KINDS), grid, NEAR_M)
+        kind_masks = near_masks(kind_geometries(tables, frame, ALL_KINDS), grid, SEARCH_M)
         name_masks: dict[tuple[str, str | None], np.ndarray] = {}
         for e in events[city]:
             clues = parse(captions[e["id"]])
             for n in clues.names:
                 if n not in name_masks:
                     g = named_geometries(tables, frame, n[0], n[1])
-                    name_masks[n] = near_masks({"x": g}, grid, NEAR_M)["x"]
+                    name_masks[n] = near_masks({"x": g}, grid, SEARCH_M)["x"]
             x, y = frame.to_xy(e["lon"], e["lat"])
             cell = grid.index_of(float(x), float(y))
             masks = {**{k: kind_masks[k] for k in clues.kinds}, **{f"name:{n}": name_masks[n] for n in clues.names}}
@@ -107,7 +108,7 @@ def main() -> int:
             w = csv.DictWriter(fh, fieldnames=keys)
             w.writeheader()
             w.writerows(data)
-    (a.out / "TEXT_RUN.md").write_text(f"Overture release {RELEASE}; cell {CELL_M} m; near {NEAR_M} m; captions from the events table.\n")
+    (a.out / "TEXT_RUN.md").write_text(f"Overture release {RELEASE}; cell {CELL_M} m; near {NEAR_M} m; search {SEARCH_M:.0f} m; captions from the events table.\n")
     return 0
 
 

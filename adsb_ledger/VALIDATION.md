@@ -4,6 +4,34 @@ Covers `MANIFESTO.md`, `access_ledger/` and `adsb_ledger/`. Each pass reruns num
 the real sources, re-reads citations, and checks for made-up data. Earlier pass: 17 Dec
 2026 morning, pull request 114 (11 citation fixes; see `RETRO.md`).
 
+## 19 December 2026, code review
+
+A review of the flight scripts and the shared statistics found two things; neither
+changes a verdict.
+
+- **Finding H5's "elsewhere" line counted open sea.** `scripts/jamming_gaps.py` put every
+  square without a country into "elsewhere", including open-sea squares over the Black
+  Sea, the Baltic and the eastern Mediterranean, which are among EASA's named jamming
+  regions. 144 inside plus 125 elsewhere is all 269 squares; `self_blinding.py` already
+  left sea squares out (150 plus 116 of 284). Fixed to match. The "elsewhere -0.182"
+  in `results/jamming_gaps.md` and `FINDINGS.md` is therefore not a land-only figure and
+  is withdrawn until the stored gap counts (`cache/gaps/`, not in this session) are
+  rerun. The headline (1.05 times, p 0.037, not supported) does not use this split.
+  [confirmed: the code path; the corrected figure is not yet computed]
+- **Float noise at a median of zero.** The within-square permutation test compares
+  medians of per-square differences, and most squares sit at a difference of zero.
+  Averages of the same values in another order can differ by about 1e-17, which can turn
+  a true zero into a tiny negative and move the median and the p-value with it. Finding
+  O's median is printed -0.000 and its p 0.0018 with 142 of 284 squares lower, so its
+  p may partly measure this. `hcommon.stats.unit_differences` now rounds to 12 decimal
+  places, so a true zero is exactly zero. Finding O's verdict cannot flip (it needs a
+  median at or below -0.02), and P's cannot either (median +0.000, p 0.94). Both
+  p-values need a rerun on the stored day counts (`cache/cells/`, not in this session).
+  [likely]
+- The two climate permutation p-values (`permutation_within`, `period_permutation`) now
+  count the observed order as one draw, so p is never exactly 0; a shift of at most
+  1/1,001 against what is in the climate results. No climate verdict is near that line.
+
 ## 17 December 2026, evening
 
 Asked for after the second jamming test (pull request 125) merged.

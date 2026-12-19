@@ -82,6 +82,11 @@ def main(argv: list[str] | None = None, *, search=search_rtc, token=fetch_token,
         )]
         n_before = sum(scene.acquired.date() < event.window_start for scene in chosen)
         if n_before < 2 or len(chosen) - n_before < 2:
+            # Say why, so a site does not drop out of the count unnoticed: a window that starts
+            # after the series end (e.g. 26 May against 31 May) leaves no dates after it.
+            why = ("its window starts after the series end" if event.window_start >= series_end
+                   else f"{n_before} dates before and {len(chosen) - n_before} from the window")
+            print(f"skipped {event.event_id}: {why}", file=sys.stderr)
             continue
         grid = grid_for(geometry, pixel_size=args.pixel_size)
         signed_token = None

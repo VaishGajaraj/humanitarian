@@ -33,6 +33,12 @@ three-pass line (`docs/critique.md` item 44).
 | 2025 Q2 | 3.2% | 4.4 million km² | 2 |
 | 2025 Q3 | 0.7% | 0.9 million km² | 0 |
 
+(Code review, 19 Dec 2026: these shares count 0.25 degree squares alike. Weighed by the
+land in each square, Russia reads 65 to 66% dark in 2022 and Canada 17 to 25%, and those
+two add about a point to 2022 Q1's share, so the table is, if anything, low. The table
+stands until the world ledger is rerun with the new area columns; see
+`../../VALIDATION.md`.)
+
 Russia is about a third of that dark area: 60 to 64% of the country got fewer than
 three passes a quarter for 13 quarters, from 2022 Q1 to 2025 Q1, against 3 to 4% in
 2021. Moscow kept coverage; Novosibirsk, Russia's third city, had none from 2022 to

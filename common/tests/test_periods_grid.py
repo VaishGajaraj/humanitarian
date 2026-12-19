@@ -40,3 +40,14 @@ def test_safety_rejects_shapes_and_coordinates():
     with pytest.raises(ValueError):
         safety.assert_no_coordinates_in_text("seen at 13.452, 22.318 last week")
     safety.assert_no_coordinates_in_text("2022 Q1 to 2025 Q1, 28% dark")
+
+
+def test_grown_bounds_stay_on_the_map():
+    from hcommon.grid import grown_bounds
+    w, s, e, n = grown_bounds(179.9, 65.0, 180.0, 65.25, 15.0)
+    assert e == 180.0 and w < 179.9 and n > 65.25
+    w, s, e, n = grown_bounds(-180.0, -10.0, -179.9, -9.9, 15.0)
+    assert w == -180.0
+    # at the equator 15 km is about 0.136 degrees each way
+    w, s, e, n = grown_bounds(10.0, 0.0, 10.0, 0.0, 15.0)
+    assert abs((10.0 - w) - 15.0 / 110.57) < 0.002

@@ -91,7 +91,11 @@ def unit_differences(units: dict, *, min_each: int = 1) -> dict:
         t = [v for flag, v in obs if flag]
         c = [v for flag, v in obs if not flag]
         if len(t) >= min_each and len(c) >= min_each:
-            out[key] = sum(t) / len(t) - sum(c) / len(c)
+            # Rounded so that a difference that is really zero is exactly zero: summing the
+            # same values in another order leaves float noise (about 1e-17), and a median
+            # sitting on many such near-ties would otherwise move with the noise and the
+            # permutation p would measure the noise.
+            out[key] = round(sum(t) / len(t) - sum(c) / len(c), 12) + 0.0
     return out
 
 
@@ -167,7 +171,7 @@ def permutation_within(y, x, groups, *, draws: int = 5000, seed: int = 0) -> tup
         for members in index.values():
             shuffled[members] = rng.permutation(x[members])
         hits += within_slope(y, shuffled, groups) >= observed
-    return observed, hits / draws
+    return observed, (hits + 1) / (draws + 1)  # the observed order counts as one draw, so p is never 0
 
 
 def two_way_slope(y, x) -> float:
@@ -238,7 +242,7 @@ def period_permutation(y, x, *, draws: int = 1000, seed: int = 0) -> tuple[float
     for _ in range(draws):
         value = two_way_slope(y, x[:, rng.permutation(x.shape[1])])
         hits += abs(value) >= abs(observed)
-    return observed, hits / draws
+    return observed, (hits + 1) / (draws + 1)  # the observed order counts as one draw, so p is never 0
 
 
 def residualize_panel(a, *, unit_trends: bool = False, t=None, tol: float = 1e-10, max_iter: int = 10_000):
