@@ -56,8 +56,11 @@ and back to 6%. The water east of Taiwan was the darkest of the five: 61%, 70% a
 - **Zone boxes are coarse.** A zone is a box of whole degrees, so the shares depend on where
   the box is drawn; open-ocean corners of a box pull its share up. The North Sea control is
   drawn the same way.
-- **The `passes` column counts every scene the search returned for the zone's box**, not
-  only scenes over its sea squares; use `share_below_minimum` and `share_with_none`.
+- **The `passes` column counts scenes that touch the zone's sea** (since the 19 December
+  rerun; before, every scene the box search returned). A scene can touch the sea without
+  covering any square's centre, so the Paracel zone shows a few passes in quarters where
+  every square had none; read `share_below_minimum` and `share_with_none` for coverage.
+  The rerun left every share unchanged.
 
 ## Who else does this
 
