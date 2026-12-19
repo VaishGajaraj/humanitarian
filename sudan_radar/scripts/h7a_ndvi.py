@@ -23,7 +23,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from hcommon import s2ndvi  # noqa: E402
 from sudan_radar.events import load_events, load_local_aois  # noqa: E402
 
 PRE_DAYS = 180  # as fetch_pc_rtc.PRE_DAYS and the pre-registration
@@ -52,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--radius-m", type=float, default=200.0)
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args(argv)
+    from hcommon import s2ndvi  # the shared reader; imported here so the helpers above need no extra install
+
     if "local" not in args.out.resolve().parts:
         parser.error("--out must point into a local/ folder, since it holds per-site values")
 
