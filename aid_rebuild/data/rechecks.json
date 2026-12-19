@@ -705,5 +705,265 @@
   "result": "corrected",
   "note": "CFR 17 Nov 2025 confirms CH-47s to Kingston 30 Oct, State-led response, regional DART, ~$37M in two weeks, luck (airport, functioning government). Jamaica's request not mentioned.",
   "original": "Hurricane Melissa (Oct 2025): JTF-Bravo flew CH-47s to Kingston on 30 Oct in a State-led response requested by Jamaica; a regional State DART deployed and about $37M flowed in two weeks; CFR calls it a rebound aided by luck (functioning government, open airport)."
+ },
+ {
+  "claim": "d-001",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: 2024 Chinese aid spending $255M; post-pandemic avg $225M; 2010s avg $330M (spending figures)."
+ },
+ {
+  "claim": "d-002",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Newsroom: grant commitments record high 2024, 'almost double' pre-pandemic avg; new loans from US$360M/yr in 2010s to ~US$90M/yr since 2020."
+ },
+ {
+  "claim": "d-003",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PDF: US 8%, China 6%; COFA states >80% of US Pacific ODF; excluding Compact flows US ninth-largest partner since 2008."
+ },
+ {
+  "claim": "d-004",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Newsroom: Australia disbursed US$1.5B in 2024, 37% of development finance; total ODF US$4.1B 2024, estimated US$3.8B 2025."
+ },
+ {
+  "claim": "d-005",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PDF does not describe China offsetting 2025 US cuts; says Chinese aid 'assumed to remain stable in the near term'; new Chinese lending 'remains subdued'."
+ },
+ {
+  "claim": "d-006",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: 1.4% of regional assistance, ~$42M/yr excl. COFA; 'So far, that has not been the case'; Chinese aid expanding into humanitarian relief, education. Stored copy 2026-12-18."
+ },
+ {
+  "claim": "d-007",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: $57M earthquake recovery grant signed 2025; largest grant commitment $135M Vanua Levu Bridges and Roads, signed 2024, works expected 2026."
+ },
+ {
+  "claim": "d-008",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Spent US$5.9B / committed US$6.9B headline has no stated period; Australia 58% and China second-largest since 2021 confirmed; page gives a single $66M China tower loan, no totals.",
+  "original": "Solomon Islands received US$5.9B ODF spent (US$6.9B committed) 2008-2024; Australia provided 58%; China has been the second-largest aid partner since 2021; the page gives no China or US dollar totals."
+ },
+ {
+  "claim": "d-009",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Interpreter: $256M in 2022; grants nearly two-thirds; 2020 first year on record with no new loan deals."
+ },
+ {
+  "claim": "d-010",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: lowest recorded 2022, rose $1.6B to $4.9B in 2023. Stored copy 2026-12-18."
+ },
+ {
+  "claim": "d-011",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: $3.67B 2024, down 22.7% from $4.74B; 74% ($2.7B) non-concessional; China not filling the gap. Stored copy 2026-12-16."
+ },
+ {
+  "claim": "d-012",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: total ODF fell 9.8% to $26.1B 2024; at least another $1.76B fall projected 2025; Japan $1.5B largest, China $1.1B second. Stored copy 2026-12-17."
+ },
+ {
+  "claim": "d-013",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: 76% decline 2025 vs 56.9% global; 23% of grants 2024; almost US$978M terminated. Stored copy 2026-12-17."
+ },
+ {
+  "claim": "d-014",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: US expected to cut 83% in 2025; SEA ODF could fall 8% to $26.5B by 2026. Stored copy 2026-12-18."
+ },
+ {
+  "claim": "d-015",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Page confirms about one-third of ODA 2015-2023 and focus on health, education, civil society; no 37% education / 18% health figures found. Stored copy 2026-12-09.",
+  "original": "Team Europe, the US and the UK together contributed about one-third of all ODA to Southeast Asia 2015-2023, focused on health, education and civil society; together they fund 37% of education and 18% of health projects."
+ },
+ {
+  "claim": "d-016",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: $3B implemented 2022 vs more than $9B in 2015; share fell from 25% to 11%."
+ },
+ {
+  "claim": "d-017",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PDF: 58% of Laos ODF since 2015; 2023 $223M, 16% of 2015-19 average of $1.4B. Stored copy 2026-12-17."
+ },
+ {
+  "claim": "d-018",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PDF: 28% in 2023 vs 45% in 2021; 89% loans, 59% concessional; China, Japan, ADB almost 60% since 2015."
+ },
+ {
+  "claim": "d-019",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PDF: China averages $340M/yr mostly non-concessional loans, 13% implementation; US 100% grants after coup, 85% implementation, 2023 highest spend since before 2015."
+ },
+ {
+  "claim": "d-020",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: almost all projects terminated in Myanmar, Philippines; US$232M and US$176M gaps; health gap over 20% in Cambodia and Vietnam. Stored copy 2026-12-17."
+ },
+ {
+  "claim": "d-021",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: China 1% of Philippines ODF 2015-22; more than $28B signed under Duterte; $29B committed, less than $1B implemented."
+ },
+ {
+  "claim": "d-022",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: Indonesia fell $820.9M to $567.5M, a new low; $448M additional lending for Jakarta-Bandung HSR cost overrun. Stored copy 2026-12-16."
+ },
+ {
+  "claim": "d-023",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Thailand drop of $90.3M to $175,000 after pipeline completion confirmed; China's one-third share and US/South Korea/Germany ~11% not on this page. Stored copy 2026-12-16.",
+  "original": "Chinese ODF to Thailand fell by US$90.3M to US$175,000 in 2024 after the Northeast Thailand Oil Pipeline was completed; China provided more than one-third of Thailand's ODF 2015-2023; the US, South Korea and Germany together about 11%."
+ },
+ {
+  "claim": "d-024",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: fifth-largest partner, 11% of total ODF; below 2% of annual ODF since 2020; 84% of Chinese spending in energy."
+ },
+ {
+  "claim": "d-025",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "PDF: US ~10% of Timor-Leste ODF 2015-23, exclusively grants; no statement found excluding Timor-Leste from China analysis or calling Chinese ODF minimal (searched both text segments).",
+  "original": "The US contributed around 10% of Timor-Leste's incoming ODF 2015-2023, exclusively as grants; Lowy excludes Timor-Leste from its China analysis because Chinese ODF there is minimal."
+ },
+ {
+  "claim": "d-026",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Page: 20,985 projects, 165 LMICs, $1.34 trillion, commitment years 2000-2021, implementation timing 2000-2023. Stored copy 2026-12-18."
+ },
+ {
+  "claim": "d-027",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Exec summary: 2023 ODA commitments $1.9B, lowest in two decades; typical ODA budget ~$5.7B; ODA share 22% (2000) to 1% (2023); $21 lent per grant dollar."
+ },
+ {
+  "claim": "d-028",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Page gives China $5-8B grant-equivalent vs US roughly $63B but attaches no 'a year' or period; 'largely cosmetic' confirmed.",
+  "original": "A CGD analysis estimates China's aid at US$5-8B a year on a grant-equivalent basis versus roughly US$63B for the US, and calls China's efforts to replace US aid 'largely cosmetic'."
+ },
+ {
+  "claim": "d-029",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Devex: none of 10 experts could identify an Asian project where China directly replaced USAID; academic Shahar Hameiri cited China's 2024 aid budget at $3.5B. Stored copy 2026-12-16."
+ },
+ {
+  "claim": "d-030",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "RFA (10 Feb 2025): embassy informed government of $4.4M grant, year-long mine/UXO project, after US demining suspension; CMAC gets ~$2M/yr from US."
+ },
+ {
+  "claim": "d-031",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "PBS: waiver let $6.36M continue until November 2025; $675,000 for November through April 2026. Stored copy 2026-11-19."
+ },
+ {
+  "claim": "d-032",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "RFA: pledged 1 billion yuan (US$137M); first batch $13.9M; US initially $2M then $9M; UN called for $275M."
+ },
+ {
+  "claim": "d-033",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "People's Daily: 13th batch, 1,576 prefabricated houses, handed over in Yangon Saturday 10 May 2025; no cumulative value."
+ },
+ {
+  "claim": "d-034",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "UN Myanmar: Chinese contribution lets WFP procure 4,900 MT rice for 320,000 people; no dollar value."
+ },
+ {
+  "claim": "d-035",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "UNHCR sheet as of 31 Dec 2025: US $9,716,092; only 'Private donors in China' $445,039, no government line; 34% funded of $88.3M. Stored copy 2026-12-10."
+ },
+ {
+  "claim": "d-036",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Article (published 4 Dec 2025) confirms US$1M cash, RMB 10M supplies, Red Cross Society of China US$100,000, Cyclone Ditwah; gives no acceptance date.",
+  "original": "After Cyclone Ditwah the Government of China handed Sri Lanka US$1M in cash plus relief supplies worth RMB 10M (accepted 4 Dec 2025); the Red Cross Society of China gave US$100,000."
+ },
+ {
+  "claim": "d-037",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "Newsfirst (13 Jan 2026): total US$4M ($2M Dec 2025 plus $2M), via WFP and World Vision; mentions 'early airlift' but not US military airlift.",
+  "original": "US aid for the Cyclone Ditwah response totalled US$4M announced by 13 Jan 2026 (US$2M in Dec 2025 plus US$2M), via WFP and World Vision, alongside US military airlift."
+ },
+ {
+  "claim": "d-038",
+  "date": "2026-12-19",
+  "result": "corrected",
+  "note": "WFP (20 June 2025): Chinese government contribution 'will enable WFP to procure' 2,100 MT of food for ~45,000 refugees, three months; page does not call it in-kind.",
+  "original": "WFP received a Chinese government in-kind contribution of 2,100 metric tons of food in June 2025, enough for three-month rations for about 45,000 Rohingya refugees (no dollar value stated)."
+ },
+ {
+  "claim": "d-039",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "WFP (2 Nov 2024): US contribution valued at US$121M, in-kind and financial. Stored copy 2026-12-16."
+ },
+ {
+  "claim": "d-040",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "UNHCR (14 Dec 2025): China's USD 2.5M supports LPG for ~458,000 Rohingya refugees until October 2026."
+ },
+ {
+  "claim": "d-041",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Diplomat: BRI framework signed Dec 2024, 10 projects to fast-track; little progress; China wants loans, Nepal grants; China not filling gap unconditionally. Stored copy, retrieval date unknown."
+ },
+ {
+  "claim": "d-042",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "AOL (28 July 2025): Nepal said MCC Compact ($500M; transmission line, road) to resume after US review; seven other stalled projects not mentioned."
  }
 ]

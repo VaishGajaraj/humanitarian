@@ -1,0 +1,8 @@
+{
+ "file": "us_foreign_aid_complete.csv",
+ "rows_read": 3990705,
+ "rows_kept_for_partners": 99292,
+ "rows_without_a_fiscal_year": 350,
+ "bytes": 3753448682,
+ "sha256": "db909dd045e0cd4100a89bd0810d5b9aa4222c9d6a049c2261248ec56fd2ba11"
+}

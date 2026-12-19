@@ -4,14 +4,15 @@ A sourced research base and a working ontology for re-establishing US humanitari
 development aid in places where it was removed, with weight on US allies, the
 Asia-Pacific and competition with China. Public, unclassified sources only.
 
-Built 19 December 2026 from 217 claims, each tied to the page it was read in (144
+Built 19 December 2026 from 260 claims, each tied to the page it was read in (172
 sources): official records (GAO, CRS, inspectors general, statute, appropriations),
 public joint and DoD doctrine, budget documents, aid-tracking datasets, think-tank
-analysis from across the spectrum, and news. 149 claims were read in the primary page;
-68 rest on reputable secondary sources. A second reader reopened the source of every
-claim the ontology rests on (116): 104 matched, 11 had one detail wrong and were rewritten
-to what the page says, and 1 was only partly re-read. Alongside the claims is a ledger of
-US obligations and disbursements from ForeignAssistance.gov's own data (`fa_ledger/`).
+analysis from across the spectrum, and news. 184 claims were read in the primary page;
+76 rest on reputable secondary sources. A second reader reopened the source of 158 claims
+(every one the ontology rested on before round 3, plus all China comparisons): 138
+matched, 19 had one detail wrong and were rewritten to what the page says, and 1 was only
+partly re-read. Alongside the claims is a ledger of US obligations and disbursements from
+ForeignAssistance.gov's own data (`fa_ledger/`), down to agency and partner type.
 
 ## What the research found
 
@@ -34,17 +35,23 @@ US obligations and disbursements from ForeignAssistance.gov's own data (`fa_ledg
    (Cambodian demining, Rohingya cooking gas). Where it is large, its money is mostly
    non-concessional loans, and much of it was never spent: in the Philippines, under $1B
    of about $29B committed in 2015-22. The US had been the region's largest grant donor.
-5. **ForeignAssistance.gov's own data:** new US obligations to 25 Asia-Pacific countries
-   fell 49% in FY2025 (62% without the Compact states). Health held up best (-15%);
-   governance (-81%), education (-78%) and economic development (-73%) fell furthest. Only
-   $115M was obligated in FY2026 to about August, a floor because reporting lags.
-6. **Military doctrine assumes a civilian aid agency exists.** JP 3-29 names USAID as
+5. **ForeignAssistance.gov's own data:** new US obligations (every agency but MCC) to 25
+   Asia-Pacific countries fell 40% in FY2025, 54% without the Compact states. Health held
+   up best (-15%); governance (-81%) and education (-78%) fell furthest. UN agencies lost
+   least among partners (-18%); local NGOs lost 56% and universities 84-98%. MCC compacts
+   kept spending everywhere. Only about $49M of other new aid was obligated in FY2026 to
+   about August (a floor, because reporting lags).
+6. **Past restarts after coups and sanctions** (Cambodia 1997-2007, Thailand 2006 and
+   2014, Fiji 2006-2014, Indonesia 1992-2005, Pakistan 1990-2001, Myanmar 2021) came by an
+   executive certification soon after an election, started smaller than before, and rode
+   on health, humanitarian and NGO channels that never stopped. Three were later reversed.
+7. **Military doctrine assumes a civilian aid agency exists.** JP 3-29 names USAID as
    lead for foreign disaster relief, and DoD Directive 3000.05 makes it the lead
    implementer for stabilization. DoD's own humanitarian money (OHDACA) fell from
    $225.8M in FY2024 to a $78.2M request for FY2027, and its laws need a civilian partner
    to assess and distribute. After the 2025 Myanmar earthquake no US disaster team
    deployed.
-7. **What is hardest to rebuild:** experienced people (every civilian surge corps since
+8. **What is hardest to rebuild:** experienced people (every civilian surge corps since
    2004 went underfunded), local partners (closed first), unbroken data series (famine
    early warning and health surveys went dark in 2025; the gap months are lost), and
    commodities in the pipeline.
@@ -60,9 +67,9 @@ mechanism x partner), with a status and a dated history of changes, including ot
 donors' pledges in the gap. Places, sectors and capabilities are facets. The comparison
 of shapes and the case tests that chose it are in [`DESIGN.md`](DESIGN.md).
 
-It lives in the existing `hontology` package (no second graph). Today: 152 channels (31
-built by hand from claims, 121 measured from ForeignAssistance.gov), 47 dated changes, 7
-cut-and-return cases, 10 capabilities and 16 lessons. The sector facet is
+It lives in the existing `hontology` package (no second graph). Today: 164 channels (39
+built by hand from claims, 125 measured from ForeignAssistance.gov), 77 dated changes, 15
+cut-and-return cases, 10 capabilities and 19 lessons. The sector facet is
 ForeignAssistance.gov's US categories.
 
 ```
@@ -80,7 +87,8 @@ python -m hontology query channels terminated  # every channel with one status
 | `data/cases.json` | Seven cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |
 | `data/rechecks.json` | Claims a second reader reopened at the source, with the result and any original text |
-| `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026) and `measured_channels.csv`; `summarize.py` writes `summary.md`; `provenance.json` holds the file's address and SHA-256 |
+| `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names) and `crosswalk.csv` (US categories to DAC codes). `measure.py` writes `measured_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
+| `research/cases.md` | Eight cut-and-restore cases checked at source: Cambodia, Myanmar, Thailand twice, Fiji, Indonesia, Nepal's MCC compact, Pakistan |
 | `research/china.md` | What China actually disbursed versus pledged, against US aid, by country |
 | `research/ledger.md` | What the ledger shows, and where it disagrees with CGD and Lowy estimates |
 | `ROADMAP.md` | What is done and what comes next |

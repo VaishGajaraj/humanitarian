@@ -89,10 +89,44 @@ def test_measured_channels_match_the_committed_table(g):
     measured = [c for c in g.all("Channel") if g.out("MEASURED_IN", c)]
     assert len(measured) == len(rows)
     for r in rows:
+        if r["agency"] == "MCC":
+            ch = g.get("Channel", f"{r['country_code'].lower()}:mcc")
+            assert ch["basis"] == "disbursements" and ch["status"] == r["status"]
+            continue  # its disbursement baseline is not a column; measure.status is tested below
         ch = g.get("Channel", f"{r['country_code'].lower()}:fa:{r['us_category']}")
         ratio = float(r["obl_2025"]) / float(r["obl_base"])
         want = "operating" if ratio >= 0.75 else "reduced" if ratio >= 0.10 else "terminated"
         assert ch["status"] == r["status"] == want
+        assert ch["basis"] == "obligations"
+
+
+def test_measure_rule_and_mcc_split():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("measure", ROOT / "aid_rebuild/fa_ledger/measure.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert [m.status(100, x) for x in (75, 74, 10, 9, -1)] == ["operating", "reduced", "reduced", "terminated", "terminated"]
+    assert m.status(0, 5) == "operating" and m.status(0, 0) == "paused"
+
+
+def test_partners_and_ledger_agree():
+    """The complete activity file and the sector summary are separate downloads; their totals must match."""
+    import csv
+    from collections import defaultdict
+    slug = {"Peace and Security": "peace_security", "Democracy, Human Rights, and Governance": "democracy_governance",
+            "Health": "health", "Education and Social Services": "education_social",
+            "Economic Development": "economic_development", "Environment": "environment",
+            "Humanitarian Assistance": "humanitarian", "Program Support": "program_support", "Multi-sector": "multi_sector"}
+    fa = ROOT / "aid_rebuild/fa_ledger"
+    p = defaultdict(float)
+    with (fa / "partners.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            p[(r["country_code"], slug[r["us_category"]], r["fiscal_year"])] += float(r["obligations"])
+    with (fa / "ledger.csv").open(encoding="utf-8") as fh:
+        l = {(r["country_code"], r["us_category"], r["fiscal_year"]): float(r["obligations"]) for r in csv.DictReader(fh)}
+    tracked = {c for c, _, _ in p}
+    assert p and all(abs(v - l.get(k, 0.0)) <= 2 for k, v in p.items())
+    assert all(abs(v - p.get(k, 0.0)) <= 2 for k, v in l.items() if k[0] in tracked and int(k[2]) >= 2022)
 
 
 def test_dossier_reports_other_donors_and_measured_us_obligations(g):
