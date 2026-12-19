@@ -7,6 +7,28 @@ tracking, two tests against confirmed harm, one verification tool and one on cli
 conflict. Every page builds from real files; the builder refuses positions, made-up data,
 unlabelled findings and numbers that are not in the cited documents.
 
+## Retrospective, 19 December 2026 (third session)
+
+- **What changed around the site.** Other threads added the public edition, the country
+  lookup and exports (PR 148), and a code review corrected several source documents
+  (PR 152). Five pages cited documents that had changed after the page was last read:
+  the flight, geolocation, people, world and Sudan fire pages.
+- **What was wrong.** The lookup answered its own question backwards. The page asks "Was
+  free radar watching?" and a dark quarter began "Yes. Free Sentinel-1 radar was dark".
+  Choosing a country quickly could also fill the quarter list from the wrong country, and
+  a failed file read on Check went unreported. A public build left its row filter switched
+  on for anything built after it in the same process.
+- **Fixed this session.** The lookup now opens "Not well" for a dark quarter and "Yes" for
+  a covered one, answers as you choose, ignores late replies, and keeps the choice in the
+  address (`data.html#SDN/2024-Q1`); the browser check tests all three on Sudan's real
+  quarters. The builder flags pages whose cited documents changed after them (stale notes
+  on the page, `stale:` lines, CI warnings, `--strict`). The five pages were re-read: the
+  world page gains the land-weighting caveat (Russia 65 to 66% by area), the geolocation
+  page the sign-reading result, the other three were unchanged and marked checked.
+- **Still weak.** The map's quarter and table sorts are not yet in the address. There is
+  no page for the US aid channel ontology (PR 151) or the China rows in the lookup yet;
+  both wait on their threads' data landing.
+
 ## Retrospective, 17 December 2026 (second session)
 
 - **What worked.** Building every page from committed files, with the builder refusing
@@ -56,10 +78,11 @@ unlabelled findings and numbers that are not in the cited documents.
 1. Browser checks: added to CI on 17 December (`tests/browser/check.mjs`: axe, phone-width
    overflow, script errors, sort and map controls, screenshots in light and dark). This
    environment still cannot run a browser, so CI is where they run.
-2. Done 17 December: dated notices for corrected or retired findings. Follow-on: a build
-   warning when a cited document changed after the view was last checked.
+2. Done 17 December: dated notices for corrected or retired findings. Done 19 December:
+   the build flags pages whose cited documents changed after them.
 3. Pages for the planted-area test and the access ledger when their results are committed.
-4. Quarter and sort kept in the page address.
+4. Quarter and sort kept in the page address (done for the lookup, 19 December; the map
+   slider and table sorts next).
 5. Done 17 December: downloads link each full file once.
 6. A committed, position-free summary for the Sudan fire check, then a chart for it.
 
@@ -69,3 +92,9 @@ See `../research/2026-12-19-improvement-plan.md`. For the site: go live once Pag
 to GitHub Actions (item 2), then pages for the allied coverage watch (item 3) and the
 maritime ledger (item 4) as they land, and the automatic stale-citation notice (item 14).
 
+
+## Next, from the 19 December session
+
+7. A page for the US aid channel ontology once its counts are committed as a table.
+8. The China rows in the lookup, once the toolkit thread commits them; check the answer
+   wording reads right for a country outside the crisis list.

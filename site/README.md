@@ -51,6 +51,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 | `title`, `question` | The page heading and the question the tool answers |
 | `finding` | `text`, `short` (for the index card), `label`, `scope` (for example "in two archives"), `from` (the document that states it) |
 | `caveats` | Plain sentences shown beside the finding |
+| `checked` | The day the view was last re-read against every document it cites (YYYY-MM-DD). The page shows it, and the build stops calling the page stale for changes on or before that day |
 | `notices` | Changes made after a check: `kind` (`corrected` or `retired`), `date` (YYYY-MM-DD), `text`, and `from`, the validation log or retest that records it. Shown above the finding, newest first, and as a tag on the index card, so a reader of an old link sees the change first |
 | `datasets` | Files to read, see below |
 | `stats` | Up to three headline numbers |
@@ -103,6 +104,15 @@ the like.
 
 `{"dataset": ..., "title": ..., "columns": [{"col": ..., "label": ..., "format": ...}],
 "sort": ..., "max_rows": ...}`. Tables can be sorted by any column and filtered.
+
+## Stale pages
+
+A page can fall behind its sources: a thread corrects a README or a validation log and
+nobody re-reads the page. The builder compares each cited document's last commit with the
+view file's last commit and its `checked` day. When a document changed later, the page
+says so under Changes, `--check` prints a `stale:` line (and a warning on the pull request
+in CI), and `--strict` fails the build. To clear it, re-read the document, fix the view if
+it is now wrong, and set `checked` to the day you did.
 
 ## Browser check
 

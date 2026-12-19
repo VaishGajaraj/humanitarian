@@ -11,6 +11,7 @@
     "scope": "computed from the archive",
     "from": "adsb_ledger/results/FINDINGS.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "Blank on a GPS-interference map built from this archive means not judged: no receiver, or interference strong enough to remove positions. It does not mean no interference.",
     "Sample: the 15th of every month, January 2024 to November 2026.",
