@@ -40,7 +40,7 @@ works?" Asia-Pacific allies and partners first. Public data only.
   for the six largest cuts plus Vietnam and Cambodia. Two fixed, cited rules name starting
   points: still-paid health or humanitarian work through NGOs, the UN or faith-based groups,
   and still-paid MCC or Peace Corps channels. A test keeps the committed briefs equal to the
-  generator's output.
+  generator's output. Samoa and Tonga added; amounts under $10M now show one decimal.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -48,8 +48,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
 2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-3. **Briefs for the Pacific states** where the Peace Corps is the live channel (Samoa,
-   Tonga); first check that the ledger measures a channel there, since a brief needs one.
+3. **Hand-built channels for the Pacific** (Peace Corps, faith-based humanitarian grants) so
+   lessons and capability needs attach to Samoa and Tonga, whose briefs now rest on the
+   ledger alone.
 
 ## Not planned
 - Anything about Israel or Gaza.

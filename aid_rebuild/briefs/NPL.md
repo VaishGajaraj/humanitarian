@@ -12,13 +12,13 @@ New obligations by every US agency but MCC: $231M a year (mean of FY2023-24), $5
 | Sector | Baseline | FY2025 | Status |
 |---|---:|---:|---|
 | Health | $77M | $36M | reduced |
-| Economic development | $68M | $3M | terminated |
+| Economic development | $68M | $2.9M | terminated |
 | Program support | $36M | $16M | reduced |
-| Education and social services | $22M | -$6M | terminated |
-| Democracy and governance | $12M | $4M | reduced |
-| Peace and security | $10M | $2M | reduced |
-| Humanitarian | $5M | $0M | terminated |
-| Environment | $1M | $0M | terminated |
+| Education and social services | $22M | -$5.6M | terminated |
+| Democracy and governance | $12M | $3.8M | reduced |
+| Peace and security | $9.9M | $1.9M | reduced |
+| Humanitarian | $5.2M | $0.1M | terminated |
+| Environment | $1.4M | $0.0M | terminated |
 
 A negative amount is a net deobligation: more old money was withdrawn than new money obligated.
 

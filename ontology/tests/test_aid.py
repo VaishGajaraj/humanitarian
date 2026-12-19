@@ -197,7 +197,12 @@ def test_brief_figures_come_from_the_ledger(g):
     assert mcc and f"Millennium Challenge Corporation: {mcc[0]['us_category']} ({aidbrief.acts(mcc[0]['activities_fy2026'])})" in text
     tot = aid.rebuild_dossier(g, "NPL", ROOT)["us_obligations_measured"]
     assert aidbrief.money(tot["obl_base"]) in text and aidbrief.money(tot["obl_2025"]) in text
-    assert aidbrief.money(-6e6) == "-$6M"
+    assert aidbrief.money(-6e6) == "-$6.0M" and aidbrief.money(231e6) == "$231M"
+
+
+def test_brief_without_matched_lessons_says_so(g):
+    text = aidbrief.brief(g, "TON", ROOT)
+    assert "no lesson is matched to this place" in text
 
 
 def _section(text, start):
