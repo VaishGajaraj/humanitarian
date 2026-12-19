@@ -1,15 +1,25 @@
 # How long after an event did the first free image exist? (19 December 2026)
 
-Pre-registered in `../../docs/preregistration_latency.md` (commit a297e26, made before any
-event was matched to any scene). Built with `gapwatch/scripts/latency.py` and
-`gapwatch.latency`.
+When something happens on the ground, how many days pass before a free satellite takes a
+picture of that spot? This folder measures that wait for conflict events, for Europe's
+free radar (Sentinel-1, which sees through cloud and at night) and free camera
+(Sentinel-2, which needs clear sky). A long wait means there was no free picture to check
+what happened.
 
-For every single-day UCDP event (GED 26.1) placed at the spot or within 25 km, in Sudan,
-Ukraine, Myanmar and the Philippines from 2019 to 2025: days from the event to the first Sentinel-1 radar
-scene, and to the first Sentinel-2 scene at 30% cloud or less, whose footprint holds the
-event's point, on or after its day. Microsoft Planetary Computer, read 19 December 2026.
-An event with no image within 120 days counts as 121 days. Tables: `latency.csv` (per
-country, year and sensor) and `tests.json` (the pre-registered tests).
+The tests were written down before any data was matched
+(`../../docs/preregistration_latency.md`, commit a297e26, made before any event was matched
+to any scene), so the results could not shape the questions. Built with
+`gapwatch/scripts/latency.py` and `gapwatch.latency`.
+
+The events come from the Uppsala Conflict Data Program (UCDP), a public record of conflict
+events (its Georeferenced Event Dataset, GED, version 26.1). The count takes every
+single-day event placed at the exact spot or within 25 km, in Sudan, Ukraine, Myanmar and
+the Philippines from 2019 to 2025. For each one it counts the days from the event to the
+first Sentinel-1 radar scene, and to the first Sentinel-2 scene with 30% cloud or less,
+whose outline holds the event's point, on or after its day. Scenes come from Microsoft
+Planetary Computer, read 19 December 2026. An event with no image within 120 days counts
+as 121 days. Tables: `latency.csv` (per country, year and sensor) and `tests.json` (the
+tests written down in advance).
 
 ## What it shows
 
@@ -17,40 +27,44 @@ country, year and sensor) and `tests.json` (the pre-registered tests).
 had no free radar image of their place within 120 days; in 2024 it was 88%. In Ukraine the
 median wait was 2 days.** [confirmed for this archive and these events]
 
-- H1 passed: Sudan's median radar wait (121 days, the cap) is 60 times Ukraine's (2 days),
-  interval 60.5 to 60.5. The ratio is a floor, because Sudan's median sits at the cap.
-- H2 passed: free optical did not have this gap. Sudan's median wait for a cloud-free
-  Sentinel-2 image was 2 days, a third of Ukraine's 6 (interval 0.33 to 0.5).
-- The control expectation failed: before the gap, in 2019 to 2021, Sudan already waited
-  6 days for radar against Ukraine's 1 (ratio 6, interval 5 to 7), so radar was always
-  thinner over Sudan; the 2022 to 2024 loss made a slow record into an absent one.
+The median is the middle value: half the events waited less, half waited more.
+
+- H1 (first test) passed: Sudan's median radar wait (121 days, the cap) is 60 times
+  Ukraine's (2 days), interval (the likely range) 60.5 to 60.5. The ratio is a floor (the true figure can
+  only be higher), because Sudan's median sits at the cap.
+- H2 (second test) passed: free camera pictures did not have this gap. Sudan's median wait
+  for a cloud-free Sentinel-2 image was 2 days, a third of Ukraine's 6 (interval 0.33 to
+  0.5).
+- The control expectation failed: before the gap, in 2019 to 2021, Sudan already waited 6
+  days for radar against Ukraine's 1 (ratio 6, interval 5 to 7). So radar was always
+  thinner over Sudan. The 2022 to 2024 loss turned a slow record into an absent one.
 - By year, Sudan's median radar wait was 6 days in 2019 to 2021, the 121-day cap in 2022,
   2023 and 2024, and 9 days in 2025.
 
 **Myanmar (exploratory, not tested) never had the gap.** Its median radar wait was 2 to 5
-days in every year from 2019 to 2025, and its cloud-free optical wait 4 to 6 days, with up
+days in every year from 2019 to 2025, and its cloud-free camera wait 4 to 6 days, with up
 to 9% of 2025's events getting no clear image within 120 days.
 [confirmed for this archive]
 
 **The Philippines (exploratory, added 19 December 2026) shows the opposite pattern to Sudan:
-radar is the reliable free sensor and optical the slow one.** The median radar wait was 2 to
-4.5 days in every year from 2019 to 2025; the median wait for a cloud-free Sentinel-2 image
-was 8 to 37 days, with 12% of 2022's events getting none within 120 days.
+radar is the reliable free sensor and optical the slow one.** The median radar wait was 2
+to 4.5 days in every year from 2019 to 2025. The median wait for a cloud-free Sentinel-2
+image was 8 to 37 days, with 12% of 2022's events getting none within 120 days.
 [confirmed for this archive]
 
 ## What it does not show
 
-- **Recorded events only.** UCDP records what reached its sources; places nobody reported
-  from are missing, which runs toward undercounting the gap.
-- **One archive.** NASA's copy (ASF) cannot be reached here; on land the two agreed in
-  1,115 of 1,116 crisis country-quarters.
-- **Free sensors only.** Commercial imagery was available to those who could pay or were
-  given it; that is the point of the comparison, not a flaw.
-- **A footprint holding the point is not a usable image of the event.** Cloud is limited by
-  the scene's own cloud cover, not at the point; radar may not show the damage at all
+- **Recorded events only.** UCDP records what reached its sources. Places nobody reported
+  from are missing, which tends to undercount the gap.
+- **One archive.** NASA's copy (ASF, the Alaska Satellite Facility) cannot be reached here.
+  On land the two agreed in 1,115 of 1,116 crisis country-quarters.
+- **Free sensors only.** Commercial pictures were available to those who could pay or were
+  given them. That is the point of the comparison, not a flaw.
+- **An outline holding the point is not a usable image of the event.** Cloud is judged by
+  the whole scene's cloud cover, not at the point. Radar may not show the damage at all
   (`../../../sudan_radar/`).
-- **Coarse outlines** (Natural Earth 110m) decide which events count; a few coastal events
-  fall outside them (Ukraine 2022: 4,275 of 4,313 kept).
+- **Coarse outlines** (Natural Earth 110m, simplified country borders) decide which events
+  count. A few coastal events fall outside them (Ukraine 2022: 4,275 of 4,313 kept).
 
 ## Rerun
 
@@ -60,5 +74,5 @@ python gapwatch/scripts/latency.py --events local/ucdp/GEDEvent_v26_1.csv --area
 ```
 
 Download `ged261-csv.zip` from ucdp.uu.se into the local folder first. Scene lists are
-cached per country, sensor and year; the optical lists take about eight minutes a
+saved per country, sensor and year. The camera lists take about eight minutes a
 country-year the first time.
