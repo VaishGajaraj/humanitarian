@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "ran_at": "2026-12-19T05:18:55Z",
+  "events": "UCDP GED 26.1, single-day, where_prec 1-2",
+  "horizon_days": 120,
+  "catalogue": "Microsoft Planetary Computer: sentinel-1-grd; sentinel-2-l2a <=30% cloud",
+  "preregistration": "gapwatch/docs/preregistration_latency.md"
+ },
+ "tests": {
+  "H1_radar_ratio_2022_2025": {
+   "ratio": 60.5,
+   "low": 60.5,
+   "high": 60.5,
+   "resamples": 2000,
+   "seed": 1,
+   "note": "a median of 0 days in the denominator is taken as 0.5",
+   "passed": true
+  },
+  "H2_optical_ratio_2022_2025": {
+   "ratio": 0.333,
+   "low": 0.333,
+   "high": 0.5,
+   "resamples": 2000,
+   "seed": 1,
+   "note": "a median of 0 days in the denominator is taken as 0.5",
+   "passed": true
+  },
+  "control_radar_ratio_2019_2021": {
+   "ratio": 6.0,
+   "low": 5.0,
+   "high": 7.0,
+   "resamples": 2000,
+   "seed": 1,
+   "note": "a median of 0 days in the denominator is taken as 0.5",
+   "expected_below_3": false
+  },
+  "pooled_SDN_sentinel-1_2022_2025": {
+   "events": 1411,
+   "median": 121,
+   "q1": 9.0,
+   "q3": 121.0,
+   "share_censored": 0.534
+  },
+  "pooled_UKR_sentinel-1_2022_2025": {
+   "events": 21248,
+   "median": 2.0,
+   "q1": 0.0,
+   "q3": 3.0,
+   "share_censored": 0.0
+  },
+  "pooled_SDN_sentinel-2_2022_2025": {
+   "events": 1411,
+   "median": 2,
+   "q1": 1.0,
+   "q3": 4.5,
+   "share_censored": 0.0
+  },
+  "pooled_UKR_sentinel-2_2022_2025": {
+   "events": 21248,
+   "median": 6.0,
+   "q1": 2.0,
+   "q3": 15.0,
+   "share_censored": 0.001
+  },
+  "pooled_SDN_sentinel-1_2019_2021": {
+   "events": 132,
+   "median": 6.0,
+   "q1": 3.0,
+   "q3": 9.25,
+   "share_censored": 0.008
+  },
+  "pooled_UKR_sentinel-1_2019_2021": {
+   "events": 228,
+   "median": 1.0,
+   "q1": 0.0,
+   "q3": 2.0,
+   "share_censored": 0.0
+  }
+ }
+}
