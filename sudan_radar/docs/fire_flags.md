@@ -1,5 +1,12 @@
 # Did the fire satellites flag the burned villages? (result, 17 December 2026)
 
+Satellites that spot fires by their heat are a common first check for burned villages.
+This page reports how often one such product flagged villages in Sudan that Yale's
+Humanitarian Research Lab (HRL) had already confirmed as burned in 2024. The product is
+NOAA's fire product from VIIRS (Visible Infrared Imaging Radiometer Suite), a heat sensor
+on two US weather satellites; NOAA is the US National Oceanic and Atmospheric
+Administration.
+
 The test was fixed in `preregistration_fire.md` and merged before any fire data for the
 sites was read. This page reports what `scripts/fire_check.py summary` printed, and
 nothing per site.
@@ -13,8 +20,8 @@ burned between 31 March and 12 June 2024 had a flag (56%), against 18 of 164 dis
 same size 5 km away (11%) and 4 of the same 41 places over the same weeks of 2025 (10%).
 For the 14 Kutum villages burned 2 to 12 October 2024, 8 had a flag (57%), against 7 of 56
 shifted discs (12%) and 1 of 14 a year later (7%). The burned villages beat the shifted
-discs in both sets (one-sided Fisher exact test: p < 0.001 for North Darfur, p = 0.001
-for Kutum).
+discs in both sets (one-sided Fisher exact test, which gives the chance that a gap this
+large is luck: p < 0.001 for North Darfur, p = 0.001 for Kutum).
 
 My prediction before looking was that fewer than half would carry a flag. That was wrong:
 slightly more than half did.
@@ -30,12 +37,13 @@ slightly more than half did.
 | Kutum, shifted 5 km | 56 | 7 (12%) | 3 (5%) | 41 (38 to 44) | 4 (1 to 8) |
 | Kutum, same weeks 2025 | 14 | 1 (7%) | 1 (7%) | 48 (47 to 50) | 0 (0 to 1) |
 
-A look is one overpass of S-NPP or NOAA-20, day or night. Clear means at least one pixel
-within 1 km was classed clear land or fire; cloudy means every such pixel was cloud.
-Windows start on 22 February 2024 at the earliest, the first day of this product on AWS,
-which shortens two North Darfur windows that the source starts in November 2023. No site
-was dropped, and no granule failed to download. The search read 35,192 granule headers
-and used 1,193 matching granules across the two satellites.
+A look is one overpass of S-NPP or NOAA-20 (the two satellites), day or night. Clear
+means at least one pixel within 1 km was classed clear land or fire; cloudy means every
+such pixel was cloud. Windows start on 22 February 2024 at the earliest, the first day
+of this product on AWS (Amazon's cloud), which shortens two North Darfur windows that
+the source starts in November 2023. No site was dropped, and no granule (data file)
+failed to download. The search read 35,192 granule headers and used 1,193 matching
+granules across the two satellites.
 
 ## What else the run showed (exploratory, not pre-registered)
 
@@ -52,11 +60,11 @@ and used 1,193 matching granules across the two satellites.
 ## Is the confirmed set independent of the fire satellites? (exploratory, 17 December)
 
 No, and that matters for the headline. Both Yale HRL reports say their analysts used VIIRS
-thermal anomalies, alongside imagery, to find possible destruction and to narrow dates.
-Each report also lists, village by village, whether its own VIIRS check found anything:
-Appendix F of the razing report gives a count of VIIRS detections within 2 km (30 of the
-41 villages have at least one), and Table 1 of the Kutum report gives a yes or no (9 of
-14 yes). Set against this run's flags, pooled over the 55 villages:
+thermal anomalies (heat detections), alongside imagery, to find possible destruction and
+to narrow dates. Each report also lists, village by village, whether its own VIIRS check
+found anything. Appendix F of the razing report gives a count of VIIRS detections within
+2 km (30 of the 41 villages have at least one), and Table 1 of the Kutum report gives a
+yes or no (9 of 14 yes). Set against this run's flags, pooled over the 55 villages:
 
 | | Flag in this run (NOAA, 1 km) | No flag in this run |
 |---|---|---|
@@ -67,21 +75,22 @@ Appendix F of the razing report gives a count of VIIRS detections within 2 km (3
 
 - The two checks never disagreed the other way: every village this run flagged was one
   where Yale's check had already found a detection. The 8 that Yale's check found and
-  this run did not fit the difference in reach (2 km against 1 km, and FIRMS keeps low
-  confidence detections) [likely].
+  this run did not fit the difference in reach (2 km against 1 km, and FIRMS, NASA's
+  Fire Information for Resource Management System, keeps low confidence detections)
+  [likely].
 - So this run adds no burned village that the source's own fire check had missed. What
   it adds is the comparison: the shifted discs and the year-later weeks, which show that
   a flag within 1 km is about five times as common at a burned village as nearby.
 - 16 of the 55 confirmed burnings (29%) had no thermal detection in either product. Yale
   confirmed them from imagery alone.
 - Because thermal detections were one of the inputs used to find these villages, the set
-  is likely tilted toward burnings that fire satellites saw. The 56 to 57% hit rate is
+  likely leans toward burnings that fire satellites saw. The 56 to 57% hit rate is
   therefore best read as an upper bound for burnings in general, and the share of
   burnings that fire flags miss is likely higher than 43 to 44% [likely]. A monitor who
   searches for burnings by starting from fire flags would not find the 16, or others
   like them.
 - Appendix F's per-village counts add up to 215, while the report's text gives 176
-  detections within 2 km of the communities; villages closer than 4 km to each other
+  detections within 2 km of the communities. Villages closer than 4 km to each other
   would share detections, which would explain the gap [likely].
 
 The per-village comparison stays in `sudan_radar/local/fire/`; only the pooled table is
@@ -105,8 +114,8 @@ names burned communities with positions [confirmed for the reports read]:
   hit rate on these lists cannot be read as a hit rate on burnings [likely].
 - The only sites found without fire data are four in Dar Zaghawa in 2026, too few to
   test. No other open list with positions and imagery-only confirmation was found
-  (Yale's "Kill Box" report gives no positions; CIR's Sudan Witness map uses NASA fire
-  data).
+  (Yale's "Kill Box" report gives no positions; the Sudan Witness map from the Centre for
+  Information Resilience (CIR) uses NASA fire data).
 - So the one honest number from these lists is the floor already given: at least 29% of
   confirmed burnings (16 of 55) left no detection in NASA's data within 2 km. A truly
   independent test needs burnings found from imagery or ground reports alone; I have
@@ -118,11 +127,12 @@ Follow-up, 19 December: on a test set most likely not found with fire data (the 
 Department's 2003-04 Darfur list), MODIS flagged 25% of 1,484 confirmed burnings within
 1 km. See `darfur_2003_fire.md`.
 
-Not pre-registered. `scripts/fire_modis.py` runs the same discs through NASA's MODIS daily
-fire mask (MOD14A1 from Terra and MYD14A1 from Aqua, collection 6.1, read from Microsoft's
-Planetary Computer). MODIS matters because it is the only open fire record that reaches
-back to 2000, so it is what anyone checking older burnings, such as Darfur in 2003 and
-2004, would lean on.
+Not pre-registered. `scripts/fire_modis.py` runs the same discs through NASA's MODIS
+(Moderate Resolution Imaging Spectroradiometer) daily fire mask: MOD14A1 from the Terra
+satellite and MYD14A1 from Aqua, collection 6.1, read from Microsoft's Planetary
+Computer. MODIS matters because it is the only open fire record that reaches back to
+2000, so it is what anyone checking older burnings, such as Darfur in 2003 and 2004,
+would lean on.
 
 **MODIS flagged 5 of the 55 confirmed burned villages within 1 km, about one in eleven,
 against 31 for the NOAA VIIRS product, and it never flagged a village that VIIRS missed.**
@@ -134,21 +144,22 @@ against 31 for the NOAA VIIRS product, and it never flagged a village that VIIRS
 | Kutum (14) | 1 (7%) | 0 of 56 | withheld (see below) | p = 0.20 | 21 |
 
 - Against the VIIRS run, pooled: 5 flagged by both, 26 by VIIRS only, 0 by MODIS only,
-  24 by neither. Against Yale's own thermal check: 5 both, 34 Yale only, 0 MODIS only, 16
-  neither.
+  24 by neither. Against Yale's own thermal check: 5 both, 34 Yale only, 0 MODIS only,
+  16 neither.
 - At 2 km the burned villages stay at 5 of 55, but the shifted discs rise (North Darfur
   6 of 164, Kutum 5 of 56) and neither test is significant any more (p = 0.12 and 0.75).
-- The likely reason is resolution, not cloud: the MODIS mask is a 1 km grid, so a 1 km
+- The likely reason is resolution, not cloud. The MODIS mask is a 1 km grid, so a 1 km
   disc holds only 3 to 5 cells, while the VIIRS product reads 375 m pixels along the
-  swath. A village fire is small against a 1 km cell. [likely; not tested separately]
-- The 2025 placebo for Kutum is withheld: the Planetary Computer catalogue has no MODIS
-  fire-mask items for this tile from about 4 July to 17 November 2025, though it has them
-  before and after. [confirmed for this catalogue on 17 December; whether NASA's own
-  archive has the gap is unverified]
+  swath (the strip the satellite sees). A village fire is small against a 1 km cell.
+  [likely; not tested separately]
+- The 2025 comparison year for Kutum is withheld: the Planetary Computer catalogue has
+  no MODIS fire-mask items for this tile from about 4 July to 17 November 2025, though it
+  has them before and after. [confirmed for this catalogue on 17 December; whether NASA's
+  own archive has the gap is unverified]
 - 128 eight-day items read, none failed.
 
-The practical reading: a check of older burnings against MODIS would see roughly one in ten
-of them. "No MODIS fire" for a village in 2003 or 2004 says almost nothing. Aggregate rates
+The practical reading: a check of older burnings against MODIS would see roughly one in
+ten of them. "No MODIS fire" for a village in 2003 or 2004 says almost nothing. Totals
 only; the village outlines stay in `local/`.
 
 Rerun: `python3 sudan_radar/scripts/fire_modis.py scan --out sudan_radar/local/fire_modis`,
@@ -159,12 +170,12 @@ cross-checks).
 
 - It measures NOAA's Enterprise Active Fire product (v1r2). NASA FIRMS, which
   investigators use, serves NASA's own VIIRS 375 m product, a related but different
-  algorithm, so its rate may differ [likely].
+  method, so its rate may differ [likely].
 - A flag near a village is "a fire flag within 1 km". This test does not show that the
   flag came from the attack rather than a cooking fire, a field burn or a neighbouring
-  village; the shifted discs and the 2025 weeks say how often that happens by chance (about
-  one in ten over a window of this length).
-- 2025 was also a war year in North Darfur, so the placebo year is not a quiet year.
+  village. The shifted discs and the 2025 weeks say how often that happens by chance
+  (about one in ten over a window of this length).
+- 2025 was also a war year in North Darfur, so the comparison year is not a quiet year.
 - For a monitor, the practical reading is that a missing fire flag says little about
   whether a village burned. How often it is missing depends on the product and the
   distance allowed: 43 to 44% of these burnings had no NOAA flag within 1 km, and 29%

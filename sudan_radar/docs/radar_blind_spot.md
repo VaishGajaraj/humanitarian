@@ -1,8 +1,16 @@
 # Sudan's radar blind spot, 2022 to 2024
 
-Written 16 December 2026. Every number here comes from public archive catalogues and
-can be rerun with `scripts/archive_gap.py` (Planetary Computer) or the ASF search API
-(see "How to check it yourself"). No image of any place was downloaded for this note.
+Radar satellites can see the ground through cloud and smoke, so free radar images are a
+key tool for spotting damage in wars and floods. This note shows that Europe's free
+radar satellites, Sentinel-1, took almost no images of central Sudan for the first two
+years of its war.
+
+Written 16 December 2026. Every number here comes from public archive catalogues (the
+online lists of images each archive holds) and can be rerun with
+`scripts/archive_gap.py` (Planetary Computer) or the ASF search API (see "How to check
+it yourself"). Planetary Computer is Microsoft's free copy of the Sentinel-1 archive.
+ASF, the Alaska Satellite Facility, is NASA's separate copy. No image of any place was
+downloaded for this note.
 
 ## The finding in one paragraph
 
@@ -24,8 +32,9 @@ out is **likely** (see "Why").
 
 ### Distinct passes per year, Planetary Computer (Sentinel-1 GRD)
 
-A pass is one satellite overflight on one day; several frames of the same overflight
-count once.
+A pass is one satellite flight over the place on one day; several image frames from
+the same flight count once. GRD (ground range detected) is the standard Sentinel-1
+image product.
 
 | Place | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to 16 Dec) |
 |---|---|---|---|---|---|---|
@@ -39,8 +48,9 @@ count once.
 
 ### Share of the country with no image at all, Planetary Computer
 
-A grid of 0.25 degree cells (about 27 km) over a box around Sudan, and over the five
-Darfur states. "None" means not one pass touched the cell all year.
+The map is split into a grid of 0.25 degree cells (about 27 km), over a box around
+Sudan and over the five Darfur states. "None" means not one pass touched the cell all
+year.
 
 | Year | Satellites in orbit over Sudan | Frames | Median passes per cell | Cells with none (Sudan box) | Cells with none (Darfur) |
 |---|---|---|---|---|---|
@@ -67,8 +77,9 @@ the Sudan figures are approximate; the Darfur box is almost all Sudan.
 | Gaza, for comparison | | | 182 | |
 
 ASF also lists some non-standard products over El Fasher in 2022 to 2024 (one SLC
-scene and a number of derived or burst products); none adds an independent pass.
-Counts were taken on 16 December 2026.
+(single-look complex) scene and a number of derived or burst products (processed versions
+or pieces of other images)); none adds a separate pass. Counts were taken on 16 December
+2026.
 
 ## Was Sudan singled out? Other conflict areas, same years
 
@@ -92,21 +103,23 @@ approximate.
 places I picked, and that set could not show the larger picture. A ledger of 176
 countries (`gapwatch/ledger/world/`) shows the gap ran across about 20 countries,
 from southern Africa and the eastern Sahara to central South America and central
-Asia and most of Russia: nearly a quarter of the world's land outside Antarctica. Sudan was one of the darkest pieces, and the
-one with the largest war. The comparison below still holds for the places in it.
+Asia and most of Russia: nearly a quarter of the world's land outside Antarctica.
+Sudan was one of the darkest pieces, and the one with the largest war. The comparison
+below still holds for the places in it.
 
-**What this shows (confirmed for the archive).** Losing a satellite halved the
-passes almost everywhere, but among these places only one area went dark. The dark area is a band
-centred on Sudan's middle longitudes (in 2023 nearly every cell from Darfur's
-eastern edge to the Nile valley had no pass), which spills into the eastern half of
+**What this shows (confirmed for the archive).** Losing a satellite halved the passes
+almost everywhere, but among these places only one area went dark. The dark area is a
+band centred on Sudan's middle longitudes (in 2023 nearly every cell from Darfur's
+eastern edge to the Nile valley had no pass). It spills into the eastern half of
 Chad's northern desert and the western part of South Sudan. The Sahel's other
 conflicts (Mali, Burkina Faso, Niger), Tigray and eastern Congo kept about 25 to 30
-passes a year. Eastern Chad's border area, where most refugees from Darfur went,
-kept about 28 passes a year, with a fifth of it dark.
+passes a year. Eastern Chad's border area, where most refugees from Darfur went, kept
+about 28 passes a year, with a fifth of it dark.
 
-**What it does not show.** Whether anyone chose this. A band of tracks dropped from
-the plan for any reason, cost, downlink capacity or priority elsewhere, would look
-the same. I found no statement from ESA about Sudan (unverified either way).
+**What it does not show.** Whether anyone chose this. A band of tracks (flight paths)
+dropped from the plan for any reason, such as cost, downlink capacity or priority
+elsewhere, would look the same. I found no statement from ESA (the European Space
+Agency, which runs Sentinel-1) about Sudan (unverified either way).
 
 ## Why (likely)
 
@@ -125,17 +138,18 @@ the same. I found no statement from ESA about Sudan (unverified either way).
   fits tracks being kept or dropped as whole strips rather than any decision about
   Sudan in particular. I found no statement by ESA about Sudan.
 - **Confirmed:** Sentinel-1C began delivering data in spring 2025 (user access
-  opened 26 March 2025) and coverage over Sudan returned; around Khartoum and Wad
+  opened 26 March 2025) and coverage over Sudan returned: around Khartoum and Wad
   Madani at a higher rate than in 2021, around El Fasher at a lower one (15 against 24
   in Planetary Computer).
 
 ## Who else noticed (confirmed, each from its own text)
 
-- CEOBS, *The environmental costs of the war in Sudan*, 21 May 2025, on its own
-  radar-based assessment: "a failure of the ESA's Sentinel-1
-  satellite meant that the data required for Sudan was unavailable".
-- Jamon Van Den Hoek, interviewed by MERIP, February 2026: "very clear gaps over a
-  stretch of Africa, which included Sudan", and "the gap was there before the war".
+- CEOBS (the Conflict and Environment Observatory), *The environmental costs of the war
+  in Sudan*, 21 May 2025, on its own radar-based assessment: "a failure of the ESA's
+  Sentinel-1 satellite meant that the data required for Sudan was unavailable".
+- Jamon Van Den Hoek, interviewed by MERIP (the Middle East Research and Information
+  Project), February 2026: "very clear gaps over a stretch of Africa, which included
+  Sudan", and "the gap was there before the war".
 - A 2026 Purdue student poster on Khartoum damage mapping notes "a gap of more than
   two years in image coverage".
 - A user thread on ESA's STEP forum asks about missing Sentinel-1 data over Sudan.
@@ -149,18 +163,20 @@ siege was imaged once.
 
 - **Damage mapping by radar was not possible for the war's first two years** in
   Khartoum, Wad Madani, El Obeid and El Fasher. The free method used in Ukraine and
-  Gaza (comparing radar coherence or backscatter before and after) had no "after"
-  images. CEOBS names the satellite failure as the reason data for Sudan was
-  missing (confirmed). Investigators had
-  to rely on optical imagery, which is blocked by cloud in the rainy season and by
-  smoke, and much of which is commercial (likely).
+  Gaza (comparing radar coherence or backscatter, that is, how alike two images are or
+  how strongly the ground echoes, before and after) had no "after" images. CEOBS names
+  the satellite failure as the reason data for Sudan was missing (confirmed).
+  Investigators had to rely on optical imagery (ordinary pictures from space), which is
+  blocked by cloud in the rainy season and by smoke, and much of which is commercial
+  (likely).
 - **Flood monitoring.** The Copernicus Global Flood Monitoring service is built on
   Sentinel-1 (confirmed). During the 2024 floods, including the Arbaat dam collapse on
-  25 August 2024, the International Charter was activated twice for Sudan (activation
-  906 on 28 August, requested by UNOSAT for WHO, and 917 on 24 September for Darfur);
-  the free radar archive could not serve most of the affected area, except where the
-  swaths kept passing, as around El Geneina and Nyala (likely; I did not check which
-  sensors each Charter product used).
+  25 August 2024, the International Charter (a pact under which space agencies share
+  images in disasters) was activated twice for Sudan (activation 906 on 28 August,
+  requested by UNOSAT for the World Health Organization (WHO), and 917 on 24 September
+  for Darfur). The free radar archive could not serve most of the affected area, except where the swaths kept
+  passing, as around El Geneina and Nyala (likely; I did not check which sensors each
+  Charter product used).
 - **Accountability.** Investigators building cases from imagery have a two-year hole
   in the one free all-weather record for the places where the war began. Anything
   burned, flooded or levelled in central Sudan in 2023 and 2024 has no free radar
@@ -172,13 +188,14 @@ siege was imaged once.
 
 ## Who filled the gap, and with what (confirmed from each source's own text)
 
-- **Commercial optical imagery did most of the work (likely).** UNOSAT's damage
-  assessment of Sudan's cultural heritage sites (product CE20231504SDN, 10 December
-  2025; corrected in the 16 Dec retrospective, which found I had mislabelled it as a
-  comprehensive assessment) names only commercial optical sensors (WorldView,
-  GeoEye, Pléiades) and does not mention radar; it says UNOSAT uses open imagery
-  "when possible". Yale's Humanitarian Research Lab reports on Khartoum and
-  Darfur also rest on commercial optical imagery and fire detections.
+- **Commercial optical imagery did most of the work (likely).** UNOSAT (the UN
+  satellite centre) made a damage assessment of Sudan's cultural heritage sites
+  (product CE20231504SDN, 10 December 2025; corrected in the 16 Dec retrospective,
+  which found I had mislabelled it as a comprehensive assessment). It names only
+  commercial optical sensors (WorldView, GeoEye, Pléiades) and does not mention radar;
+  it says UNOSAT uses open imagery "when possible". Yale's Humanitarian Research Lab
+  reports on Khartoum and Darfur also rest on commercial optical imagery and fire
+  detections.
 - **Commercial radar was there for some places, for paying users.** Capella Space
   published a case study of Khartoum International Airport using its own radar images
   tasked from April 2023, with amplitude change detection through the summer of 2023.
@@ -189,9 +206,9 @@ siege was imaged once.
   imagery.
 
 What this means (likely): in central Sudan in 2023 and 2024, what could be seen from
-space depended on who could pay for it or get a provider to task a satellite. The
-free, all-weather, everywhere-every-12-days record that researchers and small newsrooms
-used for Ukraine and Gaza did not exist there.
+space depended on who could pay for it or get a provider to point a satellite there.
+The free, all-weather, everywhere-every-12-days record that researchers and small
+newsrooms used for Ukraine and Gaza did not exist there.
 
 ## Limits
 
