@@ -1,0 +1,17 @@
+iso3,name,from,to,quarters,worst_share
+Z-PAR,Paracel Islands area,2019 Q1,2026 Q3,31,1.0
+Z-SLB,Solomon Islands waters,2019 Q1,2026 Q3,31,0.993
+Z-GUM,Guam and Northern Marianas waters,2019 Q1,2026 Q3,31,0.964
+Z-SPR,Spratly Islands area,2019 Q1,2026 Q3,31,0.793
+Z-SCS,South China Sea,2019 Q1,2026 Q3,31,0.546
+Z-PLW,Palau waters,2019 Q1,2025 Q1,25,1.0
+Z-ECS,East China Sea,2019 Q1,2025 Q1,25,0.675
+Z-LUZ,Luzon Strait,2019 Q1,2022 Q2,14,0.618
+Z-JAP,Sea of Japan,2022 Q1,2025 Q2,14,0.562
+Z-ECS,East China Sea,2025 Q3,2026 Q3,5,0.376
+Z-YEL,Yellow Sea,2023 Q3,2024 Q2,4,0.357
+Z-PLW,Palau waters,2026 Q2,2026 Q3,2,0.44
+Z-TWS,Taiwan Strait,2022 Q1,2022 Q2,2,0.373
+Z-YEL,Yellow Sea,2022 Q3,2022 Q3,1,0.293
+Z-LUZ,Luzon Strait,2026 Q3,2026 Q3,1,0.277
+Z-JAP,Sea of Japan,2026 Q1,2026 Q1,1,0.268

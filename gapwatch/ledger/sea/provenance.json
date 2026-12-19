@@ -1,0 +1,3378 @@
+{
+ "meta": {
+  "ran_at": "2026-12-19T04:02:43Z",
+  "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd)",
+  "source": "sentinel-1",
+  "cell_degrees": 0.25,
+  "minimum": 3,
+  "years": [
+   2019,
+   2026
+  ],
+  "outlines": "10m (land removed from each zone)",
+  "zones": "gapwatch/data/sea_zones.csv",
+  "search_failed": []
+ },
+ "searches": [
+  {
+   "iso3": "Z-SCS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 3800,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 88,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 3871,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 85,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 3661,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 89,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 2969,
+   "pages": 3,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 2763,
+   "pages": 3,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 50,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 2517,
+   "pages": 3,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 47,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 6015,
+   "pages": 7,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 128,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 4032,
+   "pages": 5,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SCS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 95,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 272,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 297,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 289,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 259,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 212,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 186,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 405,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SPR",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 273,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 56,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 72,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 64,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 20,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 73,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PAR",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 50,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 59,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 409,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 59,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 388,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 28,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 61,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 396,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 269,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 84,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 303,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 41,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 77,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 263,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 50,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 223,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 661,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 101,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 142,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 401,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-TWS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 1087,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 47,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 46,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 19,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 54,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 1032,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 31,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 32,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 999,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 54,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 54,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 27,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 31,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 524,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 30,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 2,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 27,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 545,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 0,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 29,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 472,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 28,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 27,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 1,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 1440,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 66,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 68,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 18,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 45,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 920,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 55,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 55,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 27,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-ECS",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 33,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 1819,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 1732,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 1783,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 710,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 674,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 626,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 1740,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-YEL",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 1221,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 752,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 88,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 88,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 3558,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 43,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 43,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 43,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 43,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 73,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 199,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 772,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 86,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 86,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 3532,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 60,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 92,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 230,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 763,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 84,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 84,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 3583,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 87,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 234,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 320,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 28,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 28,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 1139,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 56,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 115,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 300,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 1040,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 31,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 31,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 31,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 31,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 55,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 116,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 263,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 26,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 966,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 25,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 47,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 91,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 1102,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 120,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 149,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 4146,
+   "pages": 5,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 83,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 83,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 83,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 83,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 131,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 280,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 846,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 90,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 123,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 3291,
+   "pages": 4,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 61,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 61,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 61,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 61,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 91,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-JAP",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 204,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 222,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 242,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 237,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 161,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 199,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 177,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 495,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-LUZ",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 354,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 318,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 261,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 264,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 54,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 57,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 40,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 376,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-SLB",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 312,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 0,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 0,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 6,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 16,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 56,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 53,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 428,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-PLW",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 269,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 186,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 164,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 152,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 106,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 72,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 66,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 315,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-GUM",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 204,
+   "pages": 1,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2019,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2019-01-01T00:00:00Z/2019-12-31T23:59:59Z"
+   },
+   "items": 5762,
+   "pages": 6,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2020,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z"
+   },
+   "items": 4555,
+   "pages": 5,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2021,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2021-01-01T00:00:00Z/2021-12-31T23:59:59Z"
+   },
+   "items": 4143,
+   "pages": 5,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2022,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z"
+   },
+   "items": 2164,
+   "pages": 3,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2023,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2023-01-01T00:00:00Z/2023-12-31T23:59:59Z"
+   },
+   "items": 2130,
+   "pages": 3,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2024,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z"
+   },
+   "items": 1901,
+   "pages": 2,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2025,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z"
+   },
+   "items": 5975,
+   "pages": 6,
+   "windows": 1
+  },
+  {
+   "iso3": "Z-NSE",
+   "year": 2026,
+   "catalogue": "Microsoft Planetary Computer STAC",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+   "query": {
+    "collections": [
+     "sentinel-1-grd"
+    ],
+    "datetime": "2026-01-01T00:00:00Z/2026-12-31T23:59:59Z"
+   },
+   "items": 4493,
+   "pages": 5,
+   "windows": 1
+  }
+ ]
+}

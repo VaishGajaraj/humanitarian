@@ -1,0 +1,373 @@
+iso3,name,year,quarter,cells,median,share_below_minimum,share_with_none,minimum,passes,platforms,area_share_below_minimum,area_share_with_none
+Z-ECS,East China Sea,2019,1,1208,6.0,0.485,0.485,3,83,sentinel-1a sentinel-1b,0.51,0.51
+Z-ECS,East China Sea,2019,2,1208,1.0,0.517,0.459,3,76,sentinel-1a sentinel-1b,0.544,0.483
+Z-ECS,East China Sea,2019,3,1208,7.0,0.336,0.031,3,97,sentinel-1a sentinel-1b,0.356,0.034
+Z-ECS,East China Sea,2019,4,1208,7.0,0.459,0.458,3,99,sentinel-1a sentinel-1b,0.483,0.483
+Z-ECS,East China Sea,2020,1,1208,6.0,0.459,0.459,3,87,sentinel-1a sentinel-1b,0.483,0.483
+Z-ECS,East China Sea,2020,2,1208,7.0,0.469,0.469,3,97,sentinel-1a sentinel-1b,0.494,0.494
+Z-ECS,East China Sea,2020,3,1208,6.0,0.469,0.348,3,94,sentinel-1a sentinel-1b,0.494,0.366
+Z-ECS,East China Sea,2020,4,1208,6.0,0.469,0.469,3,93,sentinel-1a sentinel-1b,0.494,0.494
+Z-ECS,East China Sea,2021,1,1208,6.0,0.469,0.469,3,94,sentinel-1a sentinel-1b,0.494,0.494
+Z-ECS,East China Sea,2021,2,1208,6.0,0.469,0.469,3,89,sentinel-1a sentinel-1b,0.494,0.494
+Z-ECS,East China Sea,2021,3,1208,6.0,0.467,0.16,3,91,sentinel-1a sentinel-1b,0.492,0.167
+Z-ECS,East China Sea,2021,4,1208,6.0,0.469,0.468,3,84,sentinel-1a sentinel-1b,0.494,0.493
+Z-ECS,East China Sea,2022,1,1208,0.0,0.675,0.675,3,25,sentinel-1a,0.712,0.712
+Z-ECS,East China Sea,2022,2,1208,0.0,0.675,0.675,3,30,sentinel-1a,0.712,0.712
+Z-ECS,East China Sea,2022,3,1208,2.0,0.599,0.249,3,44,sentinel-1a,0.631,0.26
+Z-ECS,East China Sea,2022,4,1208,0.0,0.675,0.675,3,36,sentinel-1a,0.711,0.711
+Z-ECS,East China Sea,2023,1,1208,0.0,0.675,0.67,3,38,sentinel-1a,0.711,0.706
+Z-ECS,East China Sea,2023,2,1208,0.0,0.675,0.675,3,37,sentinel-1a,0.711,0.711
+Z-ECS,East China Sea,2023,3,1208,1.0,0.662,0.353,3,37,sentinel-1a,0.698,0.369
+Z-ECS,East China Sea,2023,4,1208,0.0,0.662,0.662,3,37,sentinel-1a,0.698,0.698
+Z-ECS,East China Sea,2024,1,1208,0.0,0.666,0.662,3,30,sentinel-1a,0.702,0.698
+Z-ECS,East China Sea,2024,2,1208,0.0,0.663,0.662,3,32,sentinel-1a,0.699,0.698
+Z-ECS,East China Sea,2024,3,1208,1.0,0.662,0.39,3,37,sentinel-1a,0.698,0.412
+Z-ECS,East China Sea,2024,4,1208,1.0,0.662,0.467,3,36,sentinel-1a,0.698,0.493
+Z-ECS,East China Sea,2025,1,1208,1.0,0.662,0.353,3,47,sentinel-1a sentinel-1c,0.698,0.371
+Z-ECS,East China Sea,2025,2,1208,8.0,0.05,0.017,3,91,sentinel-1a sentinel-1c,0.055,0.019
+Z-ECS,East China Sea,2025,3,1208,7.0,0.374,0.327,3,87,sentinel-1a sentinel-1c,0.394,0.345
+Z-ECS,East China Sea,2025,4,1208,7.0,0.374,0.366,3,92,sentinel-1a sentinel-1c,0.394,0.385
+Z-ECS,East China Sea,2026,1,1208,7.0,0.376,0.374,3,81,sentinel-1a sentinel-1c,0.396,0.394
+Z-ECS,East China Sea,2026,2,1208,7.0,0.357,0.165,3,104,sentinel-1a sentinel-1c sentinel-1d,0.375,0.172
+Z-ECS,East China Sea,2026,3,1208,7.0,0.356,0.207,3,90,sentinel-1c sentinel-1d,0.374,0.214
+Z-GUM,Guam and Northern Marianas waters,2019,1,576,1.0,0.653,0.493,3,28,sentinel-1a sentinel-1b,0.654,0.491
+Z-GUM,Guam and Northern Marianas waters,2019,2,576,0.0,0.715,0.714,3,26,sentinel-1a sentinel-1b,0.716,0.714
+Z-GUM,Guam and Northern Marianas waters,2019,3,576,0.0,0.714,0.714,3,26,sentinel-1a sentinel-1b,0.714,0.714
+Z-GUM,Guam and Northern Marianas waters,2019,4,576,1.0,0.714,0.207,3,30,sentinel-1a sentinel-1b,0.714,0.21
+Z-GUM,Guam and Northern Marianas waters,2020,1,576,0.0,0.715,0.714,3,24,sentinel-1a sentinel-1b,0.716,0.714
+Z-GUM,Guam and Northern Marianas waters,2020,2,576,0.0,0.738,0.738,3,25,sentinel-1a sentinel-1b,0.739,0.739
+Z-GUM,Guam and Northern Marianas waters,2020,3,576,0.0,0.767,0.738,3,25,sentinel-1a sentinel-1b,0.769,0.739
+Z-GUM,Guam and Northern Marianas waters,2020,4,576,0.0,0.767,0.648,3,23,sentinel-1a sentinel-1b,0.769,0.649
+Z-GUM,Guam and Northern Marianas waters,2021,1,576,0.0,0.788,0.767,3,21,sentinel-1a sentinel-1b,0.79,0.769
+Z-GUM,Guam and Northern Marianas waters,2021,2,576,0.0,0.788,0.637,3,22,sentinel-1a sentinel-1b,0.79,0.638
+Z-GUM,Guam and Northern Marianas waters,2021,3,576,0.0,0.677,0.648,3,24,sentinel-1a sentinel-1b,0.678,0.649
+Z-GUM,Guam and Northern Marianas waters,2021,4,576,0.0,0.677,0.637,3,21,sentinel-1a sentinel-1b,0.678,0.638
+Z-GUM,Guam and Northern Marianas waters,2022,1,576,0.0,0.872,0.826,3,15,sentinel-1a,0.873,0.828
+Z-GUM,Guam and Northern Marianas waters,2022,2,576,0.0,0.898,0.898,3,7,sentinel-1a,0.899,0.899
+Z-GUM,Guam and Northern Marianas waters,2022,3,576,0.0,0.898,0.87,3,9,sentinel-1a,0.899,0.872
+Z-GUM,Guam and Northern Marianas waters,2022,4,576,0.0,0.854,0.826,3,12,sentinel-1a,0.856,0.828
+Z-GUM,Guam and Northern Marianas waters,2023,1,576,0.0,0.898,0.87,3,9,sentinel-1a,0.899,0.872
+Z-GUM,Guam and Northern Marianas waters,2023,2,576,0.0,0.872,0.872,3,15,sentinel-1a,0.873,0.873
+Z-GUM,Guam and Northern Marianas waters,2023,3,576,0.0,0.964,0.826,3,5,sentinel-1a,0.964,0.828
+Z-GUM,Guam and Northern Marianas waters,2023,4,576,0.0,0.962,0.825,3,7,sentinel-1a,0.962,0.827
+Z-GUM,Guam and Northern Marianas waters,2024,1,576,0.0,0.964,0.826,3,6,sentinel-1a,0.964,0.828
+Z-GUM,Guam and Northern Marianas waters,2024,2,576,0.0,0.892,0.826,3,9,sentinel-1a,0.894,0.828
+Z-GUM,Guam and Northern Marianas waters,2024,3,576,0.0,0.898,0.826,3,10,sentinel-1a,0.899,0.828
+Z-GUM,Guam and Northern Marianas waters,2024,4,576,0.0,0.854,0.505,3,10,sentinel-1a,0.856,0.506
+Z-GUM,Guam and Northern Marianas waters,2025,1,576,0.0,0.826,0.826,3,21,sentinel-1a,0.828,0.828
+Z-GUM,Guam and Northern Marianas waters,2025,2,576,0.0,0.632,0.632,3,24,sentinel-1a sentinel-1c,0.633,0.633
+Z-GUM,Guam and Northern Marianas waters,2025,3,576,1.0,0.632,0.476,3,28,sentinel-1a sentinel-1c,0.633,0.478
+Z-GUM,Guam and Northern Marianas waters,2025,4,576,0.0,0.632,0.632,3,29,sentinel-1a sentinel-1c,0.633,0.633
+Z-GUM,Guam and Northern Marianas waters,2026,1,576,0.0,0.632,0.632,3,28,sentinel-1a sentinel-1c,0.633,0.633
+Z-GUM,Guam and Northern Marianas waters,2026,2,576,1.0,0.632,0.373,3,28,sentinel-1a sentinel-1c sentinel-1d,0.633,0.374
+Z-GUM,Guam and Northern Marianas waters,2026,3,576,0.0,0.665,0.517,3,30,sentinel-1c sentinel-1d,0.666,0.52
+Z-JAP,Sea of Japan,2019,1,2138,8.0,0.199,0.198,3,183,sentinel-1a sentinel-1b,0.223,0.222
+Z-JAP,Sea of Japan,2019,2,2138,7.0,0.225,0.223,3,178,sentinel-1a sentinel-1b,0.254,0.251
+Z-JAP,Sea of Japan,2019,3,2138,10.0,0.189,0.102,3,214,sentinel-1a sentinel-1b,0.211,0.115
+Z-JAP,Sea of Japan,2019,4,2138,10.0,0.182,0.176,3,215,sentinel-1a sentinel-1b,0.203,0.196
+Z-JAP,Sea of Japan,2020,1,2138,8.0,0.189,0.188,3,192,sentinel-1a sentinel-1b,0.211,0.21
+Z-JAP,Sea of Japan,2020,2,2138,8.0,0.189,0.188,3,203,sentinel-1a sentinel-1b,0.212,0.21
+Z-JAP,Sea of Japan,2020,3,2138,10.0,0.189,0.171,3,202,sentinel-1a sentinel-1b,0.211,0.193
+Z-JAP,Sea of Japan,2020,4,2138,9.0,0.188,0.168,3,202,sentinel-1a sentinel-1b,0.21,0.188
+Z-JAP,Sea of Japan,2021,1,2138,13.0,0.188,0.188,3,203,sentinel-1a sentinel-1b,0.211,0.21
+Z-JAP,Sea of Japan,2021,2,2138,9.0,0.189,0.188,3,194,sentinel-1a sentinel-1b,0.211,0.21
+Z-JAP,Sea of Japan,2021,3,2138,11.0,0.189,0.178,3,198,sentinel-1a sentinel-1b,0.212,0.2
+Z-JAP,Sea of Japan,2021,4,2138,13.0,0.189,0.179,3,191,sentinel-1a sentinel-1b,0.211,0.199
+Z-JAP,Sea of Japan,2022,1,2138,0.0,0.511,0.511,3,73,sentinel-1a,0.556,0.556
+Z-JAP,Sea of Japan,2022,2,2138,0.0,0.511,0.511,3,70,sentinel-1a,0.556,0.556
+Z-JAP,Sea of Japan,2022,3,2138,2.0,0.525,0.275,3,88,sentinel-1a,0.572,0.302
+Z-JAP,Sea of Japan,2022,4,2138,0.0,0.543,0.511,3,81,sentinel-1a,0.588,0.556
+Z-JAP,Sea of Japan,2023,1,2138,0.0,0.562,0.511,3,82,sentinel-1a,0.603,0.556
+Z-JAP,Sea of Japan,2023,2,2138,0.0,0.542,0.507,3,80,sentinel-1a,0.588,0.552
+Z-JAP,Sea of Japan,2023,3,2138,2.0,0.517,0.491,3,81,sentinel-1a,0.562,0.537
+Z-JAP,Sea of Japan,2023,4,2138,0.0,0.543,0.524,3,73,sentinel-1a,0.586,0.568
+Z-JAP,Sea of Japan,2024,1,2138,2.0,0.527,0.494,3,60,sentinel-1a,0.57,0.538
+Z-JAP,Sea of Japan,2024,2,2138,4.0,0.494,0.493,3,68,sentinel-1a,0.538,0.537
+Z-JAP,Sea of Japan,2024,3,2138,4.0,0.494,0.484,3,77,sentinel-1a,0.538,0.526
+Z-JAP,Sea of Japan,2024,4,2138,4.0,0.494,0.494,3,71,sentinel-1a,0.538,0.538
+Z-JAP,Sea of Japan,2025,1,2138,7.0,0.494,0.433,3,91,sentinel-1a sentinel-1c,0.538,0.478
+Z-JAP,Sea of Japan,2025,2,2138,8.0,0.277,0.246,3,171,sentinel-1a sentinel-1c,0.309,0.275
+Z-JAP,Sea of Japan,2025,3,2138,11.0,0.173,0.168,3,184,sentinel-1a sentinel-1c,0.193,0.188
+Z-JAP,Sea of Japan,2025,4,2138,12.0,0.189,0.172,3,210,sentinel-1a sentinel-1c,0.212,0.192
+Z-JAP,Sea of Japan,2026,1,2138,8.0,0.268,0.259,3,180,sentinel-1a sentinel-1c,0.294,0.286
+Z-JAP,Sea of Japan,2026,2,2138,11.0,0.182,0.172,3,222,sentinel-1a sentinel-1c sentinel-1d,0.2,0.192
+Z-JAP,Sea of Japan,2026,3,2138,11.0,0.163,0.162,3,207,sentinel-1c sentinel-1d,0.183,0.182
+Z-LUZ,Luzon Strait,2019,1,249,0,0.534,0.534,3,34,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2019,2,249,0,0.534,0.534,3,32,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2019,3,249,0,0.534,0.534,3,37,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2019,4,249,0,0.534,0.534,3,39,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2020,1,249,2,0.534,0.313,3,39,sentinel-1a sentinel-1b,0.547,0.322
+Z-LUZ,Luzon Strait,2020,2,249,0,0.534,0.534,3,41,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2020,3,249,0,0.534,0.534,3,33,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2020,4,249,1,0.534,0.309,3,38,sentinel-1a sentinel-1b,0.547,0.318
+Z-LUZ,Luzon Strait,2021,1,249,0,0.534,0.534,3,37,sentinel-1a sentinel-1b,0.547,0.547
+Z-LUZ,Luzon Strait,2021,2,249,0,0.534,0.53,3,35,sentinel-1a sentinel-1b,0.547,0.543
+Z-LUZ,Luzon Strait,2021,3,249,1,0.534,0.309,3,38,sentinel-1a sentinel-1b,0.547,0.318
+Z-LUZ,Luzon Strait,2021,4,249,5,0.309,0.305,3,35,sentinel-1a sentinel-1b,0.318,0.314
+Z-LUZ,Luzon Strait,2022,1,249,0,0.618,0.614,3,20,sentinel-1a,0.634,0.63
+Z-LUZ,Luzon Strait,2022,2,249,0,0.618,0.618,3,23,sentinel-1a,0.634,0.634
+Z-LUZ,Luzon Strait,2022,3,249,6,0.229,0.229,3,21,sentinel-1a,0.234,0.234
+Z-LUZ,Luzon Strait,2022,4,249,8,0.229,0.229,3,23,sentinel-1a,0.234,0.234
+Z-LUZ,Luzon Strait,2023,1,249,7,0.229,0.229,3,22,sentinel-1a,0.234,0.234
+Z-LUZ,Luzon Strait,2023,2,249,8,0.229,0.084,3,23,sentinel-1a,0.234,0.086
+Z-LUZ,Luzon Strait,2023,3,249,6,0.201,0.177,3,22,sentinel-1a,0.205,0.18
+Z-LUZ,Luzon Strait,2023,4,249,7,0.197,0.197,3,21,sentinel-1a,0.201,0.201
+Z-LUZ,Luzon Strait,2024,1,249,6,0.201,0.197,3,18,sentinel-1a,0.205,0.201
+Z-LUZ,Luzon Strait,2024,2,249,6,0.197,0.197,3,17,sentinel-1a,0.201,0.201
+Z-LUZ,Luzon Strait,2024,3,249,6,0.197,0.197,3,20,sentinel-1a,0.201,0.201
+Z-LUZ,Luzon Strait,2024,4,249,7,0.197,0.004,3,23,sentinel-1a,0.201,0.004
+Z-LUZ,Luzon Strait,2025,1,249,7,0.197,0.181,3,23,sentinel-1a sentinel-1c,0.201,0.184
+Z-LUZ,Luzon Strait,2025,2,249,8,0.181,0.165,3,42,sentinel-1a sentinel-1c,0.184,0.168
+Z-LUZ,Luzon Strait,2025,3,249,7,0.161,0.161,3,49,sentinel-1a sentinel-1c,0.164,0.164
+Z-LUZ,Luzon Strait,2025,4,249,10,0.161,0.161,3,52,sentinel-1a sentinel-1c,0.164,0.164
+Z-LUZ,Luzon Strait,2026,1,249,8,0.177,0.177,3,44,sentinel-1a sentinel-1c,0.18,0.18
+Z-LUZ,Luzon Strait,2026,2,249,8,0.161,0.08,3,59,sentinel-1a sentinel-1c sentinel-1d,0.164,0.082
+Z-LUZ,Luzon Strait,2026,3,249,9,0.277,0.0,3,45,sentinel-1c sentinel-1d,0.285,0.0
+Z-NSE,North Sea (control),2019,1,810,49.0,0.0,0.0,3,191,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2019,2,810,47.0,0.0,0.0,3,194,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2019,3,810,51.0,0.0,0.0,3,199,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2019,4,810,51.0,0.0,0.0,3,212,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2020,1,810,47.0,0.0,0.0,3,191,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2020,2,810,57.0,0.0,0.0,3,210,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2020,3,810,51.0,0.0,0.0,3,194,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2020,4,810,54.0,0.0,0.0,3,200,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2021,1,810,55.0,0.0,0.0,3,203,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2021,2,810,55.0,0.0,0.0,3,196,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2021,3,810,56.0,0.0,0.0,3,199,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2021,4,810,55.0,0.0,0.0,3,194,sentinel-1a sentinel-1b,0.0,0.0
+Z-NSE,North Sea (control),2022,1,810,27.0,0.0,0.0,3,95,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2022,2,810,29.0,0.0,0.0,3,100,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2022,3,810,30.0,0.0,0.0,3,106,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2022,4,810,30.0,0.0,0.0,3,107,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2023,1,810,29.0,0.0,0.0,3,103,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2023,2,810,30.0,0.0,0.0,3,104,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2023,3,810,28.0,0.0,0.0,3,99,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2023,4,810,29.0,0.0,0.0,3,99,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2024,1,810,23.0,0.0,0.0,3,84,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2024,2,810,27.0,0.0,0.0,3,98,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2024,3,810,26.0,0.0,0.0,3,101,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2024,4,810,26.0,0.0,0.0,3,100,sentinel-1a,0.0,0.0
+Z-NSE,North Sea (control),2025,1,810,32.0,0.0,0.0,3,110,sentinel-1a sentinel-1c,0.0,0.0
+Z-NSE,North Sea (control),2025,2,810,55.0,0.0,0.0,3,209,sentinel-1a sentinel-1c,0.0,0.0
+Z-NSE,North Sea (control),2025,3,810,60.0,0.0,0.0,3,211,sentinel-1a sentinel-1c,0.0,0.0
+Z-NSE,North Sea (control),2025,4,810,61.0,0.0,0.0,3,211,sentinel-1a sentinel-1c,0.0,0.0
+Z-NSE,North Sea (control),2026,1,810,59.0,0.0,0.0,3,209,sentinel-1a sentinel-1c,0.0,0.0
+Z-NSE,North Sea (control),2026,2,810,71.0,0.0,0.0,3,245,sentinel-1a sentinel-1c sentinel-1d,0.0,0.0
+Z-NSE,North Sea (control),2026,3,810,61.0,0.0,0.0,3,215,sentinel-1c sentinel-1d,0.0,0.0
+Z-PAR,Paracel Islands area,2019,1,144,0.0,1.0,1.0,3,10,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2019,2,144,0.0,1.0,1.0,3,15,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2019,3,144,0.0,1.0,1.0,3,16,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2019,4,144,0.0,1.0,1.0,3,15,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2020,1,144,0.0,1.0,1.0,3,13,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2020,2,144,0.0,1.0,1.0,3,15,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2020,3,144,0.0,1.0,1.0,3,15,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2020,4,144,2.0,0.764,0.007,3,23,sentinel-1a sentinel-1b,0.764,0.007
+Z-PAR,Paracel Islands area,2021,1,144,0.0,1.0,1.0,3,15,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2021,2,144,0.0,1.0,1.0,3,13,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2021,3,144,0.0,1.0,1.0,3,16,sentinel-1a sentinel-1b,1.0,1.0
+Z-PAR,Paracel Islands area,2021,4,144,1.0,1.0,0.41,3,17,sentinel-1a sentinel-1b,1.0,0.41
+Z-PAR,Paracel Islands area,2022,1,144,0.0,1.0,1.0,3,7,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2022,2,144,0.0,1.0,1.0,3,6,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2022,3,144,0.0,1.0,1.0,3,8,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2022,4,144,0.0,1.0,1.0,3,8,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2023,1,144,0.0,1.0,1.0,3,7,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2023,2,144,0.0,1.0,1.0,3,5,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2023,3,144,0.0,1.0,1.0,3,7,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2023,4,144,0.0,1.0,1.0,3,7,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2024,1,144,0.0,1.0,1.0,3,5,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2024,2,144,0.0,1.0,1.0,3,5,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2024,3,144,0.0,1.0,1.0,3,3,sentinel-1a,1.0,1.0
+Z-PAR,Paracel Islands area,2024,4,144,1.0,1.0,0.007,3,7,sentinel-1a,1.0,0.007
+Z-PAR,Paracel Islands area,2025,1,144,0.0,1.0,0.993,3,8,sentinel-1a sentinel-1c,1.0,0.993
+Z-PAR,Paracel Islands area,2025,2,144,0.0,0.993,0.729,3,12,sentinel-1a sentinel-1c,0.993,0.73
+Z-PAR,Paracel Islands area,2025,3,144,0.0,0.993,0.708,3,12,sentinel-1a sentinel-1c,0.993,0.709
+Z-PAR,Paracel Islands area,2025,4,144,1.0,0.993,0.292,3,16,sentinel-1a sentinel-1c,0.993,0.291
+Z-PAR,Paracel Islands area,2026,1,144,0.0,0.993,0.993,3,7,sentinel-1a sentinel-1c,0.993,0.993
+Z-PAR,Paracel Islands area,2026,2,144,0.0,0.993,0.993,3,15,sentinel-1a sentinel-1c sentinel-1d,0.993,0.993
+Z-PAR,Paracel Islands area,2026,3,144,0.0,1.0,1.0,3,15,sentinel-1c sentinel-1d,1.0,1.0
+Z-PLW,Palau waters,2019,1,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2019,2,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2019,3,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2019,4,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2020,1,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2020,2,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2020,3,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2020,4,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2021,1,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2021,2,400,2.0,1.0,0.398,3,2,sentinel-1b,1.0,0.399
+Z-PLW,Palau waters,2021,3,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2021,4,400,0.0,1.0,0.99,3,1,sentinel-1b,1.0,0.99
+Z-PLW,Palau waters,2022,1,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2022,2,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2022,3,400,0.0,1.0,1.0,3,0,,1.0,1.0
+Z-PLW,Palau waters,2022,4,400,0.0,0.797,0.797,3,8,sentinel-1a,0.799,0.799
+Z-PLW,Palau waters,2023,1,400,0.0,0.797,0.797,3,7,sentinel-1a,0.799,0.799
+Z-PLW,Palau waters,2023,2,400,0.0,0.797,0.772,3,7,sentinel-1a,0.799,0.774
+Z-PLW,Palau waters,2023,3,400,0.0,0.772,0.772,3,8,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2023,4,400,0.0,0.772,0.772,3,6,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2024,1,400,0.0,0.772,0.772,3,6,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2024,2,400,0.0,0.772,0.772,3,6,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2024,3,400,0.0,0.772,0.772,3,7,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2024,4,400,0.0,0.772,0.772,3,8,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2025,1,400,0.0,0.772,0.772,3,7,sentinel-1a,0.774,0.774
+Z-PLW,Palau waters,2025,2,400,6.0,0.068,0.068,3,29,sentinel-1a sentinel-1c,0.068,0.068
+Z-PLW,Palau waters,2025,3,400,8.0,0.068,0.068,3,30,sentinel-1c,0.068,0.068
+Z-PLW,Palau waters,2025,4,400,7.0,0.068,0.068,3,29,sentinel-1c,0.068,0.068
+Z-PLW,Palau waters,2026,1,400,8.0,0.175,0.068,3,28,sentinel-1c,0.176,0.068
+Z-PLW,Palau waters,2026,2,400,10.0,0.44,0.068,3,31,sentinel-1c sentinel-1d,0.439,0.068
+Z-PLW,Palau waters,2026,3,400,3.0,0.253,0.172,3,19,sentinel-1c,0.254,0.173
+Z-SCS,South China Sea,2019,1,4273,1,0.538,0.464,3,196,sentinel-1a sentinel-1b,0.568,0.492
+Z-SCS,South China Sea,2019,2,4273,0,0.538,0.537,3,195,sentinel-1a sentinel-1b,0.568,0.568
+Z-SCS,South China Sea,2019,3,4273,0,0.537,0.531,3,195,sentinel-1a sentinel-1b,0.568,0.561
+Z-SCS,South China Sea,2019,4,4273,0,0.54,0.524,3,208,sentinel-1a sentinel-1b,0.57,0.553
+Z-SCS,South China Sea,2020,1,4273,0,0.54,0.537,3,199,sentinel-1a sentinel-1b,0.57,0.568
+Z-SCS,South China Sea,2020,2,4273,0,0.54,0.539,3,210,sentinel-1a sentinel-1b,0.57,0.57
+Z-SCS,South China Sea,2020,3,4273,0,0.539,0.539,3,191,sentinel-1a sentinel-1b,0.57,0.57
+Z-SCS,South China Sea,2020,4,4273,4,0.417,0.27,3,209,sentinel-1a sentinel-1b,0.441,0.286
+Z-SCS,South China Sea,2021,1,4273,0,0.54,0.539,3,197,sentinel-1a sentinel-1b,0.57,0.57
+Z-SCS,South China Sea,2021,2,4273,0,0.545,0.539,3,191,sentinel-1a sentinel-1b,0.576,0.57
+Z-SCS,South China Sea,2021,3,4273,1,0.539,0.428,3,199,sentinel-1a sentinel-1b,0.57,0.454
+Z-SCS,South China Sea,2021,4,4273,1,0.536,0.41,3,190,sentinel-1a sentinel-1b,0.566,0.434
+Z-SCS,South China Sea,2022,1,4273,0,0.546,0.542,3,141,sentinel-1a,0.577,0.573
+Z-SCS,South China Sea,2022,2,4273,0,0.546,0.546,3,150,sentinel-1a,0.577,0.577
+Z-SCS,South China Sea,2022,3,4273,0,0.522,0.516,3,153,sentinel-1a,0.552,0.546
+Z-SCS,South China Sea,2022,4,4273,0,0.522,0.52,3,157,sentinel-1a,0.552,0.55
+Z-SCS,South China Sea,2023,1,4273,0,0.522,0.522,3,152,sentinel-1a,0.552,0.552
+Z-SCS,South China Sea,2023,2,4273,0,0.522,0.517,3,149,sentinel-1a,0.552,0.547
+Z-SCS,South China Sea,2023,3,4273,1,0.513,0.477,3,144,sentinel-1a,0.543,0.506
+Z-SCS,South China Sea,2023,4,4273,0,0.514,0.513,3,139,sentinel-1a,0.544,0.543
+Z-SCS,South China Sea,2024,1,4273,0,0.514,0.513,3,122,sentinel-1a,0.544,0.543
+Z-SCS,South China Sea,2024,2,4273,0,0.513,0.504,3,124,sentinel-1a,0.543,0.533
+Z-SCS,South China Sea,2024,3,4273,0,0.513,0.502,3,137,sentinel-1a,0.543,0.531
+Z-SCS,South China Sea,2024,4,4273,3,0.493,0.371,3,146,sentinel-1a,0.522,0.395
+Z-SCS,South China Sea,2025,1,4273,0,0.513,0.501,3,165,sentinel-1a sentinel-1c,0.543,0.53
+Z-SCS,South China Sea,2025,2,4273,4,0.492,0.389,3,211,sentinel-1a sentinel-1c,0.52,0.415
+Z-SCS,South China Sea,2025,3,4273,5,0.492,0.401,3,231,sentinel-1a sentinel-1c,0.521,0.426
+Z-SCS,South China Sea,2025,4,4273,4,0.495,0.324,3,233,sentinel-1a sentinel-1c,0.524,0.344
+Z-SCS,South China Sea,2026,1,4273,3,0.496,0.495,3,197,sentinel-1a sentinel-1c,0.524,0.524
+Z-SCS,South China Sea,2026,2,4273,5,0.492,0.492,3,243,sentinel-1a sentinel-1c sentinel-1d,0.521,0.521
+Z-SCS,South China Sea,2026,3,4273,1,0.537,0.477,3,217,sentinel-1c sentinel-1d,0.567,0.506
+Z-SLB,Solomon Islands waters,2019,1,893,6,0.432,0.432,3,29,sentinel-1a sentinel-1b,0.453,0.453
+Z-SLB,Solomon Islands waters,2019,2,893,3,0.434,0.432,3,29,sentinel-1a sentinel-1b,0.455,0.453
+Z-SLB,Solomon Islands waters,2019,3,893,0,0.56,0.56,3,26,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2019,4,893,0,0.56,0.532,3,31,sentinel-1a sentinel-1b,0.586,0.557
+Z-SLB,Solomon Islands waters,2020,1,893,0,0.56,0.56,3,26,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2020,2,893,0,0.561,0.56,3,30,sentinel-1a sentinel-1b,0.587,0.586
+Z-SLB,Solomon Islands waters,2020,3,893,0,0.56,0.56,3,26,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2020,4,893,0,0.56,0.56,3,28,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2021,1,893,0,0.56,0.56,3,30,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2021,2,893,0,0.561,0.56,3,28,sentinel-1a sentinel-1b,0.587,0.586
+Z-SLB,Solomon Islands waters,2021,3,893,0,0.56,0.56,3,27,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2021,4,893,0,0.56,0.56,3,25,sentinel-1a sentinel-1b,0.586,0.586
+Z-SLB,Solomon Islands waters,2022,1,893,0,0.993,0.993,3,6,sentinel-1a,0.997,0.997
+Z-SLB,Solomon Islands waters,2022,2,893,0,0.993,0.992,3,7,sentinel-1a,0.997,0.996
+Z-SLB,Solomon Islands waters,2022,3,893,0,0.993,0.993,3,7,sentinel-1a,0.997,0.997
+Z-SLB,Solomon Islands waters,2022,4,893,0,0.992,0.992,3,7,sentinel-1a,0.996,0.996
+Z-SLB,Solomon Islands waters,2023,1,893,0,0.992,0.992,3,8,sentinel-1a,0.996,0.996
+Z-SLB,Solomon Islands waters,2023,2,893,0,0.993,0.992,3,7,sentinel-1a,0.997,0.996
+Z-SLB,Solomon Islands waters,2023,3,893,0,0.99,0.99,3,7,sentinel-1a,0.993,0.993
+Z-SLB,Solomon Islands waters,2023,4,893,0,0.99,0.99,3,7,sentinel-1a,0.993,0.993
+Z-SLB,Solomon Islands waters,2024,1,893,0,0.99,0.99,3,5,sentinel-1a,0.993,0.993
+Z-SLB,Solomon Islands waters,2024,2,893,0,0.99,0.99,3,7,sentinel-1a,0.993,0.993
+Z-SLB,Solomon Islands waters,2024,3,893,0,0.99,0.99,3,5,sentinel-1a,0.993,0.993
+Z-SLB,Solomon Islands waters,2024,4,893,0,0.99,0.99,3,5,sentinel-1a,0.993,0.993
+Z-SLB,Solomon Islands waters,2025,1,893,0,0.99,0.828,3,9,sentinel-1a sentinel-1c,0.993,0.839
+Z-SLB,Solomon Islands waters,2025,2,893,0,0.534,0.534,3,30,sentinel-1a sentinel-1c,0.559,0.559
+Z-SLB,Solomon Islands waters,2025,3,893,0,0.535,0.534,3,31,sentinel-1a sentinel-1c,0.56,0.559
+Z-SLB,Solomon Islands waters,2025,4,893,0,0.535,0.534,3,30,sentinel-1a sentinel-1c,0.56,0.559
+Z-SLB,Solomon Islands waters,2026,1,893,0,0.535,0.535,3,28,sentinel-1a sentinel-1c,0.56,0.56
+Z-SLB,Solomon Islands waters,2026,2,893,2,0.526,0.393,3,41,sentinel-1a sentinel-1c sentinel-1d,0.551,0.412
+Z-SLB,Solomon Islands waters,2026,3,893,0,0.535,0.535,3,32,sentinel-1c sentinel-1d,0.56,0.56
+Z-SPR,Spratly Islands area,2019,1,856,0.0,0.792,0.792,3,28,sentinel-1a,0.806,0.806
+Z-SPR,Spratly Islands area,2019,2,856,0.0,0.793,0.792,3,29,sentinel-1a,0.807,0.806
+Z-SPR,Spratly Islands area,2019,3,856,0.0,0.793,0.792,3,31,sentinel-1a,0.807,0.806
+Z-SPR,Spratly Islands area,2019,4,856,0.0,0.793,0.792,3,34,sentinel-1a sentinel-1b,0.807,0.806
+Z-SPR,Spratly Islands area,2020,1,856,0.0,0.793,0.792,3,33,sentinel-1a sentinel-1b,0.807,0.806
+Z-SPR,Spratly Islands area,2020,2,856,0.0,0.793,0.793,3,35,sentinel-1a sentinel-1b,0.807,0.807
+Z-SPR,Spratly Islands area,2020,3,856,0.0,0.793,0.793,3,34,sentinel-1a sentinel-1b,0.807,0.807
+Z-SPR,Spratly Islands area,2020,4,856,0.0,0.708,0.542,3,45,sentinel-1a sentinel-1b,0.721,0.553
+Z-SPR,Spratly Islands area,2021,1,856,0.0,0.793,0.792,3,38,sentinel-1a sentinel-1b,0.807,0.806
+Z-SPR,Spratly Islands area,2021,2,856,0.0,0.793,0.793,3,35,sentinel-1a sentinel-1b,0.807,0.807
+Z-SPR,Spratly Islands area,2021,3,856,0.0,0.793,0.793,3,36,sentinel-1a sentinel-1b,0.807,0.807
+Z-SPR,Spratly Islands area,2021,4,856,0.0,0.793,0.644,3,34,sentinel-1a sentinel-1b,0.807,0.656
+Z-SPR,Spratly Islands area,2022,1,856,0.0,0.793,0.792,3,28,sentinel-1a,0.807,0.806
+Z-SPR,Spratly Islands area,2022,2,856,0.0,0.792,0.792,3,25,sentinel-1a,0.806,0.806
+Z-SPR,Spratly Islands area,2022,3,856,0.0,0.793,0.779,3,28,sentinel-1a,0.807,0.793
+Z-SPR,Spratly Islands area,2022,4,856,0.0,0.793,0.792,3,31,sentinel-1a,0.807,0.806
+Z-SPR,Spratly Islands area,2023,1,856,0.0,0.793,0.792,3,29,sentinel-1a,0.807,0.806
+Z-SPR,Spratly Islands area,2023,2,856,0.0,0.793,0.787,3,23,sentinel-1a,0.807,0.801
+Z-SPR,Spratly Islands area,2023,3,856,0.0,0.779,0.778,3,22,sentinel-1a,0.793,0.792
+Z-SPR,Spratly Islands area,2023,4,856,0.0,0.779,0.778,3,20,sentinel-1a,0.793,0.792
+Z-SPR,Spratly Islands area,2024,1,856,0.0,0.779,0.778,3,19,sentinel-1a,0.793,0.792
+Z-SPR,Spratly Islands area,2024,2,856,0.0,0.778,0.778,3,22,sentinel-1a,0.792,0.792
+Z-SPR,Spratly Islands area,2024,3,856,0.0,0.778,0.777,3,21,sentinel-1a,0.792,0.791
+Z-SPR,Spratly Islands area,2024,4,856,0.0,0.778,0.778,3,22,sentinel-1a,0.792,0.792
+Z-SPR,Spratly Islands area,2025,1,856,0.0,0.778,0.778,3,23,sentinel-1a sentinel-1c,0.792,0.792
+Z-SPR,Spratly Islands area,2025,2,856,0.0,0.778,0.778,3,29,sentinel-1a sentinel-1c,0.792,0.792
+Z-SPR,Spratly Islands area,2025,3,856,0.0,0.779,0.778,3,31,sentinel-1a sentinel-1c,0.793,0.792
+Z-SPR,Spratly Islands area,2025,4,856,0.0,0.779,0.683,3,31,sentinel-1a sentinel-1c,0.793,0.696
+Z-SPR,Spratly Islands area,2026,1,856,0.0,0.779,0.779,3,25,sentinel-1a sentinel-1c,0.793,0.793
+Z-SPR,Spratly Islands area,2026,2,856,0.0,0.779,0.779,3,31,sentinel-1a sentinel-1c sentinel-1d,0.793,0.793
+Z-SPR,Spratly Islands area,2026,3,856,0.0,0.779,0.779,3,34,sentinel-1c sentinel-1d,0.793,0.793
+Z-TWS,Taiwan Strait,2019,1,193,7,0.249,0.207,3,42,sentinel-1a sentinel-1b,0.29,0.241
+Z-TWS,Taiwan Strait,2019,2,193,7,0.249,0.249,3,44,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2019,3,193,7,0.249,0.135,3,41,sentinel-1a sentinel-1b,0.29,0.157
+Z-TWS,Taiwan Strait,2019,4,193,8,0.249,0.249,3,47,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2020,1,193,7,0.249,0.249,3,41,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2020,2,193,8,0.249,0.249,3,43,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2020,3,193,8,0.249,0.249,3,38,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2020,4,193,7,0.249,0.249,3,43,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2021,1,193,7,0.249,0.249,3,45,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2021,2,193,7,0.249,0.249,3,39,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2021,3,193,9,0.249,0.083,3,43,sentinel-1a sentinel-1b,0.29,0.097
+Z-TWS,Taiwan Strait,2021,4,193,7,0.249,0.249,3,39,sentinel-1a sentinel-1b,0.29,0.29
+Z-TWS,Taiwan Strait,2022,1,193,7,0.373,0.249,3,21,sentinel-1a,0.432,0.29
+Z-TWS,Taiwan Strait,2022,2,193,7,0.373,0.373,3,23,sentinel-1a,0.432,0.432
+Z-TWS,Taiwan Strait,2022,3,193,6,0.249,0.249,3,27,sentinel-1a,0.29,0.29
+Z-TWS,Taiwan Strait,2022,4,193,7,0.249,0.249,3,29,sentinel-1a,0.29,0.29
+Z-TWS,Taiwan Strait,2023,1,193,7,0.249,0.249,3,29,sentinel-1a,0.29,0.29
+Z-TWS,Taiwan Strait,2023,2,193,7,0.249,0.228,3,30,sentinel-1a,0.29,0.266
+Z-TWS,Taiwan Strait,2023,3,193,6,0.212,0.031,3,26,sentinel-1a,0.248,0.036
+Z-TWS,Taiwan Strait,2023,4,193,7,0.218,0.207,3,28,sentinel-1a,0.254,0.242
+Z-TWS,Taiwan Strait,2024,1,193,6,0.218,0.212,3,25,sentinel-1a,0.254,0.248
+Z-TWS,Taiwan Strait,2024,2,193,6,0.207,0.207,3,22,sentinel-1a,0.242,0.242
+Z-TWS,Taiwan Strait,2024,3,193,8,0.207,0.207,3,26,sentinel-1a,0.242,0.242
+Z-TWS,Taiwan Strait,2024,4,193,5,0.218,0.207,3,28,sentinel-1a,0.254,0.242
+Z-TWS,Taiwan Strait,2025,1,193,8,0.15,0.145,3,30,sentinel-1a sentinel-1c,0.176,0.17
+Z-TWS,Taiwan Strait,2025,2,193,10,0.145,0.145,3,42,sentinel-1a sentinel-1c,0.17,0.17
+Z-TWS,Taiwan Strait,2025,3,193,8,0.207,0.207,3,40,sentinel-1a sentinel-1c,0.242,0.242
+Z-TWS,Taiwan Strait,2025,4,193,7,0.212,0.207,3,42,sentinel-1a sentinel-1c,0.248,0.242
+Z-TWS,Taiwan Strait,2026,1,193,7,0.212,0.207,3,36,sentinel-1a sentinel-1c,0.248,0.242
+Z-TWS,Taiwan Strait,2026,2,193,8,0.207,0.207,3,49,sentinel-1a sentinel-1c sentinel-1d,0.242,0.242
+Z-TWS,Taiwan Strait,2026,3,193,8,0.212,0.155,3,44,sentinel-1c sentinel-1d,0.248,0.181
+Z-YEL,Yellow Sea,2019,1,823,14,0.21,0.21,3,105,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2019,2,823,15,0.21,0.21,3,115,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2019,3,823,16,0.187,0.016,3,112,sentinel-1a sentinel-1b,0.223,0.018
+Z-YEL,Yellow Sea,2019,4,823,15,0.21,0.21,3,117,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2020,1,823,15,0.21,0.21,3,108,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2020,2,823,15,0.21,0.21,3,94,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2020,3,823,13,0.17,0.057,3,106,sentinel-1a sentinel-1b,0.204,0.069
+Z-YEL,Yellow Sea,2020,4,823,14,0.21,0.21,3,107,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2021,1,823,15,0.21,0.21,3,114,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2021,2,823,15,0.21,0.21,3,101,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2021,3,823,14,0.21,0.015,3,109,sentinel-1a sentinel-1b,0.251,0.017
+Z-YEL,Yellow Sea,2021,4,823,14,0.21,0.21,3,105,sentinel-1a sentinel-1b,0.251,0.251
+Z-YEL,Yellow Sea,2022,1,823,6,0.249,0.249,3,45,sentinel-1a,0.292,0.292
+Z-YEL,Yellow Sea,2022,2,823,7,0.249,0.249,3,47,sentinel-1a,0.292,0.292
+Z-YEL,Yellow Sea,2022,3,823,7,0.293,0.248,3,46,sentinel-1a,0.338,0.291
+Z-YEL,Yellow Sea,2022,4,823,7,0.249,0.249,3,46,sentinel-1a,0.292,0.292
+Z-YEL,Yellow Sea,2023,1,823,7,0.249,0.249,3,47,sentinel-1a,0.292,0.292
+Z-YEL,Yellow Sea,2023,2,823,5,0.249,0.249,3,45,sentinel-1a,0.292,0.292
+Z-YEL,Yellow Sea,2023,3,823,6,0.264,0.205,3,41,sentinel-1a,0.294,0.244
+Z-YEL,Yellow Sea,2023,4,823,7,0.261,0.232,3,43,sentinel-1a,0.294,0.272
+Z-YEL,Yellow Sea,2024,1,823,5,0.357,0.231,3,38,sentinel-1a,0.385,0.272
+Z-YEL,Yellow Sea,2024,2,823,5,0.334,0.231,3,37,sentinel-1a,0.362,0.272
+Z-YEL,Yellow Sea,2024,3,823,7,0.232,0.231,3,49,sentinel-1a,0.272,0.272
+Z-YEL,Yellow Sea,2024,4,823,6,0.232,0.232,3,47,sentinel-1a,0.272,0.272
+Z-YEL,Yellow Sea,2025,1,823,8,0.232,0.139,3,54,sentinel-1a sentinel-1c,0.272,0.16
+Z-YEL,Yellow Sea,2025,2,823,10,0.045,0.0,3,74,sentinel-1a sentinel-1c,0.054,0.0
+Z-YEL,Yellow Sea,2025,3,823,8,0.169,0.053,3,78,sentinel-1a sentinel-1c,0.203,0.064
+Z-YEL,Yellow Sea,2025,4,823,12,0.063,0.052,3,98,sentinel-1a sentinel-1c,0.072,0.063
+Z-YEL,Yellow Sea,2026,1,823,9,0.102,0.063,3,83,sentinel-1a sentinel-1c,0.114,0.072
+Z-YEL,Yellow Sea,2026,2,823,12,0.062,0.052,3,93,sentinel-1a sentinel-1c sentinel-1d,0.071,0.063
+Z-YEL,Yellow Sea,2026,3,823,11,0.156,0.135,3,93,sentinel-1c sentinel-1d,0.187,0.162

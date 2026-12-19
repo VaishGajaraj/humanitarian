@@ -1,0 +1,48 @@
+"""The sea ledger counts sea squares only, from a zone list (made-up zones in the open South Atlantic)."""
+
+import csv
+import importlib.util
+import json
+from datetime import date
+from pathlib import Path
+
+from conftest import ATLANTIC, FakeCatalogue
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "sea_ledger.py"
+spec = importlib.util.spec_from_file_location("sea_ledger", SCRIPT)
+sea_ledger = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sea_ledger)
+
+
+def every_month(year, bounds):
+    return [(f"{year}-{m:02d}-10", bounds) for m in range(1, 13)]
+
+
+def test_land_is_cut_out_and_a_skipped_zone_reads_dark(tmp_path):
+    zones = tmp_path / "zones.csv"
+    # Zone A is a 2 x 2 degree box holding made-up country AAA (1 x 1); zone B is open sea.
+    zones.write_text("# test\nid,name,west,south,east,north,why\n"
+                     "Z-A,Alpha sea,-21,-41,-19,-39,test\nZ-B,Beta sea,-31,-41,-30,-40,test\n")
+    table = {("sentinel-1-grd", 2021): every_month(2021, (-21, -41, -19, -39))}  # only zone A is imaged
+    out = tmp_path / "out"
+    code = sea_ledger.main(["--zones", str(zones), "--from-year", "2021", "--to-year", "2021",
+                            "--local", str(tmp_path / "local"), "--out", str(out)],
+                           transport=FakeCatalogue(table), fetch_boundaries=lambda url: json.dumps(ATLANTIC).encode(),
+                           today=date(2022, 1, 5))
+    assert code == 0
+    rows = {(r["iso3"], r["quarter"]): r for r in csv.DictReader((out / "ledger.csv").open())}
+    # 2 x 2 degrees is 64 squares of 0.25; the 1 x 1 land square (16 squares) is cut out.
+    assert rows[("Z-A", "1")]["cells"] == "48"
+    assert float(rows[("Z-A", "1")]["share_below_minimum"]) == 0.0
+    assert float(rows[("Z-B", "1")]["share_below_minimum"]) == 1.0
+
+
+def test_an_empty_box_is_refused(tmp_path):
+    zones = tmp_path / "zones.csv"
+    zones.write_text("id,name,west,south,east,north,why\nZ-X,Bad,5,5,5,6,test\n")
+    try:
+        sea_ledger.load_zones(zones)
+    except ValueError as error:
+        assert "Z-X" in str(error)
+    else:
+        raise AssertionError("an empty box was accepted")
