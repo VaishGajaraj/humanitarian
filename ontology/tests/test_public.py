@@ -58,3 +58,14 @@ def test_export_writes_country_files_without_positions(kit, tmp_path):
     with open(tmp_path / "coverage.csv", encoding="utf-8") as fh:
         header = next(csv.reader(fh))
     assert not {"lat", "lon", "latitude", "longitude", "geometry"} & set(header)
+
+
+def test_added_countries_match_the_world_ledger(kit):
+    with open(ROOT / "gapwatch/ledger/world/ledger.csv", encoding="utf-8") as fh:
+        world = {(r["iso3"], f"{r['year']} Q{r['quarter']}"): r for r in csv.DictReader(l for l in fh if not l.startswith("#"))}
+    added = [r for r in kit.coverage_rows() if r["iso3"] in kit.added]
+    assert added and {r["ledger"] for r in added} == {"gapwatch/ledger/world/ledger.csv"}
+    for r in added:
+        w = world[(r["iso3"], r["period"])]
+        assert r["sentinel1_share_under_3_passes"] == float(w["share_below_minimum"])
+        assert r["sentinel1_passes"] == int(w["passes"])

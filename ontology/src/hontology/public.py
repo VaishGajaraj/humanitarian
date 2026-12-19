@@ -29,6 +29,7 @@ from .queries import claim_context, readiness
 from .store import Store
 
 LEDGER = "gapwatch/ledger/ledger.csv"
+WORLD = "gapwatch/ledger/world/ledger.csv"
 NISAR = "gapwatch/ledger/nisar/countries.csv"
 METHOD = "gapwatch/ledger/LEDGER.md"
 RULES = "ontology/public.json"
@@ -71,6 +72,9 @@ class Toolkit:
         self.left_out = rules["exclude"]
         self._codes = {e["iso3"].upper() for e in self.left_out}
         self._names = {e["name"].lower() for e in self.left_out}
+        # Countries off the crisis watchlist that the owner asked to add, read from the world
+        # ledger (same method and archive); "name" is the short name shown and looked up.
+        self.added = {e["iso3"].upper(): e for e in rules.get("also_from_world_ledger", [])}
         self._graph = None
 
     # ------------------------------------------------------------ the leave-out list
@@ -111,7 +115,11 @@ class Toolkit:
         """One row per crisis country and quarter: free Sentinel-1 radar, and NISAR where it exists."""
         nisar = {(r["iso3"], f"{r['year']} Q{r['quarter']}"): r for r in self._read(NISAR)}
         rows = []
-        for r in self._read(LEDGER):
+        source = [(r, LEDGER) for r in self._read(LEDGER)]
+        if self.added:
+            source += [(dict(r, name=self.added[r["iso3"]].get("name", r["name"])), WORLD)
+                       for r in self._read(WORLD) if r["iso3"] in self.added]
+        for r, ledger in source:
             if not self.allowed(r):
                 continue
             period = f"{r['year']} Q{r['quarter']}"
@@ -125,6 +133,7 @@ class Toolkit:
                 "sentinel1_dark": share is not None and share >= DARK_SHARE,
                 "satellites": r["platforms"],
                 "nisar_passes": None, "nisar_share_under_3_passes": None,
+                "ledger": ledger,
             }
             n = nisar.get((r["iso3"], period))
             if n:
@@ -170,7 +179,7 @@ class Toolkit:
         return text
 
     def provenance(self) -> dict:
-        files = [LEDGER, NISAR, METHOD]
+        files = [LEDGER, NISAR, METHOD] + ([WORLD] if self.added else [])
         return {"source_files": [{"path": f, "commit": _git(self.root, "log", "-1", "--format=%H", "--", f)}
                                  for f in files],
                 "method": METHOD}
