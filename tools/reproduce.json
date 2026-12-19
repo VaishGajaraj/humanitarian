@@ -95,6 +95,37 @@
           "rel": 0.15
         }
       }
+    },
+    {
+      "id": "sea-spratly-taiwan-north-sea",
+      "what": "Sea ledger, same archive: Spratly area, Taiwan Strait and the North Sea control, 2019 to 2025.",
+      "command": "python gapwatch/scripts/sea_ledger.py --zones gapwatch/data/sea_zones.csv --areas Z-SPR,Z-TWS,Z-NSE --from-year 2019 --to-year 2025 --local {local} --out {out}",
+      "produces": "ledger.csv",
+      "committed": "gapwatch/ledger/sea/ledger.csv",
+      "keys": [
+        "iso3",
+        "year",
+        "quarter"
+      ],
+      "where": {
+        "iso3": [
+          "Z-SPR",
+          "Z-TWS",
+          "Z-NSE"
+        ],
+        "year": {
+          "gte": 2019,
+          "lte": 2025
+        }
+      },
+      "columns": {
+        "share_below_minimum": {
+          "abs": 0.03
+        },
+        "passes": {
+          "rel": 0.15
+        }
+      }
     }
   ],
   "not_rerun": [
