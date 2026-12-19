@@ -171,3 +171,83 @@ def test_live_channels_are_fy2026_activities_from_the_activity_table(g):
         assert (r["programmatic"] == "no") == (r["us_category"] == "Program Support")
     d = aid.rebuild_dossier(g, "PHL", ROOT)
     assert d["still_funded_fy2026"] and all(x["us_category"] != "Program Support" for x in d["still_funded_fy2026"])
+
+
+# ---------------------------------------------------------------------- restart briefs
+from hontology import aidbrief  # noqa: E402
+
+
+def test_brief_rules_cite_lessons_and_case_that_exist(g):
+    for lid in aidbrief.RULE1_LESSONS:
+        assert g.get("Lesson", lid), lid
+    assert g.get("Case", aidbrief.RULE2_CASE)
+
+
+def test_committed_briefs_match_the_generator(g, tmp_path):
+    aidbrief.write_briefs(g, ROOT, tmp_path)
+    for area in aidbrief.COMMITTED:
+        committed = (ROOT / "aid_rebuild/briefs" / f"{area}.md").read_text(encoding="utf-8")
+        assert committed == (tmp_path / f"{area}.md").read_text(encoding="utf-8"), f"rerun: python -m hontology briefs aid_rebuild/briefs ({area})"
+
+
+def test_brief_figures_come_from_the_ledger(g):
+    text = aidbrief.brief(g, "NPL", ROOT)
+    live = aid.live_channels(ROOT, "NPL")
+    mcc = [r for r in live if r["managing_agency"] == "MCC"]
+    assert mcc and f"Millennium Challenge Corporation: {mcc[0]['us_category']} ({aidbrief.acts(mcc[0]['activities_fy2026'])})" in text
+    tot = aid.rebuild_dossier(g, "NPL", ROOT)["us_obligations_measured"]
+    assert aidbrief.money(tot["obl_base"]) in text and aidbrief.money(tot["obl_2025"]) in text
+    assert aidbrief.money(-6e6) == "-$6M"
+
+
+def _section(text, start):
+    return text.split(start)[1].split("\n\n")[0].splitlines()[1:] if start in text else []
+
+
+def test_brief_rules_list_exactly_the_qualifying_ledger_rows(g):
+    for area in aidbrief.COMMITTED:
+        text = aidbrief.brief(g, area, ROOT)
+        live = aid.live_channels(ROOT, area)
+        r1 = [r for r in live if r["us_category"] in aidbrief.RULE1_SECTORS and r["partner_category"] in aidbrief.RULE1_PARTNERS]
+        r2 = [r for r in live if r["managing_agency"] in aidbrief.RULE2_AGENCIES]
+        assert len(_section(text, "Rule 1,")) == len(r1), area
+        assert len(_section(text, "Rule 2,")) == len(r2), area
+
+
+def test_brief_sector_table_adds_up_to_the_headline(g):
+    for area in aidbrief.COMMITTED:
+        d = aid.rebuild_dossier(g, area, ROOT)
+        rows = [c for c in d["measured_channels"] if c["measured"]["basis"] == "obligations"]
+        assert abs(sum(c["measured"]["obl_base"] for c in rows) - d["us_obligations_measured"]["obl_base"]) < 1
+        assert aidbrief.brief(g, area, ROOT).count("\n| ") >= len(rows)
+
+
+def test_every_claim_id_in_a_brief_has_a_source_line(g):
+    import re
+    for area in aidbrief.COMMITTED:
+        body, _, sources = aidbrief.brief(g, area, ROOT).partition("## Sources")
+        cited = {t for t in re.findall(r"\b[a-z]-[a-z0-9-]+\b", body) if g.get("Claim", t)}
+        listed = set(re.findall(r"^- ([a-z]-[a-z0-9-]+):", sources, re.M))
+        assert cited and cited == listed, area
+
+
+def test_disputed_claims_count_both_directions(g):
+    oq = {q["id"] for q in aid.rebuild_dossier(g, "KHM", ROOT)["open_questions"]}
+    for cid in g.all("Claim"):
+        if g.out("DISAGREES", cid) and "KHM" in {a.split(":")[-1] for a in g.out("CLAIM_ABOUT", cid)}:
+            for other in g.out("DISAGREES", cid):
+                if "KHM" in {a.split(":")[-1] for a in g.out("CLAIM_ABOUT", other)}:
+                    assert other in oq
+
+
+def test_brief_has_no_coordinates_or_ruled_out_topics(g):
+    import re
+    for area in aidbrief.COMMITTED:
+        text = aidbrief.brief(g, area, ROOT)
+        assert not re.search(r"-?\d{1,3}\.\d{3,},\s*-?\d{1,3}\.\d{3,}", text)
+        assert "Israel" not in text and "Gaza" not in text
+
+
+def test_brief_unknown_place_is_refused(g):
+    with pytest.raises(KeyError):
+        aidbrief.brief(g, "XXX", ROOT)

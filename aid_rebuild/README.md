@@ -77,6 +77,7 @@ ForeignAssistance.gov's US categories.
 pip install -e ./common -e "./ontology[test]"
 python -m hontology query rebuild PHL          # one place: channels, history, gap fillers, analogues, lessons
 python -m hontology query rebuild REGION/southeast-asia
+python -m hontology brief PHL                  # one-page restart brief (committed ones in briefs/)
 python -m hontology query lessons              # every lesson with its computed tier
 python -m hontology query channels terminated  # every channel with one status
 ```

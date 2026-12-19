@@ -264,7 +264,8 @@ def rebuild_dossier(g: Graph, area: str, root: Path | None = None) -> dict:
     here = g.into("CASE_IN", area)
     analogues = sorted(cid for cid, c in g.all("Case").items() if cid not in here and c["outcome"] in ("returned", "partial"))
     claim_ids = sorted(set(g.into("CLAIM_ABOUT", area)) | {c for r in regions for c in g.into("CLAIM_ABOUT", r)})
-    open_qs = [_claim(g, c) for c in claim_ids if g.get("Claim", c)["label"] != "confirmed" or g.out("DISAGREES", c)]
+    open_qs = [_claim(g, c) for c in claim_ids if g.get("Claim", c)["label"] != "confirmed"
+               or g.out("DISAGREES", c) or g.into("DISAGREES", c)]
     flows = []
     for c in claim_ids:
         cl = g.get("Claim", c)

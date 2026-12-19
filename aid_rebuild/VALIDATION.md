@@ -60,6 +60,22 @@ has now been reopened at its page: 201 rechecks, 176 pass, 24 corrected, 1 parti
 The activity counts come from a third pass over the same activity file (same SHA-256);
 a test checks that each country-year total counts every activity once.
 
+## Round 5 (19 December 2026): restart briefs
+
+- The briefs add no data: every figure is read from `measured_channels.csv`,
+  `live_channels.csv` or a claim, and tests check the Nepal totals and MCC line against them.
+- The starting-point rules cite lessons and a case; a test fails if those ids leave the graph.
+  An early draft cited the lesson on waivers for Rule 2, which is about demining and dioxin,
+  not MCC or the Peace Corps; it now cites the ledger finding on activity counts, and says
+  why State, whose count also held, is left to Rule 1 (part of it is relabelled USAID awards).
+- An independent review found, and this round fixed: the sector table dropped its smallest
+  rows (humanitarian among them), so it no longer added up to the total; claim ids named as
+  contesting a lesson or disputing a claim had no source line; open questions counted a
+  dispute in one direction only (Cambodia's e-001 and e-007 were missing, in `query rebuild`
+  too); region-level donor claims were left out; constant 2025 dollars and deobligations were
+  not explained. Tests now cover each.
+- Committed briefs must equal the generator's output (`test_committed_briefs_match_the_generator`).
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and
