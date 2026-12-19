@@ -230,6 +230,69 @@ class Names:
         return self.names.get(code, code)
 
 
+DERIVE_OPS = ("period", "ratio", "change", "one_minus", "name", "concat", "rename")
+
+
+def apply_derive(rows: list[dict], ops: list[dict], names) -> list[dict]:
+    for op in ops:
+        if op.get("op") not in DERIVE_OPS:  # checked even when no row is left to derive
+            raise ViewError(f"unknown derive op {op.get('op')!r}")
+        for row in rows:
+            if op["op"] == "period":
+                row[op["out"]] = period_of(row, op)
+            elif op["op"] == "ratio":
+                num, den = to_number(row.get(op["num"])), to_number(row.get(op["den"]))
+                ok = isinstance(num, (int, float)) and isinstance(den, (int, float)) and den
+                row[op["out"]] = round(num / den, 4) if ok else None
+            elif op["op"] == "change":
+                old, new = to_number(row.get(op["from"])), to_number(row.get(op["to"]))
+                ok = isinstance(old, (int, float)) and isinstance(new, (int, float)) and old
+                row[op["out"]] = round(new / old - 1, 4) if ok else None
+            elif op["op"] == "one_minus":
+                value = to_number(row.get(op["column"]))
+                row[op["out"]] = round(1 - value, 4) if isinstance(value, (int, float)) else None
+            elif op["op"] == "name":
+                row[op["out"]] = names(row[op["iso3"]])
+            elif op["op"] == "concat":
+                row[op["out"]] = op.get("sep", " ").join(str(row[c]) for c in op["columns"])
+            elif op["op"] == "rename":
+                row[op["out"]] = op["values"].get(str(row.get(op["column"])), row.get(op["column"]))
+            else:
+                raise ViewError(f"unknown derive op {op['op']!r}")
+    return rows
+
+
+def aggregate(rows: list[dict], spec: dict) -> list[dict]:
+    """One row per value of ``by``, with ``sum`` columns added up. A sum over rows that are
+    all missing stays missing, so "no data" is never shown as zero."""
+
+    by, cols = spec["by"], spec["sum"]
+    groups: dict[tuple, dict] = {}
+    for row in rows:
+        key = tuple(row.get(b) for b in by)
+        out = groups.setdefault(key, {**{b: row.get(b) for b in by}, **{c: None for c in cols}})
+        for c in cols:
+            value = to_number(row.get(c))
+            if isinstance(value, (int, float)):
+                out[c] = (out[c] or 0) + value
+    result = list(groups.values())
+    if spec.get("sort_desc"):
+        col = spec["sort_desc"]
+        result.sort(key=lambda r: -(r[col] if isinstance(r[col], (int, float)) else float("-inf")))
+    return result
+
+
+def melt(rows: list[dict], spec: dict) -> list[dict]:
+    """Wide to long: each column in ``columns`` becomes a row, labelled in ``name`` and
+    valued in ``value``, keeping the ``keep`` columns. Column order sets row order."""
+
+    out = []
+    for row in rows:
+        for col, label in spec["columns"].items():
+            out.append({**{k: row.get(k) for k in spec["keep"]}, spec["name"]: label, spec["value"]: row.get(col)})
+    return out
+
+
 def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Dataset:
     # "path" is one committed file, or a list of files with the same columns read as one table
     rels = spec["path"] if isinstance(spec["path"], list) else [spec["path"]]
@@ -255,25 +318,12 @@ def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Datase
             rows = [r for r in rows if str(r.get(rule["column"])) in keys]
         else:
             rows = [r for r in rows if matches(r, rule)]
-    for op in spec.get("derive", []):
-        for row in rows:
-            if op["op"] == "period":
-                row[op["out"]] = period_of(row, op)
-            elif op["op"] == "ratio":
-                num, den = to_number(row.get(op["num"])), to_number(row.get(op["den"]))
-                ok = isinstance(num, (int, float)) and isinstance(den, (int, float)) and den
-                row[op["out"]] = round(num / den, 4) if ok else None
-            elif op["op"] == "one_minus":
-                value = to_number(row.get(op["column"]))
-                row[op["out"]] = round(1 - value, 4) if isinstance(value, (int, float)) else None
-            elif op["op"] == "name":
-                row[op["out"]] = names(row[op["iso3"]])
-            elif op["op"] == "concat":
-                row[op["out"]] = op.get("sep", " ").join(str(row[c]) for c in op["columns"])
-            elif op["op"] == "rename":
-                row[op["out"]] = op["values"].get(str(row.get(op["column"])), row.get(op["column"]))
-            else:
-                raise ViewError(f"unknown derive op {op['op']!r}")
+    rows = apply_derive(rows, spec.get("derive", []), names)
+    if "aggregate" in spec:
+        rows = aggregate(rows, spec["aggregate"])
+    if "melt" in spec:
+        rows = melt(rows, spec["melt"])
+    rows = apply_derive(rows, spec.get("then_derive", []), names)
     columns = spec["columns"]
     for name in columns:
         if name.lower() in FORBIDDEN_KEYS:
@@ -317,6 +367,14 @@ def fmt(value, kind: str = "auto") -> str:
         return f"{value:,.0f}"
     if kind == "millions":
         return f"{value / 1e6:,.0f} million"
+    if kind == "usd_m":
+        if abs(value) < 0.5e6:
+            # a few thousand dollars, or a small net amount taken back, reads as nothing
+            return "under $1M" if value > 0 else "$0M"
+        sign = "-" if value < 0 else ""
+        return f"{sign}${abs(value) / 1e6:,.0f}M"
+    if kind == "change":
+        return f"{value * 100:+.0f}%"
     if kind.startswith("num"):
         places = int(kind[3:] or 2)
         return f"{value:,.{places}f}"
@@ -693,8 +751,9 @@ def render_table(spec: dict, data: Dataset, table_id: str) -> str:
     rows = list(data.rows)
     if "sort" in spec:
         key, reverse = spec["sort"].lstrip("-"), spec["sort"].startswith("-")
-        rows.sort(key=lambda r: (r[key] is None, r[key] if not isinstance(r[key], str) else r[key].lower()),
-                  reverse=reverse)
+        present = [r for r in rows if r[key] is not None]
+        present.sort(key=lambda r: r[key].lower() if isinstance(r[key], str) else r[key], reverse=reverse)
+        rows = present + [r for r in rows if r[key] is None]  # no data last, either way
     limit = spec.get("max_rows")
     cut = len(rows) - limit if limit and len(rows) > limit else 0
     rows = rows[:limit] if limit else rows
@@ -710,9 +769,10 @@ def render_table(spec: dict, data: Dataset, table_id: str) -> str:
             cells.append(f'<td{" class=num" if numeric else ""} data-sort="{esc(sort_value)}">{esc(fmt(value, c.get("format", "auto")))}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     filter_box = ""
+    example = next((r[c["col"]] for r in rows for c in cols if isinstance(r[c["col"]], str) and r[c["col"]]), "")
     if len(rows) > 10:
         filter_box = (f'<label class="filter">Filter rows <input type="search" data-table="{table_id}"'
-                      f' placeholder="e.g. Sudan"></label>')
+                      f' placeholder="e.g. {esc(example)}"></label>')
     note = f'<p class="note">Showing {len(rows)} of {len(rows) + cut} rows. Every row is in the download.</p>' if cut else ""
     caption = esc(spec.get("caption", ""))
     return (f'<figure class="table-figure"><figcaption><strong>{esc(spec["title"])}</strong> {caption}</figcaption>'

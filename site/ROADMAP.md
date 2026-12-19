@@ -97,6 +97,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 
 ## Next, from the 19 December session
 
-7. A page for the US aid channel ontology once its counts are committed as a table.
+7. Done 19 December: a US aid page from the ForeignAssistance.gov ledger (Asia-Pacific
+   obligations before and after the 2025 cuts), with reusable `aggregate`, `melt` and
+   `change` steps. Next: the channel statuses once they are a committed table.
 8. The China rows in the lookup, once the toolkit thread commits them; check the answer
    wording reads right for a country outside the crisis list.
