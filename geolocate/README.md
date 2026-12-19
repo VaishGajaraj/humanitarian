@@ -120,13 +120,14 @@ The second reads clues from each event's caption in the same table (plan committ
 before the run, [`results/README.md`](results/README.md) section 4).
 
 - 58% of the 527 captions name nothing a map holds ("Aftermath of shelling in Kyiv").
-- Where they do, the true spot was inside a candidate site 55% of the time; the rest
+- Where they do, the true spot was inside a candidate site 58% of the time; the rest
   of the time a clue was not mapped within 150 m of it (markets, memorials) or the
-  name did not match. Allowing one clue to be missing raised that from 36% to 69% for
+  name did not match. Allowing one clue to be missing raised that from 40% to 76% for
   captions with two or more clues.
-- In all, 6% of the 527 events were placed within 10 candidate sites, against 31% in
+- In all, 6.5% of the 527 events were placed within 10 candidate sites, against 31% in
   Kharkiv in the best-case test. Names (a mall, a street, a numbered school) did most
-  of that work: median 15 sites when found, against 75 for kinds alone.
+  of that work: median 13 sites when found, against 72 for kinds alone. (Rerun 19 Dec
+  2026 with the search radius fixed; before: 55%, 36% to 69%, 6%, 15 and 75.)
 
 ## Third test (17 Dec 2026): clues read from street photos by an image model
 
@@ -135,7 +136,7 @@ open CLIP model (optional extra: `pip install -e '.[image]'`). Tested on 110 str
 photos with known GPS from OpenStreetView-5M (plan committed before the run,
 [`results/README.md`](results/README.md) section 5):
 
-- 4.5% of photos ended within ten candidate sites of a 12 km box, against 24.5% with
+- 4.5% of photos ended within ten candidate sites of a 12 km box, against 25.5% with
   the clues a perfect reader would name and 0% for guessed clues.
 - Railways, water and industrial land were read far better than guessing; shops,
   hotels, stations and other signed places were never right.
