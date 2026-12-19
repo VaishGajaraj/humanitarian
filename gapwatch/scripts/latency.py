@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from gapwatch import boundaries, catalogue, latency, ledger  # noqa: E402
 from hcommon.events import Event, place_in_areas  # noqa: E402
 
-UCDP_NAMES = {"SDN": "Sudan", "UKR": "Ukraine", "MMR": "Myanmar (Burma)"}
+UCDP_NAMES = {"SDN": "Sudan", "UKR": "Ukraine", "MMR": "Myanmar (Burma)", "PHL": "Philippines"}
 HORIZON = 120
 
 
