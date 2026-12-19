@@ -138,6 +138,9 @@ counted got fewer than three passes a quarter. Critique:
     `world_merge` counted South Sudan twice.
 17. *Small islands read as 100% dark.* The Falklands and the Solomon Islands top the
     spell list on a handful of cells. They are kept, but they are not findings.
+    *Corrected 19 Dec 2026:* at Natural Earth's 10m outlines the Solomon Islands are 146
+    squares and still 97% dark in 2022 to 2024, so its spell is a finding, not an artefact
+    (`ledger/indopacific/README.md`).
 18. *Two archives, all 36 crisis countries (16 Dec).* One quarter in 1,116 disagrees
     by more than 10 points (Eritrea 2023 Q4). The single-archive worry behind entry 12
     is settled for the crisis list. The world list is still one archive; running it in

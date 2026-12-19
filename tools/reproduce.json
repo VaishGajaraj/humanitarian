@@ -7,9 +7,31 @@
       "command": "gapwatch ledger --watchlist gapwatch/data/watchlist.csv --areas SDN,TCD,LBY,SSD --from-year 2021 --to-year 2025 --local {local} --out {out}",
       "produces": "ledger.csv",
       "committed": "gapwatch/ledger/ledger.csv",
-      "keys": ["iso3", "year", "quarter"],
-      "where": {"iso3": ["SDN", "TCD", "LBY", "SSD"], "year": {"gte": 2021, "lte": 2025}},
-      "columns": {"share_below_minimum": {"abs": 0.03}, "passes": {"rel": 0.15}}
+      "keys": [
+        "iso3",
+        "year",
+        "quarter"
+      ],
+      "where": {
+        "iso3": [
+          "SDN",
+          "TCD",
+          "LBY",
+          "SSD"
+        ],
+        "year": {
+          "gte": 2021,
+          "lte": 2025
+        }
+      },
+      "columns": {
+        "share_below_minimum": {
+          "abs": 0.03
+        },
+        "passes": {
+          "rel": 0.15
+        }
+      }
     },
     {
       "id": "world-asia-pacific",
@@ -17,16 +39,84 @@
       "command": "gapwatch ledger --watchlist gapwatch/data/world_watchlist.csv --areas SLB,PRK,MNG --from-year 2021 --to-year 2025 --local {local} --out {out}",
       "produces": "ledger.csv",
       "committed": "gapwatch/ledger/world/ledger.csv",
-      "keys": ["iso3", "year", "quarter"],
-      "where": {"iso3": ["SLB", "PRK", "MNG"], "year": {"gte": 2021, "lte": 2025}},
-      "columns": {"share_below_minimum": {"abs": 0.03}, "passes": {"rel": 0.15}}
+      "keys": [
+        "iso3",
+        "year",
+        "quarter"
+      ],
+      "where": {
+        "iso3": [
+          "SLB",
+          "PRK",
+          "MNG"
+        ],
+        "year": {
+          "gte": 2021,
+          "lte": 2025
+        }
+      },
+      "columns": {
+        "share_below_minimum": {
+          "abs": 0.03
+        },
+        "passes": {
+          "rel": 0.15
+        }
+      }
+    },
+    {
+      "id": "indo-pacific-pacific-states",
+      "what": "Indo-Pacific ledger at 10m outlines, same archive: Guam, the Marshall Islands, Micronesia and Palau, 2019 to 2025.",
+      "command": "gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --areas GUM,MHL,FSM,PLW --from-year 2019 --to-year 2025 --outlines 10m --local {local} --out {out}",
+      "produces": "ledger.csv",
+      "committed": "gapwatch/ledger/indopacific/ledger.csv",
+      "keys": [
+        "iso3",
+        "year",
+        "quarter"
+      ],
+      "where": {
+        "iso3": [
+          "GUM",
+          "MHL",
+          "FSM",
+          "PLW"
+        ],
+        "year": {
+          "gte": 2019,
+          "lte": 2025
+        }
+      },
+      "columns": {
+        "share_below_minimum": {
+          "abs": 0.03
+        },
+        "passes": {
+          "rel": 0.15
+        }
+      }
     }
   ],
   "not_rerun": [
-    {"id": "second-archive", "why": "NASA's ASF catalogue is not reachable from the cloud machine these sessions run on; the quarterly gapwatch job counts it in GitHub's runners and compares the two archives there."},
-    {"id": "conflict-dark", "why": "Needs UCDP's event file in a git-ignored local/ folder first; rerun by hand on 17 Dec 2026 (gapwatch/VALIDATION.md), not wired here yet."},
-    {"id": "sudan-radar-auc and sudan-fire", "why": "Site footprints are kept out of the repository by rule, so the scores can only be rerun on a machine that holds them (sudan_radar/docs/critique.md lists the reruns owed)."},
-    {"id": "flight ledger", "why": "Rebuilt from adsb.lol's daily archive with adsb_ledger/scripts; not wired here yet."},
-    {"id": "climate, planted area, geolocate", "why": "Large downloads per run; each project's VALIDATION file records its last rerun. Parked in the 19 Dec 2026 plan."}
+    {
+      "id": "second-archive",
+      "why": "NASA's ASF catalogue is not reachable from the cloud machine these sessions run on; the quarterly gapwatch job counts it in GitHub's runners and compares the two archives there."
+    },
+    {
+      "id": "conflict-dark",
+      "why": "Needs UCDP's event file in a git-ignored local/ folder first; rerun by hand on 17 Dec 2026 (gapwatch/VALIDATION.md), not wired here yet."
+    },
+    {
+      "id": "sudan-radar-auc and sudan-fire",
+      "why": "Site footprints are kept out of the repository by rule, so the scores can only be rerun on a machine that holds them (sudan_radar/docs/critique.md lists the reruns owed)."
+    },
+    {
+      "id": "flight ledger",
+      "why": "Rebuilt from adsb.lol's daily archive with adsb_ledger/scripts; not wired here yet."
+    },
+    {
+      "id": "climate, planted area, geolocate",
+      "why": "Large downloads per run; each project's VALIDATION file records its last rerun. Parked in the 19 Dec 2026 plan."
+    }
   ]
 }

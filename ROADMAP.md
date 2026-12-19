@@ -44,6 +44,26 @@ This ranking sits above the older lists below where they differ.
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
     reels until item 2 lands, and new ontology types outside the aid layer.
 
+### Progress on the plan (19 December 2026)
+
+- **Item 1, reruns:** `tools/reproduce.py` and a monthly workflow rerun named ledger tables
+  from the live archive (PR 157). Three checks so far, all matching on 19 Dec. The code
+  review's own reruns stay with that session.
+- **Item 3, Indo-Pacific watch:** `gapwatch ledger --outlines 10m` and a 44-place watchlist
+  (PR 157); results in `gapwatch/ledger/indopacific/`. Five Pacific states (Marshall Islands,
+  Tuvalu, Nauru, Niue, Cook Islands) had no free radar scene in 30 or 31 of 31 quarters; Guam
+  and Micronesia went fully dark in 2022 to 2024. Direction 4 (plan against archive) is
+  closed for 2022 to 2024: ESA's page keeps no plans from those years
+  (`gapwatch/ledger/plans/README.md`). Next: first-image latency (direction 5) and the
+  NASA archive for these places.
+- **Item 4, sea ledger:** `gapwatch/ledger/sea/` (PR 162). About half the South China Sea and
+  79% of the Spratly area below three passes a quarter in every period since 2019; North Sea
+  control never dark. Next: more zones (Strait of Malacca, Andaman Sea, Bashi Channel) and
+  the NASA archive.
+- **Item 8, access ledger:** a checked dataset with region and kind tags (PR 160); Japan and
+  South Korea rows added. Next: more Indo-Pacific rules.
+- **Item 6, Sudan fire bias:** waits on the Sentinel-2 image host.
+
 ## Frame (16 December 2026)
 
 The repository's purpose and standard of evidence are now stated in `MANIFESTO.md`:
