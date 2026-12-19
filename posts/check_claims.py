@@ -145,6 +145,18 @@ def check(path: Path) -> list[Problem]:
 BOLD = re.compile(r"\*\*(.+?)\*\*", re.S)
 
 
+def _is_item_name(paragraph: str, bold: str) -> bool:
+    """True when the bold text opens a list item as its name: followed by a colon or a
+    dash ("- **Libya (2024 Q3)**: ..."), or short enough to be a heading (six words or
+    fewer, "- **Sentinel-1 priority after 1B (item 18).** ..."). A longer bold sentence
+    opening an item ("- **Sudan's worst quarter left 91% of its land dark.**") is a
+    finding."""
+    opens = r"^\s*(?:[-*]|\d+\.)\s+\*\*" + re.escape(bold) + r"\*\*"
+    if re.search(opens + r"\s*[:\u2013\u2014-]", paragraph, flags=re.M):
+        return True
+    return re.search(opens, paragraph, flags=re.M) is not None and len(bold.split()) <= 6
+
+
 def check_findings(path: Path) -> list[Problem]:
     """The headline rule for READMEs: bold findings with figures carry a label."""
     text = _blank_comments(path.read_text(encoding="utf-8"))
@@ -152,8 +164,10 @@ def check_findings(path: Path) -> list[Problem]:
     for line, paragraph in paragraphs(text):
         if skip(paragraph):
             continue
-        prose = re.sub(r"^\s*(?:[-*]|\d+\.)\s+\*\*.+?\*\*", " ", paragraph, flags=re.M)  # list-item names
-        bold = [b for b in BOLD.findall(prose) if figures(b) and not b.rstrip().endswith(":")]
+        # A list item's bold name ("- **Sudan:** ...") is a name, not a finding; a bold
+        # sentence that opens a list item is still a finding and needs its label.
+        bold = [b for b in BOLD.findall(paragraph) if figures(b) and not b.rstrip().endswith(":")
+                and not _is_item_name(paragraph, b)]
         labels = [m.group(1).strip() for m in LABEL.finditer(paragraph)]
         if bold and not any(l.split()[0].strip(",;:").lower() in LABELS for l in labels):
             problems.append(Problem(str(path), line, "finding",
