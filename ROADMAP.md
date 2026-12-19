@@ -488,10 +488,11 @@ Next for 2b, in order:
 - **Question.** For each reported attack on a settlement, which sources report it, what
   evidence each rests on, and what label it earns.
 - **Why.** It makes this work checkable, gives the radar study cleaner ground truth, and
-  shows a reader why something is called confirmed. Verification toolkits and standards
-  already exist (confirmed; for example the Berkeley Protocol and open-source verification
-  checklists), as do monitors' own databases, so this is built not to be first but as a
-  small, open format and checker the other avenues depend on.
+  shows a reader why something is called confirmed.
+- **What exists (confirmed).** Verification toolkits and standards (for example the
+  Berkeley Protocol and open-source verification checklists), and monitors' own
+  databases. So this is built not to be first but as a small, open format and checker
+  that the other avenues depend on.
 - **Safety.** Locality-level only; no coordinates; sources linked, not copied.
 - **First piece, for my own writing (16 December 2026).** `posts/check_claims.py` fails
   the automatic checks (CI) when a draft states a figure without a label, uses a label
