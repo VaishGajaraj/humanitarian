@@ -18,6 +18,9 @@ Labels:
 
 ## 1. The ledger
 
+The table below is generated from `data/entries.csv`, which also tags each row by region and kind. Edit the CSV, then run `python access_ledger/scripts/ledger_tool.py render`; CI fails if the two differ or a row breaks the rules in that script (empty field, unlabelled, quote over 25 words, no source address).
+
+<!-- ledger:start -->
 | # | Date | Actor | What was restricted, delayed or deprioritised | Short quote | Source | Label |
 |---|------|-------|-----------------------------------------------|-------------|--------|-------|
 | 1 | 1996 (NDAA for FY1997, Sec. 1064, Public Law 104-201) | US Congress (Kyl-Bingaman Amendment) | US licences to collect or disseminate imagery of Israel, and federal declassification of such imagery, allowed only if no more detailed than what commercial sources sell. | "only if such imagery is no more detailed or precise than satellite imagery" | https://irp.fas.org/congress/1996_cr/h960730r.htm (Congressional Record text of the amendment; enacted as Public Law 104-201, section 1064) | confirmed |
@@ -57,8 +60,11 @@ Labels:
 | 28 | 2022-04-20 | Google | Google blurs some military facilities in some countries at government request; denied having changed blurring over Russia. | "blurring changes" (Google press office, via PolitiFact) | https://politifact.com/factchecks/2022/apr/20/facebook-posts/google-maps-did-not-change-blurring-settings-revea/ | likely |
 | 29 | August 2026 (per FAS, 2026-09-22) | Google, South Korea | Google reportedly agreed to blur South Korean military sites (incl. historical imagery) to gain map-data approval; France and Belgium earlier requested blurring. | "offering to blur South Korean sites" | https://fas.org/publication/excessive-military-secrecy-on-google-earth/ | likely |
 | 30 | 2026-05-08 (inferred: CJR, dated 11 May, says "On Friday") | US government (agency not named by CJR) | Sanctions on three Chinese firms for providing satellite imagery to Iran; CJR names one, MizarVision. CJR also reports, citing other outlets, that Iran received imagery from China. | "On Friday, the US imposed sanctions on three Chinese firms for providing satellite imagery to Iran." | https://cjr.org/feature/blind-spots-satellite-osint-open-source-middle-east-iran-blackout-planet-labs-vantor-maxar.php | likely (reported by CJR; the sanctions notice itself not read) |
+| 31 | 2016-11 (Act No. 77 of 2016); guidelines 2017-12-29 | Japan, Cabinet Office (National Space Policy Secretariat) | Satellite remote sensing data above set accuracies (optical 2 m, radar 3 m within five years of recording) may go only to certified or licensed handlers, by encrypted delivery; the Prime Minister may order a holder to stop providing specified data. | Paraphrase of the thresholds in the 2017 guidelines; the guidelines' own words: "For handling SRS Data, appropriate management according to data categories is necessary." | https://www8.cao.go.jp/space/english/rs/rs_guideline.pdf (Cabinet Office English guidelines, read 2026-12-19) | confirmed |
+| 32 | 2026-02-27 | South Korea (inter-ministry consultative body), Google | Conditional approval for Google to export 1:5,000 map data: military and security facilities erased, coordinates removed, processing on servers in Korea, edited map approved by the government before export. Follows row 29. | "Noncompliance with those conditions, the government said, will result in a halt to the map's provision." | https://www.koreatimes.co.kr/business/companies/20260227/korea-conditionally-approves-google-request-to-export-map-data (read 2026-12-19, stored copy) | likely (one newspaper reporting the government decision; the decision text was not read) |
+<!-- ledger:end -->
 
-Not found in what I could read: any specific Planet restriction policy on Ukraine imagery in 2022 (the only Planet Ukraine page read, a 2022-08-18 press release, describes heritage mapping, not a restriction). Japan's 2016 Remote Sensing Act could not be read (see Unreachable).
+Not found in what I could read: any specific Planet restriction policy on Ukraine imagery in 2022 (the only Planet Ukraine page read, a 2022-08-18 press release, describes heritage mapping, not a restriction). Japan's 2016 Remote Sensing Act could not be read on 16 December (row 31 was added on 19 December from the Cabinet Office's English guidelines instead) (see Unreachable).
 
 ## 2. What the record shows
 
@@ -148,6 +154,11 @@ All read on 2026-12-16 through the web fetch tool. Some answers came from the to
 - https://docs.asf.alaska.edu/api/basics/
 - https://docs.planet.com/develop/apis/data/item-search/
 - https://developers.maxar.com/docs/discovery/guides/discovery-guide
+
+Added 2026-12-19:
+
+- https://www8.cao.go.jp/space/english/rs/rs_guideline.pdf
+- https://www.koreatimes.co.kr/business/companies/20260227/korea-conditionally-approves-google-request-to-export-map-data (stored copy)
 
 ## Unreachable
 
