@@ -54,7 +54,9 @@ def fetch_footprints(box, start: date, end: date, *, transport=_default_transpor
     items = []
     for _ in range(max_pages):
         page = json.loads(transport(STAC_SEARCH_URL, json.dumps(body).encode("utf-8")))
-        for feature in page.get("features", []):
+        if "features" not in page:  # an error body, not an empty answer: never save it as zero frames
+            raise RuntimeError(f"the catalogue answered without a feature list: {str(page)[:120]}")
+        for feature in page["features"]:
             props = feature["properties"]
             items.append({
                 "day": (props.get("datetime") or props.get("start_datetime"))[:10],
@@ -119,7 +121,8 @@ def summarise(counts: list[int], *, min_passes: int) -> dict:
 def _load_year(folder: Path, year: int) -> list[dict]:
     items: list[dict] = []
     for path in sorted(folder.glob(f"{GRD}_{year}_*.json")):
-        items.extend(json.loads(path.read_text(encoding="utf-8")))
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        items.extend(saved["items"] if isinstance(saved, dict) else saved)
     return items
 
 
@@ -154,8 +157,17 @@ def main(argv: list[str] | None = None, *, transport=_default_transport) -> int:
                 if start > end:
                     continue
                 path = folder / f"{GRD}_{year}_h{half}.json"
-                if not path.exists():
-                    path.write_text(json.dumps(fetch_footprints(args.box, start, end, transport=transport)), encoding="utf-8")
+                # Reuse a saved half-year only if it was fetched to the same end date: one
+                # cut short by an earlier --through would otherwise read as missing images.
+                if path.exists():
+                    saved = json.loads(path.read_text(encoding="utf-8"))
+                    if isinstance(saved, dict) and saved.get("through") == end.isoformat():
+                        continue
+                    if not isinstance(saved, dict) and args.through is None:
+                        continue  # saved before 19 Dec 2026, whole half-years only
+                path.write_text(json.dumps({"through": end.isoformat(),
+                                            "items": fetch_footprints(args.box, start, end, transport=transport)}),
+                                encoding="utf-8")
         print(json.dumps({"saved_to_local": True, "years": args.years}))
         return 0
 

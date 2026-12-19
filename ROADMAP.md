@@ -65,6 +65,17 @@ This ranking sits above the older lists below where they differ.
 - **Item 8, access ledger:** a checked dataset with region and kind tags (PR 160); Japan and
   South Korea rows added. Next: more Indo-Pacific rules.
 - **Item 6, Sudan fire bias:** waits on the Sentinel-2 image host.
+- **Later the same day:** first-image latency for the Philippines (radar 2 to 5 days, optical
+  8 to 37; PR 172), sea passes fixed (PR 173), a quarterly coverage watch for the
+  Indo-Pacific list and sea zones (PR 178; first run: Luzon Strait went dark in 2026 Q3),
+  critique entries 48 to 51 (PR 171).
+- **Item 7, radio occultation (sized, not started):** COSMIC-2 level-1b files are in the open
+  AWS bucket, but one day is several thousand files of about 2.4 MB each (1,000 files on
+  15 January 2024 came to 2.4 GB), so a per-country-quarter sample means tens of GB. Doing
+  it here needs byte-range reads of the amplitude variable only, or a run on a machine with
+  room for the downloads. Yizengaw (2024) already maps COSMIC-2 interference over Sudan,
+  Libya and Mali, so the new part would be the join with the flight ledger, not the map.
+
 
 ## Frame (16 December 2026)
 

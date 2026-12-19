@@ -34,15 +34,28 @@ three-pass line (`docs/critique.md` item 44).
 | 2025 Q2 | 3.2% | 4.4 million km² | 2 |
 | 2025 Q3 | 0.7% | 0.9 million km² | 0 |
 
-(Code review, 19 Dec 2026: these shares count 0.25 degree squares alike. Weighed by the
-land in each square, Russia reads 65 to 66% dark in 2022 and Canada 17 to 25%, and those
-two add about a point to 2022 Q1's share, so the table is, if anything, low. The table
-stands until the world ledger is rerun with the new area columns; see
-`../../VALIDATION.md`.)
+**Weighed by land, not by grid square, the share is about a point higher: 22% to 27%
+by quarter, 24.2% on average over the 13 quarters (23.5% by square).**
+[confirmed for this archive] The table above counts each 0.25 degree square alike; squares shrink
+toward the poles and border squares hold only part of a country. Rerun on 19 Dec 2026
+(code review) over all 176 countries on the live archive: every square share came out
+identical to the committed ledgers, and the land-weighted shares are in the
+`area_share_below_minimum` column of `ledger.csv` and `../ledger.csv`, with the world
+total in `global_by_area.csv` (rebuild it with `scripts/global_share.py`).
+
+| Quarter | By square (above) | By land |
+|---|---|---|
+| 2022 Q1 | 25.5%, 34.4 million km², 26 countries | 26.5%, 35.8 million km², 27 countries |
+| 2023 Q4 | 23.5% | 24.1% |
+| 2025 Q1 | 21.2% | 22.0% |
+
+The rise comes mostly from Russia and Canada, whose dark land lies in their larger,
+southern squares; Canada crosses 25% (20.8% by square, 25.2% by land). The second
+archive (NASA's ASF) moves less: 28.0% to 28.2% in 2022 Q1 (175 countries).
 
 Russia is about a third of that dark area: 60 to 64% of the country got fewer than
 three passes a quarter for 13 quarters, from 2022 Q1 to 2025 Q1, against 3 to 4% in
-2021. Moscow kept coverage; Novosibirsk, Russia's third city, had none from 2022 to
+2021 (64 to 67% weighed by land; 19 Dec 2026). Moscow kept coverage; Novosibirsk, Russia's third city, had none from 2022 to
 2024 in either archive. Russia's gap starts in the quarter that both Sentinel-1B died
 and Russia invaded Ukraine, so the archive alone cannot say which mattered; one
 analysis calls Russia's blank "a political gap, not operational" [unverified; Earth

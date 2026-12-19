@@ -59,3 +59,27 @@ def test_footprints_must_stay_local(tmp_path):
     gap = _load()
     with pytest.raises(SystemExit):
         gap.main(["count", "--box", "0,0,1,1", "--years", "2022", "--dir", str(tmp_path)])
+
+
+def test_a_half_year_cut_short_is_fetched_again_and_an_error_body_is_not_zero(tmp_path):
+    gap = _load()
+    folder = tmp_path / "local"
+    calls = []
+
+    def transport(url, body):
+        calls.append(json.loads(body)["datetime"])
+        return json.dumps({"features": [], "links": []}).encode()
+
+    box = "--box=" + ",".join(map(str, BOX))
+    assert gap.main(["fetch", box, "--years", "2022", "--through", "2022-03-31", "--out", str(folder)],
+                    transport=transport) == 0
+    assert len(calls) == 1 and calls[0].endswith("2022-03-31T23:59:59Z")
+    # the full year now: the first half is fetched again to 30 June, the second half once
+    assert gap.main(["fetch", box, "--years", "2022", "--out", str(folder)], transport=transport) == 0
+    assert len(calls) == 3 and calls[1].endswith("2022-06-30T23:59:59Z")
+    # and nothing more the next time
+    assert gap.main(["fetch", box, "--years", "2022", "--out", str(folder)], transport=transport) == 0
+    assert len(calls) == 3
+    with pytest.raises(RuntimeError):
+        gap.fetch_footprints(BOX, gap.date(2023, 1, 1), gap.date(2023, 6, 30),
+                             transport=lambda url, body: json.dumps({"code": "error"}).encode())

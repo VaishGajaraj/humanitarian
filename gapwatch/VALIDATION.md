@@ -97,6 +97,31 @@ sites are unknown]. The step test's failure is not explained by June razings amo
 flagged sites. Recorded in `sudan_radar/docs/critique.md`. Counts only; per-site dates stay
 in the git-ignored `local/` folder.
 
+## Full rerun by land area, 19 December 2026
+
+The crisis ledger (36 countries) and the world ledger (140 countries, six parts) were
+rerun from 2019 on the live Planetary Computer archive with the area columns, on
+GitHub Actions (runs 50437463372 and 50437461357; read back through the new
+`ledger-print` job). [confirmed for this archive]
+
+- **Same data:** every one of the 1,116 crisis and 4,340 world country-quarter square
+  shares came out identical to the committed ledgers, and `scripts/global_share.py`
+  rebuilds `ledger/world/global.csv` from them byte for byte. Only the pass counts moved,
+  in 6 crisis and 349 world rows (for example Argentina 2019 Q2, 277 to 254), with no
+  share changing; the archive's scene list has changed since 16 Dec. The committed pass
+  counts are kept.
+- **By land:** 2022 Q1 26.5% of the world's land dark (35.8 million km², 27 countries at
+  least 25%), against 25.5% by square; 24.2% on average over 2022 Q1 to 2025 Q1, against
+  23.5%. Russia 64 to 67% by land (60 to 64% by square). Canada crosses 25% in 2022 Q1
+  (25.2%, 20.8% by square). NASA's archive moves less: 28.0% to 28.2% in 2022 Q1.
+- **Crisis countries:** at most 3 points (Libya 70% to 73%); Sudan's worst quarter 92%
+  by land (91% by square). No crisis country-quarter crosses the 25% line, so the seven
+  dark spells are unchanged.
+
+The area columns are now in `ledger/ledger.csv` and `ledger/world/ledger.csv`; the world
+total by land is `ledger/world/global_by_area.csv`. The published tables by square stay,
+with the land figures beside them.
+
 ## Code review, 19 December 2026
 
 **"Share of land" counted grid squares, not land.** The ledger's `share_below_minimum` is
