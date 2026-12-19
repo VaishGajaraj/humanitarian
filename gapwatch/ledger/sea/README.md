@@ -24,7 +24,7 @@ the Paracels 98% to 100%. [confirmed for this archive]
 **The North Sea, the control, was never dark in any quarter.** [confirmed for this archive]
 
 **When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% to
-99%; around Guam, already 73%, it reached 90%.** Counting the five zones added later, the Korea
+99%; around Guam, already 73%, it reached 90%.** [confirmed for this archive] Counting the five zones added later, the Korea
 Strait (4% to 41%), the Sea of Japan (19% to 52%) and the East China Sea (46% to 66%) rose more
 than Guam's waters. (Corrected 19 December 2026: this line said Guam and the Solomon Islands
 lost the most.)
