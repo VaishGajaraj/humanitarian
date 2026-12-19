@@ -1,17 +1,17 @@
 # Restart briefs
 
-One page per place, generated from the graph by `python -m hontology briefs aid_rebuild/briefs`
-(or `python -m hontology brief PHL` for any place with aid channels). They are written for allied
-and partner policy staff who want to know, for one country: how much US aid there was before the
-2025 cuts, what is still paid for in FY2026, which channels two fixed rules point to as starting
-points, what happened in order, what other donors did, the lessons that bear on it, the closest
-past cases, and what is not settled.
+In 2025 the US cut most of its foreign aid. Each file here is one page about one country:
+how much US aid it got before and after the cuts, which US programs are still paid for,
+which of those could be a starting point if the US wanted to rebuild, what happened in
+order, what other countries gave, lessons from past cases, and what is still unsure.
 
-The briefs recommend nothing on their own authority. The two rules are written out in
-`ontology/src/hontology/aidbrief.py` with the lessons and ledger finding they come from, and
-every figure and claim carries its id back to `aid_rebuild/data` or `aid_rebuild/fa_ledger`.
-A test fails if a committed brief no longer matches what the generator writes, so rerun the
-command after any data change.
+A program builds every page from the data in `aid_rebuild/`. It adds no numbers of its own.
+The pages give no advice. They pick starting points with two fixed rules, written out in
+`ontology/src/hontology/aidbrief.py`. Every claim has an id that leads to its source.
 
-Places: the six largest cuts (Philippines, Bangladesh, Nepal, Burma, Sri Lanka, Indonesia),
-Vietnam and Cambodia, and Samoa and Tonga, where the Peace Corps is the live US channel.
+Countries: the six with the biggest cuts (Philippines, Bangladesh, Nepal, Burma, Sri Lanka,
+Indonesia), plus Vietnam and Cambodia (war clean-up programs and past restarts), plus Samoa
+and Tonga (the Peace Corps is the main US program still running there).
+
+To rebuild the pages after the data changes: `python -m hontology briefs aid_rebuild/briefs`.
+A test fails if a page is out of date. For any other country: `python -m hontology brief PHL`.

@@ -194,7 +194,7 @@ def test_brief_figures_come_from_the_ledger(g):
     text = aidbrief.brief(g, "NPL", ROOT)
     live = aid.live_channels(ROOT, "NPL")
     mcc = [r for r in live if r["managing_agency"] == "MCC"]
-    assert mcc and f"Millennium Challenge Corporation: {mcc[0]['us_category']} ({aidbrief.acts(mcc[0]['activities_fy2026'])})" in text
+    assert mcc and f"Millennium Challenge Corporation: {aidbrief.area_word(mcc[0]['us_category'])} ({aidbrief.acts(mcc[0]['activities_fy2026'])})" in text
     tot = aid.rebuild_dossier(g, "NPL", ROOT)["us_obligations_measured"]
     assert aidbrief.money(tot["obl_base"]) in text and aidbrief.money(tot["obl_2025"]) in text
     assert aidbrief.money(-6e6) == "-$6.0M" and aidbrief.money(231e6) == "$231M"
@@ -202,7 +202,7 @@ def test_brief_figures_come_from_the_ledger(g):
 
 def test_brief_without_matched_lessons_says_so(g):
     text = aidbrief.brief(g, "TON", ROOT)
-    assert "no lesson is matched to this place" in text
+    assert "No lesson is linked to this place yet" in text
 
 
 def _section(text, start):
@@ -215,8 +215,9 @@ def test_brief_rules_list_exactly_the_qualifying_ledger_rows(g):
         live = aid.live_channels(ROOT, area)
         r1 = [r for r in live if r["us_category"] in aidbrief.RULE1_SECTORS and r["partner_category"] in aidbrief.RULE1_PARTNERS]
         r2 = [r for r in live if r["managing_agency"] in aidbrief.RULE2_AGENCIES]
-        assert len(_section(text, "Rule 1,")) == len(r1), area
-        assert len(_section(text, "Rule 2,")) == len(r2), area
+        listed = lambda rule: [l for l in _section(text, rule) if l != "- None found here."]
+        assert len(listed("Rule 1:")) == len(r1), area
+        assert len(listed("Rule 2:")) == len(r2), area
 
 
 def test_brief_sector_table_adds_up_to_the_headline(g):
