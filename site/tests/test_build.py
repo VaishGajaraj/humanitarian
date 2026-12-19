@@ -324,3 +324,11 @@ def test_dataset_from_a_report_table(repo):
         build.load_dataset({**spec, "table": "Missing"}, build.Names(), {})
     with pytest.raises(build.ViewError, match="table"):
         build.load_dataset({k: val for k, val in spec.items() if k != "table"}, build.Names(), {})
+
+
+def test_json_table_keyed_by_name_and_fall_format(repo):
+    (repo / "t.json").write_text('{"tests": {"a": {"n": 3}, "b": {"n": 5}}}', encoding="utf-8")
+    spec = {"id": "d", "path": "t.json", "records": "tests", "columns": ["key", "n"]}
+    data = build.load_dataset(spec, build.Names(), {})
+    assert data.rows == [{"key": "a", "n": 3}, {"key": "b", "n": 5}]
+    assert build.fmt(-0.396, "fall") == "40%" and build.fmt(0.12, "fall") == "-12%"

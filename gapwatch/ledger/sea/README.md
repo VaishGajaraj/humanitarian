@@ -19,11 +19,15 @@ collection, read on 19 December 2026. Counts per zone and quarter only.
 before the 2022 satellite loss.** About half of its sea squares had fewer than three passes
 in a quarter in every period: 53% on average in 2019 to 2021, 52% in 2022 to 2024 and 50% from
 2025 Q3 to 2026 Q3. Around the Spratly Islands it was 79% in each of those periods, and around
-the Paracels 98 to 100%. [confirmed for this archive]
+the Paracels 98% to 100%. [confirmed for this archive]
 
 **The North Sea, the control, was never dark in any quarter.** [confirmed for this archive]
 
-**Waters around US territories and Pacific partners lost the most when Sentinel-1B failed.**
+**When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% to
+99%; around Guam, already 73%, it reached 90%.** [confirmed for this archive] Counting the five zones added later, the Korea
+Strait (4% to 41%), the Sea of Japan (19% to 52%) and the East China Sea (46% to 66%) rose more
+than Guam's waters. (Corrected 19 December 2026: this line said Guam and the Solomon Islands
+lost the most.)
 
 | Zone | 2019 to 2021 | 2022 to 2024 | 2025 Q3 to 2026 Q3 |
 |---|---|---|---|

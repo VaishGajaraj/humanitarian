@@ -159,6 +159,9 @@ def to_number(text):
 def json_records(value, dotted: str):
     for part in dotted.split(".") if dotted else []:
         value = value[part]
+    if isinstance(value, dict) and value and all(isinstance(v, dict) for v in value.values()):
+        # a table keyed by name, such as test results: one row per entry, its name as "key"
+        return [{"key": k, **v} for k, v in value.items()]
     if not isinstance(value, list):
         raise ViewError(f"records path {dotted!r} is not a list")
     return value
@@ -396,6 +399,9 @@ def fmt(value, kind: str = "auto") -> str:
         return f"{sign}${abs(value) / 1e6:,.0f}M"
     if kind == "change":
         return f"{value * 100:+.0f}%"
+    if kind == "fall":
+        # a fall written as words say it ("fell 40%"); a rise would show as "-12%" and match nothing
+        return f"{-value * 100:.0f}%"
     if kind.startswith("num"):
         places = int(kind[3:] or 2)
         return f"{value:,.{places}f}"

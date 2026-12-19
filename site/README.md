@@ -73,7 +73,8 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 
 - `path`: one CSV or JSON file, or a list of files with the same columns read as one table,
   or a committed Markdown report with `table` naming the heading above the table to read.
-  For JSON, `records` names the list to read (dotted path).
+  For JSON, `records` names the list to read (dotted path); a table keyed by name (an object of
+  objects) reads as one row per entry, with its name in `key`.
 - `filter`: `equals`, `not_equals`, `in`, `not_in`, `gt`, `gte`, `lt`, `lte`, or `in_dataset`
   (keep rows whose value appears in an earlier dataset).
 - `derive`: `period` (from `year` and `quarter` columns, or `from` a "2024Q1" style
@@ -96,7 +97,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 `count_distinct`. In `where`, a plain value must be equal, a list means any of these, and a
 rule such as `{"lte": 2021}` is read like a dataset filter. `"ratio": {"num": ..., "den": ...,
 "by": ...}` groups the rows by `by`, takes sum(num) / sum(den) in each group, and `agg` (`min`,
-`max`, `mean` or `median`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `usd_m` ($3,877M), `change` (-42%), `num2` (any number of places), `signed4` (any number of places, with its sign), `text`
+`max`, `mean` or `median`) picks among the groups, as for an area-weighted share per quarter. `format` is `pct`, `pct1`, `int`, `millions`, `usd_m` ($3,877M), `change` (-42%), `fall` (a negative change written as a fall: -0.42 shows as 42%), `num2` (any number of places), `signed4` (any number of places, with its sign), `text`
 or `auto`.
 
 ### Charts
