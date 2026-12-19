@@ -83,10 +83,14 @@ unlabelled findings and numbers that are not in the cited documents.
 2. Done 17 December: dated notices for corrected or retired findings. Done 19 December:
    the build flags pages whose cited documents changed after them.
 3. Pages for the planted-area test and the access ledger when their results are committed.
+   The access ledger's committed results include a Gaza area, which this channel keeps
+   out of new work, so its page waits until those rows can be left out by rule.
 4. Done 19 December: the lookup, the map's quarter and table sorts are kept in the page
    address (`#q1=2023-Q1&s-<table>=2d`), tested in the browser check.
 5. Done 17 December: downloads link each full file once.
-6. A committed, position-free summary for the Sudan fire check, then a chart for it.
+6. Done 19 December: the Sudan fire page charts the flag shares straight from the table in
+   `sudan_radar/docs/fire_flags.md` (views can now read a table under a heading in a
+   committed report, `hcommon.mdtable`), so no second copy of the numbers is kept.
 
 ## From the repo-wide plan (19 December 2026)
 
@@ -105,3 +109,5 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 9. Done 19 December: a sea coverage page from the maritime ledger (17 Indo-Pacific zones and
    a North Sea control). Row labels on grids and bar charts now size to the longest name;
    long names such as "Central African Republic" were cut off at the left edge before.
+10. Done 19 December: the crisis page gives Sudan's worst quarter by land as well (92%),
+    after the land-area rerun flagged it as stale.

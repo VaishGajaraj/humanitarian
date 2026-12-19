@@ -44,6 +44,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 sys.path.insert(0, str(ROOT / "common" / "src"))
+from hcommon.mdtable import table_after  # noqa: E402
 from hcommon.safety import FORBIDDEN_KEYS, assert_no_coordinates_in_text  # noqa: E402
 
 LABELS = ("confirmed", "likely", "unverified")
@@ -230,7 +231,8 @@ class Names:
         return self.names.get(code, code)
 
 
-DERIVE_OPS = ("period", "ratio", "change", "one_minus", "name", "concat", "rename")
+DERIVE_OPS = ("period", "ratio", "change", "one_minus", "name", "concat", "rename", "split", "first_number")
+FIRST_NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 
 def apply_derive(rows: list[dict], ops: list[dict], names) -> list[dict]:
@@ -248,6 +250,15 @@ def apply_derive(rows: list[dict], ops: list[dict], names) -> list[dict]:
                 old, new = to_number(row.get(op["from"])), to_number(row.get(op["to"]))
                 ok = isinstance(old, (int, float)) and isinstance(new, (int, float)) and old
                 row[op["out"]] = round(new / old - 1, 4) if ok else None
+            elif op["op"] == "split":
+                parts = [x.strip() for x in str(row.get(op["column"], "")).split(op.get("sep", ","), len(op["out"]) - 1)]
+                if len(parts) != len(op["out"]):
+                    raise ViewError(f"split: {row.get(op['column'])!r} does not have {len(op['out'])} parts")
+                row.update(zip(op["out"], parts))
+            elif op["op"] == "first_number":
+                # "23 (56%)" -> 23: the count in a report cell that also shows its share
+                m = FIRST_NUMBER.search(str(row.get(op["column"], "")))
+                row[op["out"]] = to_number(m.group(0).replace(",", "")) if m else None
             elif op["op"] == "one_minus":
                 value = to_number(row.get(op["column"]))
                 row[op["out"]] = round(1 - value, 4) if isinstance(value, (int, float)) else None
@@ -305,7 +316,15 @@ def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Datase
         if git("ls-files", "--error-unmatch", one) == "" and (ROOT / ".git").exists():
             raise ViewError(f"{one} is not tracked by git; only committed results go on the site")
         text = path.read_text(encoding="utf-8")
-        if path.suffix == ".json":
+        if path.suffix == ".md":
+            # a table already written up in a committed report, found by its heading
+            if "table" not in spec:
+                raise ViewError(f"{one}: a Markdown source needs \"table\", the heading above it")
+            try:
+                rows += table_after(text, spec["table"])
+            except (KeyError, ValueError) as exc:
+                raise ViewError(f"{one}: {exc}") from exc
+        elif path.suffix == ".json":
             rows += [dict(r) for r in json_records(json.loads(text), spec.get("records", ""))]
         else:
             lines = [line for line in text.splitlines() if not line.startswith("#")]

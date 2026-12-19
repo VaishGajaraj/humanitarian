@@ -304,3 +304,19 @@ def test_row_labels_get_room_for_the_longest_name():
     assert build.label_width({}, ["Guam and Northern Marianas waters"], 150) >= 7 * 33
     assert build.label_width({}, ["Chad"], 150) == 150
     assert build.label_width({"label_width": 90}, ["Guam and Northern Marianas waters"], 150) == 90
+
+
+def test_dataset_from_a_report_table(repo):
+    (repo / "r.md").write_text("# R\n\n## The numbers\n\n| Set | Places | Flagged |\n|---|---:|---|\n"
+                               "| North, burned | 41 | 23 (56%) |\n| North, shifted 5 km | 164 | 18 (11%) |\n", encoding="utf-8")
+    spec = {"id": "d", "path": "r.md", "table": "The numbers",
+            "derive": [{"op": "split", "column": "Set", "out": ["area", "kind"]},
+                       {"op": "first_number", "out": "flagged", "column": "Flagged"},
+                       {"op": "ratio", "out": "share", "num": "flagged", "den": "Places"}],
+            "columns": ["area", "kind", "flagged", "share"]}
+    rows = build.load_dataset(spec, build.Names(), {}).rows
+    assert rows[0] == {"area": "North", "kind": "burned", "flagged": 23, "share": 0.561}
+    with pytest.raises(build.ViewError, match="heading"):
+        build.load_dataset({**spec, "table": "Missing"}, build.Names(), {})
+    with pytest.raises(build.ViewError, match="table"):
+        build.load_dataset({k: val for k, val in spec.items() if k != "table"}, build.Names(), {})

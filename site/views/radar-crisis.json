@@ -11,11 +11,13 @@
     "scope": "in two archives",
     "from": "gapwatch/ledger/README.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "Dark means fewer than three passes in a quarter over a cell of 0.25 degrees. It does not mean nothing happened there, and it says nothing about commercial satellites.",
     "Country level only. The ledger stores no positions.",
     "The watchlist is INFORM Severity, June 2026, High or Very High, so a country that was in crisis earlier but not in June 2026 is not here.",
-    "The two archives disagree by more than 10 points in one of 1,116 country-quarters (Eritrea, 2023 Q4)."
+    "The two archives disagree by more than 10 points in one of 1,116 country-quarters (Eritrea, 2023 Q4).",
+    "Shares count each 0.25 degree square alike. Weighed by the land in each square, Sudan's worst quarter reads 92% rather than 91%, and no dark spell changes."
   ],
   "datasets": [
     {
