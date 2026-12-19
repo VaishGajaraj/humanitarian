@@ -35,6 +35,7 @@ SOURCE_ALIASES: dict[str, list[str]] = {
     "NASA Alaska Satellite Facility catalogue (NISAR)": ["asf-nisar"],
     "Natural Earth populated places": ["natural-earth-populated-places"],
     "Published investigations, read and logged in this repository": ["@rows"],
+    "ForeignAssistance.gov, US Department of State (constant 2025 dollars)": ["foreignassistance-gov-usg-sector"],
 }
 
 # The data catalogues and archives above. Kind and name only: no address is written
@@ -52,6 +53,8 @@ CATALOGUES: dict[str, tuple[str, str]] = {
     "cir-geolocations": ("Footage geolocated by the Centre for Information Resilience", "Centre for Information Resilience"),
     "asf-nisar": ("NISAR catalogue at the Alaska Satellite Facility", "NASA ASF"),
     "natural-earth-populated-places": ("Natural Earth populated places", "Natural Earth"),
+    # The same id as aid.FA_SOURCE: aid's ingest later replaces it with the full provenance.
+    "foreignassistance-gov-usg-sector": ("ForeignAssistance.gov USG sector summary", "US Department of State, ForeignAssistance.gov"),
 }
 
 SUDAN_SOURCES = "sudan_radar/data/sources.csv"
