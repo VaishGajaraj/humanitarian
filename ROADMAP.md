@@ -1,6 +1,6 @@
 # Roadmap
 
-Kept current as the work moves. Last revised 16 December 2026 (after the retrospective, `RETRO.md`).
+Kept current as the work moves. Last revised 19 December 2026 (repo-wide plan of big improvements, below); before that 16 December 2026 (after the retrospective, `RETRO.md`).
 
 ## Goal
 
@@ -10,6 +10,39 @@ Information Resilience, decide which free satellite data they can rely on, and f
 what. The particular angle here is testing: does a free data source actually show
 what people assume it shows, measured against harm that others have already
 confirmed, with the code public and failures reported as plainly as successes.
+
+## Plan of big improvements (19 December 2026)
+
+Every project was read for what is solid, what is weak or unproven, the big step forward
+and whether to continue, against the manifesto's bar and the owner's US and allied lens
+(18 December). Full assessment, prior-art checks and next steps per work session:
+[`research/2026-12-19-improvement-plan.md`](research/2026-12-19-improvement-plan.md).
+This ranking sits above the older lists below where they differ.
+
+1. **Clear the code review's rerun queue and make every headline reproducible** (world
+   job with area-weighted shares, radar AUC without the three mismatched placebo pairs,
+   committed code for the hand-counted splits, finding O's p, the photo counts), then one
+   CI job that regenerates each project's headline table and fails on any difference.
+2. **Go public with what already holds**: Pages live, a licence, the coverage lookup and
+   one refreshed written post. Needs Vaish: the Pages setting, a licence, his yes on text.
+3. **Indo-Pacific and allies coverage watch** in gapwatch: an allied watchlist, first-image
+   latency (direction 5), plan against archive (direction 4), and a monthly unattended
+   refresh that opens a pull request when a watched place goes dark or comes back.
+   Needs Vaish: whether China's rows may appear in public output (`ontology/public.json`).
+4. **Maritime coverage ledger**: free radar per quarter over the South China Sea, Taiwan
+   Strait and Pacific zones, built on Global Fishing Watch's published scene footprints.
+   Zone-level counts only.
+5. **Aid rebuild from claims to data**: Lowy aid maps and AidData's Chinese finance
+   dataset where terms and hosts allow; pledge against delivery per channel.
+6. **Sudan fire-record bias** (direction 1) and H7a. Needs the Sentinel-2 image host.
+7. **Flight ledger retargeted**: stop the silencing line after three nulls (O, P, Q);
+   radio occultation where flight data is deaf; allied hotspots.
+8. **Access ledger as a maintained dataset**, Indo-Pacific rules and direction 13 added.
+9. **Shared parts into `hcommon`**, tests before and after.
+10. to 14. **Park or retire**: climate's causal question (keep a rain-gauge ledger;
+    Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
+    controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
+    reels until item 2 lands, and new ontology types outside the aid layer.
 
 ## Frame (16 December 2026)
 
