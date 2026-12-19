@@ -1,6 +1,6 @@
 {
  "meta": {
-  "ran_at": "2026-12-19T04:45:31Z",
+  "ran_at": "2026-12-19T05:58:03Z",
   "catalogue": "Microsoft Planetary Computer STAC (sentinel-1-grd)",
   "source": "sentinel-1",
   "cell_degrees": 0.25,

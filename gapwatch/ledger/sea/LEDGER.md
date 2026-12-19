@@ -1,6 +1,6 @@
 # Free radar coverage ledger
 
-Footprints from Microsoft Planetary Computer STAC (sentinel-1-grd), read 2026-12-19T04:45:31Z. Grid 0.25 degrees. A cell is dark in a quarter if it got fewer than 3 distinct passes over its centre. A spell is a run of quarters in which at least 25% of a country's cells were dark.
+Footprints from Microsoft Planetary Computer STAC (sentinel-1-grd), read 2026-12-19T05:58:03Z. Grid 0.25 degrees. A cell is dark in a quarter if it got fewer than 3 distinct passes over its centre. A spell is a run of quarters in which at least 25% of a country's cells were dark.
 
 Counts are of catalogued products in one archive. A country with no spell can still have dark strips smaller than the threshold.
 

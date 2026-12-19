@@ -398,7 +398,9 @@ counted got fewer than three passes a quarter. Critique:
     in quarters where every one of its sea squares had none. The README says to read
     `share_below_minimum` and `share_with_none` and not `passes`. A fix would filter
     scenes by intersection with the sea geometry, as the grouped search already does for
-    archipelagos; not done, so the column is left as found.
+    archipelagos. *Fixed the same day:* the sea ledger now keeps only scenes that touch the
+    sea geometry; rerun of all 17 zones left every share unchanged and trimmed `passes`
+    where coastal scenes had been counted (South China Sea 2023 Q2: 149 to 142).
 49. *Grouped search boxes change `passes` for archipelagos at 10m (19 Dec 2026).* Outlines
     with more than 32 parts are searched with a few large boxes and then filtered to scenes
     that touch the outline itself. Shares are unaffected (they are counted per square), but

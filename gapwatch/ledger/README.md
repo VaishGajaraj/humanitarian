@@ -11,7 +11,7 @@ radar passes):
 
 | Country | Spell | Worst share dark | Reading |
 |---|---|---|---|
-| Sudan | 2022 Q1 to 2025 Q1 | 91% | The known gap. Median cell got 0 passes for 13 quarters. |
+| Sudan | 2022 Q1 to 2025 Q1 | 91% | The known gap. Median cell got 0 passes for 13 quarters. 92% weighed by land (19 Dec 2026). |
 | Chad | 2022 Q1 to 2025 Q1 | 82% | 46 to 47% dark every quarter from 2022 Q2 to 2025 Q1. |
 | Libya | 2022 Q1 to 2025 Q1 | 72% | The south. Median cell got 0 passes. |
 | South Sudan | 2022 Q1 to 2025 Q1 | 40% | About 30% dark throughout. |

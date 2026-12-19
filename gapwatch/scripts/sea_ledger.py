@@ -77,18 +77,18 @@ def main(argv=None, *, transport=None, fetch_boundaries=None, today=None) -> int
     rows, provenance, failed = [], [], []
     for zone in zones:
         area = Area(zone["id"], zone["name"], 0.0, "sea zone", zone["why"])
-        saved = ledger.load_area(args.out, zone["id"], archive="planetary:sea", years=years, cell=args.cell, today=today)
+        saved = ledger.load_area(args.out, zone["id"], archive="planetary:sea2", years=years, cell=args.cell, today=today)
         if saved is not None:
             zone_rows, zone_prov = saved
         else:
             try:
                 zone_rows, zone_prov = ledger.rows_for_area(area, sea_geometry(zone, land), years, cell=args.cell,
-                                                            transport=transport, today=today)
+                                                            transport=transport, today=today, only_touching=True)
             except Exception as error:  # an archive outage loses this zone, named, not the run
                 failed.append(zone["id"])
                 print(f"{zone['id']}: failed ({type(error).__name__}); left out", file=sys.stderr)
                 continue
-            ledger.save_area(args.out, zone["id"], zone_rows, zone_prov, archive="planetary:sea", years=years,
+            ledger.save_area(args.out, zone["id"], zone_rows, zone_prov, archive="planetary:sea2", years=years,
                              cell=args.cell, today=today)
         print(f"{zone['id']}: {len(zone_rows)} quarters", file=sys.stderr)
         rows += zone_rows

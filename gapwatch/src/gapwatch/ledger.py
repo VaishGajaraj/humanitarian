@@ -34,14 +34,17 @@ FIELDS = ["iso3", "name", "year", "quarter", "cells", "median", "share_below_min
 
 
 def year_items(geometry, year: int, *, archive: str = "planetary", source=catalogue.RADAR,
-               transport) -> tuple[list[dict], list[dict]]:
+               transport, only_touching: bool = False) -> tuple[list[dict], list[dict]]:
     """Every scene of one calendar year over the geometry, each counted once, and the
     search records behind them."""
 
     items, seen, records = [], set(), []
     many = len(boundaries.parts(geometry)) > MANY_PARTS
     boxes = grouped_search_boxes(geometry) if many else boundaries.search_boxes(geometry)
-    if many:
+    # Keep only scenes that touch the place itself: always for grouped boxes, and on request
+    # (sea zones, whose boxes take in coast and land that was cut out).
+    keep_touching = many or only_touching
+    if keep_touching:
         from shapely.geometry import shape
         from shapely.prepared import prep
         target = prep(geometry)
@@ -60,14 +63,14 @@ def year_items(geometry, year: int, *, archive: str = "planetary", source=catalo
                 continue
             seen.add(key)
             # Grouped boxes take in open sea between islands; keep only scenes over the place.
-            if many and not target.intersects(shape(item["geometry"])):
+            if keep_touching and not target.intersects(shape(item["geometry"])):
                 continue
             items.append(item)
     return items, records
 
 
 def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str = "planetary",
-                  source=catalogue.RADAR) -> tuple[list[dict], list[dict]]:
+                  source=catalogue.RADAR, only_touching: bool = False) -> tuple[list[dict], list[dict]]:
     """One row per finished quarter. A quarter that has not ended yet is left out,
     because a part-quarter would read as a gap."""
 
@@ -77,7 +80,8 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
     for year in years:
         if date(year, 1, 1) > today:
             continue
-        items, records = year_items(geometry, year, archive=archive, source=source, transport=transport)
+        items, records = year_items(geometry, year, archive=archive, source=source, transport=transport,
+                                    only_touching=only_touching)
         provenance += [{"iso3": area.iso3, "year": year, **record} for record in records]
         for quarter in QUARTER_MONTHS:
             start, end = quarter_bounds(year, quarter)
