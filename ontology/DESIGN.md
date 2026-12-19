@@ -244,6 +244,16 @@ Answered on 18 Dec 2026:
    4.5% to 4.9% of the world's people, 350 to 380 million a quarter, lived where free radar
    went dark; 1.5% in 2025. Its new text was rerun and its new source reread the same day,
    so it passes in full; the 18 Dec failure was on the old text and no longer counts.
+
+   Reviewed the same afternoon by a second pass that had not written the work. Fixed: a
+   figure match now refuses a sign it was not computed with ("0.000" no longer passes inside
+   "+0.000"); people-dark's checks now cover its numbers of people (352 and 383 million), not
+   only its shares; its 2025 figure is split by quarter, because the yearly 1.5% averaged a
+   first quarter at 3.9% with three nearly covered ones; and flight-jamming quotes the median
+   crisis country-quarter (2%) and the count below half (282 of 323), because its pooled 7% to
+   15% range mixed a different set of countries each quarter (15 to 35). Claims a check
+   cannot test (such as "China had the largest number in every year") still rest on the
+   README and the review, and the validation note says which figures were checked.
 2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
    field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
    43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information

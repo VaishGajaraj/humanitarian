@@ -166,6 +166,10 @@ def test_figures_match_whole_numbers_only():
     assert not A.figure_in("4", "4.5 million")
     assert A.figure_in("143", "NISAR made 143 passes.")
     assert A.figure_in("5.7%", "about 5.7%, ")
+    # a signed figure must be recomputed with its sign
+    assert not A.figure_in("0.020", "a change of -0.020")
+    assert not A.figure_in("0.000", "a mean change of +0.000")
+    assert A.figure_in("+0.000", "a mean change of +0.000")
 
 
 def test_merge_rechecks_each_staged_role(store):
