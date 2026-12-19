@@ -1135,7 +1135,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 {render_notices(view, repo, config["commit"])}
 <div class="view-grid">
 <section class="finding" aria-labelledby="finding-h">
-<h2 id="finding-h" class="kicker">What the data shows</h2>
+<h2 id="finding-h" class="kicker">What we found</h2>
 <p>{badge(finding["label"], finding.get("scope", ""))}</p>
 <p class="finding-text">{esc(finding["text"])}</p>
 <p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
@@ -1148,7 +1148,7 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 </div>
 {"".join(blocks)}
 <section class="provenance" aria-labelledby="prov-h">
-<h2 id="prov-h">How we know</h2>
+<h2 id="prov-h">How we got this</h2>
 <div class="prov-grid">
 <div><h3>Method</h3><ul>{method}</ul></div>
 <div><h3>Upstream data</h3><ul>{sources}</ul></div>
@@ -1209,19 +1209,27 @@ def how_to_read_page(config: dict) -> str:
     body = f"""
 <article class="view prose">
 <h1>How to read this site</h1>
-<h2>Labels</h2>
-<p>Quoted from <a href="{esc(config['repo_url'])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
+<h2>Words used on every page</h2>
+<dl class="labels">
+<dt>Pass</dt><dd>One satellite flying over a place and taking a picture of it.</dd>
+<dt>Quarter</dt><dd>Three months. 2024 Q1 is January to March 2024.</dd>
+<dt>Dark</dt><dd>A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark.</dd>
+<dt>Radar</dt><dd>Satellite pictures made with radio waves. They see through cloud and at night. Sentinel-1 is Europe's free radar satellite.</dd>
+<dt>Optical</dt><dd>Ordinary photos from space. Cloud blocks them. Sentinel-2 is Europe's free optical satellite.</dd>
+</dl>
+<h2>How sure we are</h2>
+<p>Every finding carries one of three labels, the same ones used in
+<a href="{esc(config['repo_url'])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
 <dl class="labels">{labels}</dl>
 <h2>Colours on the maps and grids</h2>
-<p>A stronger blue means a larger share: deeper in light mode, brighter in dark mode. The 25% step is the ledgers' own rule for a dark spell.
-Hatching means the ledger has no number there, which is not the same as zero.</p>
+<p>A stronger blue means a larger share. Grey stripes mean there is no number for that place, which is not the same as zero.</p>
 {legend_bins("Share of a country")}
 <h2>What this site will not show</h2>
 <ul>{rules}</ul>
 <h2>Where the numbers come from</h2>
-<p>Every chart is drawn from a file committed to the repository, named under the chart with the
-commit that last changed it. The site's builder refuses a number in the text that is not in the
-document the page cites, and refuses any column or cell that looks like a position.</p>
+<p>Every chart is drawn from a file saved in the project. The file is named under the chart, with the
+date it last changed. The site will not build if a page's text has a number that is not in the
+document the page points to, or if a table holds a location.</p>
 </article>
 """
     return page("How to read this site", body, config)

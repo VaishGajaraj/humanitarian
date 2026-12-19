@@ -3,7 +3,7 @@
   "tool": "gapwatch exposure",
   "group": "Satellite coverage",
   "title": "How many people lived where free radar went dark",
-  "question": "Of everyone on the EU's population grid, how many lived where free Sentinel-1 radar took fewer than three looks in a quarter?",
+  "question": "How many people lived where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
     "text": "From 2022 to 2024, 4.5% to 4.9% of the world's people lived where free radar went dark: 352 million to 383 million people in an average quarter. In the first quarter of 2025 it was still 3.9%; by the second half of 2025 it was 0.5%, most of it in China. China had the largest number in every year.",
     "short": "From 2022 to 2024, 352 to 383 million people a quarter, about one in twenty, lived where free radar went dark.",

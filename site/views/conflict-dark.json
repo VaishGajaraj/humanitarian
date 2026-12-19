@@ -3,7 +3,7 @@
   "tool": "gapwatch exposure",
   "group": "Tests against confirmed harm",
   "title": "Did the radar gap fall on the wars?",
-  "question": "Of the conflict deaths UCDP recorded from 2021 to 2025, how many happened where free radar took fewer than three looks that quarter?",
+  "question": "Of the war deaths recorded from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
     "text": "Mostly not. Worldwide, 1 to 6% of recorded conflict deaths fell where free radar was dark. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, and Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
     "short": "Worldwide, 1 to 6% of recorded conflict deaths fell where free radar was dark; in Sudan in 2024, 90%.",

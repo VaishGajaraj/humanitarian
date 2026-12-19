@@ -3,7 +3,7 @@
   "tool": "gapwatch nisar",
   "group": "Satellite coverage",
   "title": "NISAR's first year over the crisis countries",
-  "question": "Since NASA and ISRO's NISAR radar started releasing data in 2026, how much of the 36 crisis countries does it look at?",
+  "question": "Since NISAR, a radar satellite built by NASA and India's space agency, started sharing pictures in 2026, how much of the 36 crisis countries does it see?",
   "finding": {
     "text": "From July to September 2026, NISAR looked at every one of the 36 crisis countries almost everywhere. No country had more than 0.2% of its land below three looks. Sudan had 143 passes.",
     "short": "By July to September 2026, NISAR looked at almost all the land of all 36 crisis countries.",
