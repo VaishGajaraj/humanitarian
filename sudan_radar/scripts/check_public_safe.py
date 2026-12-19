@@ -45,7 +45,8 @@ ALLOWED = {
     "common/tests/test_periods_grid.py",  # a pattern example for the shared coordinate check
     "climate_extremism/tests/test_climex.py",  # a made-up station line, fixed-column format
 }
-TEXT_SUFFIXES = {".py", ".md", ".csv", ".json", ".geojson", ".toml", ".txt", ".yaml", ".yml", ".cfg", ""}
+TEXT_SUFFIXES = {".py", ".md", ".csv", ".tsv", ".json", ".jsonl", ".geojson", ".toml", ".txt", ".yaml", ".yml",
+                 ".cfg", ".kml", ".gpx", ".xml", ".html", ".js", ".ipynb", ""}
 
 
 def tracked_files(root: Path) -> list[str]:

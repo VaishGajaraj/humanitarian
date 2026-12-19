@@ -70,3 +70,19 @@ def test_events_land_in_the_season_named_by_its_last_month():
     lookup = events.season_of(study.AREAS["euphrates_tigris"])  # November to April
     assert lookup[(2013, 11)] == 2014 and lookup[(2014, 4)] == 2014
     assert (2014, 7) not in lookup
+
+
+def test_validate_counts_a_one_sided_missing_value_as_a_failure():
+    import importlib.util
+    from pathlib import Path
+
+    import numpy as np
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "validate.py"
+    spec = importlib.util.spec_from_file_location("climex_validate", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.differ(1.0, float("nan")) == float("inf")
+    assert mod.differ(np.array([1.0, np.nan]), np.array([1.0, 2.0])) == float("inf")
+    assert mod.differ(np.array([1.0, np.nan]), np.array([1.5, np.nan])) == 0.5
+    assert mod.differ(float("nan"), float("nan")) == 0.0

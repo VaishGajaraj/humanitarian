@@ -23,7 +23,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
+# Also catches fake_villages, faked, "made up", fabricated, dummy and mock data.
+MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 FIXTURE_USE = re.compile(r"\bfixtures\b|\bfake_(seasons|season_run|village_run|plumbing_check)\b")
 HEADER = "MADE-UP DATA FOR TESTING THE CODE ONLY."
 # Checks that name fixture paths in order to scan or skip them, never to run them.

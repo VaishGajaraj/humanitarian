@@ -768,7 +768,9 @@ def check_prose(view: dict, docs_text: str) -> None:
     for text in fields:
         assert_no_coordinates_in_text(text, f"view {view['id']}")
         for number in numbers_in(text):
-            if number not in corpus and number.rstrip("0").rstrip(".") not in corpus:
+            # "2.50" may be written "2.5" in the source; only zeros after a decimal point go.
+            short = number.rstrip("0").rstrip(".") if "." in number else number
+            if number not in corpus and short not in corpus:
                 raise ViewError(f"view {view['id']}: the number {number} in {text[:60]!r}... is not in the"
                                 f" documents it cites ({', '.join(cited_docs(view))})")
 
