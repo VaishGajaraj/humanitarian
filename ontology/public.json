@@ -1,9 +1,24 @@
 {
   "about": "What the public toolkit and site leave out, and why. Applied to every row that names a country by iso3 code or by name.",
   "exclude": [
-    {"iso3": "PSE", "name": "Palestine", "why": "The owner asked to keep Israel and Gaza out of new work (17 Dec 2026)."},
-    {"iso3": "ISR", "name": "Israel", "why": "The owner asked to keep Israel and Gaza out of new work (17 Dec 2026)."},
-    {"iso3": "CHN", "name": "China", "why": "Held until the owner has reviewed work about China (18 Dec 2026)."}
+    {
+      "iso3": "PSE",
+      "name": "Palestine",
+      "why": "The owner asked to keep Israel and Gaza out of new work (17 Dec 2026)."
+    },
+    {
+      "iso3": "ISR",
+      "name": "Israel",
+      "why": "The owner asked to keep Israel and Gaza out of new work (17 Dec 2026)."
+    }
   ],
-  "gate": "A finding is public only when the ontology gives it the full tier: a passing rerun and a cited source."
+  "gate": "A finding is public only when the ontology gives it the full tier: a passing rerun and a cited source.",
+  "also_from_world_ledger": [
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "why": "The owner asked to add China's coverage rows (19 Dec 2026). They come from the world ledger, built with the same method and archive as the crisis ledger.",
+      "checked": "Rerun 19 Dec 2026 (gapwatch workflow run 50438350703, world job, areas CHN): both archives agree on every quarter; the rerun's share of land under 3 passes is within 2.6 points of the committed row in all 31 quarters, and no quarter changes between dark and not dark."
+    }
+  ]
 }

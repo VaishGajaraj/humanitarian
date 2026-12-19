@@ -1208,6 +1208,9 @@ def data_page(kit, files: list[str], config: dict) -> str:
     countries = kit.countries()
     options = "".join(f'<option value="{esc(c["iso3"])}">{esc(c["name"])}</option>' for c in countries)
     left_out = ", ".join(e["name"] for e in kit.left_out)
+    added = [e.get("name", e["iso3"]) for e in kit.added.values()]
+    added_note = (f"<p>Covers the crisis countries, plus {esc(', '.join(added))} from the world ledger, "
+                  "built the same way.</p>" if added else "")
     geo = ('<li><a href="api/coverage.geojson">coverage.geojson</a>: the same, on Natural Earth country '
            'outlines (public domain), one feature per country with every quarter as a property.</li>'
            if "coverage.geojson" in files else "")
@@ -1231,6 +1234,7 @@ have been checked.</p>
 <p id="lk-answer" class="lookup-answer" role="status" aria-live="polite">Pick a country and a quarter.</p>
 <p class="note">The answer updates as you choose, and the page address keeps the choice, so a copied link opens the same answer.</p>
 <noscript><p>The lookup needs JavaScript. The same answers are in the files below.</p></noscript>
+{added_note}
 <p>A country counts as dark in a quarter when at least a quarter of its land got fewer than three
 radar passes, the rule in <a href="{esc(config['repo_url'])}/blob/main/{esc(kit.provenance()['method'])}">the
 ledger's method</a>. Country and quarter level only.</p>
