@@ -5,7 +5,7 @@ each quarter. At sea the same count says where open radar could find ships at al
 Fishing Watch, the main open source of radar vessel detections, finds vessels in Sentinel-1
 scenes and publishes the footprint of each scene it searched, so a sea square the satellite
 skipped is a square where no open radar detection was possible. This ledger counts, for
-twelve sea zones and every quarter from 2019 Q1 to 2026 Q3, the share of 0.25 degree sea
+seventeen sea zones and every quarter from 2019 Q1 to 2026 Q3, the share of 0.25 degree sea
 squares with fewer than three Sentinel-1 passes over their centre.
 
 Built with `gapwatch/scripts/sea_ledger.py` from the zones in `../../data/sea_zones.csv`
@@ -38,6 +38,12 @@ the Paracels 98 to 100%. [confirmed for this archive]
 
 Each cell is the average share of sea squares below three passes a quarter. [confirmed for this archive]
 
+**Five more zones (added 19 December 2026, same run settings).** The Strait of Malacca and
+the Sulu and Celebes Seas were never dark (0% in every period). The Andaman Sea held at
+about 30% throughout (32%, 32%, 28%). The Korea Strait went from 4% to 41% in 2022 to 2024
+and back to 6%. The water east of Taiwan was the darkest of the five: 61%, 70% and 36%.
+[confirmed for this archive]
+
 ## What it does not show
 
 - **Not where ships were.** It counts where the satellite looked, nothing about vessels.
@@ -67,4 +73,4 @@ python gapwatch/scripts/sea_ledger.py --zones gapwatch/data/sea_zones.csv --from
     --local gapwatch/local --out gapwatch/local/sea
 ```
 
-About 20 minutes for the twelve zones. Add a zone by adding a row to the CSV.
+About 30 minutes for the seventeen zones. Add a zone by adding a row to the CSV.
