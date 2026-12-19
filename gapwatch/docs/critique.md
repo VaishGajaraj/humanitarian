@@ -391,3 +391,28 @@ counted got fewer than three passes a quarter. Critique:
     A state-level breakdown (kept local) showed it is real: West Darfur's deadliest
     quarters got looks while Khartoum, Gezira and Kordofan did not. Lesson: when events
     and deaths disagree, break the country down before believing either.
+48. *The sea ledger's `passes` column means something else at sea (19 Dec 2026).* On land a
+    country's search box hugs its outline, so "passes" is close to "passes over the
+    country". A sea zone is a box with land cut out; the search returns every scene over
+    the box, including scenes that only clip a coast, so the Paracel zone shows 15 passes
+    in quarters where every one of its sea squares had none. The README says to read
+    `share_below_minimum` and `share_with_none` and not `passes`. A fix would filter
+    scenes by intersection with the sea geometry, as the grouped search already does for
+    archipelagos; not done, so the column is left as found.
+49. *Grouped search boxes change `passes` for archipelagos at 10m (19 Dec 2026).* Outlines
+    with more than 32 parts are searched with a few large boxes and then filtered to scenes
+    that touch the outline itself. Shares are unaffected (they are counted per square), but
+    `passes` for Japan, the Philippines, Indonesia, Australia, China and the like in
+    `ledger/indopacific/` counts scenes touching any part of the outline, not scenes
+    returned per island box. The 110m ledgers never reach 32 parts, so they are searched as
+    before; the reruns in `tools/reproduce.json` confirm the committed tables still match.
+50. *The latency ratio is a floor, and its interval says so badly (19 Dec 2026).* Over half
+    of Sudan's 2022 to 2025 events were censored at 121 days, so its median is the cap and
+    every bootstrap resample gives the same ratio (60.5 to 60.5). The interval looks exact
+    and is not; the honest statement is the censored share (53%), which the README leads
+    with. The pre-registration fixed the ratio test, so it is reported as registered, but a
+    future test with this much censoring should register the censored share instead.
+51. *The control expectation failed, and that is informative.* Before the gap Sudan already
+    waited six times as long as Ukraine for radar (6 days against 1). The 2022 to 2024 loss
+    turned a slower record into an absent one; it did not create the difference. The
+    README says so rather than reading the ratio as wholly the satellite's fault.
