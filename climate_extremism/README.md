@@ -1,80 +1,109 @@
 # Climate and extremism: is the measuring stick broken where armed groups rule?
 
-Much of the evidence that drought feeds armed groups rests on satellite rainfall
-records. Those records are partly anchored to rain gauges, and gauges need people to
-read and report them. This project asks a measurement question first, before any causal
-one: **after armed groups take hold of an area, do two independent open rainfall records
-agree less about how wet each season was, and do the open gauge records thin out?**
+Many studies say drought helps armed groups grow. Most of them measure drought with
+satellite rainfall records. This project checks whether those records still work in
+places armed groups control, before anyone uses them to argue about causes.
 
-A second, separately pre-registered part ([PREREGISTRATION_events.md](PREREGISTRATION_events.md))
-adds UCDP's conflict-event data and a third rainfall record (CHIRPS) and asks two more
-questions: are events recorded less well in dry seasons, and does the choice of rainfall
-record change what a climate-conflict study finds?
+Why they might not: satellite rainfall records are partly corrected with rain gauges
+(simple instruments on the ground), and gauges need people to read them and send the
+numbers in. So the project asks a measurement question first: **after armed groups take
+hold of an area, do two independent open rainfall records agree less about how wet each
+season was, and do the open gauge records thin out?**
 
-It does not test whether climate causes extremism. The literature on that is contested
+A second part, with its own tests written in advance
+([PREREGISTRATION_events.md](PREREGISTRATION_events.md)), adds conflict-event data from
+the Uppsala Conflict Data Program (UCDP) and a third rainfall record, CHIRPS (Climate
+Hazards Group InfraRed Precipitation with Station data). It asks two more questions: are
+events recorded less well in dry seasons, and does the choice of rainfall record change
+what a climate-and-conflict study finds?
+
+It does not test whether climate causes extremism. Researchers disagree on that
 (see [research/literature.md](research/literature.md)), and the event data a causal test
 would need cannot be reached from this setup.
 
 ## Design (pre-registered)
 
-The tests were written and committed in [PREREGISTRATION.md](PREREGISTRATION.md) before
-any rainfall or gauge value was read.
+"Pre-registered" means the tests were written down and committed in
+[PREREGISTRATION.md](PREREGISTRATION.md) before any rainfall or gauge value was read, so
+the results could not shape the tests.
 
-- Five pairs of areas, each a group of first-level regions: an area where an armed group
-  took hold in a given year, and a nearby area with a similar rainy season where none
-  did (Lake Chad 2009, central and northern Mali 2012, the Liptako border 2015, southern
+- Five pairs of areas, each a group of first-level regions (the level just below a
+  country, like a state or province). Each pair has an area where an armed group took
+  hold in a given year, and a nearby area with a similar rainy season where none did
+  (Lake Chad 2009, central and northern Mali 2012, the Liptako border 2015, southern
   Somalia 2007, the Euphrates and Tigris valleys 2014).
-- **D**: how far apart the two records' standardised season totals are, averaged over
-  the area's 0.25 degree cells. **F**: the share of cells one record calls a dry season
-  and the other does not. **G**: days of rain-gauge data in the open GHCN-Daily archive.
-- Each measure's treated-minus-control gap, after the onset year against before
-  (difference in differences), with a bootstrap interval.
+- Three measures:
+  - **D**: how far apart the two records' season totals are, after putting both on the
+    same scale, averaged over the area's 0.25 degree grid cells (small squares on a
+    map grid).
+  - **F**: the share of cells where one record calls a season dry and the other does not.
+  - **G**: days of rain-gauge data in the open GHCN-Daily archive (Global Historical
+    Climatology Network, daily).
+- For each measure: how much the gap between the treated area and its control changed
+  after the onset year, compared with before. This is called "difference in
+  differences". The uncertainty range comes from a bootstrap (re-running the calculation
+  many times on resampled data).
 
 ## Results
 
-See [results/tests.md](results/tests.md). Per-area, per-season numbers are in
-[results/area_years.csv](results/area_years.csv), sources and sizes in
+See [results/tests.md](results/tests.md). Numbers for each area and season are in
+[results/area_years.csv](results/area_years.csv). Sources and file sizes are in
 [results/provenance.json](results/provenance.json). No coordinates or cell values are
 published.
 
 ## Results, part 2
 
-See [results/events/tests.md](results/events/tests.md). UCDP's events were not located or
-sourced any worse in dry seasons. The pre-registered test of rainfall records passed (the
-answer changed with the record in all five areas), but a validation pass on Dec 17 found
-that result rests partly on intervals that were too narrow. With season-years resampled
-too (an unplanned check), only the Euphrates and Tigris area shows a clear link, and
-there the record decides it: PERSIANN and CHIRPS find more fighting in drier seasons,
-CMORPH finds none. That link survived three tougher checks fixed in advance (Amendment
-1: whole one-degree blocks of cells resampled, previous season's rain, event counts), but
-failed a placebo fixed in advance (Amendment 2): next season's rain shows the same link,
-so it is not an effect of rain on fighting. One decisive retest fixed in advance
-(Amendment 3: this, last and next season's rain together, plus a separate trend for
-every cell) then found no link in any record, so the link is **retired**: it came from
-slow cell-by-cell rainfall trends lining up with where fighting was recorded. The study
-now reports no rain-fighting link that survives in any of the five areas. What still
-stands is that the choice of rainfall record changes what a simple study finds.
+See [results/events/tests.md](results/events/tests.md).
+
+- UCDP's events were not located or sourced any worse in dry seasons.
+- The pre-registered test of rainfall records passed: the answer changed with the record
+  in all five areas. But a validation pass on Dec 17 found that this rests partly on
+  uncertainty ranges that were too narrow.
+- With season-years resampled too (a check not planned in advance), only the Euphrates
+  and Tigris area shows a clear link, and there the record decides it: PERSIANN and
+  CHIRPS find more fighting in drier seasons, CMORPH finds none.
+- That link survived three tougher checks fixed in advance (Amendment 1: whole one-degree
+  blocks of cells resampled, previous season's rain, event counts).
+- It then failed a placebo fixed in advance (Amendment 2). A placebo is a test that
+  should find nothing if the effect is real. Here, next season's rain showed the same
+  link, so it is not an effect of rain on fighting.
+- One decisive retest fixed in advance (Amendment 3: this, last and next season's rain
+  together, plus a separate trend for every cell) then found no link in any record. So
+  the link is **retired**. It came from slow cell-by-cell rainfall trends lining up with
+  where fighting was recorded.
+
+The study now reports no rain-fighting link that survives in any of the five areas. What
+still stands is that the choice of rainfall record changes what a simple study finds.
 
 ## Results, part 3
 
-See [results/gdelt/tests.md](results/gdelt/tests.md), pre-registered in
+See [results/gdelt/tests.md](results/gdelt/tests.md). The tests were pre-registered in
 [PREREGISTRATION_gdelt.md](PREREGISTRATION_gdelt.md) before any GDELT event was read.
-GDELT, an automated record coded from news reports, follows UCDP month to month in three
-of the five areas (Lake Chad, Liptako, Euphrates and Tigris) and not at all in southern
-Somalia, so the tracking test failed (4 of 5 needed). GDELT piles events onto one place far
-more than UCDP in Mali. With the decisive model from Amendment 3, GDELT shows no rain link
-in any area either: 0 of 45 intervals exclude zero, about 2 expected by chance. The two
-records agree there is no season-to-season rain-fighting link here.
+GDELT (Global Database of Events, Language, and Tone) is an automated record that
+software codes from news reports.
 
-`python scripts/validate.py` refetches a sample of every input from the original
+- GDELT follows UCDP month to month in three of the five areas (Lake Chad, Liptako,
+  Euphrates and Tigris) and not at all in southern Somalia, so the tracking test failed
+  (4 of 5 needed).
+- In Mali, GDELT piles events onto one place far more than UCDP does.
+- With the decisive model from Amendment 3, GDELT shows no rain link in any area either:
+  0 of 45 uncertainty ranges exclude zero, about 2 expected by chance.
+
+The two event records agree there is no season-to-season rain-fighting link here.
+
+`python scripts/validate.py` downloads a sample of every input again from the original
 publishers and checks the committed results against it (see RETRO.md, Dec 17).
 
 ## Data (all open, all fetched from the original publishers' open buckets)
 
-- PERSIANN-CDR daily, NOAA climate data record (AWS bucket `noaa-cdr-precip-persiann-pds`).
-- CMORPH-CDR daily 0.25 degree, NOAA climate data record (`noaa-cdr-precip-cmorph-pds`).
-- GHCN-Daily station records, NOAA NCEI (`noaa-ghcn-pds`).
-- Natural Earth admin-1 outlines (public domain).
+- PERSIANN-CDR daily (Precipitation Estimation from Remotely Sensed Information using
+  Artificial Neural Networks, Climate Data Record), from the US National Oceanic and
+  Atmospheric Administration (NOAA) (AWS bucket `noaa-cdr-precip-persiann-pds`).
+- CMORPH-CDR daily 0.25 degree (the Climate Prediction Center's morphing method, Climate
+  Data Record), NOAA (`noaa-cdr-precip-cmorph-pds`).
+- GHCN-Daily station records, NOAA's National Centers for Environmental Information
+  (NCEI) (`noaa-ghcn-pds`).
+- Natural Earth admin-1 outlines, the borders of first-level regions (public domain).
 - UCDP Georeferenced Event Dataset 26.1 (ucdp.uu.se, CC BY 4.0, as stated on UCDP's
   download page).
 - CHIRPS v3.0 monthly (Climate Hazards Center, UC Santa Barbara).

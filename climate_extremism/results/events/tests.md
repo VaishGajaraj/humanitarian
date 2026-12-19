@@ -1,6 +1,23 @@
 # Conflict-event tests: results (17 December 2026)
 
-Tests as written in [../../PREREGISTRATION_events.md](../../PREREGISTRATION_events.md), committed before any event in the study areas was read. Nothing was changed after the values were read.
+This is part 2 of the climate study. It uses fighting recorded by UCDP (the Uppsala
+Conflict Data Program, which checks each event by hand) and three open satellite
+rainfall records: PERSIANN, CMORPH and CHIRPS. It asks two things. Is fighting recorded
+less carefully in dry seasons? And does the rainfall record a study picks change whether
+it finds a link between rain and fighting?
+
+The tests are as written in [../../PREREGISTRATION_events.md](../../PREREGISTRATION_events.md), committed before any event in the study areas was read. Nothing was changed after the values were read.
+
+Terms used below:
+
+- **Rain z**: how wet a season was compared with that place's usual, on a standard scale
+  (0 is normal, negative is drier).
+- **Slope**: how much the outcome changes for each step in rain z.
+- **p**: the chance of seeing a slope this large if there were really no link. Small
+  (under 0.05) counts as a clear result.
+- **95% interval**: the range the true slope most likely falls in. If it includes zero,
+  there may be no link.
+- **Cell**: a 0.25 degree square on a map grid.
 
 ## Question 4: is fighting recorded less well in dry seasons? No sign of it.
 
@@ -15,7 +32,7 @@ Both slopes point the other way, weakly: if anything, wetter seasons had slightl
 
 ## Question 5: does the choice of rainfall record change the answer? Yes as pre-registered (5 of 5 areas); after a validation check, clearly in 1 of 5; that one link was retired by Amendment 3 (below).
 
-Slope of "any precisely located event in a 0.25 degree cell that season" on the cell's rain z, with cell and season-year fixed effects, 95% interval from resampling cells. A negative slope means drier seasons had more fighting.
+Method: for each cell and season, the outcome is "was there any precisely located event". Its slope on the cell's rain z is estimated after removing fixed differences between cells and between season-years. The 95% interval comes from resampling cells. A negative slope means drier seasons had more fighting.
 
 | Area | Cells | Share of cell-seasons with an event | PERSIANN | CMORPH | CHIRPS |
 |---|---|---|---|---|---|
@@ -27,7 +44,7 @@ Slope of "any precisely located event in a 0.25 degree cell that season" on the 
 
 **H5 passed** (pass mark: the conclusion changes with the record in at least 2 of 5 areas). Read it carefully:
 
-- **overstated, corrected Dec 17 (see the validation section below)**: in every area, which record a study picks decides whether it finds a link between dry seasons and fighting. In Lake Chad two records say drier seasons had more fighting and CHIRPS says no link; in southern Somalia PERSIANN says wetter seasons had more and the other two say no link; along the Euphrates and Tigris two records find a strong link and CMORPH finds none.
+- **overstated, corrected Dec 17 (see the validation section below)**: in every area, which record a study picks decides whether it finds a link between dry seasons and fighting. In Lake Chad two records say drier seasons had more fighting and CHIRPS says no link. In southern Somalia PERSIANN says wetter seasons had more and the other two say no link. Along the Euphrates and Tigris two records find a strong link and CMORPH finds none.
 - **likely**: the records never gave clear links in opposite directions. The changes are between a clear link and no clear link, or signs that differ while the interval spans zero.
 - **likely**: the intervals are too narrow. Resampling cells ignores that neighbouring cells and nearby years move together, so some of the "clear" links may not be. That makes the sign changes (four of five areas) the sturdier half of the result.
 - The three records agree only moderately on how wet a cell's season was: cell-season correlations of 0.38 to 0.75 in the three areas checked (CMORPH and CHIRPS lowest along the Euphrates).
@@ -48,17 +65,17 @@ The intervals above resample cells only. Resampling season-years too, in the sam
 - **likely**: only along the Euphrates and Tigris does any record find a clear link, and
   there the record decides it (two do, CMORPH does not). In the other four areas no record
   finds a clear link; the records only disagree on the direction of a slope near zero.
-- The pre-registered verdict (H5 passed) stands as computed, but the sentence "in every
-  area, which record a study picks decides whether it finds a link" above overstates it.
-  The fair reading is: in one of five areas the record decides the finding, and in four
-  the records point different ways around no clear effect.
-- The permutation p-values in Question 4 were 0.80 and 0.88 in the first run and 0.80
+- The pre-registered verdict (H5 passed) stands as computed. But the sentence above, "in
+  every area, which record a study picks decides whether it finds a link", overstates it.
+  The fair reading: in one of five areas the record decides the finding, and in four the
+  records point different ways around no clear effect.
+- The permutation p-values in Question 4 were 0.80 and 0.88 in the first run, and 0.80
   and 0.88 after a fix that made them repeatable (they had depended on Python's random
   string-hash order; see RETRO.md). Verdicts unchanged.
 
 ## Amendment 1, 17 December 2026: the Euphrates link under tougher checks (pre-registered)
 
-The validation pass left one clear link, along the Euphrates and Tigris, resting on an
+The validation pass left one clear link, along the Euphrates and Tigris. It rested on an
 unplanned check whose interval still treated neighbouring cells as independent.
 Amendment 1 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) fixed three
 further checks and a pass mark before they were run (`amendment1_Q5_robustness` in
@@ -74,7 +91,7 @@ Euphrates and Tigris (39 one-degree blocks of 422 cells):
 
 - **Pass mark met** (check 1: PERSIANN and CHIRPS exclude zero, CMORPH includes it).
   The finding stood as "likely" until Amendment 2's placebo check (below) downgraded it
-  to unverified: along the Euphrates and Tigris, drier seasons by
+  to unverified. The finding was: along the Euphrates and Tigris, drier seasons by
   PERSIANN or CHIRPS had more precisely located fighting in a cell, and by CMORPH they
   did not. The CHIRPS interval only just clears zero.
 - With the previous season's rain the sign is the same in all three records, but only
@@ -83,15 +100,16 @@ Euphrates and Tigris (39 one-degree blocks of 422 cells):
 - In the other four areas no record's interval excludes zero under any of the three
   checks (tests.json has every number), so nothing changes there.
 - What it is not: evidence that drought drove fighting. Both are measured in the same
-  places and seasons; the Islamic State's 2014 to 2017 campaign along the rivers and
-  any seasonal rhythm in fighting or reporting that the season-year effects miss could
-  produce it. It is evidence that a study's rainfall record can decide whether it finds
-  this link at all.
+  places and seasons. The Islamic State's 2014 to 2017 campaign along the rivers, or
+  any seasonal rhythm in fighting or reporting that the season-year adjustment misses,
+  could produce it. It is evidence that a study's rainfall record can decide whether it
+  finds this link at all.
 
 ## Amendment 2, 17 December 2026: placebo checks (pre-registered). The Euphrates link is downgraded to unverified (retired by Amendment 3)
 
-Amendment 2 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) fixed two
-placebo checks and a pass mark before they ran (`amendment2_Q5_placebo` in tests.json).
+A placebo check is a test that should find nothing if the effect is real. Amendment 2 in
+[PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) fixed two placebo checks and
+a pass mark before they ran (`amendment2_Q5_placebo` in tests.json).
 
 Euphrates and Tigris:
 
@@ -100,14 +118,14 @@ Euphrates and Tigris:
 | 1. Next season's rain (cannot cause this season's fighting) | -0.0685 (-0.0980 to -0.0417) | -0.0016 (-0.0182 to +0.0157) | -0.0449 (-0.0723 to -0.0189) |
 | 2. Years of rain shuffled as whole maps, two-sided p | 0.000 (none of 1,000 draws as far from zero) | 0.678 | 0.015 |
 
-- **Pass mark not met.** Check 2 passes (the link is not something any reordering of
-  years would give), but check 1 fails: next season's rain "predicts" this season's
+- **Pass mark not met.** Check 2 passes: the link is not something any reordering of
+  years would give. But check 1 fails: next season's rain "predicts" this season's
   fighting as strongly as this season's rain does, for both PERSIANN and CHIRPS. Rain
-  cannot act backwards in time, so what the slope picks up is something that varies
-  across cells and years along with the rainfall record (for example a stretch of dry
-  years by that record coinciding with the 2014 to 2017 campaign, which the season-year
-  effects do not remove because it differs between cells), not a season-by-season
-  effect of rain.
+  cannot act backwards in time. So the slope picks up something that varies across cells
+  and years along with the rainfall record, not a season-by-season effect of rain. One
+  example: a stretch of dry years by that record coinciding with the 2014 to 2017
+  campaign, which the season-year adjustment does not remove because it differs between
+  cells.
 - **The finding is now unverified**, as Amendment 2 said it would be: along the
   Euphrates and Tigris, PERSIANN and CHIRPS line up with where and when fighting was
   precisely recorded, CMORPH does not, and none of this can be read as rain affecting
@@ -120,9 +138,9 @@ Euphrates and Tigris:
 ## Amendment 3, 17 December 2026: one decisive retest (pre-registered). The Euphrates link is retired
 
 Amendment 3 in [PREREGISTRATION_events.md](../../PREREGISTRATION_events.md) was written
-after looking only at the rainfall (no event data) and fixed one test and its pass mark
+after looking only at the rainfall (no event data). It fixed one test and its pass mark
 before it ran (`amendment3_Q5_decisive` in tests.json). This season's, last season's and
-next season's rain enter together; every cell also gets its own straight-line trend;
+next season's rain go in together. Every cell also gets its own straight-line trend.
 1 x 1 degree blocks of cells and season-years are resampled (1,000 draws, seed 0).
 
 Euphrates and Tigris, 422 cells in 39 blocks:
@@ -137,9 +155,10 @@ Euphrates and Tigris, 422 cells in 39 blocks:
   removed, this season's rain no longer shows a link in any record (every interval
   includes zero), and it is no larger than next season's. The earlier Euphrates result
   came from cells whose rainfall trended down over 1998 to 2025 by PERSIANN and CHIRPS
-  also being where fighting was recorded, not from rain varying season by season.
+  also being where fighting was recorded. It did not come from rain varying season by
+  season.
 - **The study now reports no rain-fighting link that survives in any of the five
-  areas.** As fixed in advance, no other specification will be tried to rescue it.
+  areas.** As fixed in advance, no other method will be tried to rescue it.
 - The other four areas change nothing, as fixed in advance. None shows a this-season
   link in any record. One next-season interval clears zero (Lake Chad, CHIRPS, +0.0115,
   +0.0007 to +0.0262). Counted across the whole table (added 18 Dec 2026, in the
@@ -151,8 +170,8 @@ Euphrates and Tigris, 422 cells in 39 blocks:
   three exist". The Euphrates area's season-years run 1999 to 2025, so its first usable
   season is 2000; the other four areas use 1999 to 2024 exactly.
 - What still stands: the choice of open rainfall record changes what a simple
-  cell-level study finds (Question 5 as written), and that is a reason to report more
-  than one record and to remove cell trends before reading any such link.
+  cell-level study finds (Question 5 as written). That is a reason to report more than
+  one record, and to remove cell trends before reading any such link.
 
 ## What this does and does not say
 
