@@ -44,6 +44,28 @@ def roc_auc(positive: Sequence[float], negative: Sequence[float]) -> float:
     return wins / (len(positive) * len(negative))
 
 
+def auc_interval(
+    positive: Sequence[float], negative: Sequence[float], *, resamples: int = 2000, seed: int = 7,
+    level: float = 0.95,
+) -> tuple[float, float]:
+    """Bootstrap interval for ``roc_auc``: each group resampled with replacement on its own.
+
+    Seed and resample count default to the ones the pre-registration uses (7, 2000).
+    """
+
+    if not positive or not negative:
+        return (float("nan"), float("nan"))
+    import random
+
+    rng = random.Random(seed)
+    values = sorted(
+        roc_auc([rng.choice(positive) for _ in positive], [rng.choice(negative) for _ in negative])
+        for _ in range(resamples)
+    )
+    tail = (1.0 - level) / 2.0
+    return values[int(tail * resamples)], values[int((1.0 - tail) * resamples) - 1]
+
+
 def evaluate(
     events: Sequence[GroundTruthEvent],
     scores: Mapping[str, float],

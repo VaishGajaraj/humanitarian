@@ -180,3 +180,22 @@ data.
 - The NASA-archive (ASF) counts, including its 18 April date: that host can't be
   reached from this environment.
 - Wad Madani, El Obeid and El Fasher dates after the gap were not searched again.
+
+## Sudan radar AUC without the three mismatched windows (19 December 2026)
+
+Rerun on real Sentinel-1 RTC scenes from Planetary Computer, footprints from the Yale
+report's appendix F kept in `sudan_radar/local/` (git-ignored). Three burned rows
+(yhrl24-28, -29, -34) carry their own windows while their placebo controls copy the
+standard one; two of the three were scored.
+
+| Check | Result |
+|---|---|
+| Primary AUC, 2024 against 2021, as scored | 0.204 (published 0.21) [confirmed] |
+| Same, without the three pairs | 0.188, 95% 0.09 to 0.30 [confirmed] |
+| Same, controls given matching windows | 0.240, 95% 0.14 to 0.35 [confirmed] |
+| Against 2020: as scored / without / matched | 0.272 / 0.246 / 0.291 [confirmed] |
+
+The finding stands: burned villages did not score higher than the same ground in earlier
+years. Details and the method in `sudan_radar/docs/critique.md`; code
+`sudan_radar/scripts/window_check.py`.
+

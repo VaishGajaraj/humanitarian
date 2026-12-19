@@ -389,6 +389,34 @@ soil) rather than at the burning itself. [unverified: exploratory, small groups]
 third has no usable stack, as the code review guessed. Leaving the two out moves the
 primary AUC from 0.208 to 0.193, so they were not the cause.
 
+## 19 December 2026: the three mismatched pairs, rerun both ways (code review)
+
+Follow-up to the code-review entry above, run on a second fetch of the same scenes
+(track 138, VV, 120 of 123 site-years usable; footprints rebuilt from the Yale report's
+appendix F into `local/`). New script `scripts/window_check.py` finds burned rows whose
+window is not the standard one, writes a control table in `local/` where each such control
+takes its burned row's window moved back by whole years, and prints the AUC three ways
+with a bootstrap interval (2,000 resamples of each group, seed 7, `validate.auc_interval`).
+Two of the three burned sites were scored (yhrl24-28 has no usable stack in either fetch).
+
+| Comparison | As scored (39 v 39) | Without the 3 pairs (37 v 37) | Matched windows (39 v 39) |
+|---|---|---|---|
+| 2024 against 2021 | 0.204 (0.11 to 0.31) | 0.188 (0.09 to 0.30) | 0.240 (0.14 to 0.35) |
+| 2024 against 2020 | 0.272 (0.16 to 0.39) | 0.246 (0.14 to 0.38) | 0.291 (0.18 to 0.41) |
+
+**0.21 holds.** Dropping the pairs moves it down by about 0.02; giving the controls the
+right season moves it up by about 0.04, because the two controls scored lower with a
+rainy-season "before" stack, as the review expected. Every interval stays below 0.5, so
+the conclusion that Sentinel-1 backscatter did not separate these burnings does not
+change. The pre-registered primary (amendment 3 fixes the control window at 31 Mar to
+12 Jun) is left as it was; the matched-window figure is a check, not a replacement.
+
+This fetch gives 0.204 and 0.272 as scored, against 0.208 and 0.275 from the fetch
+earlier the same day, and 0.188 without the pairs against 0.193 in the entry above. The
+scene lists differ slightly between the two fetches (the catalogue answers with a few
+scenes more or fewer); no number moves across 0.3 either way. [confirmed: rerun, two
+fetches]
+
 ## 19 December 2026: amendment 8, MODIS on the 2003-04 Darfur burnings
 
 Both tests pass: 25% of 1,484 villages the US State Department confirmed destroyed in
