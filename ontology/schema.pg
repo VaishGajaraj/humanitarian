@@ -4,7 +4,7 @@
 // Where a fact comes from: a published investigation, a data catalogue or archive, an official document.
 node Source {
   id: String @key,
-  kind: String @check(in ["investigation", "data_catalogue", "official", "reference"]),
+  kind: String @check(in ["investigation", "data_catalogue", "official", "reference", "news", "advocacy", "analysis", "doctrine", "law", "history"]),
   name: String,
   publisher: String?,
   published: Date?,
@@ -22,7 +22,7 @@ node Dataset {
 // A country or first-level region, by name. Never a point or a shape.
 node Area {
   id: String @key,
-  level: String @check(in ["country", "admin1"]),
+  level: String @check(in ["country", "admin1", "region", "global"]),
   name: String
 }
 
@@ -83,6 +83,68 @@ node PostDraft {
   status: String @check(in ["draft", "approved_by_owner"])
 }
 
+// One sourced statement from outside research (aid_rebuild/): a fact, or a lesson a source states.
+node Claim {
+  id: String @key,
+  text: String,
+  kind: String @check(in ["fact", "lesson"]),
+  label: String @check(in ["confirmed", "likely", "unverified"]),
+  period: String,
+  sector: String?,
+  quote: String?,
+  note: String?,
+  rechecked: Date?,
+  recheck_result: String? @check(in ["pass", "partial", "fail"])
+}
+
+// Something aid needs that is hard to rebuild once lost: staff, partners, data, consent ...
+node Capability {
+  id: String @key,
+  name: String,
+  rebuild_note: String
+}
+
+// One way US aid reached one place: place x sector x mechanism x partner, with its current status.
+node Channel {
+  id: String @key,
+  name: String,
+  sector: String @check(in ["peace_security", "governing_justly", "investing_in_people", "economic_growth", "humanitarian", "multi"]),
+  mechanism: String,
+  partner_kind: String @check(in ["ngo", "un_multilateral", "host_government", "us_direct", "dod", "mixed"]),
+  status: String @check(in ["operating", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted"]),
+  since: String,
+  note: String?
+}
+
+// A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.
+node AidChange {
+  id: String @key,
+  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed"]),
+  when: String,
+  actor: String,
+  amount_usd: F64?,
+  note: String?
+}
+
+// A whole cut-and-return story in one place, used as an analogue.
+node Case {
+  id: String @key,
+  title: String,
+  removed: String,
+  returned: String?,
+  outcome: String @check(in ["returned", "partial", "not_returned"]),
+  first_channel: String,
+  conditions: [String]?
+}
+
+// A lesson for rebuilding aid, resting on claims; its tier is computed, never stored.
+node Lesson {
+  id: String @key,
+  theme: String @check(in ["speed", "sequencing", "people", "local_partners", "monitoring", "coordination", "data", "authorities_money", "legitimacy"]),
+  text: String,
+  basis: String
+}
+
 // A finding is computed from these committed files.
 edge DRAWS_ON: Finding -> Dataset @card(1..)
 
@@ -112,3 +174,39 @@ edge TESTS: Finding -> Preregistration @card(0..)
 
 // A draft post states this finding.
 edge STATES: PostDraft -> Finding @card(0..)
+
+// The source the claim was read in.
+edge CLAIM_FROM: Claim -> Source @card(1..1)
+
+// Places the claim is about.
+edge CLAIM_ABOUT: Claim -> Area @card(0..)
+
+// Another claim that gives a different figure or verdict.
+edge DISAGREES: Claim -> Claim @card(0..)
+
+edge CHANNEL_IN: Channel -> Area @card(1..1)
+
+// What restarting this channel depends on.
+edge NEEDS: Channel -> Capability @card(0..)
+
+// Claims that show the channel and its status.
+edge CHANNEL_EVIDENCE: Channel -> Claim @card(1..)
+
+edge CHANGE_OF: AidChange -> Channel @card(1..1)
+
+edge CHANGE_EVIDENCE: AidChange -> Claim @card(1..)
+
+edge CASE_IN: Case -> Area @card(1..1)
+
+// The channels whose history makes up the case.
+edge CASE_OF: Case -> Channel @card(1..)
+
+edge SUPPORTED_BY: Lesson -> Claim @card(1..)
+
+// Claims that cut against the lesson.
+edge CONTESTED_BY: Lesson -> Claim @card(0..)
+
+edge ABOUT_CAPABILITY: Lesson -> Capability @card(0..)
+
+// Cases the lesson generalises from.
+edge DRAWN_FROM: Lesson -> Case @card(0..)

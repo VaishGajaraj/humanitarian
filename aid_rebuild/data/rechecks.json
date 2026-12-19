@@ -1,0 +1,44 @@
+[
+ {
+  "claim": "a-gao-staff",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO-26-108607 page: 13,600 staff in January 2025 to 241 in April 2026."
+ },
+ {
+  "claim": "a-gao-6780",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "GAO-26-108607 page: about 6,780 of 7,510 awards; $52.1B active in March 2026."
+ },
+ {
+  "claim": "a-fy26-approps",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CRS R48624: P.L. 119-75 signed 3 Feb 2026; $50.07B NSRP; Foreign Operations total $35,002.3M, -3.6%."
+ },
+ {
+  "claim": "a-fy26-accounts",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CRS R48624: NSIP $6,766.87M carrying DA, ESF and AEECA authorities; IHA $5.40B carrying IDA and MRA."
+ },
+ {
+  "claim": "a-mmr-2012",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "Senate testimony: mission absent since 1988; Bangkok-managed health from 2003; ~$600K start-up; 5-7 direct hires, 8-10 local staff; ~$38M a year."
+ },
+ {
+  "claim": "a-vnm-return",
+  "date": "2026-12-19",
+  "result": "pass",
+  "note": "CRS IB98033: $1M prosthetics April 1991; embargo ended 3 Feb 1994; embassy 6 Aug 1995; USAID Hanoi office November 2000."
+ },
+ {
+  "claim": "a-khm-waiver",
+  "date": "2026-12-19",
+  "result": "partial",
+  "note": "PBS: $6.36M waiver to November 2025; new funding for November to April 2026; over $220M since 1993. The $675,000 figure was in the claim's summary, not re-read in this fetch."
+ }
+]

@@ -16,6 +16,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from .aid import ingest_aid
 from .graph import Graph, digest
 
 # Free-text source names used in site/views/*.json, each mapped to source ids.
@@ -195,4 +196,7 @@ def ingest(root: Path) -> Graph:
                                      "scope": "area", "doc": rel,
                                      "note": f"{rel} covers {top}/; it does not name this finding."})
                 g.link("VALIDATES", vid, fid)
+
+    # Outside research on rebuilding US aid (aid_rebuild/data): claims, channels, cases, lessons.
+    ingest_aid(g, root)
     return g

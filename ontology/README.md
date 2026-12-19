@@ -39,6 +39,7 @@ The public site publishes these exports under `api/`.
 | `src/hontology/store.py` | Main (rebuilt, never stored), branches, merges and conflicts. |
 | `src/hontology/queries.py` | The canonical context queries. |
 | `src/hontology/public.py` | The public toolkit: gated findings, coverage lookup, exports. |
+| `src/hontology/aid.py` | The aid-rebuild layer: claims, channels, changes, cases and lessons from `aid_rebuild/data/`. |
 | `public.json` | What the public toolkit and site leave out, and why. |
 | `schema.pg` | The same schema in Omnigraph's syntax, generated. |
 | `log/main.jsonl` | Every merged action, in order. |

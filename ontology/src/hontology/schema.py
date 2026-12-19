@@ -15,6 +15,12 @@ from dataclasses import dataclass, field
 from hcommon.safety import FORBIDDEN_KEYS, assert_no_coordinates_in_text
 
 LABELS = ("confirmed", "likely", "unverified")
+SOURCE_KINDS = ("investigation", "data_catalogue", "official", "reference",
+                "news", "advocacy", "analysis", "doctrine", "law", "history")
+# The US foreign-assistance framework objectives (State, 2006), used as the sector facet
+# for aid channels; "multi" is a whole-country program that spans several.
+AID_SECTORS = ("peace_security", "governing_justly", "investing_in_people", "economic_growth",
+               "humanitarian", "multi")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL = re.compile(r"^https://\S+$")
 PATH = re.compile(r"^[\w./-]+$")
@@ -63,7 +69,7 @@ def P(name, kind, required=True, values=(), key=False, doc=""):
 OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
     ObjectType("Source", "Where a fact comes from: a published investigation, a data catalogue or archive, an official document.", (
         P("id", "str", key=True),
-        P("kind", "enum", values=("investigation", "data_catalogue", "official", "reference")),
+        P("kind", "enum", values=SOURCE_KINDS),
         P("name", "text"),
         P("publisher", "text", required=False),
         P("published", "date", required=False),
@@ -76,8 +82,8 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("rows", "int", required=False),
     )),
     ObjectType("Area", "A country or first-level region, by name. Never a point or a shape.", (
-        P("id", "str", key=True, doc="ISO3 code, or ISO3/region name."),
-        P("level", "enum", values=("country", "admin1")),
+        P("id", "str", key=True, doc="ISO3 code, ISO3/region name, REGION/name, or GLOBAL."),
+        P("level", "enum", values=("country", "admin1", "region", "global")),
         P("name", "text"),
     )),
     ObjectType("Event", "A dated harm or control window that a monitor published. Ids only; positions stay outside the repository.", (
@@ -126,6 +132,58 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("title", "text"),
         P("status", "enum", values=("draft", "approved_by_owner")),
     )),
+    ObjectType("Claim", "One sourced statement from outside research (aid_rebuild/): a fact, or a lesson a source states.", (
+        P("id", "str", key=True),
+        P("text", "text"),
+        P("kind", "enum", values=("fact", "lesson")),
+        P("label", "enum", values=LABELS, doc="confirmed: read today in the primary page; likely: reputable secondary or consistent sources."),
+        P("period", "text"),
+        P("sector", "text", required=False),
+        P("quote", "text", required=False),
+        P("note", "text", required=False),
+        P("rechecked", "date", required=False, doc="Day a second reader reopened the source and compared the claim."),
+        P("recheck_result", "enum", required=False, values=("pass", "partial", "fail")),
+    )),
+    ObjectType("Capability", "Something aid needs that is hard to rebuild once lost: staff, partners, data, consent ...", (
+        P("id", "str", key=True),
+        P("name", "text"),
+        P("rebuild_note", "text"),
+    )),
+    ObjectType("Channel", "One way US aid reached one place: place x sector x mechanism x partner, with its current status.", (
+        P("id", "str", key=True),
+        P("name", "text"),
+        P("sector", "enum", values=AID_SECTORS),
+        P("mechanism", "text"),
+        P("partner_kind", "enum", values=("ngo", "un_multilateral", "host_government", "us_direct", "dod", "mixed")),
+        P("status", "enum", values=("operating", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted")),
+        P("since", "text", doc="When the current status began: YYYY, YYYY-MM or YYYY-MM-DD."),
+        P("note", "text", required=False),
+    )),
+    ObjectType("AidChange", "A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.", (
+        P("id", "str", key=True),
+        P("kind", "enum", values=("removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement",
+                                   "gap_pledged", "gap_delivered", "reallocated", "not_deployed")),
+        P("when", "text", doc="YYYY, YYYY-MM or YYYY-MM-DD."),
+        P("actor", "text"),
+        P("amount_usd", "float", required=False),
+        P("note", "text", required=False),
+    )),
+    ObjectType("Case", "A whole cut-and-return story in one place, used as an analogue.", (
+        P("id", "str", key=True),
+        P("title", "text"),
+        P("removed", "text"),
+        P("returned", "text", required=False),
+        P("outcome", "enum", values=("returned", "partial", "not_returned")),
+        P("first_channel", "text"),
+        P("conditions", "list", required=False),
+    )),
+    ObjectType("Lesson", "A lesson for rebuilding aid, resting on claims; its tier is computed, never stored.", (
+        P("id", "str", key=True),
+        P("theme", "enum", values=("speed", "sequencing", "people", "local_partners", "monitoring", "coordination",
+                                    "data", "authorities_money", "legitimacy")),
+        P("text", "text"),
+        P("basis", "text"),
+    )),
 ]}
 
 LINKS: dict[str, LinkType] = {l.name: l for l in [
@@ -140,6 +198,20 @@ LINKS: dict[str, LinkType] = {l.name: l for l in [
     LinkType("LISTED_IN", "Event", "Dataset", "The committed file that lists the event.", min_out=1, max_out=1),
     LinkType("TESTS", "Finding", "Preregistration", "The finding answers a pre-registered test."),
     LinkType("STATES", "PostDraft", "Finding", "A draft post states this finding."),
+    LinkType("CLAIM_FROM", "Claim", "Source", "The source the claim was read in.", min_out=1, max_out=1),
+    LinkType("CLAIM_ABOUT", "Claim", "Area", "Places the claim is about."),
+    LinkType("DISAGREES", "Claim", "Claim", "Another claim that gives a different figure or verdict."),
+    LinkType("CHANNEL_IN", "Channel", "Area", "", min_out=1, max_out=1),
+    LinkType("NEEDS", "Channel", "Capability", "What restarting this channel depends on."),
+    LinkType("CHANNEL_EVIDENCE", "Channel", "Claim", "Claims that show the channel and its status.", min_out=1),
+    LinkType("CHANGE_OF", "AidChange", "Channel", "", min_out=1, max_out=1),
+    LinkType("CHANGE_EVIDENCE", "AidChange", "Claim", "", min_out=1),
+    LinkType("CASE_IN", "Case", "Area", "", min_out=1, max_out=1),
+    LinkType("CASE_OF", "Case", "Channel", "The channels whose history makes up the case.", min_out=1),
+    LinkType("SUPPORTED_BY", "Lesson", "Claim", "", min_out=1),
+    LinkType("CONTESTED_BY", "Lesson", "Claim", "Claims that cut against the lesson."),
+    LinkType("ABOUT_CAPABILITY", "Lesson", "Capability", ""),
+    LinkType("DRAWN_FROM", "Lesson", "Case", "Cases the lesson generalises from."),
 ]}
 
 

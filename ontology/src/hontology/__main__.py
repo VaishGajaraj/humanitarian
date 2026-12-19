@@ -9,6 +9,12 @@
   merge BRANCH [--role reviewer|owner]
   query claim FINDING | ready | source SOURCE | area AREA | search TEXT...
 
+Rebuilding US aid where it was cut (aid_rebuild/):
+  query rebuild AREA              channels, history, gap fillers, analogue cases, lessons for one place
+                                  (ISO3 such as PHL, REGION/southeast-asia, or GLOBAL)
+  query lessons                   every lesson with its computed tier and what contests it
+  query channels [STATUS]         every aid channel, optionally only one status (terminated, restarted ...)
+
 The public toolkit (only findings that pass the gate; country and quarter level):
   findings                        checked findings with their sources and checks
   coverage COUNTRY [PERIOD]       was free radar dark there? e.g. `coverage SDN 2024Q1`
@@ -23,6 +29,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import aid
 from .actions import ACTIONS
 from .queries import area_events, claim_context, readiness, search, source_impact
 from .public import Toolkit
@@ -95,7 +102,8 @@ def run(cmd, rest, store, root, role) -> int:
         kind, arg = rest[0], " ".join(rest[1:])
         show({"claim": lambda: claim_context(g, arg), "ready": lambda: readiness(g),
               "source": lambda: source_impact(g, arg), "area": lambda: area_events(g, arg),
-              "search": lambda: search(g, arg)}[kind]())
+              "search": lambda: search(g, arg), "rebuild": lambda: aid.rebuild_dossier(g, arg),
+              "lessons": lambda: aid.lessons(g), "channels": lambda: aid.channel_index(g, arg or None)}[kind]())
     else:
         print(__doc__)
         return 2

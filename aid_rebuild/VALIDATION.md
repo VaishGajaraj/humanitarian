@@ -1,0 +1,44 @@
+# Validation: aid_rebuild
+
+19 December 2026. Covers `aid_rebuild/` and the aid layer in `ontology/src/hontology/aid.py`.
+
+## How the research was checked
+
+Three researchers worked in parallel (cuts and gaps; lessons and institutional history;
+doctrine, authorities and military history). Each labelled every claim:
+**confirmed** when read in the primary page that day, **likely** when from a reputable
+secondary source or consistent sources, **unverified** otherwise. A second reader then
+reopened the sources behind the claims that carry the most weight. Results are in
+`data/rechecks.json` and feed each claim's tier.
+
+| Claim | Source reopened | Result |
+|---|---|---|
+| a-gao-staff | GAO-26-108607 | Pass: about 13,600 staff (January 2025) to 241 (April 2026) |
+| a-gao-6780 | GAO-26-108607 | Pass: about 6,780 of 7,510 awards; $52.1B active in March 2026 |
+| a-fy26-approps | CRS R48624 | Pass: P.L. 119-75, 3 February 2026; $50.07B; foreign operations $35.0B, -3.6% |
+| a-fy26-accounts | CRS R48624 | Pass: NSIP $6.77B (DA, ESF, AEECA authorities); IHA $5.40B (IDA, MRA) |
+| a-mmr-2012 | Senate Foreign Relations testimony, April 2012 | Pass: every figure matched |
+| a-vnm-return | CRS IB98033 | Pass: every date matched |
+| a-khm-waiver | PBS NewsHour | Partial: $6.36M waiver and $220M since 1993 matched; the $675,000 figure was not in the text the reader saw |
+
+## What the code checks
+
+- Every claim has exactly one source with an https address; every channel, change and
+  lesson links to at least one claim (schema cardinality, `test_aid.py`).
+- Unknown statuses, sectors and kinds are refused; no text may carry a coordinate pair.
+- Lesson tiers are computed, never stored, so a new recheck or a new contesting claim
+  changes them at once.
+- No claim mentions the topics the owner ruled out.
+
+## Could not verify
+
+- SIGIR's numbered lessons in *Hard Lessons* (2009): only the front matter was readable.
+- SIGAR's final report (December 2025) and the America First Global Health Strategy
+  were read from copies on other sites; both are labelled likely.
+- Current texts of JP 3-07 (2022), JP 3-57 (2018) and JP 3-08; whether DoD Directive
+  3000.05 changed after 2025.
+- The outcome of the August 2025 pocket rescission; whether USAID has been legally
+  abolished; the 17 countries in the OCHA umbrella fund.
+- Japanese and Korean gap-filling in Asia: no primary evidence found.
+- Quotes reached the researchers through a summarising fetch tool. Reopen the page
+  before quoting any of them in public.

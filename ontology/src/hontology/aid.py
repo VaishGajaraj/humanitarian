@@ -1,0 +1,232 @@
+"""The aid-rebuild layer: where US aid was cut, what it took, and lessons for restarting it.
+
+Built from the committed research in ``aid_rebuild/data/``. Every object traces to a
+sourced claim; nothing here is computed from a model or guessed. The organising unit is
+the **channel**: one way aid reached one place (place x sector x mechanism x partner),
+with a status and a dated history of changes. Places, sectors and capabilities are
+facets on channels, so the same graph answers "what was lost in the Philippines?",
+"which humanitarian channels restarted anywhere?" and "what does restarting local
+partner networks depend on?". ``aid_rebuild/DESIGN.md`` explains the choice.
+
+Tiers mirror the repository's rule for findings (a passing rerun and a cited source):
+for an outside claim the "rerun" is a second reader reopening the source.
+
+- claim: ``standard`` when it was read in the primary page (label confirmed) and a
+  recheck passed; ``lower`` with one of the two; ``unchecked`` otherwise.
+- lesson: ``standard`` when its supporting claims come from two or more sources and
+  at least one claim is standard; ``lower`` when at least one is lower or better.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from urllib.parse import urlparse
+
+from .graph import Graph
+from .schema import DAY
+
+DATA = "aid_rebuild/data"
+
+AREA_NAMES = {
+    "AFG": "Afghanistan", "BEL": "Belgium", "BGD": "Bangladesh", "BOL": "Bolivia", "ECU": "Ecuador",
+    "FJI": "Fiji", "HTI": "Haiti", "IDN": "Indonesia", "IRQ": "Iraq", "JAM": "Jamaica", "JPN": "Japan",
+    "KHM": "Cambodia", "LAO": "Laos", "LKA": "Sri Lanka", "MMR": "Myanmar (Burma)", "NER": "Niger",
+    "NPL": "Nepal", "PHL": "Philippines", "PNG": "Papua New Guinea", "RUS": "Russia", "USA": "United States",
+    "VNM": "Vietnam",
+}
+REGIONS = {
+    "REGION/southeast-asia": ("Southeast Asia", ("PHL", "IDN", "VNM", "KHM", "MMR", "LAO")),
+    "REGION/pacific-islands": ("Pacific Islands", ("PNG", "FJI")),
+    "REGION/europe": ("Europe", ()),
+}
+PLACE_ALIASES = {"Southeast Asia": "REGION/southeast-asia", "Pacific Islands": "REGION/pacific-islands",
+                 "EUR": "REGION/europe", "GLOBAL": "GLOBAL"}
+US_ACTORS = {"United States", "USAID"}
+
+
+def read_json(root: Path, name: str):
+    return json.loads((root / DATA / name).read_text(encoding="utf-8"))
+
+
+def claims(root: Path) -> list[dict]:
+    text = (root / DATA / "claims.jsonl").read_text(encoding="utf-8")
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def area_id(place: str) -> str:
+    place = place.strip()
+    if place in PLACE_ALIASES:
+        return PLACE_ALIASES[place]
+    if place in AREA_NAMES:
+        return place
+    raise KeyError(f"{DATA}/claims.jsonl: place {place!r} has no area; add it to AREA_NAMES or PLACE_ALIASES")
+
+
+def put_area(g: Graph, aid: str) -> None:
+    if aid == "GLOBAL":
+        g.put("Area", {"id": aid, "level": "global", "name": "Worldwide"})
+    elif aid in REGIONS:
+        g.put("Area", {"id": aid, "level": "region", "name": REGIONS[aid][0]})
+    elif g.get("Area", aid) is None:
+        g.put("Area", {"id": aid, "level": "country", "name": AREA_NAMES[aid]})
+
+
+def source_id(url: str) -> str:
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    return "web:" + host + ":" + hashlib.sha256(url.encode()).hexdigest()[:8]
+
+
+def ingest_aid(g: Graph, root: Path) -> None:
+    if not (root / DATA / "claims.jsonl").exists():
+        return
+    rows = claims(root)
+    rank = {"confirmed": 0, "likely": 1, "unverified": 2}
+    best: dict[str, dict] = {}
+    for r in rows:
+        sid = source_id(r["url"])
+        if sid not in best or rank[r["label"]] < rank[best[sid]["label"]]:
+            best[sid] = r
+    for sid, r in sorted(best.items()):
+        g.put("Source", {"id": sid, "kind": r["source_kind"], "name": r["source_title"], "publisher": r["publisher"],
+                         "published": r["published"] if DAY.match(r.get("published") or "") else None,
+                         "url": r["url"], "label": r["label"]})
+    checks = {c["claim"]: c for c in read_json(root, "rechecks.json")}
+    for r in rows:
+        chk = checks.get(r["id"], {})
+        g.put("Claim", {"id": r["id"], "text": r["text"], "kind": r["kind"], "label": r["label"], "period": r["period"] or "undated",
+                        "sector": r.get("sector"), "quote": r.get("quote"), "note": r.get("note"),
+                        "rechecked": chk.get("date"), "recheck_result": chk.get("result")})
+        g.link("CLAIM_FROM", r["id"], source_id(r["url"]))
+        for place in r["place"].split(";"):
+            aid = area_id(place)
+            put_area(g, aid)
+            g.link("CLAIM_ABOUT", r["id"], aid)
+    for r in rows:
+        for other in r.get("disagrees_with", []):
+            g.link("DISAGREES", r["id"], other)
+
+    for c in read_json(root, "capabilities.json"):
+        g.put("Capability", {"id": c["id"], "name": c["name"], "rebuild_note": c["rebuild_note"]})
+    for ch in read_json(root, "channels.json"):
+        g.put("Channel", {k: ch.get(k) for k in ("id", "name", "sector", "mechanism", "partner_kind", "status", "since", "note")})
+        put_area(g, ch["area"])
+        g.link("CHANNEL_IN", ch["id"], ch["area"])
+        for cap in ch["needs"]:
+            g.link("NEEDS", ch["id"], cap)
+        for cid in ch["evidence"]:
+            g.link("CHANNEL_EVIDENCE", ch["id"], cid)
+    for x in read_json(root, "changes.json"):
+        g.put("AidChange", {"id": x["id"], "kind": x["kind"], "when": x["when"], "actor": x["actor"],
+                            "amount_usd": float(x["amount_usd"]) if "amount_usd" in x else None, "note": x.get("note")})
+        g.link("CHANGE_OF", x["id"], x["channel"])
+        for cid in x["evidence"]:
+            g.link("CHANGE_EVIDENCE", x["id"], cid)
+    for c in read_json(root, "cases.json"):
+        g.put("Case", {k: c.get(k) for k in ("id", "title", "removed", "returned", "outcome", "first_channel", "conditions")})
+        put_area(g, c["area"])
+        g.link("CASE_IN", c["id"], c["area"])
+        for ch in c["channels"]:
+            g.link("CASE_OF", c["id"], ch)
+    for l in read_json(root, "lessons.json"):
+        g.put("Lesson", {"id": l["id"], "theme": l["theme"], "text": l["text"], "basis": l["basis"]})
+        for cid in l["supported_by"]:
+            g.link("SUPPORTED_BY", l["id"], cid)
+        for cid in l["contested_by"]:
+            g.link("CONTESTED_BY", l["id"], cid)
+        for cap in l["capabilities"]:
+            g.link("ABOUT_CAPABILITY", l["id"], cap)
+        for case in l["cases"]:
+            g.link("DRAWN_FROM", l["id"], case)
+
+
+# ---------------------------------------------------------------------- tiers
+def claim_tier(g: Graph, cid: str) -> str:
+    c = g.get("Claim", cid)
+    read = c["label"] == "confirmed"
+    rerun = c.get("recheck_result") == "pass"
+    return "standard" if read and rerun else "lower" if read or rerun else "unchecked"
+
+
+def lesson_tier(g: Graph, lid: str) -> dict:
+    support = g.out("SUPPORTED_BY", lid)
+    sources = {s for c in support for s in g.out("CLAIM_FROM", c)}
+    tiers = [claim_tier(g, c) for c in support]
+    if len(sources) >= 2 and "standard" in tiers:
+        tier = "standard"
+    elif "standard" in tiers or "lower" in tiers:
+        tier = "lower"
+    else:
+        tier = "unchecked"
+    disputes = sorted({d for c in support for d in g.out("DISAGREES", c) + g.into("DISAGREES", c)})
+    return {"tier": tier, "claims": len(support), "sources": len(sources),
+            "confirmed": sum(g.get("Claim", c)["label"] == "confirmed" for c in support),
+            "rechecked": sum(bool(g.get("Claim", c).get("rechecked")) for c in support),
+            "contested_by": g.out("CONTESTED_BY", lid), "figures_disputed_in": disputes}
+
+
+# ---------------------------------------------------------------------- queries
+def _claim(g: Graph, cid: str) -> dict:
+    c = g.get("Claim", cid)
+    src = g.get("Source", g.out("CLAIM_FROM", cid)[0])
+    return {"id": cid, "text": c["text"], "label": c["label"], "tier": claim_tier(g, cid),
+            "source": src["name"], "publisher": src.get("publisher"), "url": src.get("url")}
+
+
+def _channel(g: Graph, chid: str) -> dict:
+    ch = g.get("Channel", chid)
+    changes = sorted((dict(g.get("AidChange", x), id=x) for x in g.into("CHANGE_OF", chid)), key=lambda x: x["when"])
+    return {"id": chid, "name": ch["name"], "sector": ch["sector"], "status": ch["status"], "since": ch["since"],
+            "mechanism": ch["mechanism"], "partner_kind": ch["partner_kind"], "note": ch.get("note"),
+            "needs": g.out("NEEDS", chid), "changes": changes, "evidence": g.out("CHANNEL_EVIDENCE", chid)}
+
+
+def lessons(g: Graph, capabilities: set[str] | None = None) -> list[dict]:
+    out = []
+    for lid, l in sorted(g.all("Lesson").items()):
+        caps = set(g.out("ABOUT_CAPABILITY", lid))
+        if capabilities is not None and not caps & capabilities:
+            continue
+        out.append({"id": lid, "theme": l["theme"], "text": l["text"], "capabilities": sorted(caps),
+                    "cases": g.out("DRAWN_FROM", lid), **lesson_tier(g, lid)})
+    return out
+
+
+def rebuild_dossier(g: Graph, area: str) -> dict:
+    """Everything the graph holds for restarting aid in one place."""
+    a = g.get("Area", area)
+    if a is None:
+        known = sorted(k for k in g.all("Area") if g.into("CHANNEL_IN", k))
+        raise KeyError(f"no area {area!r}; areas with aid channels: {', '.join(known)}")
+    regions = [r for r, (_, members) in REGIONS.items() if area in members]
+    channels = [_channel(g, c) for c in g.into("CHANNEL_IN", area)]
+    needs = {n for ch in channels for n in ch["needs"]}
+    gaps = [dict(x, channel=ch["id"]) for ch in channels for x in ch["changes"] if x["actor"] not in US_ACTORS
+            and x["kind"] in ("gap_pledged", "gap_delivered", "reallocated")]
+    here = g.into("CASE_IN", area)
+    analogues = sorted(cid for cid, c in g.all("Case").items() if cid not in here and c["outcome"] in ("returned", "partial"))
+    claim_ids = sorted(set(g.into("CLAIM_ABOUT", area)) | {c for r in regions for c in g.into("CLAIM_ABOUT", r)})
+    open_qs = [_claim(g, c) for c in claim_ids if g.get("Claim", c)["label"] != "confirmed" or g.out("DISAGREES", c)]
+    return {
+        "area": {"id": area, **a}, "regions": regions,
+        "channels": sorted(channels, key=lambda c: c["id"]),
+        "status_counts": {s: sum(c["status"] == s for c in channels) for s in sorted({c["status"] for c in channels})},
+        "needs": sorted(needs),
+        "gap_fillers": gaps,
+        "cases_here": [dict(g.get("Case", c), id=c) for c in here],
+        "analogue_cases": [{"id": c, "title": g.get("Case", c)["title"], "first_channel": g.get("Case", c)["first_channel"]} for c in analogues],
+        "lessons": lessons(g, needs),
+        "claims": [_claim(g, c) for c in claim_ids],
+        "open_questions": open_qs,
+    }
+
+
+def channel_index(g: Graph, status: str | None = None, sector: str | None = None) -> list[dict]:
+    rows = []
+    for chid, ch in sorted(g.all("Channel").items()):
+        if status and ch["status"] != status or sector and ch["sector"] != sector:
+            continue
+        rows.append({"id": chid, "area": g.out("CHANNEL_IN", chid)[0], "name": ch["name"], "sector": ch["sector"],
+                     "status": ch["status"], "since": ch["since"], "needs": g.out("NEEDS", chid)})
+    return rows
