@@ -21,11 +21,26 @@ reopened the sources behind the claims that carry the most weight. Results are i
 | a-vnm-return | CRS IB98033 | Pass: every date matched |
 | a-khm-waiver | PBS NewsHour | Partial: $6.36M waiver and $220M since 1993 matched; the $675,000 figure was not in the text the reader saw |
 
+## Round 2 (19 December 2026)
+
+Every claim that a channel, change or lesson rests on was reopened at its cited page (109
+more). 98 passed. 11 had one detail wrong or unsupported; each was rewritten to what the
+page says and its original text is kept in `data/rechecks.json` (result "corrected").
+Examples: the 2023 Niger takeover date was not on the cited page; the NSAM 362 memo does
+not name CORDS; Haiti was wrongly called a Global Fragility Act partner on a page that
+never says so. None failed.
+
+The ForeignAssistance.gov ledger was cross-checked against Pew's figures, which were
+computed from the same source: $73.46B vs $73.5B disbursed in FY2024 and $47.75B vs $47.3B
+in FY2025. The China comparison claims (d-001 to d-042) have not yet been rechecked.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and
   lesson links to at least one claim (schema cardinality, `test_aid.py`).
 - Unknown statuses, sectors and kinds are refused; no text may carry a coordinate pair.
+- Every measured channel's status follows the fixed rule from the committed table.
+- A channel needs either a claim or a measured table behind it.
 - Lesson tiers are computed, never stored, so a new recheck or a new contesting claim
   changes them at once.
 - No claim mentions the topics the owner ruled out.

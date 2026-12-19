@@ -249,18 +249,30 @@
  {
   "id": "lesson:rivals-pledge-fast-deliver-less",
   "theme": "legitimacy",
-  "text": "Where the US pulled back, China announced money fast and visibly, but most of it is pledges rather than confirmed payments; other big donors cut too, so gaps mostly stayed open.",
+  "text": "China did not fill the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas), but delivered far less than it announced, and every quantitative source found says the health, governance and civil-society work the US cut was left unfunded.",
   "supported_by": [
+   "a-cfr-cutters",
    "a-chn-khm",
    "a-chn-mmr",
    "a-csis-chn",
-   "a-lowy-nofill",
    "a-lowy-26of34",
-   "a-cfr-cutters",
-   "a-oecd-23"
+   "a-lowy-nofill",
+   "a-oecd-23",
+   "d-005",
+   "d-006",
+   "d-011",
+   "d-013",
+   "d-028",
+   "d-029",
+   "d-030",
+   "d-032",
+   "d-033",
+   "d-035"
   ],
   "contested_by": [
-   "a-aus-119m"
+   "a-aus-119m",
+   "d-002",
+   "d-007"
   ],
   "capabilities": [
    "consent"
@@ -310,5 +322,30 @@
   ],
   "cases": [],
   "basis": "think-tank analysis"
+ },
+ {
+  "id": "lesson:us-edge-is-grants",
+  "theme": "legitimacy",
+  "text": "Where China is the larger financier, its money is mostly non-concessional loans and much of it was never spent; the US was the region's largest grant donor. A rebuild competes best on grants in health, governance and civil society, not on infrastructure lending.",
+  "supported_by": [
+   "d-011",
+   "d-013",
+   "d-015",
+   "d-018",
+   "d-019",
+   "d-021",
+   "d-022",
+   "d-024",
+   "d-025"
+  ],
+  "contested_by": [
+   "d-017"
+  ],
+  "capabilities": [
+   "partners",
+   "consent"
+  ],
+  "cases": [],
+  "basis": "Lowy Southeast Asia Aid Map"
  }
 ]
