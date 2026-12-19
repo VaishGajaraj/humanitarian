@@ -20,10 +20,10 @@
     }
   ],
   "caveats": [
-    "This measures the rainfall records, not whether climate causes extremism. It makes no causal claim.",
-    "Why the Mali and Euphrates gauges stopped is unverified. Conflict is one explanation; a change in which stations a country sends to NOAA is another.",
-    "The two controls outside the Sahel have no open daily gauge data at all since 1998, so those pairs compare a treated area with zero.",
-    "Each area is a group of first-level regions. No coordinates or cell values are published."
+    "This measures the rainfall records. It does not test whether climate change causes extremism.",
+    "Nobody has confirmed why the rain gauges in Mali and along the Euphrates stopped reporting. War is one possible reason. Another is a change in which stations a country sends to NOAA, the US weather agency.",
+    "The two comparison areas outside the Sahel have had no public daily rain-gauge data at all since 1998, so those pairs compare a conflict area with nothing.",
+    "Each area is a group of provinces or states. No locations or map-square values are published."
   ],
   "datasets": [
     {
@@ -107,8 +107,8 @@
       "marker_match": "area_name",
       "marker_x": "onset",
       "marker_label": "armed group took hold",
-      "title": "Days of open rain-gauge data per season",
-      "caption": "GHCN-Daily rain-gauge days in each area, by season. The dashed line marks the year the armed group took hold."
+      "title": "Days of public rain-gauge data per season",
+      "caption": "Days of data from public rain gauges (NOAA's GHCN-Daily) in each area, by season. The dashed line marks the year the armed group took hold."
     },
     {
       "type": "lines",
@@ -125,14 +125,14 @@
       "marker_x": "onset",
       "marker_label": "armed group took hold",
       "title": "How far apart the two rainfall records were",
-      "caption": "D is the average gap between the two records' standardised season totals. Higher means they agree less."
+      "caption": "D is the average gap between the two rainfall records, once both are put on the same scale. Higher means they agree less."
     }
   ],
   "tables": [
     {
       "dataset": "onsets",
       "title": "The five pairs",
-      "caption": "Treated-minus-control change after the onset year, against before.",
+      "caption": "How much more the conflict area changed than its comparison area, after the armed group took hold compared with before.",
       "columns": [
         {
           "col": "area_name",

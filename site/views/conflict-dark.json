@@ -12,10 +12,10 @@
     "from": "gapwatch/ledger/conflict/README.md"
   },
   "caveats": [
-    "UCDP records what reached its sources. A place nobody reported from has no events, so a dark place with no recorded deaths may still have had fighting.",
-    "Each event is judged at its own reported place. Events placed only to a region or a whole country are left out.",
-    "Event positions stay out of the repository. Only counts per country and year are published.",
-    "The world chart counts events with Natural Earth's finest outlines; the coarse outlines left out 8,029 events, which lowered the 2024 share from 6.8% to 5.7% when added back."
+    "UCDP, a Swedish university's database of war deaths, only records what its sources reported. A place nobody reported from shows no events, so a dark place with no recorded deaths may still have had fighting.",
+    "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out.",
+    "Event locations are not stored here. Only counts per country and year are published.",
+    "The world chart uses the most detailed country outlines from Natural Earth, a free map dataset. Rougher outlines missed 8,029 events. Counting them lowered the 2024 share from 6.8% to 5.7%."
   ],
   "datasets": [
     {
@@ -67,7 +67,7 @@
   ],
   "stats": [
     {
-      "label": "Share of the world's recorded conflict deaths where radar was dark, 2024",
+      "label": "Share of the world's recorded war deaths where radar was dark, 2024",
       "dataset": "world",
       "where": {
         "year": "2024"
@@ -86,8 +86,8 @@
       "value_label": "Share of deaths where radar was dark",
       "x_max": 0.1,
       "format": "pct1",
-      "title": "Worldwide, few recorded conflict deaths fell in the dark",
-      "caption": "Share of UCDP's recorded conflict deaths that happened where free Sentinel-1 radar took fewer than three looks in the quarter."
+      "title": "Worldwide, few recorded war deaths happened where radar was dark",
+      "caption": "Share of UCDP's recorded war deaths that happened where the free Sentinel-1 radar satellites passed fewer than three times in the quarter."
     },
     {
       "type": "lines",
@@ -97,8 +97,8 @@
       "y_max": 1,
       "x_label": "Quarter",
       "y_label": "Share of deaths where radar was dark",
-      "title": "In Sudan, most recorded deaths fell in the dark until 2025",
-      "caption": "Sudan only, by quarter. Coverage came back with Sentinel-1C; from 2025 Q3 no recorded death fell where radar was dark."
+      "title": "In Sudan, most recorded deaths happened where radar was dark until 2025",
+      "caption": "Sudan only, by quarter. Coverage came back when a new satellite, Sentinel-1C, started sharing data. From 2025 Q3 on, no recorded death happened where radar was dark."
     }
   ],
   "tables": [

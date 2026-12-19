@@ -13,11 +13,11 @@
   },
   "checked": "2026-12-19",
   "caveats": [
-    "Dark means fewer than three passes in a quarter over a cell of 0.25 degrees. It does not mean nothing happened there, and it says nothing about commercial satellites.",
-    "Country level only. The ledger stores no positions.",
-    "The watchlist is INFORM Severity, June 2026, High or Very High, so a country that was in crisis earlier but not in June 2026 is not here.",
-    "The two archives disagree by more than 10 points in one of 1,116 country-quarters (Eritrea, 2023 Q4).",
-    "Shares count each 0.25 degree square alike. Weighed by the land in each square, Sudan's worst quarter reads 92% rather than 91%, and no dark spell changes."
+    "Dark means fewer than three passes in a quarter over a 0.25 degree map square. It does not mean nothing happened there, and it says nothing about paid commercial satellites.",
+    "Results are by country only. No locations are stored.",
+    "The watchlist is every country rated High or Very High in June 2026 by INFORM Severity, an international rating of how bad each crisis is. A country in crisis earlier but not in June 2026 is not here.",
+    "The two copies of the archive disagree by more than 10 points in only one of 1,116 country-quarters (Eritrea, 2023 Q4).",
+    "Shares count each 0.25 degree square equally. If each square is weighted by how much land it holds, Sudan's worst quarter reads 92% instead of 91%, and no dark spell changes."
   ],
   "datasets": [
     {
@@ -89,7 +89,7 @@
       "default_period": "2023 Q3",
       "legend": "Share of land with fewer than three passes",
       "title": "Share of each country's land with fewer than three radar passes",
-      "caption": "Move the slider to see a quarter. Only the 36 watchlist countries are coloured; the rest of the world is on its own page."
+      "caption": "Move the slider to pick a quarter. Only the 36 watchlist countries are coloured. The rest of the world has its own page."
     },
     {
       "type": "heatmap",
@@ -108,7 +108,7 @@
     {
       "dataset": "spells",
       "title": "The seven dark spells",
-      "caption": "Runs of quarters with at least 25% of a country's cells below three passes.",
+      "caption": "Runs of quarters in which at least 25% of a country's squares had fewer than three passes.",
       "sort": "-worst_share",
       "columns": [
         {

@@ -12,10 +12,10 @@
     "from": "gapwatch/ledger/people/README.md"
   },
   "caveats": [
-    "Population is GHSL's residential estimate from census data and UN World Population Prospects 2022. It follows no displacement after that baseline, including Sudan's war from April 2023, so Sudan's figure is where its people lived before the war moved them.",
-    "GHSL publishes 2020 and 2025; the years between are a straight line between the two for each square. The 2025 grid is a projection.",
-    "Each 0.25 degree square is judged at its population-weighted centre. About 2% of people sit in squares whose centre falls outside the coarse country outlines (coasts, islands and some small countries) and are not counted.",
-    "Country level only. No square's position is published."
+    "Population comes from GHSL, the EU's map of where people live, built from census data and UN estimates (World Population Prospects 2022). It does not track people who moved after that, including those who fled Sudan's war from April 2023. So Sudan's figure shows where its people lived before the war.",
+    "GHSL publishes maps for 2020 and 2025. The years between are filled in with a straight line for each square. The 2025 map is a forecast.",
+    "Each 0.25 degree map square is checked at the centre of where its people live. About 2% of people live in squares whose centre falls outside the rough country outlines (coasts, islands and some small countries), and they are not counted.",
+    "Results are by country only. No square's location is published."
   ],
   "datasets": [
     {
@@ -118,7 +118,7 @@
       "value_label": "Share of people dark",
       "x_max": 0.1,
       "title": "Share of the world's people where free radar was dark",
-      "caption": "Each 0.25 degree square judged at its population-weighted centre."
+      "caption": "Each 0.25 degree square is checked at the centre of where its people live."
     },
     {
       "type": "bars",

@@ -14,13 +14,13 @@
   },
   "checked": "2026-12-19",
   "caveats": [
-    "Obligations are money committed in a year, not money spent. The baseline is the mean of FY2023 and FY2024.",
-    "FY2026 is a partial year: the file was last updated on 2 September 2026, and reporting lags, so its figure is a floor.",
-    "Micronesia, the Marshall Islands and Palau rose, because their payments run under the Compacts of Free Association. Without them the fall is 54%.",
-    "Every US agency is counted except the Millennium Challenge Corporation, whose compacts in Indonesia, Nepal and elsewhere are tracked apart, on disbursements.",
-    "Amounts under half a million dollars show as under $1M, and small net amounts taken back show as $0M; the download keeps the exact figures.",
-    "Only country and category pairs with a baseline of $1M or more are counted. Amounts are in 2025 dollars, as published.",
-    "ForeignAssistance.gov itself could not be reached from here. The file came from the host behind its download page, and its all-country totals match those Pew published for FY2024 and FY2025."
+    "An obligation is money the US promised in a year, not money it paid out. FY is the US government's budget year, which starts in October. Before the cuts means the average of FY2023 and FY2024.",
+    "FY2026 is not over. The file was last updated on 2 September 2026, and agencies report late, so the real FY2026 figure will be higher.",
+    "Micronesia, the Marshall Islands and Palau got more, because long-term treaties with the US (the Compacts of Free Association) set their payments. Leave them out and the fall is 54%.",
+    "Every US agency is counted except the Millennium Challenge Corporation. It funds large multi-year projects in Indonesia, Nepal and elsewhere, and is tracked separately, by money paid out.",
+    "Amounts under half a million dollars show as under $1M. Small amounts taken back show as $0M. The download keeps the exact figures.",
+    "A country and kind of aid is only counted if it got $1M or more before the cuts. Amounts are in 2025 dollars, adjusted for inflation, as published.",
+    "ForeignAssistance.gov, the US government's aid website, could not be reached from here. The file came from the server behind its download page. Its world totals match the ones Pew published for FY2024 and FY2025."
   ],
   "datasets": [
     {
@@ -225,8 +225,8 @@
       "category_label": "Kind of aid",
       "group_label": "Year",
       "value_label": "New obligations",
-      "title": "New obligations by kind of aid, before and after the cuts",
-      "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Health fell least; democracy and education fell furthest."
+      "title": "Money promised, by kind of aid, before and after the cuts",
+      "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Health fell least. Democracy and education fell most."
     },
     {
       "type": "bars",
@@ -239,8 +239,8 @@
       "category_label": "Region",
       "group_label": "Year",
       "value_label": "New obligations",
-      "title": "New obligations by region, before and after the cuts",
-      "caption": "The Pacific Islands total includes the three Compact states, whose payments rose."
+      "title": "Money promised, by region, before and after the cuts",
+      "caption": "The Pacific Islands total includes the three treaty countries, whose payments rose."
     }
   ],
   "tables": [

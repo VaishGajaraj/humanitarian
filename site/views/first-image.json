@@ -13,11 +13,11 @@
     "from": "gapwatch/ledger/latency/README.md"
   },
   "caveats": [
-    "Recorded events only. A place nobody reported from has no events, which runs toward undercounting the gap.",
-    "One archive. NASA's copy could not be reached here; on land the two archives agreed in 1,115 of 1,116 crisis country-quarters.",
-    "A footprint holding the event's point is not a usable image of the event. Cloud is judged on the whole scene, and radar may not show the damage at all.",
-    "An event with no image within 120 days counts as 121 days, so a median of 121 means more than half waited past the window.",
-    "The Sudan and Ukraine comparison was fixed in advance. Myanmar and the Philippines were added afterwards and are exploratory. Country level only; no event positions are published."
+    "Only reported events are counted. Places nobody reported from have no events, so the real gap is probably bigger.",
+    "Pictures come from one archive. NASA's copy could not be reached from here. On land, the two copies agreed in 1,115 of 1,116 crisis country-quarters.",
+    "A picture that covers an event's location is not always a useful picture of the event. Cloud is judged across the whole picture, and radar may not show the damage at all.",
+    "An event with no picture within 120 days counts as 121 days. So a median (middle value) of 121 means more than half the events waited longer than 120 days.",
+    "The Sudan and Ukraine comparison was chosen before looking at the results. Myanmar and the Philippines were added later and are only a first look. Results are by country only. No event locations are published."
   ],
   "datasets": [
     {
@@ -54,7 +54,7 @@
   ],
   "stats": [
     {
-      "label": "Sudan 2024: events with no free radar image within 120 days",
+      "label": "Sudan 2024: events with no free radar picture within 120 days",
       "dataset": "latency",
       "where": {
         "iso3": "SDN",
@@ -66,7 +66,7 @@
       "format": "pct"
     },
     {
-      "label": "Ukraine 2024: median days to the first free radar image",
+      "label": "Ukraine 2024: typical days to the first free radar picture",
       "dataset": "latency",
       "where": {
         "iso3": "UKR",
@@ -78,7 +78,7 @@
       "format": "int"
     },
     {
-      "label": "Sudan 2024: median days to the first cloud-free optical image",
+      "label": "Sudan 2024: typical days to the first cloud-free photo",
       "dataset": "latency",
       "where": {
         "iso3": "SDN",
@@ -103,8 +103,8 @@
       "x_label": "Year",
       "y_label": "Events with no image within 120 days",
       "series_label": "Sensor",
-      "title": "Share of recorded events with no free image of their place within 120 days",
-      "caption": "One panel per country, one line per sensor. Sudan's radar line rises from 2022 to 2024 and falls in 2025 when Sentinel-1C's data opened; its optical line stays at zero."
+      "title": "Share of recorded events with no free picture of their place within 120 days",
+      "caption": "One panel per country, one line per kind of satellite. Sudan's radar line rises from 2022 to 2024 and falls in 2025, when Sentinel-1C's data became public. Its optical line stays at zero."
     },
     {
       "type": "lines",
@@ -118,8 +118,8 @@
       "x_label": "Year",
       "y_label": "Median days to the first image",
       "series_label": "Sensor",
-      "title": "Median days from a recorded event to the first free image of its place",
-      "caption": "121 means more than half of that year's events got no image within 120 days."
+      "title": "Typical (median) days from a recorded event to the first free picture of its place",
+      "caption": "121 means more than half of that year's events got no picture within 120 days."
     }
   ],
   "method": [
@@ -133,11 +133,11 @@
     }
   ],
   "checks": [
-    {"label": "Sudan 2022 to 2025: events with no free radar image within 120 days", "dataset": "pooled", "where": {"key": "pooled_SDN_sentinel-1_2022_2025"}, "col": "share_censored", "format": "pct"},
+    {"label": "Sudan 2022 to 2025: events with no free radar picture within 120 days", "dataset": "pooled", "where": {"key": "pooled_SDN_sentinel-1_2022_2025"}, "col": "share_censored", "format": "pct"},
     {"label": "Sudan 2022 to 2025: single-day events", "dataset": "pooled", "where": {"key": "pooled_SDN_sentinel-1_2022_2025"}, "col": "events", "format": "int"},
-    {"label": "Ukraine 2022 to 2025: median days to the first free radar image", "dataset": "pooled", "where": {"key": "pooled_UKR_sentinel-1_2022_2025"}, "col": "median", "format": "int"},
-    {"label": "Sudan 2022 to 2025: median days to the first cloud-free optical image", "dataset": "pooled", "where": {"key": "pooled_SDN_sentinel-2_2022_2025"}, "col": "median", "format": "int"},
-    {"label": "Sudan 2024: events with no free radar image within 120 days", "dataset": "latency", "where": {"iso3": "SDN", "year": 2024, "sensor_name": "Radar (Sentinel-1)"}, "col": "share_censored", "format": "pct"}
+    {"label": "Ukraine 2022 to 2025: typical days to the first free radar picture", "dataset": "pooled", "where": {"key": "pooled_UKR_sentinel-1_2022_2025"}, "col": "median", "format": "int"},
+    {"label": "Sudan 2022 to 2025: typical days to the first cloud-free photo", "dataset": "pooled", "where": {"key": "pooled_SDN_sentinel-2_2022_2025"}, "col": "median", "format": "int"},
+    {"label": "Sudan 2024: events with no free radar picture within 120 days", "dataset": "latency", "where": {"iso3": "SDN", "year": 2024, "sensor_name": "Radar (Sentinel-1)"}, "col": "share_censored", "format": "pct"}
   ],
   "sources": [
     {

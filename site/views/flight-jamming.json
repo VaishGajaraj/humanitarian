@@ -13,10 +13,10 @@
   },
   "checked": "2026-12-19",
   "caveats": [
-    "Blank on a GPS-interference map built from this archive means not judged: no receiver, or interference strong enough to remove positions. It does not mean no interference.",
-    "Sample: the 15th of every month, January 2024 to November 2026.",
-    "The grid is 1 degree. Small countries share squares with their neighbours, so the ledger cannot speak for them separately.",
-    "Flown land includes land that aircraft were inferred to fly over between positions."
+    "On a GPS-jamming map built from this flight data, blank does not mean no jamming. It means the data cannot tell: either no receiver heard planes there, or jamming was strong enough to wipe out their positions.",
+    "Days checked: the 15th of every month, January 2024 to November 2026.",
+    "The map squares are 1 degree wide. Small countries share squares with their neighbours, so they cannot be measured on their own.",
+    "Flown land includes land that planes probably crossed between their reported positions."
   ],
   "datasets": [
     {
@@ -124,8 +124,8 @@
       "value": "unjudged_share",
       "default_period": "2026 Q3",
       "legend": "Share of flown land that cannot be judged",
-      "title": "Share of each crisis country's flown land where GPS interference cannot be judged",
-      "caption": "A stronger blue means less of the flown land can be judged, the same direction as the radar maps. Hatched: not a watchlist country, or no flights heard."
+      "title": "Share of each crisis country's flown land where GPS jamming cannot be checked",
+      "caption": "A stronger blue means less of the land planes flew over can be checked, the same as on the radar maps. Grey stripes: not a watchlist country, or no flights heard."
     }
   ],
   "tables": [
@@ -133,7 +133,7 @@
       "dataset": "latest",
       "title": "July to September 2026, the latest full quarter",
       "sort": "measurable_share",
-      "caption": "Sorted from least measurable.",
+      "caption": "Least measurable first.",
       "columns": [
         {
           "col": "country",
