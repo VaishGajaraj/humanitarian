@@ -111,7 +111,8 @@
         "measurable_share"
       ],
       "source": "adsb.lol open flight-tracking archive"
-    }
+    },
+    {"id": "copernicus", "path": "adsb_ledger/results/ledger.csv", "filter": [{"column": "iso3", "in": ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "NOR", "ISL"]}, {"column": "flown_km2", "gt": 0}], "derive": [{"op": "period", "out": "period", "from": "quarter"}], "columns": ["iso3", "period", "flown_km2", "measurable_km2"], "source": "adsb.lol open flight-tracking archive", "note": "Copernicus countries: the EU 27, Norway and Iceland."}
   ],
   "charts": [
     {
@@ -163,6 +164,12 @@
       "path": "adsb_ledger/VALIDATION.md",
       "text": "Validation log"
     }
+  ],
+  "checks": [
+    {"label": "Crisis countries, lowest quarter, share of flown land measurable", "dataset": "flights", "col": "measurable_km2", "ratio": {"num": "measurable_km2", "den": "flown_km2", "by": "period"}, "agg": "min", "format": "pct"},
+    {"label": "Crisis countries, highest quarter, share of flown land measurable", "dataset": "flights", "col": "measurable_km2", "ratio": {"num": "measurable_km2", "den": "flown_km2", "by": "period"}, "agg": "max", "format": "pct"},
+    {"label": "Copernicus countries, lowest quarter, share of flown land measurable", "dataset": "copernicus", "col": "measurable_km2", "ratio": {"num": "measurable_km2", "den": "flown_km2", "by": "period"}, "agg": "min", "format": "pct"},
+    {"label": "Copernicus countries, highest quarter, share of flown land measurable", "dataset": "copernicus", "col": "measurable_km2", "ratio": {"num": "measurable_km2", "den": "flown_km2", "by": "period"}, "agg": "max", "format": "pct"}
   ],
   "sources": [
     {

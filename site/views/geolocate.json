@@ -5,7 +5,7 @@
   "title": "How far a clue search narrows a city",
   "question": "If an analyst names every landmark visible in a piece of verified footage, how many places in the city match them all on open map data?",
   "finding": {
-    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of verified events and ten or fewer for a fifth to a half. It turns a city into a short list to check on imagery, not into coordinates.",
+    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of verified events and ten or fewer for a fifth to a half (8% to 22% and 28% to 71% with the current version of the tool). It turns a city into a short list to check on imagery, not into coordinates.",
     "short": "A clue search turns a city into a short list to check; it rarely places footage on its own.",
     "label": "confirmed",
     "scope": "for these three cities",
@@ -42,6 +42,12 @@
   "method": [
     {"path": "geolocate/README.md", "text": "How the clue search works and what it is for"},
     {"path": "geolocate/results/rerun_17dec/RUN.md", "text": "Settings of the current run"}
+  ],
+  "checks": [
+    {"label": "One site left, lowest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_1", "agg": "min", "format": "pct"},
+    {"label": "One site left, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_1", "agg": "max", "format": "pct"},
+    {"label": "Ten or fewer sites, lowest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "min", "format": "pct"},
+    {"label": "Ten or fewer sites, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "max", "format": "pct"}
   ],
   "sources": [
     {"name": "Overture Maps, release 2026-12-16.0", "url": "https://overturemaps.org/", "link_text": "site"},
