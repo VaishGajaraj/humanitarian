@@ -4,6 +4,22 @@ Covers `MANIFESTO.md`, `access_ledger/` and `adsb_ledger/`. Each pass reruns num
 the real sources, re-reads citations, and checks for made-up data. Earlier pass: 17 Dec
 2026 morning, pull request 114 (11 citation fixes; see `RETRO.md`).
 
+## 19 December 2026, reruns on the archive downloaded again
+
+All 35 sample days were downloaded again from adsb.lol's public archive and recounted,
+both the heard slots (`scripts/day_cells.py`) and the cruise gaps
+(`scripts/day_gaps.py`); three gap days broke mid-download and were fetched again.
+Every result file then rebuilt byte-identical to the committed one (`self_blinding.md`,
+`self_blinding_ring.md`, `ledger.csv`, `jamming_check.md`, `overlap_radar.md`), apart
+from the one line the code review changed: [confirmed]
+
+- **H5's "elsewhere" line, land only:** 107 squares, median -0.272 (was 125 squares and
+  -0.182 with 18 open-sea squares in). Inside EASA's regions unchanged: 144, +0.205. The
+  headline (1.05 times, p 0.037, not supported) is unchanged.
+- **Finding O's p:** no square's difference was float noise (none between 0 and 1e-12;
+  34 exactly zero). The median is a real -0.0000015, between the 142nd and 143rd squares,
+  so p 0.0018 measures a real tilt, as `FINDINGS.md` says. Finding P unchanged.
+
 ## 19 December 2026, code review
 
 A review of the flight scripts and the shared statistics found two things; neither
