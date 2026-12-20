@@ -56,7 +56,8 @@ works?" Asia-Pacific allies and partners first. Public data only.
   while the rest was cut. Briefs added for both countries.
 - Round 10: the four newest claims passed a second check. MCC news added: Fiji signed a
   funding agreement in February 2026 to design its compact, and MCC's board approved a
-  Tonga program in December 2026 (MCC's own page dates disagree, so marked likely).
+  Tonga program in December 2026 (MCC's own page dates disagree, so marked likely). Both
+  passed a second check.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -66,8 +67,8 @@ works?" Asia-Pacific allies and partners first. Public data only.
    restarted.
 3. **Vanuatu Peace Corps date.** No page found yet says when volunteers came back after
    2020. Add a channel once a dated source turns up.
-4. **Second check of f-016 and f-017**, and watch MCC's pages for a signed Tonga threshold
-   program or a signed Fiji compact.
+4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
+   rerun the ledger when FY2026 data for the Pacific is posted.
 
 ## Not planned
 - Anything about Israel or Gaza.
