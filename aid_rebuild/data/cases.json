@@ -250,5 +250,20 @@
    "wsm:peace-corps",
    "ton:peace-corps"
   ]
+ },
+ {
+  "id": "case:solomon-peace-corps-2000-2026",
+  "area": "SLB",
+  "title": "Solomon Islands: Peace Corps left in 2000; a 2019 promise to return stalled; letter of intent in 2026",
+  "removed": "2000",
+  "outcome": "not_returned",
+  "first_channel": "Volunteer teachers, invited by the government in 2019; not yet arrived",
+  "conditions": [
+   "The government invited the return, but its cabinet then paused approval (2019-2024)",
+   "Solomon Islands switched recognition from Taiwan to China in 2019 and signed security agreements with China in 2022"
+  ],
+  "channels": [
+   "slb:peace-corps"
+  ]
  }
 ]

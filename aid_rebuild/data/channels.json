@@ -771,5 +771,26 @@
    "f-004",
    "f-005"
   ]
+ },
+ {
+  "id": "slb:peace-corps",
+  "area": "SLB",
+  "name": "Peace Corps volunteers, Solomon Islands (education)",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "not_restarted",
+  "since": "2000",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-006",
+   "f-007",
+   "f-008",
+   "f-009"
+  ]
  }
 ]

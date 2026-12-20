@@ -44,6 +44,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
 - Round 6: Samoa and Tonga now have sourced Peace Corps channels: all volunteers left in
   March 2020 and came back in 2023, after the US promised at the Pacific Islands Forum in
   July 2022 to return them. This is recorded as a past case, so it shows up in briefs.
+- Round 7: Solomon Islands. The Peace Corps left in 2000. It promised in 2019 to return by
+  2021, but no volunteers came; one former US official blamed Chinese influence (not
+  confirmed). The two governments signed a letter of intent in July 2026. Brief added.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -51,10 +54,10 @@ works?" Asia-Pacific allies and partners first. Public data only.
 2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-3. **Solomon Islands, Vanuatu and Fiji.** Peace Corps planned to return to the Solomon
-   Islands and Vanuatu in 2023. Find out from public sources whether it did, and what the
-   2025 cuts changed there. The Solomon Islands signed a security pact with China in 2022,
-   so this matters for US policy.
+3. **Vanuatu and Fiji Peace Corps dates.** Public pages confirm the programs, but not the
+   exact dates volunteers came back after 2020. Find a dated source, then add channels.
+4. **Second check of the Pacific claims (f-001 to f-010)**: open each page again and
+   compare the quote word for word.
 
 ## Not planned
 - Anything about Israel or Gaza.

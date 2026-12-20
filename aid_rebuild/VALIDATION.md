@@ -85,6 +85,14 @@ a test checks that each country-year total counts every activity once.
   quoting it in public.
 - A brief now lists past cases about the same place first, then cases in the same region.
 
+## Round 7 (20 December 2026, scheduled run): Solomon Islands
+
+- Five more claims (f-006 to f-010). One is a Peace Corps press release (confirmed). The rest
+  are news reports or slides read through an extraction tool (likely).
+- The claim that China caused the delay comes from one unnamed former US official quoted by
+  Al Jazeera. The data and the brief say so each time it appears.
+- No Vanuatu or Fiji channel was added: no page found gave the date volunteers came back.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

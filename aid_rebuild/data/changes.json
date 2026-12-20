@@ -925,5 +925,60 @@
   "evidence": [
    "f-004"
   ]
+ },
+ {
+  "id": "slb:pc-suspended",
+  "channel": "slb:peace-corps",
+  "kind": "removed",
+  "when": "2000",
+  "actor": "Peace Corps",
+  "note": "Suspended because of political unrest.",
+  "evidence": [
+   "f-009"
+  ]
+ },
+ {
+  "id": "slb:pc-invited",
+  "channel": "slb:peace-corps",
+  "kind": "agreement",
+  "when": "2019-02",
+  "actor": "Solomon Islands",
+  "note": "Formal invitation; a Peace Corps assessment found strong government support.",
+  "evidence": [
+   "f-008"
+  ]
+ },
+ {
+  "id": "slb:pc-announced",
+  "channel": "slb:peace-corps",
+  "kind": "agreement",
+  "when": "2019-10-18",
+  "actor": "Peace Corps",
+  "note": "Return announced, first volunteers planned for mid-2021.",
+  "evidence": [
+   "f-006"
+  ]
+ },
+ {
+  "id": "slb:pc-stalled",
+  "channel": "slb:peace-corps",
+  "kind": "not_deployed",
+  "when": "2023-12",
+  "actor": "Solomon Islands and United States",
+  "note": "No volunteers yet; only $500 set aside for FY2024. A former US official blamed Chinese influence; not confirmed.",
+  "evidence": [
+   "f-007"
+  ]
+ },
+ {
+  "id": "slb:pc-letter",
+  "channel": "slb:peace-corps",
+  "kind": "agreement",
+  "when": "2026-07",
+  "actor": "United States and Solomon Islands",
+  "note": "Letter of intent signed; no arrival date yet.",
+  "evidence": [
+   "f-009"
+  ]
  }
 ]
