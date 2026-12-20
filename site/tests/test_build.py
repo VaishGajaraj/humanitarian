@@ -332,3 +332,27 @@ def test_json_table_keyed_by_name_and_fall_format(repo):
     data = build.load_dataset(spec, build.Names(), {})
     assert data.rows == [{"key": "a", "n": 3}, {"key": "b", "n": 5}]
     assert build.fmt(-0.396, "fall") == "40%" and build.fmt(0.12, "fall") == "-12%"
+
+
+def test_bars_with_falls_draw_left_of_a_zero_line():
+    """A change chart: falls extend left from zero, rises right, on one scale (made-up values)."""
+    stamp = build.FileStamp("x.csv", "uncommitted", "", "")
+    rows = [{"place": "A", "land": "Fields", "change": -0.2}, {"place": "A", "land": "Other", "change": 0.1}]
+    data = build.Dataset("d", "x.csv", rows, ["place", "land", "change"], stamp)
+    chart = {"type": "bars", "dataset": "d", "category": "place", "group": "land", "value": "change",
+             "format": "points", "title": "T"}
+    svg, _, table = build.chart_bars(chart, data)
+    import re
+    bars = re.findall(r'<rect class="bar s\d" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', svg)
+    axis = float(re.search(r'<line class="axis" x1="([\d.]+)"', svg).group(1))
+    (fall_x, fall_w), (rise_x, rise_w) = [(float(x), float(w)) for x, w in bars]
+    assert abs(fall_x + fall_w - axis) < 0.2 and abs(rise_x - axis) < 0.2
+    assert abs(fall_w - 2 * rise_w) < 0.5  # same scale both ways
+    assert "-20 points" in svg and "+10 points" in svg
+    assert [r[-1] for r in table] == ["-20 points", "+10 points"]
+
+
+def test_points_format():
+    assert build.fmt(0.27, "points") == "+27 points"
+    assert build.fmt(-0.006, "points") == "-0.6 points"
+    assert build.fmt(0.0, "points") == "0 points"
