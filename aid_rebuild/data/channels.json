@@ -840,12 +840,31 @@
   "partner_kind": "host_government",
   "status": "operating",
   "since": "2025",
-  "note": "Selected in August 2025; no compact signed in the record.",
+  "note": "Selected in August 2025; development funding agreement signed February 2026; no compact signed yet.",
   "needs": [
    "authority"
   ],
   "evidence": [
-   "f-015"
+   "f-015",
+   "f-016"
+  ]
+ },
+ {
+  "id": "ton:mcc-threshold",
+  "area": "TON",
+  "name": "MCC threshold program being prepared, Tonga",
+  "sector": "multi",
+  "mechanism": "MCC threshold program",
+  "partner_kind": "host_government",
+  "status": "operating",
+  "since": "2025",
+  "note": "Approved by MCC's board; no signing or amount in the record.",
+  "needs": [
+   "authority"
+  ],
+  "evidence": [
+   "f-015",
+   "f-017"
   ]
  }
 ]

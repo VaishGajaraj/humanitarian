@@ -1033,9 +1033,42 @@
   "kind": "agreement",
   "when": "2025-08-21",
   "actor": "MCC board",
-  "note": "Fiji chosen to develop a compact; Tonga approved for a smaller threshold program.",
+  "note": "Fiji chosen to develop a compact.",
   "evidence": [
    "f-015"
+  ]
+ },
+ {
+  "id": "fji:mcc-cdf",
+  "channel": "fji:mcc-compact",
+  "kind": "agreement",
+  "when": "2026-02",
+  "actor": "United States and Fiji",
+  "note": "Development funding agreement signed to pick the sectors a compact will fund.",
+  "evidence": [
+   "f-016"
+  ]
+ },
+ {
+  "id": "ton:mcc-eligible",
+  "channel": "ton:mcc-threshold",
+  "kind": "agreement",
+  "when": "2025-08-21",
+  "actor": "MCC board",
+  "note": "Tonga made eligible for a threshold program.",
+  "evidence": [
+   "f-015"
+  ]
+ },
+ {
+  "id": "ton:mcc-approved",
+  "channel": "ton:mcc-threshold",
+  "kind": "agreement",
+  "when": "2026-12-09",
+  "actor": "MCC board",
+  "note": "Board approved the program; MCC's own page dates conflict, so treat the date as unconfirmed.",
+  "evidence": [
+   "f-017"
   ]
  }
 ]

@@ -1285,5 +1285,29 @@
   "date": "2026-12-20",
   "result": "pass",
   "note": "2000 suspension for political unrest confirmed. Reopened 20 Dec 2026 through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-012",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-013",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "50,000 people and USAID-paid HIV staff confirmed. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-014",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Narrative says $29.1M; project total $25.9M; committed and spent figures confirmed. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-015",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Tonga approval and the plan to end certain programs confirmed. Reopened through a page-summarising fetch tool."
  }
 ]

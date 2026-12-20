@@ -46,6 +46,8 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 - 2020-03: Peace Corps volunteers, Tonga (English education, environment): paused (Peace Corps). Global evacuation of all volunteers for COVID-19. [f-004]
 - 2023-06: Peace Corps volunteers, Tonga (English education, environment): restarted (Peace Corps). Nine volunteers arrived for two-year service. [f-004]
+- 2025-08-21: MCC threshold program being prepared, Tonga: agreement (MCC board). Tonga made eligible for a threshold program. [f-015]
+- 2026-12-09: MCC threshold program being prepared, Tonga: agreement (MCC board). Board approved the program; MCC's own page dates conflict, so treat the date as unconfirmed. [f-017]
 
 ## Other countries' aid
 
@@ -62,11 +64,13 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 - **appropriations-not-the-limit** (strong, 4 sources): After 2025 Congress kept foreign-aid money near prior levels under new accounts, but obligations and disbursements collapsed; delivery capacity, not legal authority, is the binding limit.
 - **certification-after-election** (strong, 4 sources): After coups, aid came back by an executive certification weeks to months after an election, and the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
+- **dod-cannot-substitute** (strong, 10 sources; disputed by c-049): DoD's own aid authorities are narrow, small and shrinking, and need a civilian partner to assess needs and distribute; military lift helps only beside a civilian team.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
 - **narrow-first-channel** (strong, 5 sources): Every recorded return began with one narrow, politically safe channel (humanitarian, health, migrants or counternarcotics), tied to a diplomatic step, before a full mission came back.
 - **political-foundation-first** (strong, 2 sources): Put a political strategy and local governance in place before high-cost sector programs; aid conditioned on results, shared with other donors.
 - **restorations-reverse** (strong, 4 sources): Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.
 - **rivals-pledge-fast-deliver-less** (strong, 13 sources; disputed by a-aus-119m, d-002, d-007): China did not fill the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas), but delivered far less than it announced, and every quantitative source found says the health, governance and civil-society work the US cut was left unfunded.
+- **start-small** (strong, 5 sources; disputed by b-045): Large, fast reconstruction spending in a live conflict fed waste and corruption; money cannot stand in for time. Start small and grow with absorptive capacity.
 - **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. Every attempt since 2004 at a standing civilian surge force was underfunded, and rotations erased memory.
 - **us-edge-is-grants** (strong, 5 sources; disputed by d-017): Where China is the larger financier, its money is mostly non-concessional loans and much of it was never spent; the US was the region's largest grant donor. A rebuild competes best on grants in health, governance and civil society, not on infrastructure lending.
 - **where-aid-sits-is-contested** (strong, 6 sources): Whether rebuilt aid should sit inside State or in its own agency is contested. Analysts who weigh the merger route warn it lasts only with a statute and protected specialist staff; the 1999 USIA merger is the cautionary case.
@@ -82,7 +86,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-7 claims about this place or its region rest on one source or are disputed. The first few:
+8 claims about this place or its region rest on one source or are disputed. The first few:
 - Australia's March 2025 budget shifted A$119M toward the Pacific and Southeast Asia, explicitly to fill US gaps, including A$5M to sustain HIV programs in PNG, Fiji and the Philippines; the money was reallocated from multilateral funds, not new. [a-aus-119m, one source, not yet confirmed]
 - CGD estimated 100% cuts to small USAID programs in Palau ($2M), Vanuatu ($2M), Solomon Islands ($1M) and Fiji ($1M). [a-cgd-pacific, disputed by a-lowy-pacific]
 - Lowy reports China had 'so far' not rushed to fill the Pacific gap; China, New Zealand and Japan each contribute roughly $250M a year (no trend given). [a-lowy-nofill, one source, not yet confirmed]
@@ -95,6 +99,8 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - a-cgd-pacific: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
 - a-lowy-nofill: The Pacific will endure US aid cuts but China wins narrative advantage (Lowy Institute (Dayant, Duke)). https://www.lowyinstitute.org/publications/pacific-will-endure-us-aid-cuts-china-wins-narrative-advantage
 - a-lowy-pacific: The Pacific will endure US aid cuts but China wins narrative advantage (Lowy Institute (Dayant, Duke)). https://www.lowyinstitute.org/publications/pacific-will-endure-us-aid-cuts-china-wins-narrative-advantage
+- b-045: The State Department Does Foreign Aid Better (German Marshall Fund). https://www.gmfus.org/download/article/24191
+- c-049: Trump's Disaster Aid Rebound (Council on Foreign Relations). https://www.cfr.org/expert-brief/trumps-disaster-aid-rebound
 - d-001: China now favours frequent small grants as big project lending subsides (2026 Pacific Aid Map Report) (Lowy Institute). https://www.lowyinstitute.org/publications/2026-pacific-aid-map-report/china-now-favours-frequent-small-grants-as-big-project-lending-subsides
 - d-002: 2026 Pacific Aid Map: Australia expands Pacific aid lead as China shifts strategy (Lowy Institute). https://www.lowyinstitute.org/newsroom/2026-pacific-aid-map-australia-expands-pacific-aid-lead-as-china-shifts-strategy
 - d-004: 2026 Pacific Aid Map: Australia expands Pacific aid lead as China shifts strategy (Lowy Institute). https://www.lowyinstitute.org/newsroom/2026-pacific-aid-map-australia-expands-pacific-aid-lead-as-china-shifts-strategy
@@ -104,4 +110,6 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - d-009: China's Pacific aid: rebounding and recalibrated (Lowy Institute, The Interpreter). https://lowyinstitute.org/the-interpreter/china-s-pacific-aid-rebounding-recalibrated
 - d-017: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
 - f-004: Nine US Peace Corps return to Tonga (Matangi Tonga). https://matangitonga.to/print/32556
+- f-015: MCC Board affirms foreign assistance model (press release) (Millennium Challenge Corporation). https://www.mcc.gov/news-and-events/release/release-082225-board-affirms-foreign-assistance/
+- f-017: Tonga Proposed Threshold Program (Millennium Challenge Corporation). https://www.mcc.gov/where-we-work/program/tonga-proposed-threshold-program/
 

@@ -109,6 +109,13 @@ a test checks that each country-year total counts every activity once.
 - The new PNG items were joined to the existing PNG channel rather than a second one, so the
   timeline does not list the same cut twice.
 
+## Round 10 (20 December 2026, scheduled run)
+
+- f-012 to f-015 reopened: all four matched their pages.
+- f-016 (Fiji, MCC press release) and f-017 (Tonga, MCC program page) added. Both MCC pages
+  show dates that disagree with their own addresses or timestamps; the notes say so, and
+  f-017 is marked likely.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

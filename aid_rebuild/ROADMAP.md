@@ -54,6 +54,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
   program (helping workers find jobs abroad) is still running. In August 2025 MCC picked
   Fiji for a new compact and Tonga for a smaller program, so some US aid to the Pacific grew
   while the rest was cut. Briefs added for both countries.
+- Round 10: the four newest claims passed a second check. MCC news added: Fiji signed a
+  funding agreement in February 2026 to design its compact, and MCC's board approved a
+  Tonga program in December 2026 (MCC's own page dates disagree, so marked likely).
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -63,8 +66,8 @@ works?" Asia-Pacific allies and partners first. Public data only.
    restarted.
 3. **Vanuatu Peace Corps date.** No page found yet says when volunteers came back after
    2020. Add a channel once a dated source turns up.
-4. **Check the four new claims (f-012 to f-015) a second time** and look for a dated source
-   on whether Fiji's MCC compact or Tonga's threshold program was signed.
+4. **Second check of f-016 and f-017**, and watch MCC's pages for a signed Tonga threshold
+   program or a signed Fiji compact.
 
 ## Not planned
 - Anything about Israel or Gaza.
