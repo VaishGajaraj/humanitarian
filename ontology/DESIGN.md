@@ -111,26 +111,27 @@ those files; each is an open question in section 9.
 
 ## 5. Nouns: object types
 
-Every property is typed. A write with an unknown property is refused, as is any
-coordinate or shape. Keys are the ids the repository already uses.
+Each kind of thing in the record has a fixed list of fields, each of a fixed type. A
+write with an unknown field is refused, and so is any map position or shape. Each object
+is named by the id the repository already uses.
 
-| Type | Key | Required properties | Notes |
+| Type | Named by | Fields it must have | Notes |
 |---|---|---|---|
-| Source | `id` | kind (investigation, data_catalogue, official, reference), name, label | publisher, published date and https address are optional. A source registered as confirmed must carry the address it was read at. |
-| Dataset | `path` | columns | One committed file. Row count is recorded for CSVs. |
-| Area | `id` (ISO3, or ISO3/region) | level (country, admin1), name | Never a point or a shape. |
-| Event | `id` | kind (burned, razed, control), window_start, window_end, label, data_file | Ids and windows only; positions stay outside git. |
-| Finding | `id` (view id) | tool, title, text, label, doc, digest | `digest` is a hash of text, label and scope. A check records the digest it saw. |
+| Source | `id` | kind (investigation, data_catalogue, official, reference), name, label | Publisher, date and web address are optional, but a source marked confirmed must give the address it was read at. |
+| Dataset | `path` | columns | One file in the repository. Row count is kept for CSVs. |
+| Area | `id` (country code, or country code/region) | level (country, admin1), name | Never a point or a shape. |
+| Event | `id` | kind (burned, razed, control), window_start, window_end, label, data_file | Ids and dates only. Positions stay outside git. |
+| Finding | `id` (the site page's id) | tool, title, text, label, doc, digest | `digest` is a fingerprint of the text, label and scope. A check records the digest it saw, so a reworded finding needs a new check. |
 | Correction | `id` | date, kind (corrected, retired), text, doc | |
-| Validation | `id` | date, method, result (pass, fail, not_stated, area_checked), scope (finding, area), note | `finding_digest` makes a check go stale when the finding changes. |
-| Preregistration | `path` | title | |
-| PostDraft | `path` | title, status (draft, approved_by_owner) | There is no "published" status, because publishing isn't an action here. |
+| Validation (a check) | `id` | date, method, result (pass, fail, not_stated, area_checked, not_possible), scope (finding, area), note | `not_possible` means this kind of check cannot be done for the finding; the note says why. |
+| Preregistration | `path` | title | A test written down before its data was looked at. |
+| PostDraft | `path` | title, status (draft, approved_by_owner) | There is no "published" status, because publishing happens outside this tool. |
 
 ## 6. Relationships: link types
 
-Cardinality is per source object and checked after each whole action.
+The count limits apply to each starting object, and are checked after each whole action.
 
-| Link | From → To | Count per source |
+| Link | From → To | How many per starting object |
 |---|---|---|
 | DRAWS_ON | Finding → Dataset | at least 1 |
 | FROM_SOURCE | Dataset → Source | any |
@@ -144,71 +145,71 @@ Cardinality is per source object and checked after each whole action.
 | TESTS | Finding → Preregistration | any |
 | STATES | PostDraft → Finding | any |
 
-Built today from committed files: 243 objects and 671 links, including the 5
-validations merged today.
+On 20 Dec the record built from the repository's files held 1,055 objects and 2,183
+links.
 
-## 7. Verbs: actions, preconditions and policy
+## 7. Verbs: actions, their rules and who may run them
 
-An action takes typed parameters and checks that any object it names exists. It checks
-its own preconditions, then **returns** edits. Nothing is written until those edits
-pass the schema and cardinality checks on a copy of the graph.
+An action checks that everything it names exists and that its own rules hold. It then
+**returns** its changes. Nothing is written until those changes pass the type and count
+checks on a copy of the record.
 
-| Action | Preconditions | Edits |
+| Action | Must hold first | What it adds |
 |---|---|---|
-| `register_source` | New lower-case id. A confirmed source needs its address. | Source |
-| `record_validation` | Finding exists; any cited doc is a file in the repository | Validation (scope finding, with the finding's current digest) + VALIDATES |
-| `verify_stats` | The finding's view has figures. Each is recomputed from the committed dataset with `site/build.py`'s own code; a stated figure must appear in the text. | as above, method `recomputed_from_dataset` |
-| `record_correction` | The cited doc exists | Correction + CORRECTS |
-| `link_preregistration` | Both exist | TESTS |
-| `attach_claim_to_post` | The post is a draft. The finding is not unverified, has a **finding-level pass made since its text last changed**, has **no correction dated after that pass**, and has **at least one source** behind its datasets. | STATES |
-| `approve_post` | Every claim in the post still meets the rule above | PostDraft status `approved_by_owner` |
+| `register_source` | A new lower-case id. A confirmed source needs its address. | Source |
+| `record_validation` | The finding exists, and any document it cites is a file in the repository. | A check of the finding (with its current digest) + VALIDATES |
+| `verify_stats` | The finding's page has figures. Each is worked out again from the saved data with the site's own code (`site/build.py`). A figure the finding states must appear in its text. | as above, method `recomputed_from_dataset` |
+| `record_correction` | The cited document exists. | Correction + CORRECTS |
+| `link_preregistration` | Both exist. | TESTS |
+| `attach_claim_to_post` | The post is a draft. The finding is not unverified, is checked (section 9) on its current wording, has **no correction since**, and has **at least one source** behind its data. | STATES |
+| `approve_post` | Every claim in the post still meets the rule above. | PostDraft status `approved_by_owner` |
 
-Policy (`policy.py`). Nothing is allowed unless a permit rule matches, and a forbid rule
-always wins:
+Who may do what (`policy.py`). Nothing is allowed unless a rule allows it, and a rule
+that forbids always wins:
 
 - agents and the owner may run actions on a branch;
 - nothing writes to main except a merge;
-- only the owner may run `approve_post`, and agents and reviewers are refused it;
+- only the owner may run `approve_post`; agents and reviewers are refused it;
 - reviewers and the owner may merge.
 
-The CLI takes the role as a flag, so this is a guard against an agent's mistakes, not
-security. Real identity is GitHub's: who merged the pull request.
+The command line takes the role as a flag, so this guards against an agent's mistakes,
+not against an attacker. Real identity is GitHub's: who merged the pull request.
 
-**Branch workflow.** `stage` records each action as its parameters, role, edits and the
-digest of every object it read. `diff` shows what would change on main. `merge`
-(reviewer or owner) refuses if any object read has changed on main. It reruns each
-action on today's main and refuses if the edits differ, then appends to
-`log/main.jsonl`. Merges are all or nothing. CI (`check`) fails if the log no longer
-replays onto today's files or a staged branch no longer applies. An agent therefore
-works like this: branch, stage, open a pull request showing `branches/*.jsonl`, review,
-merge with the CLI, commit the log, merge the pull request.
+**How a change gets merged.** `stage` saves each action with its inputs, role, changes
+and a fingerprint of every object it read. `diff` shows what would change on main.
+`merge` (reviewer or owner) refuses if any object read has changed on main since. It
+runs each action again on today's main and refuses if the changes come out different,
+then adds them to `log/main.jsonl`. A merge is all or nothing. CI (`check`) fails if the
+log no longer replays onto today's files, or a staged branch no longer applies. So an
+agent works like this: make a git branch, stage actions, open a pull request that shows
+`branches/*.jsonl`, get it reviewed, merge with the command, commit the log, merge the
+pull request.
 
-Tried on real data today: the agent was refused `approve_post`; `attach_claim_to_post`
-was refused for `sudan-fire` (no check of it by name); a note holding a coordinate
-pair was refused; and a merge was refused when a finding changed under a staged
-branch (in tests).
+Tried on real data on 18 Dec: an agent was refused `approve_post`; `attach_claim_to_post`
+was refused for `sudan-fire` (no check of it); a note holding a map position was
+refused; and a merge was refused when a finding changed under a staged branch (in
+tests).
 
-## 8. Context traversals agents should use
+## 8. Questions an agent should ask the record
 
-Each returns ids, so an agent can cite exactly what it read.
+Each answer lists ids, so an agent can cite exactly what it read.
 
-1. `query claim <finding>`: the finding, caveats, datasets, sources (through datasets
-   and directly), checks marked stale or current, corrections, pre-registrations, posts
-   that state it, and whether a post may state it now and if not, why. **Run this
-   before restating any finding anywhere.**
-2. `query ready`: every finding, its tier and what stands between it and a post. On 19 Dec
-   9 of the first 10 are ready, all in full. people-dark passed after its recount from the
-   EU's GHSL population grid; sudan-fire has no check by name yet (its figures come from
-   village outlines that are kept out of git). Findings added later by other work
-   (aid-asia-pacific, first-image, sea-indo-pacific) have no check by name yet.
-3. `query source <source>`: if this source turned out wrong, which datasets, findings
-   and posts would need rechecking. Today Sentinel-1 on Planetary Computer feeds 9
-   datasets and 6 findings.
-4. `query area <area>`: events in a country and its regions, by kind, monitor and file,
-   with any reported event lacking a control window. For Sudan: 55 reported and 110
-   control windows, from 2 Yale reports, and every reported event has a control.
-5. `query search <words>`: BM25 over findings, sources, corrections and posts. It only
-   picks where to start; each hit names the typed query to run next.
+1. `query claim <finding>`: the finding, its caveats, data, sources, checks (current or
+   out of date), corrections, pre-registrations and the posts that state it, and whether
+   a post may state it now, and if not, why. **Run this before restating any finding
+   anywhere.**
+2. `query ready`: every finding, its tier and what stands between it and a post. On
+   20 Dec, 13 of the 14 findings on main pass in full. Only `sudan-fire` does not: its
+   figures come from village outlines kept out of git.
+3. `query source <source>`: if this source turned out wrong, which data, findings and
+   posts would need checking again. On 20 Dec, Sentinel-1 on Planetary Computer fed 14
+   datasets and 9 findings.
+4. `query area <area>`: events in a country and its regions, by kind, by the group that
+   reported them and by file, and any reported event without a comparison window. For
+   Sudan: 55 burned villages and 110 comparison windows, from 2 Yale reports. Every
+   burned village has a comparison.
+5. `query search <words>`: a keyword search over findings, sources, corrections and
+   posts. It only picks where to start; each hit names the query to run next.
 
 ## 9. Questions answered, and those still open
 
@@ -293,19 +294,27 @@ Still open:
    handle, or if the aid proposal below goes ahead. It needs your yes to install the
    binary.
 
-## 10. Proposal only: the same model for aid work, through a US and allied lens
+## 10. Proposal: the same model for aid work, through a US and allied lens
 
-Nothing here is built. It follows your Dec 18 rule: humanitarian work that matters to
-US strategy abroad and to its allies, with Asia-Pacific and China welcome. It uses
-public data only.
+Written 18 Dec 2026, following your rule that the work should matter to US strategy
+abroad and to its allies, with Asia-Pacific and China welcome. Public data only.
 
-**Why the model fits.** US aid data is now fragmented and moving. USAID stopped
+**What got built since (19 to 20 Dec).** A different version of this idea now exists:
+the aid rebuild layer (`src/hontology/aid.py`, explained in `aid_rebuild/DESIGN.md`).
+Its basic unit is a "channel": one way US aid reached one place (the place, the sector
+such as health, how it was delivered and through which partner), with its status and a dated history. Every
+object traces to a sourced claim. It answers "what was cut here, and what would it take
+to restart?", and `brief` writes a one-page restart note per country. The rest of this
+section is the original plan for joining awards across public aid datasets, which is
+still not built.
+
+**Why the model fits.** US aid data is now scattered and changing. USAID stopped
 administering awards on 1 July 2025, and State now manages the roughly $52.1 billion of
 remaining active awards. GAO (GAO-26-108607, 30 September 2026) found State "lacks
 complete and accurate data about foreign assistance awards, grants, and staffing"
-[confirmed]. A typed graph that joins the same award across public datasets, and
-records where they disagree, is the kind of reconciliation this repository already
-does for satellite archives.
+[confirmed]. A record that joins the same award across public datasets, and
+records where they disagree, is the same kind of cross-checking this repository
+already does between two satellite archives.
 
 **Added types.** Funder (government or multilateral), Award (one obligation, by its
 public award id), Implementer (organisations only, never people), Activity, Sector,
@@ -356,7 +365,7 @@ satellites go dark where aid also stopped?
 
 ```
 pip install -e ./common -e "./ontology[test]"
-python -m hontology check            # CI: log replays, branches apply, schema.pg current
+python -m hontology check            # what CI runs: the log replays, branches apply, schema.pg is current
 python -m hontology query ready
 python -m hontology stage my-branch verify_stats '{"finding":"radar-world","date":"2026-12-18"}'
 python -m hontology diff my-branch
