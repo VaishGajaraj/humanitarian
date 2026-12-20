@@ -93,6 +93,13 @@ a test checks that each country-year total counts every activity once.
   Al Jazeera. The data and the brief say so each time it appears.
 - No Vanuatu or Fiji channel was added: no page found gave the date volunteers came back.
 
+## Round 8 (20 December 2026, scheduled run): second check of the Pacific claims
+
+- Reopened nine pages (f-001 to f-009). Six matched. Three quotes were corrected to the
+  page's exact words: two had a straight apostrophe where the page has a curly one, and two
+  were cut mid-sentence. No claim's meaning changed.
+- Fiji added from a dated news report (f-011, October 2022). Vanuatu still has no dated source.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

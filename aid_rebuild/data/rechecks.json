@@ -1228,5 +1228,62 @@
   "date": "2026-12-19",
   "result": "pass",
   "note": "Jan 4, 2018, Heather Nauert; security assistance only; 2016 FMF, unspent prior-year FMF, Coalition Support Fund; until decisive action vs Taliban/Haqqani. Stored copy, date unknown."
+ },
+ {
+  "claim": "f-001",
+  "date": "2026-12-20",
+  "result": "corrected",
+  "note": "Quote apostrophe is curly on the page; fixed. Reopened 20 Dec 2026 through a page-summarising fetch tool.",
+  "original": "quote: its first group of Volunteers since Peace Corps' 2020 global evacuation due to COVID-19"
+ },
+ {
+  "claim": "f-002",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Reopened 20 Dec 2026 through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-003",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Speech date 12 July 2022 confirmed. Reopened 20 Dec 2026 through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-004",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Reopened 20 Dec 2026 through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-005",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Reopened 20 Dec 2026 through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-006",
+  "date": "2026-12-20",
+  "result": "corrected",
+  "note": "Quote was a cut sentence with a straight apostrophe; fixed to the page's words. Reopened 20 Dec 2026 through a page-summarising fetch tool.",
+  "original": "quote: Peace Corps' efforts in Solomon Islands will initially focus on education."
+ },
+ {
+  "claim": "f-007",
+  "date": "2026-12-20",
+  "result": "corrected",
+  "note": "Quote ended mid-sentence; full stop removed. $500 and the official's words confirmed. Reopened 20 Dec 2026 through a page-summarising fetch tool.",
+  "original": "quote: More than four years later, the Peace Corps has yet to arrive."
+ },
+ {
+  "claim": "f-008",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "Reopened 20 Dec 2026 through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-009",
+  "date": "2026-12-20",
+  "result": "pass",
+  "note": "2000 suspension for political unrest confirmed. Reopened 20 Dec 2026 through a page-summarising fetch tool."
  }
 ]

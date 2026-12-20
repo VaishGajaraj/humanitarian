@@ -237,16 +237,17 @@
  {
   "id": "case:pacific-peace-corps-2020-2023",
   "area": "REGION/pacific-islands",
-  "title": "Samoa and Tonga: all Peace Corps volunteers evacuated in 2020, back in 2023",
+  "title": "Fiji, Samoa and Tonga: all Peace Corps volunteers left in 2020 and came back in 2022-23",
   "removed": "2020-03",
-  "returned": "2023-04",
+  "returned": "2022-10",
   "outcome": "returned",
-  "first_channel": "Volunteer teachers in primary schools, at the education ministry's invitation, after a public US pledge at the Pacific Islands Forum",
+  "first_channel": "Volunteers back at each government's invitation, after the US promised their return at the Pacific Islands Forum in July 2022",
   "conditions": [
    "Removal was global and for health reasons, not a political break",
    "The country offices kept a small local staff while no volunteers served"
   ],
   "channels": [
+   "fji:peace-corps",
    "wsm:peace-corps",
    "ton:peace-corps"
   ]

@@ -792,5 +792,24 @@
    "f-008",
    "f-009"
   ]
+ },
+ {
+  "id": "fji:peace-corps",
+  "area": "FJI",
+  "name": "Peace Corps volunteers, Fiji",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2022",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-011",
+   "f-010"
+  ]
  }
 ]

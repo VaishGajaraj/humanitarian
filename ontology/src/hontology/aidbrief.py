@@ -232,8 +232,8 @@ def brief(g: Graph, area: str, root: Path) -> str:
 # The six largest cuts in research/ledger.md (fa_ledger/summarize.py), plus Vietnam and Cambodia,
 # which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
 # plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md),
-# plus Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB")
+# plus Fiji (Peace Corps back in 2022) and Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:

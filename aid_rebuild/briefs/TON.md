@@ -74,7 +74,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Similar past cases
 
-- Here: Samoa and Tonga: all Peace Corps volunteers evacuated in 2020, back in 2023. First step back: Volunteer teachers in primary schools, at the education ministry's invitation, after a public US pledge at the Pacific Islands Forum.
+- Here: Fiji, Samoa and Tonga: all Peace Corps volunteers left in 2020 and came back in 2022-23. First step back: Volunteers back at each government's invitation, after the US promised their return at the Pacific Islands Forum in July 2022.
 - In the region: Fiji: aid frozen after the 2006 coup, certified back in 2014. First step back: Certification after elections; arms-sales ban lifted seven months later.
 - Elsewhere: Bolivia: USAID expelled in 2013; diplomatic ties back in 2026. First step back: Ambassadors and drug-enforcement coordination (February 2026).
 - Elsewhere: Burma: aid halted in 1988, mission re-established in 2012. First step back: Limited health programs through NGOs, run from the Bangkok regional mission from 2003.

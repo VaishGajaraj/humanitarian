@@ -264,7 +264,7 @@ def test_brief_unknown_place_is_refused(g):
 def test_brief_puts_cases_of_this_place_first(g):
     text = aidbrief.brief(g, "TON", ROOT)
     cases = text.split("## Similar past cases")[1].split("\n## ")[0].strip().splitlines()
-    assert cases[0].startswith("- Here: Samoa and Tonga")
+    assert cases[0].startswith("- Here: Fiji, Samoa and Tonga")
     assert any(l.startswith("- In the region: Fiji") for l in cases)
 
 

@@ -980,5 +980,27 @@
   "evidence": [
    "f-009"
   ]
+ },
+ {
+  "id": "fji:pc-paused",
+  "channel": "fji:peace-corps",
+  "kind": "paused",
+  "when": "2020-03",
+  "actor": "Peace Corps",
+  "note": "Program put on hold when COVID-19 began.",
+  "evidence": [
+   "f-011"
+  ]
+ },
+ {
+  "id": "fji:pc-restarted",
+  "channel": "fji:peace-corps",
+  "kind": "restarted",
+  "when": "2022-10",
+  "actor": "Peace Corps",
+  "note": "First volunteers in over two years arrived.",
+  "evidence": [
+   "f-011"
+  ]
  }
 ]
