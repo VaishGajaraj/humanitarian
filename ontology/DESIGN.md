@@ -15,34 +15,34 @@ document explains the design in more detail.
 
 ## 1. The idea in one paragraph
 
-A typed graph tells an agent what exists (findings, sources, datasets, checks) and how
-it connects. An action layer tells it what it may change, and only through named,
-checked steps. They need each other. A typed graph that agents write to freely fills
-up with half-checked links. A set of checked actions over untyped files has nothing to
-check its preconditions against, such as "has this finding been checked since its text
-last changed?". Palantir's documentation puts it as "semantics must be paired with
-kinetics" [confirmed, 1]. Branches answer a different question: when may an agent's
-change become the shared state? In this design an agent's actions are staged on a
-branch, as the concrete edits they made plus a fingerprint of everything they read.
-Merging reruns each action against today's main state, and refuses if anything the
-agent read has changed since or the edits come out different. The action layer keeps
-each write legal. The branch keeps a legal write from landing on a world that has
-moved on.
+The repository holds many findings, and each rests on data files and outside sources.
+This layer gives each of those things a fixed type (finding, source, dataset, check) and
+records how they connect. It also says what an agent may change, and how: only through
+named steps ("actions") that check their rules before writing anything, such as "a
+finding can't go into a post unless it was checked after its wording last changed". The
+two parts need each other. Without fixed types, agents writing freely fill the record
+with half-checked links. Without named steps, nothing stops an agent from skipping a
+check. Palantir's documentation makes the same point: "semantics must be paired with
+kinetics" [confirmed, 1]. A third part decides when an agent's change joins the shared
+record. The agent's steps are first saved on a side copy (a "branch"), with a note of
+everything they read. Merging replays each step against the current record, and refuses
+if anything the agent read has changed or the step now gives a different result. So no
+change lands on facts that have moved on since.
 
 ## 2. What was built, and where I pushed back
 
 | Asked for | Built | Why |
 |---|---|---|
-| Omnigraph `.pg` schema and engine | One Python schema (`schema.py`) that checks every write, exported to Omnigraph's `.pg` syntax (`schema.pg`). The engine is **not** installed. | Omnigraph ships as a Rust binary from an install script or Homebrew, with a TypeScript SDK and no Python one [confirmed, 5]. Installing a binary from a script needs your yes, and this repository's tools are all Python. The `.pg` export lets you try the same design in Omnigraph later without keeping two copies by hand. It was written from the docs' grammar and has **not** been parsed by the engine [unverified]. |
-| Foundry-style action layer | Eight typed actions with preconditions, returning edits that are checked before anything is written (`actions.py`). | Kept. This is the part that pays off for a one-person research repo: it is how "a claim cannot go into a post without a current rerun, a reread of its source, and a source" becomes code instead of a habit. |
-| Policy as code (Cedar) | A dozen lines of Cedar-style rules (`policy.py`): nothing is allowed unless a permit rule matches, and a forbid rule always wins. | Cedar itself would be a new dependency for four rules. The rules are in one readable place, so moving them to Cedar later is mechanical. |
-| Branch per agent, human-reviewed merge | `branches/<name>.jsonl` staged on a git branch, reviewed in the pull request, merged by `python -m hontology merge`, logged in `log/main.jsonl`. | Git already does the versioning and the review. The ontology adds the part git can't do: refusing a merge whose inputs changed (section 7). |
-| Hybrid retrieval (graph + BM25 + vectors) | Typed traversals, plus a small BM25 search that only picks where to start and then hands back typed neighbours. No vectors. | The graph has 243 objects. Embeddings would add a model download and buy nothing at this size. |
-| Dynamic layer: simulations feed the graph | Not built. Main is rebuilt from the committed files on every run, so a reworded finding shows up at once, and any check made before the change reads as stale. | Simulated outcomes don't belong in this repository: every result comes from real data. The "feedback loop" that matters here is that a changed finding drops back to "unchecked" automatically. |
+| Omnigraph schema and engine | One Python schema (`schema.py`) that checks every write, and a copy in Omnigraph's format (`schema.pg`). The Omnigraph program itself is **not** installed. | Omnigraph is a Rust program installed by a script, with no Python library [confirmed, 5]. Installing it needs your yes, and every tool here is Python. The copy lets you try Omnigraph later. It was written from the docs and has **not** been tested in Omnigraph [unverified]. |
+| Palantir-style actions | Seven named actions, each with rules that must hold first. Each returns its changes, which are checked before anything is written (`actions.py`). | The most useful part. It turns "no claim goes into a post without a fresh rerun and a reread of its source" into code instead of a habit. |
+| Permission rules (Cedar) | About a dozen lines of rules in Cedar's style (`policy.py`): nothing is allowed unless a rule allows it, and a rule that forbids always wins. | Cedar itself would be a new library for four rules. The rules sit in one place, so moving them to Cedar later is easy. |
+| A branch per agent, merged after human review | Staged steps in `branches/<name>.jsonl`, reviewed in the pull request, merged with `python -m hontology merge`, logged in `log/main.jsonl`. | Git already keeps versions and handles review. This layer adds what git can't: refusing a merge when something it relied on has changed (section 7). |
+| Search that mixes links, keywords and meaning | Walks along typed links, plus a small keyword search that only picks where to start. No meaning-based (vector) search. | The record has about 1,000 objects. Vector search would need a model download and gain nothing at this size. |
+| Simulations feeding the record | Not built. The record is rebuilt from the repository's files on every run, so a reworded finding shows up at once and any earlier check counts as out of date. | Simulated results don't belong here: every result comes from real data. The feedback that matters is that a changed finding goes back to "unchecked" by itself. |
 
-Main is never stored. It is rebuilt each time from the files already in the repository
-plus the merged log, so another thread's pull request that rewords a finding needs no
-sync step. Nothing can edit main except a merged action.
+The shared record ("main") is never saved as a file. It is rebuilt each time from the
+repository's files plus the merged log, so a pull request that rewords a finding needs no
+extra step. Nothing changes main except a merged action.
 
 ## 3. Sources read
 
@@ -77,37 +77,31 @@ sync step. Nothing can edit main except a merged action.
 
 ## 4. What the audit found: where meaning is ambiguous today
 
-All found by building the graph from the committed files. Nothing has been changed in
-those files; each is an open question in section 9.
+Found on 18 Dec 2026 by building the record from the repository's files. Where each
+stands now (20 Dec):
 
-- **Findings live in site view files, not in one table.** There are 10 findings in
-  `site/views/*.json`, each with a label, scope, caveats and the write-up it is stated
-  in. Ten is fine, but the many bold findings in READMEs and ledgers are not objects at
-  all.
-- **Checks are prose.** Five `VALIDATION.md` logs exist. No finding is linked to a check
-  of it **by name**: each log covers a folder. Before today, the graph shows 0 of 10
-  findings as checked by name. I recomputed five findings' headline figures from their
-  committed datasets with the site's own code (branch `verify-stats-2026-12-18`, now
-  merged). Four had at least one figure stated in their text, and every stated figure
-  matched. `radar-world` states none of its three figures as numbers ("nearly a
-  quarter" for 25.5%), so it reads "not stated", not "pass".
+- **Findings live in site page files, not one table.** Each finding is a file in
+  `site/views/` with a label, scope, caveats and the write-up it comes from (14 on main).
+  The many bold findings in READMEs are not in the record at all. Still true.
+- **Checks were prose.** Each project folder has a `VALIDATION.md` log, but no finding
+  was linked to a check by name: on 18 Dec, 0 of 10 were. Fixed: checks are now recorded
+  per finding in `log/main.jsonl` (section 9).
 - **Sources are free text, spelled several ways.** The same catalogue appears as
   "Microsoft Planetary Computer, Sentinel-1 GRD catalogue", "Sentinel-1 on Microsoft
-  Planetary Computer" and "Microsoft Planetary Computer (Sentinel-1)". `ingest.py` now
-  maps each spelling to one source id by hand, and stops on any spelling it has not seen.
-- **The fire finding's sources are too wide.** `sudan-fire` lists the whole
-  `sudan_radar/data/sources.csv` as its dataset, so the graph credits the CIR South
-  Kordofan report too, which the finding doesn't use. Its counts come from per-village
-  results kept out of git on purpose, so the graph can't link it to the event tables it
-  was computed from.
-- **The event tables still say "burned".** All 41 North Darfur rows in
-  `events_yale_hrl_2024.csv` have kind `burned`. The Dec 17 correction says Yale's report
-  calls them razed. Settled on 18 Dec: "burned" is the field's usual word and stays (section 9).
-- **One column carries a relation.** Control rows put "same sites as yhrl24-01" in
-  `source_org`. The graph turns that into a `CONTROL_FOR` link. A column of its own would
-  be cleaner.
-- **"Likely" means two things.** It is used both for "consistent sources" and for "a
-  novelty claim that rests on a search" (`site/site.json`).
+  Planetary Computer" and "Microsoft Planetary Computer (Sentinel-1)". `ingest.py` maps
+  each spelling to one source by hand, and stops on any spelling it has not seen. Still
+  true.
+- **The fire finding's sources were too wide.** `sudan-fire` listed the whole
+  `sudan_radar/data/sources.csv`, so it was credited to a report it doesn't use. Fixed
+  19 Dec: it lists only the two Yale reports. Its counts come from village results kept
+  out of git on purpose, so its figures can't be rerun here.
+- **Burned or razed.** Settled 18 Dec: "burned" (section 9).
+- **One column carries a link.** Control rows put "same sites as yhrl24-01" in
+  `source_org`, and the record turns that into a `CONTROL_FOR` link. A column of its own
+  would be cleaner. Still true.
+- **"Likely" means two things.** It is used both for "sources agree" and for "nobody has
+  done this before", a claim that rests on a search (`site/site.json`). Still open
+  (section 9).
 
 ## 5. Nouns: object types
 
