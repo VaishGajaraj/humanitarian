@@ -44,7 +44,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 ## Timeline
 
-- 2000: Peace Corps volunteers, Solomon Islands (education): removed (Peace Corps). Suspended because of political unrest. [f-009]
+- 2000 (month not known): Peace Corps volunteers, Solomon Islands (education): removed (Peace Corps). Suspended because of political unrest. [f-009]
 - 2019-02: Peace Corps volunteers, Solomon Islands (education): agreement (Solomon Islands). Formal invitation; a Peace Corps assessment found strong government support. [f-008]
 - 2019-10-18: Peace Corps volunteers, Solomon Islands (education): agreement (Peace Corps). Return announced, first volunteers planned for mid-2021. [f-006]
 - 2023-12: Peace Corps volunteers, Solomon Islands (education): not sent (Solomon Islands and United States). No volunteers yet; only $500 set aside for FY2024. A former US official blamed Chinese influence; not confirmed. [f-007]

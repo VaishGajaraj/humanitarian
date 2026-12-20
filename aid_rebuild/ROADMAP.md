@@ -49,6 +49,11 @@ works?" Asia-Pacific allies and partners first. Public data only.
   confirmed). The two governments signed a letter of intent in July 2026. Brief added.
 - Round 8: second check of the Pacific claims (6 passed, 3 quotes corrected to the pages'
   exact words). Fiji added: volunteers came back in October 2022. Brief added.
+- Round 9: Papua New Guinea and Kiribati. In PNG a US farming project was dropped in 2025
+  and Australia took over a US governance project in Bougainville. In Kiribati a $29.1M MCC
+  program (helping workers find jobs abroad) is still running. In August 2025 MCC picked
+  Fiji for a new compact and Tonga for a smaller program, so some US aid to the Pacific grew
+  while the rest was cut. Briefs added for both countries.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -58,8 +63,8 @@ works?" Asia-Pacific allies and partners first. Public data only.
    restarted.
 3. **Vanuatu Peace Corps date.** No page found yet says when volunteers came back after
    2020. Add a channel once a dated source turns up.
-4. **Papua New Guinea and Kiribati.** Check what US aid and Peace Corps work exists there,
-   from public sources, and whether the 2025 cuts reached it.
+4. **Check the four new claims (f-012 to f-015) a second time** and look for a dated source
+   on whether Fiji's MCC compact or Tonga's threshold program was signed.
 
 ## Not planned
 - Anything about Israel or Gaza.

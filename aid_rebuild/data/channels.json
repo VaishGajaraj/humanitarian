@@ -300,7 +300,9 @@
   "evidence": [
    "a-cgd-png",
    "b-038",
-   "a-aus-119m"
+   "a-aus-119m",
+   "f-012",
+   "f-013"
   ]
  },
  {
@@ -810,6 +812,40 @@
   "evidence": [
    "f-011",
    "f-010"
+  ]
+ },
+ {
+  "id": "kir:mcc-threshold",
+  "area": "KIR",
+  "name": "MCC threshold program, Kiribati (jobs abroad)",
+  "sector": "economic_development",
+  "mechanism": "MCC threshold program",
+  "partner_kind": "host_government",
+  "status": "operating",
+  "since": "2023",
+  "needs": [
+   "authority",
+   "people"
+  ],
+  "evidence": [
+   "f-014"
+  ]
+ },
+ {
+  "id": "fji:mcc-compact",
+  "area": "FJI",
+  "name": "MCC compact being developed, Fiji",
+  "sector": "multi",
+  "mechanism": "MCC compact",
+  "partner_kind": "host_government",
+  "status": "operating",
+  "since": "2025",
+  "note": "Selected in August 2025; no compact signed in the record.",
+  "needs": [
+   "authority"
+  ],
+  "evidence": [
+   "f-015"
   ]
  }
 ]

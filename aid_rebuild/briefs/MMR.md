@@ -61,8 +61,8 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 ## Timeline
 
-- 1988: USAID mission re-established in Burma: removed (USAID). All economic assistance halted; no mission inside Burma after that. [a-mmr-2012]
-- 2003: USAID mission re-established in Burma: restarted (USAID). Limited health programs through NGOs, managed from the regional mission in Bangkok. [a-mmr-2012]
+- 1988 (month not known): USAID mission re-established in Burma: removed (USAID). All economic assistance halted; no mission inside Burma after that. [a-mmr-2012]
+- 2003 (month not known): USAID mission re-established in Burma: restarted (USAID). Limited health programs through NGOs, managed from the regional mission in Bangkok. [a-mmr-2012]
 - 2012-04-04: USAID mission re-established in Burma: reopened (United States). Start-up cost; 5-7 US direct hires and 8-10 local staff planned; about $38M a year through US and international organizations only. [a-mmr-2012]
 - 2021-02-02: US assistance benefiting Burma's government after the 2021 coup: removed (United States). Coup determination under section 7008. [e-011]
 - 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: another donor moved money (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]

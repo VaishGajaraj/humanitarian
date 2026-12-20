@@ -50,6 +50,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 - 2015-05: US assistance to Fiji after the 2006 coup: restarted (United States). Ban on military equipment sales rescinded. [e-029]
 - 2020-03: Peace Corps volunteers, Fiji: paused (Peace Corps). Program put on hold when COVID-19 began. [f-011]
 - 2022-10: Peace Corps volunteers, Fiji: restarted (Peace Corps). First volunteers in over two years arrived. [f-011]
+- 2025-08-21: MCC compact being developed, Fiji: agreement (MCC board). Fiji chosen to develop a compact; Tonga approved for a smaller threshold program. [f-015]
 
 ## Other countries' aid
 
@@ -117,4 +118,5 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - e-028: Determination and Certification Regarding Assistance to Fiji (Public Notice 8955) (Federal Register (via Justia mirror)). https://regulations.justia.com/regulations/fedreg/2014/11/25/2014-27933.html
 - e-029: U.S. rescinds ban on military sales to Fiji (PBS NewsHour / Associated Press). https://www.pbs.org/newshour/world/u-s-rescinds-ban-military-sales-fiji
 - f-011: Peace Corps Volunteers return to Fiji after 2 years (Fijivillage). https://ww3.fijivillage.com/news/Peace-Corps-Volunteers-return-to-Fiji-after-2-years-x5r84f
+- f-015: MCC Board affirms foreign assistance model (press release) (Millennium Challenge Corporation). https://www.mcc.gov/news-and-events/release/release-082225-board-affirms-foreign-assistance/
 

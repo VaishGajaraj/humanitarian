@@ -65,8 +65,8 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 ## Timeline
 
 - 1992-10: US military training and financing for Indonesia: removed (US Congress). [e-030]
-- 1996: US military training and financing for Indonesia: restarted (US Congress). Expanded IMET only, limited to human rights, military justice and civilian control. [e-031]
-- 1999: US military training and financing for Indonesia: removed (US Congress). [e-032]
+- 1996 (month not known): US military training and financing for Indonesia: restarted (US Congress). Expanded IMET only, limited to human rights, military justice and civilian control. [e-031]
+- 1999 (month not known): US military training and financing for Indonesia: removed (US Congress). [e-032]
 - 2005-02: US military training and financing for Indonesia: government certified aid could resume (United States). IMET restored on a certification; FMF later in 2005 on a national-security waiver. FY2006 FMF about $1M. [e-032, e-033]
 - 2025-03: USAID country program, Indonesia: stopped (United States). CGD estimate, about 98% of the program. [a-cgd-idn]
 

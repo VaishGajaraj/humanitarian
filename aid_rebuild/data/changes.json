@@ -286,7 +286,8 @@
   "actor": "United States",
   "amount_usd": 23000000,
   "evidence": [
-   "a-cgd-png"
+   "a-cgd-png",
+   "f-012"
   ]
  },
  {
@@ -1001,6 +1002,40 @@
   "note": "First volunteers in over two years arrived.",
   "evidence": [
    "f-011"
+  ]
+ },
+ {
+  "id": "png:bougainville-australia",
+  "channel": "png:usaid-bilateral",
+  "kind": "gap_delivered",
+  "when": "2025",
+  "actor": "Australia",
+  "note": "Australia took over a US-funded governance project in Bougainville.",
+  "evidence": [
+   "f-012"
+  ]
+ },
+ {
+  "id": "kir:mcc-signed",
+  "channel": "kir:mcc-threshold",
+  "kind": "agreement",
+  "when": "2023-09-25",
+  "actor": "MCC and Kiribati",
+  "amount_usd": 29100000,
+  "note": "$29.1M to help workers take jobs abroad.",
+  "evidence": [
+   "f-014"
+  ]
+ },
+ {
+  "id": "fji:mcc-selected",
+  "channel": "fji:mcc-compact",
+  "kind": "agreement",
+  "when": "2025-08-21",
+  "actor": "MCC board",
+  "note": "Fiji chosen to develop a compact; Tonga approved for a smaller threshold program.",
+  "evidence": [
+   "f-015"
   ]
  }
 ]

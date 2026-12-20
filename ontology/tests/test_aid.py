@@ -273,3 +273,9 @@ def test_pacific_peace_corps_channels_rest_on_claims_about_their_place(g):
         assert g.out("CHANNEL_IN", chid) == [area]
         for cid in g.out("CHANNEL_EVIDENCE", chid):
             assert area in g.out("CLAIM_ABOUT", cid)
+
+
+def test_brief_puts_year_only_events_after_dated_ones_that_year(g):
+    text = aidbrief.brief(g, "PNG", ROOT)
+    timeline = text.split("## Timeline")[1].split("\n## ")[0]
+    assert timeline.index("2025-03:") < timeline.index("2025 (month not known)")

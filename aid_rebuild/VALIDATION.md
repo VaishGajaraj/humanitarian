@@ -100,6 +100,15 @@ a test checks that each country-year total counts every activity once.
   were cut mid-sentence. No claim's meaning changed.
 - Fiji added from a dated news report (f-011, October 2022). Vanuatu still has no dated source.
 
+## Round 9 (20 December 2026, scheduled run): Papua New Guinea and Kiribati
+
+- Four claims (f-012 to f-015): two MCC pages (confirmed), one AAP report and one RNZ report
+  (likely). Not yet checked a second time.
+- The PNG news report gives no month for Australia taking over the Bougainville project, so
+  the brief says "month not known" and lists it after the dated events of that year.
+- The new PNG items were joined to the existing PNG channel rather than a second one, so the
+  timeline does not list the same cut twice.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

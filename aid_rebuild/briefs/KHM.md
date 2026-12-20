@@ -59,7 +59,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 - 1997-07: US assistance to Cambodia's central government: paused (United States). Assistance suspended for one month after the 5 July 1997 coup. [e-001]
 - 1997-08: US assistance to Cambodia's central government: restarted (United States). Humanitarian share of the year's aid restored first (Human Rights Watch). [e-003]
-- 1998: US assistance to Cambodia's central government: removed (US Congress). Appropriations barred most aid to the central government, with health, HIV, education and other exceptions. [e-004, e-005]
+- 1998 (month not known): US assistance to Cambodia's central government: removed (US Congress). Appropriations barred most aid to the central government, with health, HIV, education and other exceptions. [e-004, e-005]
 - 2005-08: US assistance to Cambodia's central government: allowed to continue (United States). Foreign Military Financing allowed for border control and counterterrorism. [e-006]
 - 2007-02: US assistance to Cambodia's central government: restarted (United States). Ten-year ban on direct bilateral aid lifted; about $56M that year (Cambodia Daily). [e-007, e-009]
 - 2018-02-27: US assistance to Cambodia's central government: paused (United States). Several Treasury, USAID and military programs for the government suspended or curtailed after the Senate elections. [e-010]

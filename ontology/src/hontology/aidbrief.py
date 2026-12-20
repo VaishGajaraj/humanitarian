@@ -161,10 +161,11 @@ def brief(g: Graph, area: str, root: Path) -> str:
     built = [c for c in d["channels"] if c["changes"]]
     if built:
         out += ["## Timeline", ""]
-        events = sorted(((x["when"], x, c) for c in built for x in c["changes"]), key=lambda e: (e[0], e[1]["id"]))
+        events = sorted(((x["when"], x, c) for c in built for x in c["changes"]), key=lambda e: (e[0] + ("-99" if len(e[0]) == 4 else ""), e[1]["id"]))
         for when, x, c in events:
             ev = sorted(set(g.out("CHANGE_EVIDENCE", x["id"])))
             note = f" {x['note']}" if x.get("note") else ""
+            when = f"{when} (month not known)" if len(when) == 4 else when
             out.append(f"- {when}: {c['name']}: {CHANGE_WORDS.get(x['kind'], x['kind'])} ({x['actor']}).{note} [{', '.join(ev)}]")
         out.append("")
 
@@ -233,7 +234,7 @@ def brief(g: Graph, area: str, root: Path) -> str:
 # which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
 # plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md),
 # plus Fiji (Peace Corps back in 2022) and Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI")
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:

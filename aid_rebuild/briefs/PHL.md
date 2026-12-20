@@ -64,7 +64,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 - 2025-03: USAID country program, Philippines: another donor moved money (Australia). Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money. [a-aus-119m]
 - 2025-03: USAID country program, Philippines: stopped (United States). CGD estimate of cancelled FY24-25 obligations, about 95% of the program. [a-cgd-phl]
-- 2026: America First bilateral health agreement, Philippines: agreement (United States). Strategic Objective Agreement under the America First health strategy, per KFF's tracker. [a-af-health-mou]
+- 2026 (month not known): America First bilateral health agreement, Philippines: agreement (United States). Strategic Objective Agreement under the America First health strategy, per KFF's tracker. [a-af-health-mou]
 
 ## Other countries' aid
 
