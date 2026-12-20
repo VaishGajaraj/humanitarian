@@ -628,6 +628,10 @@ machines.
      no sign of life afterwards are the most reversed (0.17 against 0.31). Next
      candidate: soil moisture from rain on scene dates, CHIRPS daily, pre-register
      first.
+   - State (20 Dec): the rain check is written down in advance (amendment 9) and built
+     (`scripts/h9_rain.py`, shared reader `hcommon.chirps_pentad`). It uses five-day rain
+     totals, because the server says its daily files are split from those. Not run yet:
+     the rain server dropped almost every download on 19 and 20 December.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published
