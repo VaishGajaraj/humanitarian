@@ -77,7 +77,7 @@ def fetch_rain(manifest: dict, aois: dict, partial: Path, threads: int = 1) -> d
     def one(key):
         ids = need[key]
         try:
-            return key, dict(zip(ids, read_points(key, [centres[i] for i in ids])))
+            return key, dict(zip(ids, read_points(key, [centres[i] for i in ids], cache_dir=partial.parent / "chirps_cache")))
         except RuntimeError as err:  # the server drops connections; skip and try on the next run
             print(f"skipped {key}: {str(err)[-80:]}", flush=True)
             return key, None
