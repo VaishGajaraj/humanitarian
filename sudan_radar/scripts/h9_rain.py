@@ -61,7 +61,7 @@ def wetness_change(manifest: dict, rain_at: dict) -> dict[str, float]:
     return out
 
 
-def fetch_rain(manifest: dict, aois: dict, partial: Path, threads: int = 2) -> dict:
+def fetch_rain(manifest: dict, aois: dict, partial: Path, threads: int = 1) -> dict:
     from hcommon.chirps_pentad import pentad_of, previous_pentad, read_points
 
     need: dict[tuple, list[str]] = defaultdict(list)
@@ -76,17 +76,26 @@ def fetch_rain(manifest: dict, aois: dict, partial: Path, threads: int = 2) -> d
 
     def one(key):
         ids = need[key]
-        return key, dict(zip(ids, read_points(key, [centres[i] for i in ids])))
+        try:
+            return key, dict(zip(ids, read_points(key, [centres[i] for i in ids])))
+        except RuntimeError as err:  # the server drops connections; skip and try on the next run
+            print(f"skipped {key}: {str(err)[-80:]}", flush=True)
+            return key, None
 
     # Pentads already read are kept in ``partial`` so a dropped connection costs one file.
     done = {tuple(json.loads(k)): v for k, v in (json.loads(partial.read_text()).items() if partial.exists() else [])}
     todo = [k for k in sorted(need) if k not in done]
     with ThreadPoolExecutor(threads) as pool:
         for n, (key, vals) in enumerate(pool.map(one, todo), 1):
+            if vals is None:
+                continue
             done[key] = vals
             partial.write_text(json.dumps({json.dumps(list(k)): v for k, v in done.items()}))
             if n % 20 == 0:
                 print(f"{n} of {len(todo)} pentad files read", flush=True)
+    missing = [k for k in need if k not in done]
+    if missing:
+        raise SystemExit(f"{len(missing)} of {len(need)} pentad files still unread; run again to fetch them")
     return {(eid, key): v for key, vals in done.items() for eid, v in vals.items()}
 
 

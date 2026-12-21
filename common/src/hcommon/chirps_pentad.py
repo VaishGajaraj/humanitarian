@@ -46,6 +46,10 @@ def read_points(key: tuple[int, int, int], points: list[tuple[float, float]], re
     for attempt in range(retries):
         try:
             with rasterio.open("/vsicurl/" + url(key, region)) as ds:
+                # A partial or failed download can open without its grid; reading it would
+                # put every point at the wrong place, so treat it as a failed read.
+                if ds.crs is None or ds.transform.is_identity or abs(ds.transform.a - 0.05) > 1e-9:
+                    raise OSError("file opened without its 0.05 degree grid")
                 rc = [ds.index(lon, lat) for lon, lat in points]
                 r0, r1 = min(r for r, _ in rc), max(r for r, _ in rc)
                 c0, c1 = min(c for _, c in rc), max(c for _, c in rc)
