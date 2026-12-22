@@ -35,7 +35,7 @@ class Card:
     body: str
     label: str
     hero: str | None = None
-    footer: str = "github.com/VaishGajaraj/humanitarian"
+    footer: str = "github.com/VaishGajaraj/nightjar"
     progress: float = 0.0  # 0 to 1, drawn as a thin bar at the top of the safe area
 
 

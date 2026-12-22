@@ -372,3 +372,9 @@ def test_points_format():
     assert build.fmt(0.27, "points") == "+27 points"
     assert build.fmt(-0.006, "points") == "-0.6 points"
     assert build.fmt(0.0, "points") == "0 points"
+
+
+def test_pages_url_follows_the_repository_name():
+    # after a rename the site address and the sample command follow the new name
+    assert build.pages_url("VaishGajaraj/nightjar") == "https://vaishgajaraj.github.io/nightjar"
+    assert build.pages_url("VaishGajaraj/humanitarian") == "https://vaishgajaraj.github.io/humanitarian"

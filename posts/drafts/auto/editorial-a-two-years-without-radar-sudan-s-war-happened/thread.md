@@ -8,6 +8,6 @@ Two years without radar: Sudan's war happened in a satellite blind spot
 
 In 2023 and 2024 Europe's free radar satellites took zero images of Khartoum. In 2023 to 2024 two thirds of Sudan and three quarters of Darfur had no image at all. Khartoum, Wad Madani, El Obeid and El Fasher had none. The gap ran across about 20 countries. [likely][^src]
 
-Status: likely. Data, code and method: https://github.com/VaishGajaraj/humanitarian/blob/e9b246b/EDITORIAL.md#L62
+Status: likely. Data, code and method: https://github.com/VaishGajaraj/nightjar/blob/e9b246b/EDITORIAL.md#L62
 
-[^src]: Finding A, "Two years without radar: Sudan's war happened in a satellite blind spot", in EDITORIAL.md: https://github.com/VaishGajaraj/humanitarian/blob/e9b246b/EDITORIAL.md#L62
+[^src]: Finding A, "Two years without radar: Sudan's war happened in a satellite blind spot", in EDITORIAL.md: https://github.com/VaishGajaraj/nightjar/blob/e9b246b/EDITORIAL.md#L62

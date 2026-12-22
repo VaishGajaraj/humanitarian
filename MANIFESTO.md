@@ -1,6 +1,6 @@
 # Count what could be seen
 
-*This project checks what free, open sources such as satellites and flight tracking could actually see in wars and crises, because a blank picture is often read as "nothing happened" when it really means "nobody looked". This page says why the project exists, what it claims, what it will and won't do, and the evidence rules it follows. Every factual sentence below carries a label (confirmed, likely, unverified) and a footnote to a public source or to a file in this repository. Written 16 December 2026; revised 17 December 2026 after a review, with the changes listed in `RETRO.md`.*
+*This project, Nightjar, checks what free, open sources such as satellites and flight tracking could actually see in wars and crises, because a blank picture is often read as "nothing happened" when it really means "nobody looked". This page says why the project exists, what it claims, what it will and won't do, and the evidence rules it follows. Every factual sentence below carries a label (confirmed, likely, unverified) and a footnote to a public source or to a file in this repository. Written 16 December 2026; revised 17 December 2026 after a review, with the changes listed in `RETRO.md`.*
 
 ## The war that started in the dark
 

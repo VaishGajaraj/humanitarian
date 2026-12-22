@@ -125,3 +125,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     no number or label changed.
 15. Next: the access ledger page once its Gaza rows can be left out by rule; the aid
     channel statuses once they are a committed table.
+16. Done 22 December: the site is called Nightjar. The repository is now
+    `VaishGajaraj/nightjar`, so links, the sample download command and the site address
+    (`vaishgajaraj.github.io/nightjar`) follow the new name. In GitHub Actions the build
+    takes the repository's current name, so a later rename needs no code change.
