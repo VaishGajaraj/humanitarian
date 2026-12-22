@@ -995,7 +995,7 @@ def latest_notice(view: dict) -> dict | None:
 def page(title: str, body: str, config: dict, depth: int = 0, description: str = "") -> str:
     up = "../" * depth
     data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
-    nav = (f'<a href="{up}index.html">All tools</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
+    nav = (f'<a href="{up}index.html">All findings</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
            f'<a href="{esc(config['repo_url'])}">Code and data</a>')
     return f"""<!doctype html>
 <html lang="en">
@@ -1145,10 +1145,10 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         f'<p class="stale">A document this page cites, <a href="{repo}/commit/{esc(d["commit"])}"><code>{esc(d["path"])}</code></a>, '
         f'changed on {esc(human_date(d["date"]))}, after this page was last checked against it.</p>' for d in stale)
     body = f"""
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All tools</a> / <span>{esc(view["group"])}</span> / <span>{esc(view["tool"])}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All findings</a> / <a href="../index.html#{group_anchor(view["group"])}">{esc(view["group"])}</a></nav>
 <article class="view">
 <header class="view-header">
-<p class="eyebrow">{esc(view["tool"])}</p>
+<p class="eyebrow">{esc(view["group"])}</p>
 <h1>{esc(view["title"])}</h1>
 <p class="question">{esc(view["question"])}</p>
 </header>
@@ -1189,11 +1189,22 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
     return BuiltView(view, page_html, status, as_of, files, stale)
 
 
+def pages_url(repo: str) -> str:
+    """Where GitHub Pages serves a project site: "Owner/name" -> https://owner.github.io/name."""
+    owner, name = repo.split("/", 1)
+    return f"https://{owner.lower()}.github.io/{name}"
+
+
+def group_anchor(group: str) -> str:
+    """A stable id for a topic on the front page: "US aid" -> "g-us-aid"."""
+    return "g-" + re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
+
+
 def index_page(built: list[BuiltView], config: dict) -> str:
     groups: dict[str, list[BuiltView]] = {}
     for b in built:
         groups.setdefault(b.view["group"], []).append(b)
-    sections = []
+    sections, jumps = [], []
     for group in config["groups"]:
         cards = []
         for b in sorted(groups.get(group, []), key=lambda b: (b.view.get("order", 99), b.view["id"])):
@@ -1204,13 +1215,15 @@ def index_page(built: list[BuiltView], config: dict) -> str:
                 state += (f'<span class="state {esc(note["kind"])}">{esc(NOTICE_KINDS[note["kind"]].lower())} '
                           f'{esc(human_date(note["date"]))}</span>')
             cards.append(f"""<li class="card"><a href="views/{esc(v["id"])}.html">
-<p class="eyebrow">{esc(v["tool"])}</p>
 <h3>{esc(v["title"])}</h3>
 <p class="card-finding">{esc(v["finding"].get("short", v["finding"]["text"]))}</p>
 <p class="card-meta">{badge(v["finding"]["label"])} {state}<span>Data as of {esc(human_date(b.as_of))}</span></p>
 </a></li>""")
         if cards:
-            sections.append(f'<section class="group"><h2>{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
+            anchor = group_anchor(group)
+            jumps.append(f'<li><a href="#{anchor}">{esc(group)}</a> <span class="count">{len(cards)} page{"s" if len(cards) > 1 else ""}</span></li>')
+            sections.append(f'<section class="group" id="{anchor}" aria-labelledby="{anchor}-h">'
+                            f'<h2 id="{anchor}-h">{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
     body = f"""
 <section class="intro">
 <h1>{esc(config["headline"])}</h1>
@@ -1218,9 +1231,10 @@ def index_page(built: list[BuiltView], config: dict) -> str:
 <p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
 <a href="how-to-read.html">What the labels mean</a></p>
 </section>
+<nav class="jump" aria-label="Topics"><ul>{"".join(jumps)}</ul></nav>
 {"".join(sections)}
 """
-    return page("All tools", body, config)
+    return page("All findings", body, config)
 
 
 def how_to_read_page(config: dict) -> str:
@@ -1302,6 +1316,9 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
         only = [v for v in (only or gated) if v in gated]
         LEAVE_OUT = lambda row: not kit.allowed(row)  # noqa: E731
         config["public"] = True
+    # In GitHub Actions the repository's current name wins, so a renamed repository
+    # builds with its new links and site address before site.json is updated.
+    config["repo"] = os.environ.get("GITHUB_REPOSITORY") or config["repo"]
     config["repo_url"] = f"https://github.com/{config['repo']}"
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
@@ -1385,7 +1402,7 @@ every crisis country and quarter, free Sentinel-1 radar passes and dark share, a
 one country's quarters. <a href="api/countries.json">countries.json</a> lists the codes.</li>
 {geo}
 </ul>
-<pre><code>curl -s https://vaishgajaraj.github.io/humanitarian/api/coverage/SDN.json</code></pre>
+<pre><code>curl -s {esc(pages_url(config["repo"]))}/api/coverage/SDN.json</code></pre>
 <p>Or run it yourself from the repository:</p>
 <pre><code>pip install -e ./common -e ./ontology
 python -m hontology coverage SDN 2024Q1

@@ -131,10 +131,10 @@ V.
     https://arxiv.org/abs/2405.06323 Accessed 16 December 2026.
 [^5]: The novelty check, with every source searched and its label:
     `research/2026-12-15-sudan-radar-novelty-check.md` in
-    https://github.com/VaishGajaraj/humanitarian . The Khartoum coverage gap is from
+    https://github.com/VaishGajaraj/nightjar . The Khartoum coverage gap is from
     Jiashu Hu's Purdue poster (fall 2026),
     https://docs.lib.purdue.edu/purduepolygradsymposium/2026fall/presentations/1
 [^6]: Pre-registration, written 15 December 2026:
     `sudan_radar/docs/preregistration.md`.
 [^7]: Amendment 1, 16 December 2026, in the same file.
-[^8]: https://github.com/VaishGajaraj/humanitarian
+[^8]: https://github.com/VaishGajaraj/nightjar
