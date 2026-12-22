@@ -210,7 +210,7 @@ The full path, including NISAR, needs an Earthdata login:
 
 1. **Set up and test.**
    ```
-   git clone https://github.com/VaishGajaraj/humanitarian && cd humanitarian
+   git clone https://github.com/VaishGajaraj/nightjar && cd nightjar
    python -m venv .venv && source .venv/bin/activate
    python -m pip install -e "./sudan_radar[test,raster,nisar]"
    python -m pytest sudan_radar

@@ -18,4 +18,4 @@ Status: likely. The code and sources are public. [likely][^src]
 
 Whether anyone asked ESA to add Sudan after April 2023; how much of Sudan any commercial radar covered. [unverified]
 
-[^src]: Finding A, "Two years without radar: Sudan's war happened in a satellite blind spot", in EDITORIAL.md: https://github.com/VaishGajaraj/humanitarian/blob/e9b246b/EDITORIAL.md#L62
+[^src]: Finding A, "Two years without radar: Sudan's war happened in a satellite blind spot", in EDITORIAL.md: https://github.com/VaishGajaraj/nightjar/blob/e9b246b/EDITORIAL.md#L62

@@ -1189,6 +1189,12 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
     return BuiltView(view, page_html, status, as_of, files, stale)
 
 
+def pages_url(repo: str) -> str:
+    """Where GitHub Pages serves a project site: "Owner/name" -> https://owner.github.io/name."""
+    owner, name = repo.split("/", 1)
+    return f"https://{owner.lower()}.github.io/{name}"
+
+
 def group_anchor(group: str) -> str:
     """A stable id for a topic on the front page: "US aid" -> "g-us-aid"."""
     return "g-" + re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
@@ -1310,6 +1316,9 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
         only = [v for v in (only or gated) if v in gated]
         LEAVE_OUT = lambda row: not kit.allowed(row)  # noqa: E731
         config["public"] = True
+    # In GitHub Actions the repository's current name wins, so a renamed repository
+    # builds with its new links and site address before site.json is updated.
+    config["repo"] = os.environ.get("GITHUB_REPOSITORY") or config["repo"]
     config["repo_url"] = f"https://github.com/{config['repo']}"
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
@@ -1393,7 +1402,7 @@ every crisis country and quarter, free Sentinel-1 radar passes and dark share, a
 one country's quarters. <a href="api/countries.json">countries.json</a> lists the codes.</li>
 {geo}
 </ul>
-<pre><code>curl -s https://vaishgajaraj.github.io/humanitarian/api/coverage/SDN.json</code></pre>
+<pre><code>curl -s {esc(pages_url(config["repo"]))}/api/coverage/SDN.json</code></pre>
 <p>Or run it yourself from the repository:</p>
 <pre><code>pip install -e ./common -e ./ontology
 python -m hontology coverage SDN 2024Q1

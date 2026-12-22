@@ -1,4 +1,4 @@
-# humanitarian
+# Nightjar
 
 This repository uses open public data to check what free satellites, open flight tracking and open maps can and cannot see in wars and crises. People often treat an empty satellite archive or a blank map as proof that nothing happened. Often it only means nobody was looking. So the work here counts where these open sources went dark, finds out who decided, and tests the sources against harm that others have already confirmed. Read [`MANIFESTO.md`](MANIFESTO.md) for the purpose, the main argument and the standard of evidence.
 

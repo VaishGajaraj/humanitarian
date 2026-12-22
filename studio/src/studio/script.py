@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from . import ground
 from .findings import Finding
 
-REPO_URL = "https://github.com/VaishGajaraj/humanitarian"
+REPO_URL = "https://github.com/VaishGajaraj/nightjar"
 ABBREVIATIONS = ("e.g.", "i.e.", "vs.", "St.", "Dr.", "No.", "Jan.", "Feb.", "Mar.", "Apr.",
                  "Jun.", "Jul.", "Aug.", "Sep.", "Sept.", "Oct.", "Nov.", "Dec.", "U.S.", "U.N.")
 SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])|;\s+")
