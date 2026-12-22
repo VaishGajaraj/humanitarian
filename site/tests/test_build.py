@@ -141,6 +141,22 @@ def test_notice_marks_the_index_card(repo):
     assert 'class="state corrected"' in build.index_page([b], CONFIG)
 
 
+def test_front_page_links_each_topic_and_pages_say_their_topic(repo):
+    group = CONFIG["groups"][0]
+    b = make(view(group=group, tool="code_folder_name"))
+    index = build.index_page([b], CONFIG)
+    anchor = build.group_anchor(group)
+    assert f'href="#{anchor}"' in index and f'id="{anchor}"' in index and "1 page<" in index
+    # the topic, not the code folder's name, heads the page and its breadcrumb
+    assert "code_folder_name" not in b.html and "code_folder_name" not in index
+    assert f'index.html#{anchor}"' in b.html
+
+
+def test_group_anchor():
+    assert build.group_anchor("US aid") == "g-us-aid"
+    assert build.group_anchor("Tests against confirmed harm") == "g-tests-against-confirmed-harm"
+
+
 def test_refuses_notice_with_bad_kind(repo):
     with pytest.raises(build.ViewError, match="kind"):
         make(view(notices=[{**NOTICE, "kind": "updated"}]))
@@ -332,3 +348,33 @@ def test_json_table_keyed_by_name_and_fall_format(repo):
     data = build.load_dataset(spec, build.Names(), {})
     assert data.rows == [{"key": "a", "n": 3}, {"key": "b", "n": 5}]
     assert build.fmt(-0.396, "fall") == "40%" and build.fmt(0.12, "fall") == "-12%"
+
+
+def test_bars_with_falls_draw_left_of_a_zero_line():
+    """A change chart: falls extend left from zero, rises right, on one scale (made-up values)."""
+    stamp = build.FileStamp("x.csv", "uncommitted", "", "")
+    rows = [{"place": "A", "land": "Fields", "change": -0.2}, {"place": "A", "land": "Other", "change": 0.1}]
+    data = build.Dataset("d", "x.csv", rows, ["place", "land", "change"], stamp)
+    chart = {"type": "bars", "dataset": "d", "category": "place", "group": "land", "value": "change",
+             "format": "points", "title": "T"}
+    svg, _, table = build.chart_bars(chart, data)
+    import re
+    bars = re.findall(r'<rect class="bar s\d" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', svg)
+    axis = float(re.search(r'<line class="axis" x1="([\d.]+)"', svg).group(1))
+    (fall_x, fall_w), (rise_x, rise_w) = [(float(x), float(w)) for x, w in bars]
+    assert abs(fall_x + fall_w - axis) < 0.2 and abs(rise_x - axis) < 0.2
+    assert abs(fall_w - 2 * rise_w) < 0.5  # same scale both ways
+    assert "-20 points" in svg and "+10 points" in svg
+    assert [r[-1] for r in table] == ["-20 points", "+10 points"]
+
+
+def test_points_format():
+    assert build.fmt(0.27, "points") == "+27 points"
+    assert build.fmt(-0.006, "points") == "-0.6 points"
+    assert build.fmt(0.0, "points") == "0 points"
+
+
+def test_pages_url_follows_the_repository_name():
+    # after a rename the site address and the sample command follow the new name
+    assert build.pages_url("VaishGajaraj/nightjar") == "https://vaishgajaraj.github.io/nightjar"
+    assert build.pages_url("VaishGajaraj/humanitarian") == "https://vaishgajaraj.github.io/humanitarian"

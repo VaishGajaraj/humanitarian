@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-USER_AGENT = "humanitarian-research (+https://github.com/VaishGajaraj/humanitarian)"
+USER_AGENT = "nightjar-research (+https://github.com/VaishGajaraj/nightjar)"
 
 
 def fetch(url: str, *, body: bytes | None = None, headers: dict | None = None, retries: int = 3,

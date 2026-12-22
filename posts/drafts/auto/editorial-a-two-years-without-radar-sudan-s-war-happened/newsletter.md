@@ -8,4 +8,4 @@ Not yet confirmed: Whether anyone asked ESA to add Sudan after April 2023; how m
 
 <!-- not a claim --> The code, data and method are public in the repository linked below.
 
-[^src]: Finding A, "Two years without radar: Sudan's war happened in a satellite blind spot", in EDITORIAL.md: https://github.com/VaishGajaraj/humanitarian/blob/e9b246b/EDITORIAL.md#L62
+[^src]: Finding A, "Two years without radar: Sudan's war happened in a satellite blind spot", in EDITORIAL.md: https://github.com/VaishGajaraj/nightjar/blob/e9b246b/EDITORIAL.md#L62

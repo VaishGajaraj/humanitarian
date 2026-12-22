@@ -37,6 +37,8 @@ SOURCE_ALIASES: dict[str, list[str]] = {
     "GHSL population grid": ["ghsl-pop-r2023a"],
     "Published investigations, read and logged in this repository": ["@rows"],
     "ForeignAssistance.gov, US Department of State (constant 2025 dollars)": ["foreignassistance-gov-usg-sector"],
+    "Sentinel-1 radar (Microsoft Planetary Computer) and FAO harvest reports": ["mpc-sentinel-1-rtc", "fao-cfsam-sudan"],
+    "Sentinel-1 radar (Microsoft Planetary Computer) and ESA WorldCover 2020": ["mpc-sentinel-1-rtc", "esa-worldcover-2020"],
 }
 
 # The data catalogues and archives above. Kind and name only: no address is written
@@ -53,6 +55,9 @@ CATALOGUES: dict[str, tuple[str, str]] = {
     "bellingcat-geolocations": ("Footage geolocated by Bellingcat", "Bellingcat"),
     "cir-geolocations": ("Footage geolocated by the Centre for Information Resilience", "Centre for Information Resilience"),
     "asf-nisar": ("NISAR catalogue at the Alaska Satellite Facility", "NASA ASF"),
+    "mpc-sentinel-1-rtc": ("Sentinel-1 terrain-corrected radar on Microsoft Planetary Computer", "Microsoft; data from ESA Copernicus"),
+    "fao-cfsam-sudan": ("FAO Crop and Food Supply Assessment Mission reports on Sudan", "FAO"),
+    "esa-worldcover-2020": ("ESA WorldCover 2020 land cover map", "European Space Agency"),
     "ghsl-pop-r2023a": ("GHSL population grid GHS-POP R2023A", "European Commission Joint Research Centre"),
     "natural-earth-populated-places": ("Natural Earth populated places", "Natural Earth"),
     # The same id as aid.FA_SOURCE: aid's ingest later replaces it with the full provenance.

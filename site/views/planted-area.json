@@ -1,0 +1,103 @@
+{
+  "id": "planted-area",
+  "tool": "planted_area",
+  "group": "Farming and food",
+  "order": 1,
+  "title": "Free radar could not tell whether Darfur's fields were planted",
+  "question": "Can free radar from satellites show whether farmers in Darfur planted their fields, as an early warning of famine?",
+  "finding": {
+    "text": "Not with this signal. From 2019 to 2021, the radar signal moved the same way as each Darfur state's harvest in 7 of 10 state-years, just reaching the pass mark set in advance. But land that nobody sows moved the same way in all 10, so the signal tracks the season's weather, not planting.",
+    "short": "The radar signal matched the harvest's direction in 7 of 10 state-years, but unsown land moved the same way in all 10: it tracks weather, not planting.",
+    "label": "confirmed",
+    "scope": "for the five Darfur states, 2019 to 2021",
+    "from": "planted_area/results/h2/RESULT.md"
+  },
+  "checked": "2026-12-19",
+  "caveats": [
+    "The signal tested is how much the radar echo from farmland changes over the growing season. It comes from Europe's free Sentinel-1 radar satellite, which sees through rainy-season cloud.",
+    "The yardstick is FAO's harvest figures. FAO is the UN's Food and Agriculture Organization. It reports land harvested, not land planted, and two of its reports give different Darfur figures for 2019.",
+    "A rule that only knew the year (harvests up in 2020, down in 2021) would score 9 of 10, better than the radar.",
+    "The check on land nobody sows was added after seeing the first results, so it was not set in advance. Resampling the map squares 2,000 times showed the small gap left between fields and unsown land is mostly noise.",
+    "Only totals by state and season are published. No field locations."
+  ],
+  "datasets": [
+    {
+      "id": "summary",
+      "path": "planted_area/results/h2/result.json",
+      "records": "rows",
+      "derive": [
+        {"op": "rename", "out": "matched", "column": "same_direction", "values": {"True": "Yes", "False": "No"}}
+      ],
+      "columns": ["state", "year", "fao_change", "estimated_change", "matched"],
+      "source": "Sentinel-1 radar (Microsoft Planetary Computer) and FAO harvest reports"
+    },
+    {
+      "id": "versus",
+      "path": "planted_area/results/h2/RESULT.md",
+      "table": "Exploratory check, decided after seeing the first states: unsown land moves the same way",
+      "derive": [
+        {"op": "split", "column": "Change into 2020: cropland, unsown", "out": ["crop_2020", "unsown_2020"]},
+        {"op": "split", "column": "Change into 2021: cropland, unsown", "out": ["crop_2021", "unsown_2021"]}
+      ],
+      "melt": {
+        "keep": ["State"],
+        "columns": {
+          "crop_2020": "into 2020|Fields",
+          "unsown_2020": "into 2020|Land nobody sows",
+          "crop_2021": "into 2021|Fields",
+          "unsown_2021": "into 2021|Land nobody sows"
+        },
+        "name": "key",
+        "value": "change"
+      },
+      "then_derive": [
+        {"op": "split", "column": "key", "sep": "|", "out": ["season", "land"]},
+        {"op": "concat", "columns": ["State", "season"], "sep": ", ", "out": "place"}
+      ],
+      "columns": ["place", "land", "change"],
+      "source": "Sentinel-1 radar (Microsoft Planetary Computer) and ESA WorldCover 2020"
+    }
+  ],
+  "stats": [
+    {"label": "State-years where the radar moved the same way as the harvest", "dataset": "summary", "where": {"matched": "Yes"}, "col": "state", "agg": "count", "format": "int"},
+    {"label": "State-years tested", "dataset": "summary", "col": "state", "agg": "count", "format": "int"}
+  ],
+  "charts": [
+    {
+      "type": "bars",
+      "dataset": "versus",
+      "category": "place",
+      "group": "land",
+      "value": "change",
+      "format": "points",
+      "category_label": "State and season",
+      "group_label": "Land",
+      "value_label": "Change in the radar signal",
+      "title": "Fields and land nobody sows moved together",
+      "caption": "Each pair of bars is one Darfur state in one season: the change in the radar signal over fields, then over nearby land nobody sows. Bars to the left are falls. The two move the same way every time."
+    }
+  ],
+  "tables": [
+    {
+      "dataset": "summary",
+      "title": "Radar against the harvest, state by state",
+      "caption": "Harvest change is FAO's, from the season before. Radar change is the change in the share of fields with a strong season signal.",
+      "columns": [
+        {"col": "state", "label": "State"},
+        {"col": "year", "label": "Season into", "format": "text"},
+        {"col": "fao_change", "label": "Harvest change", "format": "change"},
+        {"col": "estimated_change", "label": "Radar change", "format": "points"},
+        {"col": "matched", "label": "Same direction"}
+      ]
+    }
+  ],
+  "method": [
+    {"path": "planted_area/README.md", "text": "What the test asks and how it is judged"},
+    {"path": "planted_area/docs/preregistration.md", "text": "The test as fixed in writing before any radar was scored"}
+  ],
+  "sources": [
+    {"name": "Sentinel-1 radar, terrain corrected, Microsoft Planetary Computer", "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc", "link_text": "catalogue"},
+    {"name": "FAO Crop and Food Supply Assessment Mission report on Sudan, 2020 mission", "url": "https://doi.org/10.4060/cb4159en", "link_text": "report"},
+    {"name": "ESA WorldCover 2020 land cover map", "url": "https://esa-worldcover.org/", "link_text": "map"}
+  ]
+}

@@ -399,6 +399,12 @@ def fmt(value, kind: str = "auto") -> str:
         return f"{sign}${abs(value) / 1e6:,.0f}M"
     if kind == "change":
         return f"{value * 100:+.0f}%"
+    if kind == "points":
+        # a change in a share, said in percentage points: 0.27 -> "+27 points"
+        p = value * 100
+        if round(p, 1) == 0:
+            return "0 points"
+        return f"{p:+.0f} points" if abs(p) >= 1 else f"{p:+.1f} points"
     if kind == "fall":
         # a fall written as words say it ("fell 40%"); a rise would show as "-12%" and match nothing
         return f"{-value * 100:.0f}%"
@@ -632,17 +638,29 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
     if len(groups) > 3:
         raise ViewError(f"{chart['title']}: more than three groups")
     values = {(r[cat_col], r[group_col] if group_col else None): r[val_col] for r in data.rows}
-    hi = chart.get("x_max") or nice_max(max((v for v in values.values() if isinstance(v, (int, float))), default=1))
+    numbers = [v for v in values.values() if isinstance(v, (int, float))]
+    # A change can fall as well as rise: with any value below zero the axis runs from -top
+    # to +top around a zero line, so falls go left and rises right on one shared scale.
+    signed = any(v < 0 for v in numbers)
+    hi = chart.get("x_max") or nice_max(max((abs(v) for v in numbers), default=1), 2 if signed else 4)
+    lo = -hi if signed else 0
     label_w, bar, gap, top = label_width(chart, cats, 130), 14, 10, 8
     width, right = 640, 60
-    plot_w = width - label_w - right
+    left = 60 if signed else 0  # room for the value label at the end of a long fall
+    plot_w = width - label_w - right - left
+
+    def xpos(v: float) -> float:
+        return label_w + left + plot_w * (v - lo) / (hi - lo)
+
+    x0 = xpos(0)
     group_h = len(groups) * (bar + 2)
     height = top + len(cats) * (group_h + gap) + 24
     parts = [svg_open(width, height, chart["title"], chart.get("caption", ""), "chart bars")]
     for k in range(5):
-        x = label_w + plot_w * k / 4
+        tick = lo + (hi - lo) * k / 4
+        x = xpos(tick)
         parts.append(f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{height - 20}"/>'
-                     f'<text class="tick" x="{x:.1f}" y="{height - 6}" text-anchor="middle">{esc(fmt(hi * k / 4, kind))}</text>')
+                     f'<text class="tick" x="{x:.1f}" y="{height - 6}" text-anchor="middle">{esc(fmt(tick, kind))}</text>')
     table = []
     for i, c in enumerate(cats):
         y0 = top + i * (group_h + gap)
@@ -652,14 +670,16 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
             y = y0 + gi * (bar + 2)
             tip = f"{c}{', ' + str(g) if g else ''}: {fmt(v, kind)}"
             if isinstance(v, (int, float)):
-                w = max(1.5, v / hi * plot_w)
-                parts.append(f'<rect class="bar s{gi + 1}" x="{label_w}" y="{y}" width="{w:.1f}" height="{bar}" rx="3"'
+                w = max(1.5, abs(xpos(v) - x0))
+                x = x0 - w if v < 0 else x0
+                end, anchor = (x - 5, "end") if v < 0 else (x0 + w + 5, "start")
+                parts.append(f'<rect class="bar s{gi + 1}" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{bar}" rx="3"'
                              f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>'
-                             f'<text class="value" x="{label_w + w + 5:.1f}" y="{y + bar - 3}">{esc(fmt(v, kind))}</text>')
+                             f'<text class="value" x="{end:.1f}" y="{y + bar - 3}" text-anchor="{anchor}">{esc(fmt(v, kind))}</text>')
             else:
-                parts.append(f'<text class="value" x="{label_w + 4}" y="{y + bar - 3}">no data</text>')
+                parts.append(f'<text class="value" x="{x0 + 4:.1f}" y="{y + bar - 3}">no data</text>')
             table.append([c] + ([g] if group_col else []) + [fmt(v, kind)])
-    parts.append(f'<line class="axis" x1="{label_w}" x2="{label_w}" y1="{top}" y2="{height - 20}"/></svg>')
+    parts.append(f'<line class="axis" x1="{x0:.1f}" x2="{x0:.1f}" y1="{top}" y2="{height - 20}"/></svg>')
     out = "".join(parts)
     if group_col:
         out += '<div class="legend"><ul>' + "".join(
@@ -975,7 +995,7 @@ def latest_notice(view: dict) -> dict | None:
 def page(title: str, body: str, config: dict, depth: int = 0, description: str = "") -> str:
     up = "../" * depth
     data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
-    nav = (f'<a href="{up}index.html">All tools</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
+    nav = (f'<a href="{up}index.html">All findings</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
            f'<a href="{esc(config['repo_url'])}">Code and data</a>')
     return f"""<!doctype html>
 <html lang="en">
@@ -1125,10 +1145,10 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         f'<p class="stale">A document this page cites, <a href="{repo}/commit/{esc(d["commit"])}"><code>{esc(d["path"])}</code></a>, '
         f'changed on {esc(human_date(d["date"]))}, after this page was last checked against it.</p>' for d in stale)
     body = f"""
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All tools</a> / <span>{esc(view["group"])}</span> / <span>{esc(view["tool"])}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All findings</a> / <a href="../index.html#{group_anchor(view["group"])}">{esc(view["group"])}</a></nav>
 <article class="view">
 <header class="view-header">
-<p class="eyebrow">{esc(view["tool"])}</p>
+<p class="eyebrow">{esc(view["group"])}</p>
 <h1>{esc(view["title"])}</h1>
 <p class="question">{esc(view["question"])}</p>
 </header>
@@ -1169,11 +1189,22 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
     return BuiltView(view, page_html, status, as_of, files, stale)
 
 
+def pages_url(repo: str) -> str:
+    """Where GitHub Pages serves a project site: "Owner/name" -> https://owner.github.io/name."""
+    owner, name = repo.split("/", 1)
+    return f"https://{owner.lower()}.github.io/{name}"
+
+
+def group_anchor(group: str) -> str:
+    """A stable id for a topic on the front page: "US aid" -> "g-us-aid"."""
+    return "g-" + re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
+
+
 def index_page(built: list[BuiltView], config: dict) -> str:
     groups: dict[str, list[BuiltView]] = {}
     for b in built:
         groups.setdefault(b.view["group"], []).append(b)
-    sections = []
+    sections, jumps = [], []
     for group in config["groups"]:
         cards = []
         for b in sorted(groups.get(group, []), key=lambda b: (b.view.get("order", 99), b.view["id"])):
@@ -1184,13 +1215,15 @@ def index_page(built: list[BuiltView], config: dict) -> str:
                 state += (f'<span class="state {esc(note["kind"])}">{esc(NOTICE_KINDS[note["kind"]].lower())} '
                           f'{esc(human_date(note["date"]))}</span>')
             cards.append(f"""<li class="card"><a href="views/{esc(v["id"])}.html">
-<p class="eyebrow">{esc(v["tool"])}</p>
 <h3>{esc(v["title"])}</h3>
 <p class="card-finding">{esc(v["finding"].get("short", v["finding"]["text"]))}</p>
 <p class="card-meta">{badge(v["finding"]["label"])} {state}<span>Data as of {esc(human_date(b.as_of))}</span></p>
 </a></li>""")
         if cards:
-            sections.append(f'<section class="group"><h2>{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
+            anchor = group_anchor(group)
+            jumps.append(f'<li><a href="#{anchor}">{esc(group)}</a> <span class="count">{len(cards)} page{"s" if len(cards) > 1 else ""}</span></li>')
+            sections.append(f'<section class="group" id="{anchor}" aria-labelledby="{anchor}-h">'
+                            f'<h2 id="{anchor}-h">{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
     body = f"""
 <section class="intro">
 <h1>{esc(config["headline"])}</h1>
@@ -1198,9 +1231,10 @@ def index_page(built: list[BuiltView], config: dict) -> str:
 <p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
 <a href="how-to-read.html">What the labels mean</a></p>
 </section>
+<nav class="jump" aria-label="Topics"><ul>{"".join(jumps)}</ul></nav>
 {"".join(sections)}
 """
-    return page("All tools", body, config)
+    return page("All findings", body, config)
 
 
 def how_to_read_page(config: dict) -> str:
@@ -1282,6 +1316,9 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
         only = [v for v in (only or gated) if v in gated]
         LEAVE_OUT = lambda row: not kit.allowed(row)  # noqa: E731
         config["public"] = True
+    # In GitHub Actions the repository's current name wins, so a renamed repository
+    # builds with its new links and site address before site.json is updated.
+    config["repo"] = os.environ.get("GITHUB_REPOSITORY") or config["repo"]
     config["repo_url"] = f"https://github.com/{config['repo']}"
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
@@ -1365,7 +1402,7 @@ every crisis country and quarter, free Sentinel-1 radar passes and dark share, a
 one country's quarters. <a href="api/countries.json">countries.json</a> lists the codes.</li>
 {geo}
 </ul>
-<pre><code>curl -s https://vaishgajaraj.github.io/humanitarian/api/coverage/SDN.json</code></pre>
+<pre><code>curl -s {esc(pages_url(config["repo"]))}/api/coverage/SDN.json</code></pre>
 <p>Or run it yourself from the repository:</p>
 <pre><code>pip install -e ./common -e ./ontology
 python -m hontology coverage SDN 2024Q1
