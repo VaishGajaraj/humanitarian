@@ -11,6 +11,7 @@
     "scope": "for this archive and these thresholds",
     "from": "gapwatch/ledger/blind/README.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "Blind means that in the same quarter and the same 0.25 degree map square, Sentinel-1 radar passed fewer than three times and Sentinel-2 had fewer than three days with a photo of at most 30% cloud.",
     "Cloud cover is an average over the whole photo, so a photo counted as clear can still be cloudy over one square.",

@@ -12,6 +12,7 @@
     "scope": "for this archive and these events",
     "from": "gapwatch/ledger/latency/README.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "Only reported events are counted. Places nobody reported from have no events, so the real gap is probably bigger.",
     "Pictures come from one archive. NASA's copy could not be reached from here. On land, the two copies agreed in 1,115 of 1,116 crisis country-quarters.",

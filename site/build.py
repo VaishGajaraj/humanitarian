@@ -399,6 +399,12 @@ def fmt(value, kind: str = "auto") -> str:
         return f"{sign}${abs(value) / 1e6:,.0f}M"
     if kind == "change":
         return f"{value * 100:+.0f}%"
+    if kind == "points":
+        # a change in a share, said in percentage points: 0.27 -> "+27 points"
+        p = value * 100
+        if round(p, 1) == 0:
+            return "0 points"
+        return f"{p:+.0f} points" if abs(p) >= 1 else f"{p:+.1f} points"
     if kind == "fall":
         # a fall written as words say it ("fell 40%"); a rise would show as "-12%" and match nothing
         return f"{-value * 100:.0f}%"
@@ -632,17 +638,29 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
     if len(groups) > 3:
         raise ViewError(f"{chart['title']}: more than three groups")
     values = {(r[cat_col], r[group_col] if group_col else None): r[val_col] for r in data.rows}
-    hi = chart.get("x_max") or nice_max(max((v for v in values.values() if isinstance(v, (int, float))), default=1))
+    numbers = [v for v in values.values() if isinstance(v, (int, float))]
+    # A change can fall as well as rise: with any value below zero the axis runs from -top
+    # to +top around a zero line, so falls go left and rises right on one shared scale.
+    signed = any(v < 0 for v in numbers)
+    hi = chart.get("x_max") or nice_max(max((abs(v) for v in numbers), default=1), 2 if signed else 4)
+    lo = -hi if signed else 0
     label_w, bar, gap, top = label_width(chart, cats, 130), 14, 10, 8
     width, right = 640, 60
-    plot_w = width - label_w - right
+    left = 60 if signed else 0  # room for the value label at the end of a long fall
+    plot_w = width - label_w - right - left
+
+    def xpos(v: float) -> float:
+        return label_w + left + plot_w * (v - lo) / (hi - lo)
+
+    x0 = xpos(0)
     group_h = len(groups) * (bar + 2)
     height = top + len(cats) * (group_h + gap) + 24
     parts = [svg_open(width, height, chart["title"], chart.get("caption", ""), "chart bars")]
     for k in range(5):
-        x = label_w + plot_w * k / 4
+        tick = lo + (hi - lo) * k / 4
+        x = xpos(tick)
         parts.append(f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{height - 20}"/>'
-                     f'<text class="tick" x="{x:.1f}" y="{height - 6}" text-anchor="middle">{esc(fmt(hi * k / 4, kind))}</text>')
+                     f'<text class="tick" x="{x:.1f}" y="{height - 6}" text-anchor="middle">{esc(fmt(tick, kind))}</text>')
     table = []
     for i, c in enumerate(cats):
         y0 = top + i * (group_h + gap)
@@ -652,14 +670,16 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
             y = y0 + gi * (bar + 2)
             tip = f"{c}{', ' + str(g) if g else ''}: {fmt(v, kind)}"
             if isinstance(v, (int, float)):
-                w = max(1.5, v / hi * plot_w)
-                parts.append(f'<rect class="bar s{gi + 1}" x="{label_w}" y="{y}" width="{w:.1f}" height="{bar}" rx="3"'
+                w = max(1.5, abs(xpos(v) - x0))
+                x = x0 - w if v < 0 else x0
+                end, anchor = (x - 5, "end") if v < 0 else (x0 + w + 5, "start")
+                parts.append(f'<rect class="bar s{gi + 1}" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{bar}" rx="3"'
                              f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>'
-                             f'<text class="value" x="{label_w + w + 5:.1f}" y="{y + bar - 3}">{esc(fmt(v, kind))}</text>')
+                             f'<text class="value" x="{end:.1f}" y="{y + bar - 3}" text-anchor="{anchor}">{esc(fmt(v, kind))}</text>')
             else:
-                parts.append(f'<text class="value" x="{label_w + 4}" y="{y + bar - 3}">no data</text>')
+                parts.append(f'<text class="value" x="{x0 + 4:.1f}" y="{y + bar - 3}">no data</text>')
             table.append([c] + ([g] if group_col else []) + [fmt(v, kind)])
-    parts.append(f'<line class="axis" x1="{label_w}" x2="{label_w}" y1="{top}" y2="{height - 20}"/></svg>')
+    parts.append(f'<line class="axis" x1="{x0:.1f}" x2="{x0:.1f}" y1="{top}" y2="{height - 20}"/></svg>')
     out = "".join(parts)
     if group_col:
         out += '<div class="legend"><ul>' + "".join(

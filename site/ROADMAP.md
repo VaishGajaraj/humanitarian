@@ -114,6 +114,14 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 11. Done 19 December: a first-image page from the pre-registered latency test (Sudan,
     Ukraine, and exploratory Myanmar and the Philippines): share of recorded events with no
     free image within 120 days, and median days, by year and sensor.
-12. Next: a page for the Indo-Pacific watch ledger (`gapwatch/ledger/indopacific`).
+12. Done 19 December: a page for the Indo-Pacific watch ledger (`gapwatch/ledger/indopacific`):
+    44 Pacific islands, US territories and allies (PR 192).
 13. A local test run failed once twice on 19 December (one test, not captured) and passed
     on every rerun; CI has not shown it. Next run that fails: keep the output (`-rf`) and fix.
+14. Done 19 December: a page for the planted-area test (`planted_area/results/h2`), a
+    failed test shown as plainly as a passed one. Bar charts now draw falls left of a zero
+    line (they drew a sliver to the right before), with a `points` format for changes in
+    a share. Seven pages were re-read after the plain-English rewrite of their sources;
+    no number or label changed.
+15. Next: the access ledger page once its Gaza rows can be left out by rule; the aid
+    channel statuses once they are a committed table.

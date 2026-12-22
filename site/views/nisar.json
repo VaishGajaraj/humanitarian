@@ -11,6 +11,7 @@
     "scope": "in the ASF catalogue",
     "from": "gapwatch/ledger/nisar/README.md"
   },
+  "checked": "2026-12-19",
   "caveats": [
     "January to March 2026 had only a test batch of data, and public data started on 17 June. So the first two quarters look dark for reasons that have nothing to do with the crisis countries.",
     "A pass is a listing in the satellite's catalogue. It does not say whether the picture is useful for a given job.",
