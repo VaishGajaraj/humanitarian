@@ -492,3 +492,28 @@ What to watch:
   an upper bound.
 - The comparison set has no dates. It is a check on background burning near villages,
   not a matched control.
+
+## 22 December 2026: H9, rain on the image dates does not explain the reversal
+
+What was tested: whether the ground was wetter when one year's radar images were taken
+than the other's. Rain from CHIRPS v3 five-day totals (Climate Hazards Center), at each
+site, for the five-day block holding each image date plus the block before. All 142
+blocks needed were read; every site-year has a value.
+
+| | Burned sites, 2024 | Same sites, 2021 | Same sites, 2020 |
+|---|---|---|---|
+| Rain change, after-images minus before-images (mm, mean) | +37.6 | +22.7 | +15.7 |
+
+In 38 of 39 pairs the burned site's after-images came on wetter ground, relative to its
+before-images, than in the control year. 2024 was the wetter year.
+
+**H9 fails.** On the half of pairs best matched on rain change (19 of 39), the AUC is
+0.23 (0.10 to 0.37) against 2021, and 0.37 (0.18 to 0.55) against 2020. The mark was 0.35
+with the lower end above 0.21.
+
+What it means: the two years differ in rain, but picking pairs with similar rain does
+not bring the score up to chance against 2021. Rain is not why burned villages changed
+less. [likely: one rain record, coarse five-day blocks] With vegetation (H7a) and rain
+(H9) both ruled out, and size explaining only part (H7b), the most direct reading left
+is the exploratory one: the emptied villages are the most reversed, so what happens to
+the ground after people leave may matter more than the burning itself.

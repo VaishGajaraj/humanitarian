@@ -433,3 +433,6 @@ control's after-scenes were wetter than the burned site's.
 **Known weaknesses.** One cell per site; CHIRPS is a blend of satellite estimates and
 few gauges in Darfur; a pentad is coarser than the hours of drying that matter to
 radar. A pass would point at rain, not prove it.
+
+**Amendment 9 outcome (22 December 2026).** H9 fails (matched-half AUC 0.23, 0.10 to
+0.37). See `critique.md`.
