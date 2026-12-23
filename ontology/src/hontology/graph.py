@@ -8,25 +8,59 @@ object and its required links arrive together.
 
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 from pathlib import Path
 
-from .schema import LINKS, OBJECTS, SchemaError, check_object
+from .schema import LINKS, SchemaError, check_object
 
 
 def digest(value) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()[:16]
 
 
+class Links(set):
+    """The set of links, with both ends indexed so ``out`` and ``into`` need no scan.
+
+    Links are only ever added (no action removes one), so ``add`` is the one write.
+    """
+
+    def __init__(self, links=()) -> None:
+        super().__init__()
+        self.forward: dict[tuple[str, str], set[str]] = {}
+        self.back: dict[tuple[str, str], set[str]] = {}
+        for link in links:
+            self.add(link)
+
+    def add(self, link: tuple[str, str, str]) -> None:
+        if link in self:
+            return
+        super().add(link)
+        name, source, target = link
+        self.forward.setdefault((name, source), set()).add(target)
+        self.back.setdefault((name, target), set()).add(source)
+
+    def _refuse(self, *_args, **_kwargs):
+        raise TypeError("links are only ever added, one at a time, with add()")
+
+    update = remove = discard = pop = clear = _refuse
+    __ior__ = __iand__ = __isub__ = __ixor__ = _refuse
+    difference_update = intersection_update = symmetric_difference_update = _refuse
+
+
 class Graph:
     def __init__(self) -> None:
         self.objects: dict[tuple[str, str], dict] = {}
-        self.links: set[tuple[str, str, str]] = set()
+        self.links = Links()
 
     def copy(self) -> "Graph":
-        return copy.deepcopy(self)
+        """An independent copy. Property values are text, numbers or lists of text, so a copy of
+        each property table, and of each list in it, shares nothing that can be changed."""
+        out = Graph()
+        out.objects = {k: {p: list(v) if isinstance(v, list) else v for p, v in props.items()}
+                       for k, props in self.objects.items()}
+        out.links = Links(self.links)
+        return out
 
     # ------------------------------------------------------------------ writes
     def put(self, otype: str, props: dict) -> str:
@@ -53,10 +87,10 @@ class Graph:
         return {k: v for (t, k), v in self.objects.items() if t == otype}
 
     def out(self, name: str, source: str) -> list[str]:
-        return sorted(t for n, s, t in self.links if n == name and s == source)
+        return sorted(self.links.forward.get((name, source), ()))
 
     def into(self, name: str, target: str) -> list[str]:
-        return sorted(s for n, s, t in self.links if n == name and t == target)
+        return sorted(self.links.back.get((name, target), ()))
 
     def object_digest(self, otype: str, key: str) -> str | None:
         obj = self.get(otype, key)
