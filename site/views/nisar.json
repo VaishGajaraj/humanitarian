@@ -5,16 +5,16 @@
   "title": "NISAR's first year over the crisis countries",
   "question": "Since NISAR, a radar satellite built by NASA and India's space agency, started sharing pictures in 2026, how much of the 36 crisis countries does it see?",
   "finding": {
-    "text": "From July to September 2026, NISAR looked at every one of the 36 crisis countries almost everywhere. No country had more than 0.2% of its land below three looks. Sudan had 143 passes.",
+    "text": "From July to September 2026, NISAR looked at every one of the 36 crisis countries almost everywhere. No country had more than 0.2% of its land below three looks.",
     "short": "By July to September 2026, NISAR looked at almost all the land of all 36 crisis countries.",
     "label": "confirmed",
     "scope": "in the ASF catalogue",
     "from": "gapwatch/ledger/nisar/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
-    "January to March 2026 had only a test batch of data, and public data started on 17 June. So the first two quarters look dark for reasons that have nothing to do with the crisis countries.",
-    "A pass is a listing in the satellite's catalogue. It does not say whether the picture is useful for a given job.",
+    "January to March 2026 had only a test batch of data. The full public release, on 20 July, holds pictures taken from 17 June on. So the first two quarters look dark for reasons that have nothing to do with the crisis countries.",
+    "A look is a listing in the satellite's catalogue. It does not say whether the picture is useful for a given job.",
     "Results are by country only."
   ],
   "datasets": [
@@ -35,9 +35,7 @@
         "period",
         "cells",
         "nisar_share_dark",
-        "nisar_passes",
-        "sentinel1_share_dark",
-        "sentinel1_passes"
+        "sentinel1_share_dark"
       ],
       "source": "NASA Alaska Satellite Facility catalogue (NISAR); Microsoft Planetary Computer (Sentinel-1)"
     },
@@ -52,21 +50,18 @@
       ],
       "columns": [
         "name",
-        "nisar_passes",
         "nisar_share_dark",
-        "sentinel1_passes"
+        "sentinel1_share_dark"
       ],
       "source": "NASA Alaska Satellite Facility catalogue (NISAR); Microsoft Planetary Computer (Sentinel-1)"
     }
   ],
   "stats": [
     {
-      "label": "Sudan, NISAR passes, July to September 2026",
+      "label": "Crisis countries counted, July to September 2026",
       "dataset": "q3",
-      "where": {
-        "name": "Sudan"
-      },
-      "col": "nisar_passes",
+      "col": "name",
+      "agg": "count_distinct",
       "format": "int"
     },
     {
@@ -93,28 +88,23 @@
   "tables": [
     {
       "dataset": "q3",
-      "title": "NISAR and Sentinel-1 passes, July to September 2026",
-      "sort": "-nisar_passes",
-      "caption": "Two free radar satellites over the same countries in the same quarter.",
+      "title": "NISAR and Sentinel-1 side by side, July to September 2026",
+      "sort": "-nisar_share_dark",
+      "caption": "Share of each country's land that each free radar looked at fewer than three times.",
       "columns": [
         {
           "col": "name",
           "label": "Country"
         },
         {
-          "col": "nisar_passes",
-          "label": "NISAR passes",
-          "format": "int"
-        },
-        {
           "col": "nisar_share_dark",
           "label": "Below three NISAR looks",
-          "format": "pct"
+          "format": "pct1"
         },
         {
-          "col": "sentinel1_passes",
-          "label": "Sentinel-1 passes",
-          "format": "int"
+          "col": "sentinel1_share_dark",
+          "label": "Below three Sentinel-1 looks",
+          "format": "pct1"
         }
       ]
     }

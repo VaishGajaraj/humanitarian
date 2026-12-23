@@ -446,7 +446,7 @@ Next for 2b, in order:
   passes, so if it reaches Darfur it is the village study's next test; if not, that is a
   second gap to report.
 - **Result.** July to September 2026: every one of the 36 crisis countries had at most
-  0.2% of its land below three NISAR looks (Sudan 143 passes). So NISAR reaches Darfur.
+  0.2% of its land below three NISAR looks. So NISAR reaches Darfur.
   `gapwatch/ledger/nisar/`. Next: the village test in L-band, which needs Vaish's free
   NASA Earthdata login to download images.
 

@@ -2,18 +2,18 @@
   "id": "radar-blind",
   "tool": "gapwatch blind",
   "group": "Satellite coverage",
-  "title": "Where no free satellite saw anything",
+  "title": "Where free satellites barely looked",
   "question": "In the countries that lost free radar from 2022 to 2024, how much land also had fewer than three clear free photos from space in three months?",
   "finding": {
-    "text": "Deserts were seen; the wet tropics were not. Sudan, Chad and Libya lost most of their radar but kept clear optical pictures. At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia had no free look of either kind.",
-    "short": "Deserts kept optical pictures; Guyana, Venezuela, Angola and Colombia had land with no free look at all.",
+    "text": "Deserts were seen; the wet tropics often were not. Sudan, Chad and Libya lost radar over about half or more of their land but kept clear photos from space. At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia got fewer than three radar passes and also fewer than three days with a clear photo.",
+    "short": "Deserts kept clear photos from space; Guyana, Venezuela, Angola and Colombia had land with too few looks of either kind.",
     "label": "confirmed",
     "scope": "for this archive and these thresholds",
     "from": "gapwatch/ledger/blind/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
-    "Blind means that in the same quarter and the same 0.25 degree map square, Sentinel-1 radar passed fewer than three times and Sentinel-2 had fewer than three days with a photo of at most 30% cloud.",
+    "Blind means that in the same quarter and the same 0.25 degree map square, Sentinel-1 radar passed fewer than three times and Sentinel-2 had fewer than three days with a photo of at most 30% cloud. It does not mean no look at all: in a recount of the same worst quarters, land with no radar pass and no clear photo was about 47% of Guyana, 4% of Venezuela, 4% of Angola and 8% of Colombia.",
     "Cloud cover is an average over the whole photo, so a photo counted as clear can still be cloudy over one square.",
     "Only countries where radar was dark were counted, plus Gabon and Suriname for comparison.",
     "Results are by country only. No square is named or mapped."
@@ -50,8 +50,8 @@
       "col": "period",
       "value": "blind",
       "row_label": "Country",
-      "legend": "Share of land with no free look of either kind",
-      "title": "Share of each country's land that no free satellite looked at three times",
+      "legend": "Share of land with fewer than three looks of either kind",
+      "title": "Share of each country's land that neither radar nor clear photos covered three times",
       "caption": "One row per country, one column per quarter from 2022 to 2024. Worst quarter first."
     },
     {
@@ -62,7 +62,7 @@
       "value": "radar_dark",
       "row_label": "Country",
       "legend": "Share of land with fewer than three radar passes",
-      "title": "For comparison: share of land without radar",
+      "title": "For comparison: share of land with fewer than three radar passes",
       "caption": "The same countries and quarters, radar alone."
     }
   ],
@@ -84,17 +84,17 @@
         },
         {
           "col": "radar_dark",
-          "label": "No radar",
+          "label": "Radar below three",
           "format": "pct"
         },
         {
           "col": "optical_dark",
-          "label": "No clear optical",
+          "label": "Clear photo days below three",
           "format": "pct"
         },
         {
           "col": "blind",
-          "label": "Neither",
+          "label": "Both",
           "format": "pct"
         }
       ]
@@ -111,10 +111,10 @@
     }
   ],
   "checks": [
-    {"label": "Guyana, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "GUY"}, "col": "blind", "agg": "max", "format": "pct"},
-    {"label": "Venezuela, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "VEN"}, "col": "blind", "agg": "max", "format": "pct"},
-    {"label": "Angola, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "AGO"}, "col": "blind", "agg": "max", "format": "pct"},
-    {"label": "Colombia, worst quarter, share of land with no free look", "dataset": "blind", "where": {"iso3": "COL"}, "col": "blind", "agg": "max", "format": "pct"}
+    {"label": "Guyana, worst quarter, share of land below three looks of both kinds", "dataset": "blind", "where": {"iso3": "GUY"}, "col": "blind", "agg": "max", "format": "pct"},
+    {"label": "Venezuela, worst quarter, share of land below three looks of both kinds", "dataset": "blind", "where": {"iso3": "VEN"}, "col": "blind", "agg": "max", "format": "pct"},
+    {"label": "Angola, worst quarter, share of land below three looks of both kinds", "dataset": "blind", "where": {"iso3": "AGO"}, "col": "blind", "agg": "max", "format": "pct"},
+    {"label": "Colombia, worst quarter, share of land below three looks of both kinds", "dataset": "blind", "where": {"iso3": "COL"}, "col": "blind", "agg": "max", "format": "pct"}
   ],
   "sources": [
     {

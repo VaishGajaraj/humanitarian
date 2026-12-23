@@ -1,4 +1,4 @@
-# Where nothing free saw
+# Where neither free radar nor clear free photos looked three times
 
 Read 2026-12-16. Grid 0.25 degrees. A cell is blind in a quarter if neither Sentinel-1 radar nor a Sentinel-2 scene with at most 30% cloud gave it 3 looks. Scene cloud is a whole-scene figure, so a cell can be cloudy in a scene counted as clear, and clear in one left out.
 

@@ -97,6 +97,9 @@ def main(argv=None) -> None:
     rows = read(a.early)
     rows.update(read(a.later))
     table = compare(rows, areas(a.outlines))
+    left_out = sorted({k[0] for k in rows} - {r["iso3"] for r in table})
+    if left_out:  # a country missing a quarter would otherwise vanish from the world share unseen
+        print("LEFT OUT, not every quarter present: " + ", ".join(left_out))
     with open(a.out, "w", newline="") as handle:
         w = csv.DictWriter(handle, fieldnames=list(table[0]))
         w.writeheader()

@@ -142,7 +142,8 @@ def asf_transport(url: str, retries: int = 5) -> bytes:
         try:
             with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310 (fixed https host)
                 return response.read()
-        except (urllib.error.HTTPError, urllib.error.URLError) as error:
+        except (urllib.error.HTTPError, urllib.error.URLError, http.client.IncompleteRead, ConnectionError,
+                TimeoutError) as error:
             if attempt == retries or (isinstance(error, urllib.error.HTTPError) and error.code < 500):
                 raise
             time.sleep(5 * 2 ** attempt)

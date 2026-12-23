@@ -1,19 +1,20 @@
-# Where nothing free saw, 2022 to 2024
+# Where neither free radar nor clear free photos looked three times, 2022 to 2024
 
 When the Sentinel-1B radar satellite failed in December 2021, nearly a quarter of the
 world's land lost regular free radar (see [`../world/`](../world/)). Radar is the free
 record that works in all weather, but it is not the only free one. Sentinel-2, Europe's
 free camera ("optical") satellites, photographs the same land every few days, and where
 the sky is clear those pictures do much of what radar does. So this folder asks a narrower
-question than the radar ledger: in the countries radar missed, how much land had **no free
-look of either kind**?
+question than the radar ledger: in the countries radar missed, how much land got **fewer
+than three looks of both kinds** in three months?
 
 For each country and quarter (three-month period), `blind.csv` gives three shares of
 0.25 degree squares (about 28 km across):
 
 - **radar_dark**: fewer than 3 Sentinel-1 passes in the quarter.
 - **optical_dark**: fewer than 3 days with a Sentinel-2 scene of at most 30% cloud.
-- **blind**: both at once. Nothing free looked at this ground 3 times in the quarter.
+- **blind**: both at once. Neither kind of picture covered this ground 3 times in the
+  quarter. It may still have had one or two looks (see "Blind is not zero" below).
 
 Country level only: codes, counts and shares. No square is named or mapped.
 
@@ -24,15 +25,32 @@ Suriname as controls (comparison countries).
 
 ## What it shows
 
-**Deserts were seen; the wet tropics were not.** Sudan, Chad, Libya, Egypt, Algeria,
-Namibia, Botswana and Paraguay lost most of their radar, but clear camera pictures kept
-coming, so almost none of their land was blind: under 1% in most quarters, and 4% at
-worst for Sudan (rainy season 2022). Where clouds sit for months, losing radar left real
+**Deserts were seen; the wet tropics often were not.** Sudan, Chad, Libya, Egypt, Algeria,
+Namibia, Botswana and Paraguay lost radar over about half or more of their land, but clear
+camera pictures kept coming, so almost none of their land was blind: under 1% in most
+quarters, and 4.5% at worst for Sudan (rainy season 2022). Where clouds sit for months, losing radar left real
 holes. At their worst quarter from 2022 to 2024, 56% of Guyana (2023 Q2), 42% of Venezuela
 (2024 Q2), 33% of Angola (2023 Q1), 28% of Colombia (2022 Q2) and about a fifth of
-Zimbabwe and Zambia (2023 Q1) had no free look of either kind
+Zimbabwe and Zambia (2023 Q1) got fewer than three looks of both kinds
 [confirmed for this archive and these thresholds]. Colombia and Venezuela had some blind ground in every one of the 12
 quarters.
+
+**Blind is not zero (added 23 December 2026).** Earlier versions of this page said blind land
+"had no free look of either kind". That was wrong: blind means fewer than three of each. A
+fresh count with separate code (4,000 random points per country, on the live archive) gave
+both numbers for the worst quarters:
+
+| Country, quarter | Blind, this ledger | Blind, fresh count | No radar pass and no clear photo day at all |
+|---|---|---|---|
+| Guyana, 2023 Q2 | 56% | 61% | 47% |
+| Venezuela, 2024 Q2 | 42% | 46% | 4% |
+| Angola, 2023 Q1 | 33% | 34% | 4% |
+| Colombia, 2022 Q2 | 28% | 28% | 8% |
+| Sudan, 2022 Q3 | 4.5% | 4% | under 1% |
+
+So only Guyana had large areas with nothing at all. In the other three, most blind land got
+one or two looks, too few to follow a change. The fresh count differs by a few points
+because it uses finer outlines and weighs all land alike. [confirmed for this archive]
 
 **The far north in winter.** Russia lost radar over about 60% of its land in every
 quarter, but the camera kept looking through most of the year: under 4% blind from January
@@ -50,12 +68,12 @@ none of it was blind (0.2% at most from 2022 to 2024). Malaysia, Indonesia, Peru
 New Guinea, also cloudy, kept their radar too (about 2% dark at most in 2023). So the radar
 cut did not fall on the cloudy tropics in general. In South America it fell on the north
 and the interior, and that is where blindness followed. Suriname, which lost some radar,
-was up to 15% blind in five quarters of 2022 and 2023.
+was 14 to 16% blind in five quarters of 2022 and 2023.
 
 **What this changes for the Sudan story.** Sudan's war was not unseen: free camera
 pictures covered almost all of it, even in the rainy season. What was lost there was the
 all-weather, day-and-night record and the radar methods built on it. The places where the
-loss left ground truly unwatched are elsewhere.
+loss left the least to work with are elsewhere.
 
 ## Limits (honest)
 

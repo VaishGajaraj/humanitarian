@@ -10,6 +10,7 @@ report holds country codes, counts, flags and provenance only.
 from __future__ import annotations
 
 import argparse
+import http.client
 import sys
 import urllib.error
 from datetime import date, datetime, timedelta, timezone
@@ -273,7 +274,7 @@ def run_ledger(args, *, transport, fetch_boundaries, today, asf_transport=None) 
                 area_rows, area_provenance = ledger.rows_for_area(
                     area, geometry, years, cell=args.cell, today=today, archive=args.archive, source=source,
                     transport=(asf_transport or catalogue.asf_transport) if on_asf else transport)
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as error:
                 # An archive outage loses this one area, named in the ledger, not the whole run.
                 failed.append(area.iso3)
                 print(f"{area.iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
@@ -329,7 +330,7 @@ def run_exposure(args, *, transport, fetch_boundaries, today, asf_transport=None
                                                         at=getattr(args, "at", "square"),
                                                         minimum=getattr(args, "minimum", None),
                                                         verdicts=verdicts)
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as error:
             failed.append(iso3)
             print(f"{iso3}: search failed after retries ({type(error).__name__} {getattr(error, 'code', '')}); left out", file=sys.stderr)
             continue
@@ -390,6 +391,10 @@ def run_plan(args, *, transport, fetch_boundaries) -> int:
     read = plans.read_plans(files)
     reach = plans.covered_until(read)
     short = {sat: until.date().isoformat() for sat, until in reach.items() if until.date() < args.last}
+    holes = plans.holes(read, args.first, args.last)
+    for satellite, missing in holes.items():
+        print(f"{satellite}: no plan file covers {'; '.join(' to '.join(m) for m in missing)}; its passes there are "
+              "missing from the count", file=sys.stderr)
     planned = plans.in_window(plans.combine(read), args.first, args.last)
     outlines = boundaries.load_countries(args.local / "ne_110m_admin_0_countries.geojson", fetch=fetch_boundaries)
     wanted = [c.strip().upper() for c in args.areas.split(",") if c.strip()] or sorted(outlines)
@@ -425,6 +430,7 @@ def run_plan(args, *, transport, fetch_boundaries) -> int:
         writer.writerows(rows)
     meta = {"window": [args.first.isoformat(), args.last.isoformat()], "minimum": args.minimum, "cell": args.cell,
             "plan_files": len(files), "satellites": sorted(reach), "plans_end_before_window_end": short,
+            "window_not_covered_by_plans": holes,
             "check": args.check}
     (args.out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return 0
