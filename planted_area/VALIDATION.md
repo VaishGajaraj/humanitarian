@@ -36,9 +36,8 @@ not a rerun of the test.
 
 **Code read line by line.** No bug that changes a published figure. One thing to fix
 before any new run: `run_h2.py` counts two image frames from the same pass as two scenes
-if a square sits where the frames meet, unlike `sudan_radar`, which merges them. The
-median square has 12 or 13 scenes a year, which is what one frame per pass gives, so any
-effect here is small [likely; not rerun].
+if a square sits where the frames meet, unlike `sudan_radar`, which merges them. In the
+100 fresh squares above that happened in none.
 
 **Words.** "Land nobody sows" became "land mapped as grass, shrub or bare ground" on the
 site page, in the README and in the result page. The result page now says that ten coin

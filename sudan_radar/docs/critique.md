@@ -530,24 +530,25 @@ keeps the interval below 0.5 (0.12 to 0.29, and 0.10 to 0.38).
 What does not hold is how this log came to read those numbers. The change score compares
 the average of all "before" images with the average of all "after" images. It had never
 been looked at date by date. `scripts/date_by_date.py` does that. Each figure is the
-median change from the same place's January to March images [exploratory: chosen after
-seeing the results]:
+median change from the same place's January to March images. The rain column is the CHIRPS
+total H9 used, read again: the five-day block holding the date plus the one before
+[exploratory: chosen after seeing the results]:
 
-| Image date | Village (dB) | Land around it (dB) |
-|---|---|---|
-| 24 June 2024 | -1.5 | -1.5 |
-| 6 July 2024 | -1.3 | -1.3 |
-| 18 July 2024 | -1.3 | -0.5 |
-| 30 July 2024 | +1.9 | +2.1 |
-| 11 August 2024 | +3.3 | +4.0 |
-| 22 June 2021 | -0.2 | -0.9 |
-| 16 July 2021 | -0.7 | -1.4 |
-| 28 July 2021 | +3.4 | +3.2 |
-| 9 August 2021 | +3.9 | +4.4 |
+| Image date | Village (dB) | Land around it (dB) | Recent rain (mm) |
+|---|---|---|---|
+| 24 June 2024 | -1.5 | -1.5 | 7 |
+| 6 July 2024 | -1.3 | -1.3 | 21 |
+| 18 July 2024 | -1.3 | -0.5 | 16 |
+| 30 July 2024 | +1.9 | +2.1 | 71 |
+| 11 August 2024 | +3.3 | +4.0 | 82 |
+| 22 June 2021 | -0.2 | -0.9 | 8 |
+| 16 July 2021 | -0.7 | -1.4 | 7 |
+| 28 July 2021 | +3.4 | +3.2 | 43 |
+| 9 August 2021 | +3.9 | +4.4 | 33 |
 
 The whole area gets darker in June and early July, then about 3 to 5 dB brighter within one or
-two passes at the end of July, village and open land alike. That jump fits the rains
-wetting the ground and the grass coming up [likely]. In 2024 the "after" average mixes
+two passes at the end of July, village and open land alike. It jumps when the
+heavy rain does, which fits wet ground and new grass [likely]. In 2024 the "after" average mixes
 three dark images with two bright ones, so they cancel and the score reads "little
 change". In 2021 half of the "after" images are bright, so it reads "large change". The
 2020 images mostly stop before the jump.
@@ -574,8 +575,9 @@ score that does that measures when each year's rains came, not whether a village
    drifted away from it.
 3. *H9 failed its mark, but "Rain is not why burned villages changed less" is withdrawn.*
    The test could not answer that. In 38 of 39 pairs the 2024 site had the wetter "after"
-   images, so keeping the closest half still compared wetter with drier nearly every
-   time: there were almost no pairs matched on rain to keep. It also reduced rain to
+   images. Rerun today (same figures: AUC 0.23, 0.10 to 0.37), the "matched" half still
+   has 2024 wetter in 18 of 19 pairs, by a median of 13 mm against 17 mm in all pairs. So
+   the test never compared like with like. It also reduced rain to
    one average over the "after" images, which is the same averaging that hides the jump.
    What H9 does show is that the simple idea written down beforehand, that the 2021
    "after" ground was wetter, is wrong: 2024's was.
