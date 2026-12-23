@@ -1008,6 +1008,31 @@ def check_prose(view: dict, docs_text: str) -> None:
                                 f" documents it cites ({', '.join(cited_docs(view))})")
 
 
+# Every key the builder reads. A key it does not know is refused, not skipped: a misspelt
+# filter would otherwise put rows on the page that the author meant to leave out.
+KEYS = {
+    "view": {"id", "tool", "group", "order", "title", "question", "finding", "caveats", "checked", "notices",
+             "datasets", "stats", "checks", "charts", "tables", "method", "sources", "waiting_for"},
+    "datasets": {"id", "path", "table", "records", "filter", "derive", "aggregate", "melt", "then_derive", "columns",
+                 "source", "note"},
+    "charts": {"type", "dataset", "title", "caption", "legend", "format", "label_width", "row", "col", "row_label",
+               "rows_min_peak", "sort", "x", "y", "x_label", "y_label", "y_max", "facet", "facet_label", "series",
+               "series_label", "markers", "marker_x", "marker_match", "marker_label", "category", "category_label",
+               "value", "value_label", "group", "group_label", "x_max", "iso3", "period", "default_period"},
+    "tables": {"dataset", "title", "caption", "columns", "sort", "max_rows"},
+    "stats": {"label", "dataset", "col", "where", "agg", "ratio", "format"},
+}
+KEYS["checks"] = KEYS["stats"]
+
+
+def check_keys(view: dict) -> None:
+    for name, known in KEYS.items():
+        for item in [view] if name == "view" else view.get(name, []):
+            extra = set(item) - known
+            if extra:
+                raise ViewError(f"view {view['id']}: {name} has a key the builder does not know: {', '.join(sorted(extra))}")
+
+
 def cited_docs(view: dict) -> list[str]:
     docs = [view["finding"]["from"]] + [m["path"] for m in view.get("method", [])]
     docs += [n["from"] for n in view.get("notices", []) if "from" in n]
@@ -1126,6 +1151,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             raise ViewError(f"view {vid}: missing {key!r}")
     if view["finding"].get("label") not in LABELS:
         raise ViewError(f"view {vid}: the finding needs a label, one of {', '.join(LABELS)}")
+    check_keys(view)
     check_notices(view)
     if "checked" in view and not DAY.match(str(view["checked"])):
         raise ViewError(f"view {vid}: checked must be YYYY-MM-DD, not {view['checked']!r}")
