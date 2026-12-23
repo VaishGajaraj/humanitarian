@@ -11,7 +11,9 @@ Each module does one job and can be used on its own:
 - ``events``: reading dated, located events and placing them in areas.
 - ``ledger_io``: writing tables and provenance records the same way everywhere.
 - ``safety``: refusing to write shapes or coordinates into public outputs.
-- ``stats``: difference in differences and bootstrap intervals.
+- ``ucdp``, ``gdelt``: two conflict-event records.
+- ``chirps_pentad``, ``s2ndvi``, ``buildings``: rain, greenness and buildings near points.
+- ``stats``: difference in differences, slopes, permutation tests and bootstrap intervals.
 
 Nothing here holds data. Made-up values live only in ``tests/``.
 """

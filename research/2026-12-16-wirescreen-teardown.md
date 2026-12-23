@@ -125,8 +125,7 @@ Do not take:
 
 1. **Selling to defence and intelligence buyers.** WireScreen's customers include the
    Pentagon and (by its own claim) the FBI. That is a reasonable business for them,
-   and the wrong one here: this work is about civilians in war zones, is kept separate
-   from Vaish's defence work by rule, and must not produce anything that helps an
+   and the wrong one here: this work is about civilians in war zones, and must not produce anything that helps an
    attacker. Free, public, aggregate data only.
 2. **Per-entity dossiers.** WireScreen profiles people. Here the unit is a country or
    a city, never a village, a camp or a person.

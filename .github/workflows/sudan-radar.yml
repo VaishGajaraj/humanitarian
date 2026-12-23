@@ -33,7 +33,7 @@ jobs:
       - name: Every figure in the drafts carries a label
         run: python posts/check_claims.py
       - name: Every bold finding in the READMEs carries a label
-        run: python posts/check_claims.py --findings EDITORIAL.md $(git ls-files '*README.md' '*RESULT.md' | grep -v -E '^posts/|/tests/')
+        run: python posts/check_claims.py --findings EDITORIAL.md $(git ls-files '*README.md' '*RESULT.md' '*FINDINGS.md' | grep -v -E '^posts/|/tests/')
       - name: Claim checker tests
         run: python -m pytest -q posts/tests
       - name: Access ledger rows follow the rules and the README table is current

@@ -33,11 +33,18 @@ def did(gap: dict[int, float], before: list[int], after: list[int]) -> float:
 
 
 def bootstrap_mean_did(pairs: list[tuple[dict[int, float], list[int], list[int]]], *, draws: int = 2000,
-                       seed: int = 0, level: float = 0.95) -> tuple[float, float, float]:
+                       seed: int = 0, level: float = 0.95, shared_years: bool = False) -> tuple[float, float, float]:
     """Mean of several pairs' DiDs, with a percentile interval from resampling years
     with replacement within each period of each pair, independently per pair.
 
-    Each item of ``pairs`` is (gap series, years before, years after)."""
+    Each item of ``pairs`` is (gap series, years before, years after).
+
+    The default treats the pairs as unrelated. When pairs share a control area, or a year
+    is odd everywhere at once, that makes the interval too narrow: in simulation with one
+    control shared by three of five pairs and 9 to 18 years a side, the "95%" interval
+    held the truth about 87% of the time. ``shared_years=True`` draws calendar years once
+    per draw and uses them for every pair, which keeps those links. With so few years even
+    that runs slightly narrow (about 93%)."""
 
     import numpy as np
 
@@ -51,6 +58,21 @@ def bootstrap_mean_did(pairs: list[tuple[dict[int, float], list[int], list[int]]
         prepared.append((pre, post))
     estimate = float(np.mean([post.mean() - pre.mean() for pre, post in prepared]))
     values = np.empty(draws)
+    if shared_years:
+        years = sorted({y for gap, before, after in pairs for y in [*before, *after] if y in gap})
+        at = {y: k for k, y in enumerate(years)}
+        sides = [tuple((np.array([at[y] for y in span if y in gap]), np.array([gap[y] for y in span if y in gap]))
+                       for span in (before, after)) for gap, before, after in pairs]
+        d = 0
+        while d < draws:
+            times = np.bincount(rng.integers(0, len(years), len(years)), minlength=len(years))
+            if any(times[k].sum() == 0 for side in sides for k, _ in side):
+                continue  # a draw with a period left empty has no before-and-after to compare
+            values[d] = np.mean([np.average(post, weights=times[kb]) - np.average(pre, weights=times[ka])
+                                 for (ka, pre), (kb, post) in sides])
+            d += 1
+        tail = (1 - level) / 2
+        return estimate, float(np.quantile(values, tail)), float(np.quantile(values, 1 - tail))
     for d in range(draws):
         values[d] = np.mean([rng.choice(post, post.size).mean() - rng.choice(pre, pre.size).mean()
                              for pre, post in prepared])
@@ -197,7 +219,12 @@ def two_way_bootstrap(y, x, *, draws: int = 1000, seed: int = 0, level: float = 
     ``blocks`` gives one label per unit (for example a 1 x 1 degree square for each grid
     cell). Whole blocks are then drawn with replacement, and every unit of a drawn block
     comes along, so neighbouring units that move together are not counted as
-    independent evidence."""
+    independent evidence.
+
+    Resampling units and periods together is cautious: where most of the scatter is
+    unshared noise the interval is wider than it needs to be (simulated coverage 99% or
+    more at 60 units by 26 periods). So "includes zero" is weak evidence of no link, and
+    fewer than 5% of such intervals will exclude zero by chance."""
 
     import numpy as np
 
@@ -284,7 +311,8 @@ def panel_bootstrap(y, xs, *, unit_trends: bool = False, t=None, blocks=None, pe
     """panel_slopes with intervals from resampling whole blocks of units (or single units
     when ``blocks`` is None) and, with ``periods``, whole periods; a drawn period keeps
     its own ``t`` so unit trends stay on the original time axis. Returns a list of
-    (estimate, low, high), one per regressor."""
+    (estimate, low, high), one per regressor. The intervals are cautious in the same way as
+    ``two_way_bootstrap`` with ``periods=True``."""
 
     import numpy as np
 

@@ -29,7 +29,9 @@ def _features(cache: Path, url: str, fetch=None) -> list[dict]:
 
 
 def load_countries(cache: Path, *, resolution: str = "110m", fetch=None) -> dict:
-    """Map of ISO3 code to a shapely geometry (ISO_A3, falling back to ADM0_A3)."""
+    """Map of ISO3 code to a shapely geometry (ISO_A3, falling back to ADM0_A3 where the
+    file has none). Each country appears once. The cache is not told apart by resolution:
+    give each resolution its own cache path."""
 
     from shapely.geometry import shape
 
@@ -40,6 +42,7 @@ def load_countries(cache: Path, *, resolution: str = "110m", fetch=None) -> dict
             code = str(props.get(key) or "").upper()
             if len(code) == 3 and code != "-99" and code not in countries:
                 countries[code] = shape(feature["geometry"])
+                break  # one code per country, or a loop over the map would count it twice
     return countries
 
 

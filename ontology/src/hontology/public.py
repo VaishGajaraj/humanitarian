@@ -112,7 +112,10 @@ class Toolkit:
             return list(csv.DictReader(line for line in fh if not line.startswith("#")))
 
     def coverage_rows(self) -> list[dict]:
-        """One row per crisis country and quarter: free Sentinel-1 radar, and NISAR where it exists."""
+        """One row per crisis country and quarter: free Sentinel-1 radar, and NISAR where it exists.
+
+        The ledgers' ``passes`` columns are left out: they count every pass over the search
+        rectangle, neighbours included, so they are not the country's own passes."""
         nisar = {(r["iso3"], f"{r['year']} Q{r['quarter']}"): r for r in self._read(NISAR)}
         rows = []
         source = [(r, LEDGER) for r in self._read(LEDGER)]
@@ -126,18 +129,16 @@ class Toolkit:
             share = _num(r["share_below_minimum"])
             row = {
                 "iso3": r["iso3"], "name": r["name"], "period": period,
-                "sentinel1_passes": _num(r["passes"]),
                 "sentinel1_median_passes": _num(r["median"]),
                 "sentinel1_share_under_3_passes": share,
                 "sentinel1_share_no_pass": _num(r["share_with_none"]),
                 "sentinel1_dark": share is not None and share >= DARK_SHARE,
                 "satellites": r["platforms"],
-                "nisar_passes": None, "nisar_share_under_3_passes": None,
+                "nisar_share_under_3_passes": None,
                 "ledger": ledger,
             }
             n = nisar.get((r["iso3"], period))
             if n:
-                row["nisar_passes"] = _num(n["nisar_passes"])
                 row["nisar_share_under_3_passes"] = _num(n["nisar_share_dark"])
             rows.append(row)
         return rows
@@ -173,8 +174,8 @@ class Toolkit:
             head = f"No. Free Sentinel-1 radar could see {r['name']} in {r['period']}"
         text = (f"{head}: {pct} of its land got fewer than {MIN_PASSES} passes "
                 f"(the ledger calls a country dark at {round(100 * DARK_SHARE)}% or more).")
-        if r["nisar_passes"] is not None:
-            text += (f" NISAR made {r['nisar_passes']} passes, leaving "
+        if r["nisar_share_under_3_passes"] is not None:
+            text += (f" The newer radar satellite NISAR left "
                      f"{round(100 * r['nisar_share_under_3_passes'])}% under {MIN_PASSES}.")
         return text
 

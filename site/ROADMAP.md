@@ -129,3 +129,19 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     `VaishGajaraj/nightjar`, so links, the sample download command and the site address
     (`vaishgajaraj.github.io/nightjar`) follow the new name. In GitHub Actions the build
     takes the repository's current name, so a later rename needs no code change.
+
+## Retrospective, 23 December 2026 (fresh re-review)
+
+- **What was wrong on the pages.** The Sudan fire page listed four source reports; its
+  villages come from two (only the ontology read the view's list of rows; the builder skipped it). The Sudan deaths
+  chart drew a line straight across 2023 Q1, a quarter with no recorded deaths, and closed
+  the gap on its axis. Panel labels were cut off on the first-image page, and one on the
+  climate page. Moving a map's slider changed 43 of 7,003 readings by a point, because the
+  script rounded exact halves up and the builder rounds them to the even number. The lookup
+  said "0% of its land" for 109 country-quarters where a little land was dark. Bar and line
+  charts shrank to about 5 px text on a phone.
+- **What the checks missed.** Staleness was judged by day, so documents rewritten 17 minutes
+  after a page was checked passed as read: five pages. Numbers in a finding's scope and a
+  chart's legend were not checked. All fixed, each with a test.
+- **Still weak.** A number in the text only has to appear somewhere in a cited document.
+  Editing a view for any reason, even a rename, clears its stale mark.

@@ -55,6 +55,11 @@ permissions:
   contents: read
   actions: read  # the world-compare job reads an earlier run's parts
 
+# Named bash runs with pipefail; without it "gapwatch compare ... | tee" passes when compare crashes.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   run:
     if: (github.event_name == 'schedule' && github.event.schedule != '0 6 3 1,4,7,10 *') || github.event.inputs.job == 'run'
@@ -246,18 +251,24 @@ jobs:
       - name: Install
         run: python -m pip install -e "./common" -e "./gapwatch"
       - name: Cities
+        env:
+          PART: ${{ matrix.part }}
         run: |
           mkdir -p gapwatch/local/cities
           curl -sSfL -o gapwatch/local/cities/ne_places.geojson \
             https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
           python gapwatch/scripts/city_quarters.py gapwatch/local/cities/ne_places.geojson \
-            gapwatch/local/cities/part.csv 2021,2022,2023 ${{ matrix.part }} 6
+            gapwatch/local/cities/part.csv 2021,2022,2023 "$PART" 6
       - name: Exposure (ASF)
+        env:
+          SUB: ${{ matrix.sub }}
+          AT: ${{ github.event.inputs.people_at }}
         run: |
+          options=()
+          if [ "$SUB" != "0" ]; then options+=(--part "$SUB/6"); fi
+          if [ "$AT" = "point" ]; then options+=(--at point --edge-km 15); fi
           gapwatch exposure --events gapwatch/local/cities/part.csv --from-year 2021 --to-year 2023 \
-            --archive asf ${{ matrix.sub != 0 && format('--part {0}/6', matrix.sub) || '' }} \
-            ${{ github.event.inputs.people_at == 'point' && '--at point --edge-km 15' || '' }} \
-            --local gapwatch/local --out gapwatch/local/people/asf
+            --archive asf "${options[@]}" --local gapwatch/local --out gapwatch/local/people/asf
       - name: Print the counts
         if: always()
         run: |
@@ -334,7 +345,7 @@ jobs:
           AREAS: ${{ github.event.inputs.areas }}
         run: |
           gapwatch ledger --archive asf-nisar --watchlist gapwatch/data/watchlist.csv --from-year 2026 --to-year 2026 \
-            ${AREAS:+--areas "$AREAS"} --shard "$SHARD" --local gapwatch/local --out gapwatch/local/nisar || true
+            ${AREAS:+--areas "$AREAS"} --shard "$SHARD" --local gapwatch/local --out gapwatch/local/nisar
       - name: Print the counts
         if: always()
         run: |

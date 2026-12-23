@@ -40,7 +40,16 @@ without a pass in these 18 days.** [likely: a forecast, read from ESA's plans]
 
 North Korea stands out at 19% of its land with no planned pass. China (6%), Colombia (6%)
 and Panama (6%) are next. Sudan, Chad, South Sudan, Ukraine and the other crisis countries
-the ledgers follow are fully planned. Table: `forecast_2026-12-17_2027-01-03.csv`.
+the ledgers follow are fully planned. Table: `forecast_2026-12-17_2027-01-03.csv`. Two or three small places are in
+it twice, under two codes (SSD and SDS, for example), so do not add its rows up; the code no
+longer does this.
+
+**Plans move (checked 23 December 2026).** Counting ESA's files again with separate code gave
+the same November result, and the 15 and 16 December files give the table above exactly for the five countries
+compared (North Korea, China, Colombia, Panama, Argentina). But
+Sentinel-1D's next file, published on 17 December, added passes. With it, North Korea drops
+from 19% to 9% of its land without a planned pass and China from 6% to 2%; Colombia stays at
+6%. So read a forecast as "as planned on that day". [confirmed]
 
 ## What a plan cannot tell you
 
@@ -62,4 +71,5 @@ gapwatch plan --plans local/plans --from 2026-11-01 --to 2026-11-30 --check --ar
 
 The plan files come from ESA's Sentinel-1 acquisition plans page on
 sentinels.copernicus.eu. Save them as `.kml` in `local/plans`. Where a satellite's newest
-plan ends before the window does, `meta.json` says so.
+plan ends before the window does, or no file covers part of the window, `meta.json` says so
+(`window_not_covered_by_plans`).

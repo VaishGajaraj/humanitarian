@@ -117,10 +117,14 @@ places in the city would they still have to check?
 Full tables and limits: [`results/README.md`](results/README.md).
 
 - With every clue a perfect analyst could name within 100 m (median two), the search
-  left one candidate site for 7% of 374 verified Kharkiv events, 3% of 108 in Kyiv and
-  9% of 45 in Mykolaiv; ten or fewer for 31%, 21% and 50%. It produces a short list to
-  check on imagery, not coordinates. Rechecked 17 Dec: the numbers reproduce exactly.
-  With the eight clue kinds added later they rise to 38%, 28% and 71% within ten sites.
+  left one candidate site for 7% of the Kharkiv events, 3% in Kyiv and 9% in Mykolaiv;
+  ten or fewer for 31%, 21% and 50%. These are shares of the 485 events, out of 527, that
+  had any clue mapped near them. The search gives a short list to check on imagery, not
+  coordinates. With the eight clue kinds added later the shares within ten sites rise to
+  38%, 28% and 71%. Rechecked 23 Dec with separate code: every number is the same.
+- A "site" is a group of touching map cells, so a single site can be a whole road
+  network. In that first run, 12 of the 30 one-site results covered more than 1 km2 (up
+  to 91 km2). With the current clue kinds it is 5 of 54.
 - One addition after the plan: `scripts/all_clues.py` (every clue at once), because
   the planned k = 1 to 4 rows drop events with fewer clues.
 - Open map data is thin in Sudan: 8% of El Fasher, 22% of Nyala and 26% of Khartoum has
@@ -137,8 +141,8 @@ before the run, [`results/README.md`](results/README.md) section 4).
   of the time a clue was not mapped within 150 m of it (markets, memorials) or the
   name did not match. Allowing one clue to be missing raised that from 40% to 76% for
   captions with two or more clues.
-- In all, 6.5% of the 527 events were placed within 10 candidate sites, against 31% in
-  Kharkiv in the best-case test. Names (a mall, a street, a numbered school) did most
+- In all, 6.5% of the 527 events were placed within 10 candidate sites, against 37% in
+  the best-case test (same 527 events, same clue kinds). Names (a mall, a street, a numbered school) did most
   of that work: median 13 sites when found, against 72 for kinds alone. (Rerun 19 Dec
   2026 with the search radius fixed; before: 55%, 36% to 69%, 6%, 15 and 75.)
 
@@ -156,7 +160,7 @@ from OpenStreetView-5M, a public set of street photos (plan committed before the
   hotels, stations and other signed places were never right.
 - StreetCLIP (a CLIP model trained to guess where street photos were taken) named the
   right country first for 46% of photos and in its top three for 75%, among 17
-  countries.
+  countries. Always answering "Russia" would have been right for 35%.
 
 ```python
 from geolocate import ClipReader, Calibration

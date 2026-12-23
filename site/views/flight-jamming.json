@@ -5,17 +5,19 @@
   "title": "Where free flight tracking can spot GPS jamming",
   "question": "In each crisis country, over how much of the land that planes fly over can free flight-tracking data tell whether GPS was being jammed?",
   "finding": {
-    "text": "Crisis countries are almost never measurable. In the median crisis country-quarter, 2% of flown land was measurable, and 282 of 323 country-quarters were below half, against 84% to 93% of flown land in the Copernicus countries in each quarter.",
-    "short": "Open flight tracking can judge GPS interference over 2% of flown land in the median crisis country-quarter, against 84 to 93% in Europe.",
+    "text": "Crisis countries are rarely measurable. In the median crisis country-quarter, 2% of flown land was measurable, against 100% in the median country-quarter in the Copernicus countries, and 282 of 323 crisis country-quarters were below half.",
+    "short": "Open flight tracking can judge GPS interference over 2% of flown land in the median crisis country-quarter, against 100% in the median European one.",
     "label": "confirmed",
     "scope": "computed from the archive",
     "from": "adsb_ledger/results/FINDINGS.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
     "On a GPS-jamming map built from this flight data, blank does not mean no jamming. It means the data cannot tell: either no receiver heard planes there, or jamming was strong enough to wipe out their positions.",
+    "A country-quarter is one country in one three-month period. The Copernicus countries are the EU's members plus Norway and Iceland.",
     "Days checked: the 15th of every month, January 2024 to November 2026.",
-    "The map squares are 1 degree wide. Small countries share squares with their neighbours, so they cannot be measured on their own.",
+    "The map squares are 1 degree wide. Small countries share squares with their neighbours, so they cannot be measured on their own. That is why two very small places on the eastern Mediterranean coast read as measurable: they make up 21 of the 41 crisis country-quarters at half or more.",
+    "Adding up all flown land instead of taking the middle country, 84% to 93% was measurable in the Copernicus countries in each quarter.",
     "Flown land includes land that planes probably crossed between their reported positions."
   ],
   "datasets": [
@@ -113,7 +115,7 @@
       ],
       "source": "adsb.lol open flight-tracking archive"
     },
-    {"id": "copernicus", "path": "adsb_ledger/results/ledger.csv", "filter": [{"column": "iso3", "in": ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "NOR", "ISL"]}, {"column": "flown_km2", "gt": 0}], "derive": [{"op": "period", "out": "period", "from": "quarter"}], "columns": ["iso3", "period", "flown_km2", "measurable_km2"], "source": "adsb.lol open flight-tracking archive", "note": "Copernicus countries: the EU 27, Norway and Iceland."}
+    {"id": "copernicus", "path": "adsb_ledger/results/ledger.csv", "filter": [{"column": "iso3", "in": ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "NOR", "ISL"]}, {"column": "flown_km2", "gt": 0}], "derive": [{"op": "period", "out": "period", "from": "quarter"}, {"op": "ratio", "out": "measurable_share", "num": "measurable_km2", "den": "flown_km2"}], "columns": ["iso3", "period", "flown_km2", "measurable_km2", "measurable_share"], "source": "adsb.lol open flight-tracking archive", "note": "Copernicus countries: the EU 27, Norway and Iceland."}
   ],
   "charts": [
     {
@@ -170,6 +172,8 @@
     {"label": "Median crisis country-quarter, share of flown land measurable", "dataset": "flights", "col": "measurable_share", "agg": "median", "format": "pct"},
     {"label": "Crisis country-quarters below half measurable", "dataset": "flights", "where": {"measurable_share": {"lt": 0.5}}, "col": "measurable_share", "agg": "count", "format": "int"},
     {"label": "Crisis country-quarters with any flown land", "dataset": "flights", "col": "measurable_share", "agg": "count", "format": "int"},
+    {"label": "Median Copernicus country-quarter, share of flown land measurable", "dataset": "copernicus", "col": "measurable_share", "agg": "median", "format": "pct"},
+    {"label": "Crisis country-quarters at half or more", "dataset": "flights", "where": {"measurable_share": {"gte": 0.5}}, "col": "measurable_share", "agg": "count", "format": "int"},
     {"label": "Copernicus countries, lowest quarter, share of flown land measurable", "dataset": "copernicus", "col": "measurable_km2", "ratio": {"num": "measurable_km2", "den": "flown_km2", "by": "period"}, "agg": "min", "format": "pct"},
     {"label": "Copernicus countries, highest quarter, share of flown land measurable", "dataset": "copernicus", "col": "measurable_km2", "ratio": {"num": "measurable_km2", "den": "flown_km2", "by": "period"}, "agg": "max", "format": "pct"}
   ],

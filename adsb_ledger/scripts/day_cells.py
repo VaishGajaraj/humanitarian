@@ -36,6 +36,8 @@ import math
 import subprocess
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from multiprocessing import Pool
@@ -46,6 +48,27 @@ GAP_MIN, GAP_MAX = 300.0, 4 * 3600.0
 ALT_MIN = 10_000
 KT_MIN, KT_MAX = 150.0, 600.0
 STEP_KM = 20.0
+
+
+def _length(url: str, tries: int = 3) -> int | None:
+    """Size of a file in the archive, or None if it is not there (404).
+
+    Any other failure is tried again and then raised. Reading a time-out as "not there"
+    would drop part of a split day, or pick the smaller copy of it, without a word."""
+    req = urllib.request.Request(url, method="HEAD")
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (fixed https host)
+                return int(r.headers.get("Content-Length", 0))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if attempt == tries - 1:
+                raise
+        except OSError:
+            if attempt == tries - 1:
+                raise
+        time.sleep(2 * (attempt + 1))
 
 
 def release_urls(day: str) -> tuple[str, list[str]]:
@@ -60,15 +83,13 @@ def release_urls(day: str) -> tuple[str, list[str]]:
             if suffix == "tar.ab" and not urls:
                 break
             url = f"{base}/{tag}/{tag}.{suffix}"
-            req = urllib.request.Request(url, method="HEAD")
-            try:
-                with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (fixed https host)
-                    size += int(r.headers.get("Content-Length", 0))
-                    urls.append(url)
-            except Exception:
+            length = _length(url)
+            if length is None:
                 if suffix == "tar":
                     continue
                 break
+            size += length
+            urls.append(url)
             if suffix == "tar":
                 break
         if urls and (best is None or size > best[2]):

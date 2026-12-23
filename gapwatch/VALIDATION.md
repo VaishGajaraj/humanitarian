@@ -223,3 +223,101 @@ years) copy the standard one. Two of the three were scored.
 burned villages did not score higher than the same ground in earlier years. Details and
 the method are in `sudan_radar/docs/critique.md`; code is
 `sudan_radar/scripts/window_check.py`.
+
+## 23 December 2026: fresh re-review (coverage ledgers)
+
+The four coverage findings were checked again from nothing, with new code that uses none of
+gapwatch's own functions. The fresh count of the live archive (Microsoft Planetary Computer)
+drew 4,000 random points per country inside a finer set of outlines (Natural Earth 1:50m),
+fetched every scene itself, and called a "pass" one numbered orbit of one satellite.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| World: 21% to 25% of land dark, 2022 Q1 to 2025 Q1; 0.7% to 2.9% in 2019 to 2021; 21.9% with no pass | Every figure and all 31 dark spells recomputed from the committed tables: identical. Live recount of 31 country-quarters (table below) | holds |
+| World: "Europe kept full coverage" | 30 countries times 13 quarters recomputed, all 0%; live recount of Poland and Ukraine, 0% | holds |
+| World: Russia "60 to 64%" dark | Recomputed: 59.4% to 64.1% | corrected to 59 to 64% |
+| World: land mode "about 28%, the same in both archives" | Recomputed from the committed table: 28.7% and 28.3% | corrected to 28 to 29% |
+| World: the failure of Sentinel-1B explains the gap | New test, `scripts/which_satellite.py`: in seven of eight countries all of the 2023 dark land had been covered only by 1B in 2021; in Russia 93% | holds; Russia in part. The text that said the archive "cannot say" is replaced |
+| One satellite, 2016 against 2023: 37% / 1.5% / 24% dark | All of 2016 counted again on the live archive. 175 countries identical. China had been left out without a word | corrected to 35% / 1.4% / 23% (no pass: 19% and 22%) |
+| Capitals and cities that went dark | Ten cities searched again by point: same counts (Windhoek 67, was 66) | holds |
+| Crisis: seven dark spells, Sudan's worst quarter 91% | Recomputed; live recount of Sudan, Chad, Libya, South Sudan, Colombia, Eritrea | holds |
+| Crisis: "2022 Q1 is darker nearly everywhere" | Counted: 15 of 38 countries darker, 17 the same, 6 lighter | corrected |
+| Crisis: ESA was still changing 1A's plan in spring 2022 | ESA status reports 389, 398 and 403 read | holds [likely]; sources added |
+| Crisis: the second archive agrees in 1,115 of 1,116 country-quarters | NASA's archive can't be reached from here | not rerun |
+| Blind: Guyana 56%, Venezuela 42%, Angola 33%, Colombia 28% "had no free look of either kind" | Recomputed; live recount of eight country-quarters gives 61%, 46%, 34%, 28% | numbers hold, words corrected: this is fewer than three looks of each kind. No look at all was 47%, 4%, 4% and 8% |
+| NISAR: at most 0.2% of any crisis country below three looks, July to September 2026 | Recomputed from the committed table; release dates read on ASF's own pages. NASA's catalogue can't be reached from here | table holds; the catalogue count was not rerun |
+| NISAR: "Sudan had 143 passes" | The count covered the whole search rectangle around Sudan, neighbours included | withdrawn |
+| Plans: November 2026 plan against archive; the forecast | ESA's files read again with separate code, 8 countries; same files give the same forecast for 5 countries | holds as of 17 December; a newer plan has since filled part of North Korea and China |
+
+Live recount, share of land with fewer than three passes (fresh count / ledger, by land):
+
+| Place and quarter | Fresh | Ledger | Place and quarter | Fresh | Ledger |
+|---|---|---|---|---|---|
+| Sudan 2021 Q3 | 0% | 0% | North Korea 2026 Q2 | 13% | 12% |
+| Sudan 2023 Q2 | 84% | 85% | China 2024 Q1 | 16% | 16% |
+| Sudan 2025 Q2 | 10% | 10% | China 2025 Q4 | 2% | 2% |
+| Chad 2022 Q1 | 85% | 84% | Australia 2022 Q1 | 42% | 42% |
+| Chad 2025 Q4 | 18% | 18% | Japan 2023 Q2 | 1% | 0% |
+| Libya 2022 Q2 | 75% | 74% | Philippines 2023 Q1 | 0% | 0% |
+| South Sudan 2024 Q2 | 37% | 38% | Angola 2022 Q2 | 89% | 89% |
+| Colombia 2024 Q3 | 14% | 14% | Namibia 2022 Q2 | 64% | 65% |
+| Eritrea 2023 Q4 | 15% | 18% | Canada 2022 Q1 | 26% | 25% |
+| Russia 2021 Q3 | 3% | 3% | United States 2023 Q3 | 2% | 2% |
+| Russia 2023 Q3 | 68% | 67% | United States 2024 Q2 | 7% | 7% |
+| South Korea 2023 Q4 | 31% | 29% | Solomon Islands 2023 Q1 | 97% | 100% |
+
+Guyana, Mongolia, Fiji, Ukraine and Poland agreed within 2 points too. The one that did
+not is Vanuatu, 2019 Q3 (17% fresh, 33% in the ledger): the ledger's coarse outline holds
+only its largest islands. Forty points in Russia were also asked for one by one, so that no
+long result list was involved, and all forty gave the same number of passes. So no scenes
+are being lost when a search runs over many pages.
+
+**Bugs fixed.** None changes a published share.
+
+- `passes` and `platforms` in the country ledgers counted everything in the search
+  rectangle, not the country (`ledger.py`). The committed columns still do, and are now
+  labelled so; new runs count only passes that touch the country.
+- Reading ESA's plans, a short new file erased the rest of a longer older one, and days that
+  no file covered were not reported (`plans.py`). With only the files up to 16 November, the
+  old code saw 458 of Sentinel-1D's 1,136 planned stretches for the rest of the month. The
+  published plan tables were not affected (same count with old and new code).
+- `watch.py` said nothing about places whose search had failed; it now names them.
+- `one_satellite.py` now names the countries it leaves out.
+- A download cut off in the middle, after all retries, stopped a whole ledger run instead of
+  leaving out one country (`cli.py`, `catalogue.py`).
+
+## 23 December 2026: fresh re-review (conflict, people, sea, islands, first image)
+
+A reviewer who did not trust the earlier passes recounted these findings with new code
+that uses none of `gapwatch`'s counting functions: its own archive reader, its own
+geometry, and the public source files downloaded again. Everything is for one archive,
+Microsoft Planetary Computer.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| Conflict: 1 to 6% of deaths dark | Every UCDP GED 26.1 event of 2021 to 2025 recounted from a fresh download (121,587 read, 18,444 without a usable place). 150 random placed events outside Sudan, 2022 to 2025, checked one by one in the live archive: 0 dark, as expected from a dark share under 1%. Every placed event of 2022 to 2024 in Yemen, the Central African Republic and Chad: Yemen's dark events and dark deaths are identical to the ledger each year, and the other two differ only by events near a border that the coarse outline gives to a neighbour. Argentina, Mozambique and Colombia: 40 random events each, dark shares within 5 points of the ledger | **Corrected.** The figures are right, but the wording was not. They are shares of deaths *recorded at a known place*. 52% of all recorded deaths have no usable place and can't be checked. And 2021 was 0.1%, not 1 to 6% |
+| Conflict: Sudan 90% in 2024, 85% of dark deaths | All placed Sudan events of 2021 to 2025 against every live scene: dark events 1, 69, 232, 589 and 246 and dark deaths 39, 332, 2,355, 5,607 and 6,000 by year, each identical to the ledger, and by quarter too. 85.5% from `exposure.csv` | Holds |
+| First image: Sudan 53% and 88% with none, Ukraine 2 days | All 1,422 Sudan events (no country outline applied): 53.0% with no image, 87.6% in 2024. All Ukraine events of 2022 to 2025: median 2 days, none without an image; inside the outline the same 21,248 events and the same yearly medians. Philippines 2019 to 2025: same medians. Optical: 40 random Sudan events, median 3 days, none missing; 40 in Ukraine, 5 days | Holds. Page title changed: it said "never got" an image, but the test stops at 120 days |
+| People: 4.5% to 4.9% dark, 2022 to 2024 | Totals re-added from the country table. The four quarters of 2023 recounted with a different population map (Kontur) on all 195,932 live scenes: 4.7%, 4.2%, 4.6% and 4.5%, average 4.5% (344 million). The GHSL files could not be downloaded: the JRC server says it is temporarily unavailable. The grid's total does match the UN's: 7.81 billion counted plus 174 million left out in 2022 | Holds for 2023 by an independent count. 2022, 2024 and 2025: arithmetic only |
+| Sea: South China Sea about half, Spratlys 79%, Paracels 98% to 100% | Six zones, four quarters each (2020 Q2, 2021 Q4, 2023 Q3, 2024 Q2), live: South China Sea 54% to 57% (ledger 51% to 54%), Spratlys 79% to 81% (78% to 79%), Paracels 100% (100%), Solomons 58% and 99% (56% and 99%), Guam 68% to 96% (same), North Sea 0% (0%). The small difference is that the ledger also counts coast squares whose centre is on land | Holds |
+| Islands: five Pacific states almost never imaged | Wide boxes round eight places, every imaging mode, 2019 to December 2026. Nauru and Niue: no scene at all. Tuvalu and the Cook Islands: none before October 2026. Marshall Islands: one pass, early 2024, over 36% of the land. Guam: full passes each quarter equal the ledger's in every quarter with one. Scenes that cross the date line are stored correctly split | Holds |
+| Listed city-dwellers, faults | Totals re-added from the committed country tables; all match. No new search | Holds (arithmetic only) |
+
+**The deaths with no usable place.** 596,757 of 1,157,048 deaths from 2021 to 2025
+(`ledger/conflict/unplaced.csv`). 79% are in Ethiopia and Ukraine. As a rough test, each
+was given the dark share of its whole country's land in that quarter: the world's share would
+then be 0.0%, 0.5%, 1.9%, 6.5% and 3.5% for 2021 to 2025. The 2024 figure is too high,
+because most of what it adds is Russia, whose dark land is mostly Siberia. So "mostly not"
+survives; the exact share of *all* deaths is not known.
+
+**Also corrected.** Ethiopia was listed with "no dark events"; it had 2 of 1,428, with no
+deaths. One UCDP entry of 6,407 deaths in West Darfur, running from April to November 2023,
+makes up most of Sudan's 2023 Q2. Without it that quarter is 19% dark, not 6%, and the
+year 31%, not 17%. The conflict page now says so. The faults page still credited a talk to
+ESA's "mission manager", which this file had already withdrawn.
+
+**Code fixed, no published figure changed.** `EXPOSURE.md` said events were judged in their
+grid cell when they were judged at their own position. `latency.py` would have counted an
+event from the last 120 days as "no image", and reused a scene list saved in the middle of
+a year. `sea_ledger.py` would have reused an old count after a zone's box was redrawn. Each
+has a test that fails on the old code.

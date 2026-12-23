@@ -5,12 +5,20 @@ large parts of the world (`../world/`). Radar sees through cloud and at night, s
 only free picture record that works in any weather. This page asks: how much recorded
 fighting, and how many deaths, happened in places the free radar was not looking?
 
-**Worldwide, only 1 to 3% of recorded conflict events, and 1 to 7% of their deaths (1 to 6%
-once events the coarse country map left out are counted), happened where free radar was
-dark, while nearly a quarter of the world's land was dark by the same rule. Sudan is the
+**Worldwide, only 1 to 3% a year of the conflict events recorded at a known place from 2022
+to 2025, and 1 to 6% of their deaths, happened where free radar was dark, while nearly a
+quarter of the world's land was dark by the same rule until early 2025. Sudan is the
 exception: 90% of its recorded conflict deaths in 2024 fell where free radar took fewer
 than three looks that quarter, and Sudan alone holds 85% of all dark deaths from 2022 to
 2024.** [confirmed for this event list and this archive]
+
+**"At a known place" matters.** UCDP ties some events only to a region or a whole country.
+They can't be checked and are left out. They are 15% of the 2021 to 2025 events but hold
+52% of the deaths (596,757 of 1,157,048), 79% of them in Ethiopia and Ukraine, where no placed
+death was dark. So the shares here describe about half of the recorded deaths. Table:
+`unplaced.csv`. (Added 23 December 2026: this page used to give only the number of events
+left out, and said "of recorded conflict deaths". It also gave the 1 to 6% for 2021 to 2025,
+but 2021, before the gap, was 0.1%.)
 
 So the Sentinel-1 gap of 2022 to early 2025 mostly fell on places where little fighting
 was recorded. Where war and the gap did overlap, it was almost entirely Sudan.
@@ -21,7 +29,8 @@ was recorded. Where war and the gap did overlap, it was almost entirely Sudan.
   public record of conflict events with dates and places, version 26.1 (`ucdp.uu.se`,
   downloaded 17 December 2026), 2021 to 2025. 121,587 events read. Events whose location
   is only a region or a whole country (`where_prec` above 3, 18,444 events) are left out,
-  because their square would be a guess. 8,029 more fall outside every Natural Earth 110m
+  because their square would be a guess. They hold more than half of the recorded deaths
+  (`unplaced.csv`). 8,029 more fall outside every Natural Earth 110m
   country outline (small territories, islands and coasts the simplified outlines cut, and
   some at sea) and are left out of the tables below. They were recounted with more
   detailed outlines; see "Events the coarse map left out".
@@ -66,7 +75,9 @@ ratio.
 
 - **2023 is lower than its events suggest because West Darfur was not dark.** The
   deadliest West Darfur quarters (April to June and October to December 2023, about 10,400
-  recorded deaths together) got at least three looks. Khartoum, Gezira and North and South
+  recorded deaths together) got at least three looks. 6,407 of those deaths are one UCDP
+  event that runs from 24 April to 7 November 2023 and is counted at its start; without it,
+  31% of Sudan's 2023 deaths were dark, not 17%. Khartoum, Gezira and North and South
   Kordofan were dark through the second to fourth quarters.
   [confirmed for this archive; that the looks came from passes planned over neighbouring Chad is likely, not checked]
 - **2025** includes the first quarter, before Sentinel-1C began imaging Sudan again in
@@ -85,8 +96,8 @@ ratio.
 | Chad | 81 | 21% |
 | South Sudan | 53 | 4% |
 
-Ukraine, Gaza and Israel, Syria, Somalia, Mali, Ethiopia and Afghanistan had no dark
-events at all. Nigeria, Burkina Faso and Myanmar had a handful, all in 2024. Russia had 10
+Ukraine, Gaza and Israel, Syria, Somalia, Mali and Afghanistan had no dark events at all.
+Ethiopia had 2 of 1,428, with no recorded deaths in them. Nigeria, Burkina Faso and Myanmar had a handful, all in 2024. Russia had 10
 of 3,508.
 
 Argentina's 132 events in 2022 are all dark, and they are one case. UCDP records them as
@@ -148,7 +159,10 @@ recorded deaths where free radar was dark.** [confirmed for this archive]
 | 2025 Q4 | 62,585 | 0 | 0% |
 
 - The war's first quarter (2023 Q2; the war began on 15 April 2023) was mostly seen: 6% of
-  its deaths were dark, in line with West Darfur getting passes that year.
+  its deaths were dark, in line with West Darfur getting passes that year. That share
+  leans on one event. 6,407 of the quarter's 9,341 deaths are a single UCDP entry for West
+  Darfur that lasts until 7 November; without it, 19% were dark. The place had 7 passes in
+  each of the three quarters the event spans, so its own verdict does not change.
 - 2025 Q2 is split because coverage came back during it, in April 2025 (Khartoum's first
   image in this archive was on 6 April).
 - 97% of the deaths UCDP recorded in 2025 Q4 were in El Fasher district, almost all in
@@ -215,8 +229,8 @@ Colombia, 2023 and 2024). In 2026, 1 of 745 recovered events was dark.**
 | 2025 | 3,057 | 0 | 12,981 | 0 | 4.2% | 3.9% |
 
 Adding them only lowers the world's dark shares, because the recovered events lay where
-radar kept looking. Counted in full, 1 to 6% of the world's recorded conflict deaths fell
-where free radar was dark in 2021 to 2025, not 1 to 7%. None of the recovered events are
+radar kept looking. With them counted, 1 to 6% a year of the conflict deaths recorded at a
+known place fell where free radar was dark in 2022 to 2025 (0.1% in 2021), not 1 to 7%. None of the recovered events are
 in Sudan, so Sudan's numbers and its 85% share of dark deaths from 2022 to 2024 stand. 349
 events (37 in 2026) are outside even the most detailed outlines, at sea. Files:
 `finer_outlines/` (per year only).
@@ -225,6 +239,8 @@ events (37 in 2026) are outside even the most detailed outlines, at sea. Files:
 
 - UCDP records what reached its sources. A place nobody reported from has no events, so
   this cannot count fighting that was both unrecorded and unseen.
+- An event that lasts several days or months is counted in the quarter it began. 0.4% of
+  the placed events run into a later quarter, but they hold 9% of the deaths.
 - UCDP's 2025 data are its first release for that year and may change.
 - One archive only. NASA's copy at the Alaska Satellite Facility (ASF) agreed with this one
   closely on the country ledgers, but this event count has not been repeated there.
@@ -233,4 +249,5 @@ events (37 in 2026) are outside even the most detailed outlines, at sea. Files:
   totals above rest on thousands of events.
 
 Files: `exposure.csv` (country, year), `totals.csv` (per year), `meta.json` (settings and
-left-out counts).
+left-out counts), `unplaced.csv` (events and deaths with and without a usable place, per
+year; made with `scripts/unplaced_deaths.py`).

@@ -111,7 +111,7 @@ split across jobs running at the same time. The workflow's `world` job does this
 crisis list) in both archives, then joins the parts and lists the quarters where the
 archives disagree.
 
-### Blind spots: where nothing free saw
+### Blind spots: where neither radar nor clear photos looked three times
 
 ```bash
 gapwatch blind --watchlist gapwatch/data/watchlist.csv --from-year 2022 --to-year 2024 \
@@ -120,8 +120,8 @@ gapwatch blind --watchlist gapwatch/data/watchlist.csv --from-year 2022 --to-yea
 
 A radar gap matters less where cloud-free camera pictures still come in, as they did over
 Sudan's deserts. `blind` counts, per country and quarter, the share of squares radar
-missed, the share the camera missed and the share both missed: places with no free look of
-either kind. It writes `blind.csv` and `BLIND.md`. Cloud cover is given for a whole scene,
+missed, the share the camera missed and the share both missed. "Missed" means fewer than
+three looks in the quarter, not none. It writes `blind.csv` and `BLIND.md`. Cloud cover is given for a whole scene,
 not per square, so the camera side is approximate in both directions.
 
 ### Events in the dark
@@ -186,10 +186,9 @@ are **confirmed** for the catalogue named. Why a gap exists is not part of the r
 
 ## Limits (honest)
 
-- One catalogue. If Planetary Computer is missing scenes that ESA holds, the tool will call
-  a covered area dark. The retrospective found small differences between Planetary
-  Computer and NASA's ASF copy (for example 222 against 243 radar products for Kyiv in 2023
-  to 2024). Adding ASF as a second radar source is the next step.
+- The monthly `run` reads one catalogue. If Planetary Computer is missing scenes that ESA
+  holds, it will call a covered area dark. The ledgers were counted in NASA's ASF copy too,
+  and the two agree closely (`ledger/README.md`, `ledger/world/README.md`).
 - Country-wide shares hide smaller gaps. A dark strip covering 15% of a large country
   raises no flag. Lower `--cell` and the thresholds for a closer look.
 - Cloud is judged per Sentinel-2 tile (about 110 km across), not per square. So a tile at
@@ -215,7 +214,7 @@ Choices made without asking, and why:
 | Watchlist | INFORM Severity June 2026, High and Very High | Public, maintained by the EU JRC, covers conflict and disaster |
 | Window | 90 days | About seven 12-day Sentinel-1 repeat cycles, so one missed pass does not flag a country |
 | Minimum | 1 look per 30 days | Below that, "before and after" stops working for most uses |
-| Dark threshold | 25% of the country | Sudan was 67% dark in 2023; Chad, at 39%, should also flag |
+| Dark threshold | 25% of the country | Sudan was 83% dark in 2023; Chad, at 46%, should also flag |
 | Optical | Sentinel-2 under 30% cloud | Usable for most mapping; stricter limits would flag the tropics all the time |
 | Baselines | same weeks, 1 and 2 years earlier | Seasonal cloud and acquisition plans repeat by season |
 

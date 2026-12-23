@@ -12,8 +12,9 @@ import re
 
 FORBIDDEN_KEYS = {"geometry", "coordinates", "bbox", "lat", "lon", "latitude", "longitude", "cells_geojson"}
 
-# Two decimal numbers that look like a latitude and longitude written together.
-_PAIR = re.compile(r"(?<![\d.])-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}(?![\d.])")
+# Two decimal numbers that look like a latitude and longitude written together, in either
+# order (so either one may have three digits before the point).
+_PAIR = re.compile(r"(?<![\d.])-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}(?![\d.])")
 
 
 def assert_no_shapes(value, path: str = "report") -> None:
@@ -22,7 +23,7 @@ def assert_no_shapes(value, path: str = "report") -> None:
             if str(key).lower() in FORBIDDEN_KEYS:
                 raise ValueError(f"{path}.{key} would put a shape or coordinate in the report")
             assert_no_shapes(inner, f"{path}.{key}")
-    elif isinstance(value, list):
+    elif isinstance(value, (list, tuple)):
         for index, inner in enumerate(value):
             assert_no_shapes(inner, f"{path}[{index}]")
 

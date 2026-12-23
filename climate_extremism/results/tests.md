@@ -44,32 +44,54 @@ Changes are treated minus control, after the onset year against before (the onse
 
 ## How big a change the test could have seen
 
-D averaged about 0.7 in every area. That is the gap you would expect when the two
-records' season totals correlate at roughly 0.6 cell by cell. The interval on the mean
-change is about 0.07 either side of zero. So it rules out (as **likely**, with five pairs
-only) a rise in disagreement of more than about a tenth of that level. A small loss of
-agreement could still be there.
+*Rewritten 23 December 2026. Numbers from `climex detectable`
+([detectable.json](detectable.json)), which reads only the committed table. No verdict
+changed.*
+
+A test that finds nothing only means something if it could have found something.
+
+- **How big D is to begin with.** D averages 0.57 (southern Somalia) to 0.85 (Somaliland
+  and Djibouti), and 0.68 over the five areas where armed groups took hold. A D of 0.68 is
+  what you get when the two records' season totals have a correlation of about 0.64, cell
+  by cell (1 would be perfect agreement).
+- **The interval is wider than the pre-registered one.** Three of the five pairs share one
+  comparison area. The pre-registered interval (-0.073 to +0.078) treats them as unrelated,
+  which makes it too narrow. Drawing the same calendar years for every pair gives -0.093 to
+  +0.090. H1 fails either way.
+- **What would have been caught.** If D had really risen by 0.15 in every area (correlation
+  down from about 0.64 to 0.46), H1 would have passed about 9 times in 10. For a rise of
+  0.10 (correlation 0.53), about 6 in 10. For 0.05, about 1 in 4. So a large loss of
+  agreement is ruled out (**likely**, five pairs only), and a small one is not.
 
 ## What the gauge column shows (exploratory, not part of a passed test)
 
+*Corrected 23 December 2026: the first version read the Euphrates and Tigris fall as
+happening after 2014. The yearly counts show it happened in 2006.*
+
 - **confirmed** in the open archive: GHCN-Daily rain-gauge days in central and northern
-  Mali fell from about 165 a season before 2012 to about 38 after, reaching zero in the
-  last seasons. In the Euphrates and Tigris area they fell from about 69 before 2014 to
-  about 5 after. The Sahel controls kept roughly the same count.
-- **likely**: H2 failed anyway for two reasons. Gauge-days rose in the Lake Chad and
+  Mali fell from about 165 a season before 2012 to about 38 after. The fall is sudden: 188
+  in 2011, 50 in 2012. It comes from six stations. Five of them stopped sending both rain and
+  temperature readings in 2012 (two sent some temperature readings again from 2024). The sixth kept going, and its rain reports
+  ended after 2023. The Sahel comparison area had no such fall.
+- **confirmed**: in the Euphrates and Tigris area the average was about 69 before 2014 and
+  about 5 after, but the fall came in 2006, eight years before the Islamic State took hold:
+  about 131 a season in 1999 to 2005, about 14 in 2006 to 2013. It comes from two stations,
+  and both kept sending temperature readings after their rain reports dried up. So this fall
+  is not a sign of the group's arrival.
+- **likely**: H2 failed for two reasons. Gauge-days rose in the Lake Chad and
   Liptako areas. And the two controls outside the Sahel (Somaliland and Djibouti;
   southern Iraq) have no open daily gauge data at all since 1998, so those pairs only
   compare the treated area with zero.
-- **unverified**: why the Mali and Euphrates gauges stopped. Conflict is one
-  explanation; changes in which stations a country sends to NOAA (the US National
-  Oceanic and Atmospheric Administration, which runs the archive) is another. This study
-  does not tell them apart.
+- **unverified**: why the Mali stations went silent. The timing fits the armed takeover of
+  the north, but a change in which stations a country sends to NOAA (the US National
+  Oceanic and Atmospheric Administration, which runs the archive) could look the same. This
+  study does not tell them apart.
 
 ## What this does and does not say
 
 - It does not say whether climate drives armed groups; it was not built to.
 - It says the two open satellite rainfall records that climate-conflict studies use did
-  not drift apart where armed groups took hold. That is some comfort for those studies.
+  not drift far apart where armed groups took hold. That is some comfort for those studies.
 - **likely**: it cannot see a loss both records share. Both are corrected with
   gauge-based products (CMORPH-CDR with NOAA CPC's gauge analysis, PERSIANN-CDR with
   GPCP, which uses GPCC gauges). CPC is NOAA's Climate Prediction Center; GPCP is the

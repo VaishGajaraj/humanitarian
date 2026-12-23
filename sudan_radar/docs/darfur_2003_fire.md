@@ -2,7 +2,7 @@
 
 Fire-spotting satellites are often used to find and count burned villages. This page
 checks how many of the villages the US government confirmed destroyed in Darfur, Sudan,
-in 2003 and 2004 show up in MODIS, the only open fire record that reaches back that
+in 2003 and 2004 show up in MODIS, the main open fire record that reaches back that
 far. MODIS (Moderate Resolution Imaging Spectroradiometer) is a NASA sensor flown on two
 satellites, Terra and Aqua, that flags hot spots such as fires.
 

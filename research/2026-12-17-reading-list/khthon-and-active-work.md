@@ -101,6 +101,10 @@ graves (geolocation from ground footage) and DRC resource conflict.
   - Label: confirmed
 
 ### Fire records and verification circularity (other theatres)
+- **Khthon. Sudan research index.** https://khthon.org/research/sudan (opened 2026-12-23; page. First read 17 December for the table above, but not logged as an entry until this day)
+  - Found: a fire-mapping study of May and June 2024, still listed without a date, checks seven reported attacks against NASA's fire record. Quote: "FIRMS picks up fires at five locations but misses or lags others". The study's own page did not open on 17 December.
+  - Bears on us: context. A peer counts what the fire record caught among reported attacks; it shows no comparison places, which our Sudan fire test has.
+  - Label: confirmed (that the index says this)
 - **CIR Myanmar Witness (2023). Villages burn in Sagaing.** 29 May 2023. https://www.info-res.org/myanmar-witness/reports/villages-burn-in-sagaing/ (opened 2026-12-17; page; older, kept for method)
   - Found: Of 8 reported burnings, 6 were verified to some degree. "Fires in Inn Sa and Ta Pa Yin Kwe villages were verified using FIRMS, Sentinel and UGC." One village was verified by FIRMS plus Sentinel only.
   - Bears on us: confirms the circularity caveat on our VIIRS result. Peer "confirmed burned" sets are partly built with FIRMS, so FIRMS detection rates on them are inflated (Direction 1).
@@ -116,7 +120,7 @@ graves (geolocation from ground footage) and DRC resource conflict.
   - Bears on us: we are behind on capability. Our geolocate result (open CLIP 4.5% within 10 candidate sites, on 527 Ukraine conflict items) measures something different, an open-model clue reader with an Overture search, on real conflict footage. It is not competitive with frontier LLM geolocation. Our distinct value is the published denominator and the open-only constraint, not accuracy.
   - Label: confirmed
 - **Williams, L. (2026). Using Bellingcat's New Open Source Tool to Explore Historical and Spatial Flight Data (Turnstone).** Bellingcat, 5 Mar 2026. https://www.bellingcat.com/resources/2026/03/05/turnstone-flight-tracking-tool/ (opened 2026-12-17; full text)
-  - Found: Turnstone aggregates adsb.lol history (code: github.com/bellingcat/adsb-history). Limits: "Coverage depends on ground receiver locations", MLAT jumps, and military aircraft may not transmit. GPS jamming is not discussed.
+  - Found: Turnstone aggregates adsb.lol history (code: github.com/bellingcat/adsb-history). Limits: "ADS-B data is also limited by where ground antennas are available to receive radio signals from aircraft" (quote corrected 23 Dec), MLAT jumps, and military aircraft may not transmit. GPS jamming is not discussed.
   - Bears on us: overlap on data source (adsb.lol, as adsb_ledger uses). Distinct: our ledger measures where that archive can judge GPS interference at all (7-15% of crisis-country flown land vs 84-93% in Europe). Turnstone is an exploration tool, not a coverage audit.
   - Label: confirmed
 - **Godin, J. (2026). When Satellite Imagery Goes Dark: New Tool Shows Damage in Iran and the Gulf.** Bellingcat, 7 Apr 2026. https://www.bellingcat.com/resources/2026/04/07/tool-damage-assessment-destruction-sentinel-satellite-imagery-iran-us-gulf/ (opened 2026-12-17; full text; only the tool method used here)

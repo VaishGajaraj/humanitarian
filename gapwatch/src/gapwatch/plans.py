@@ -79,8 +79,9 @@ def read_plans(paths: list[Path]) -> list[Plan]:
 
 def combine(plans: list[Plan], *, modes=IMAGING_MODES) -> list[dict]:
     """One list of datatakes from overlapping plan files. Each satellite's newer file
-    replaces the older one from its own publication time on, so a datatake that a later
-    plan dropped or moved is not counted twice; the newest file runs to its end."""
+    replaces older ones for the time it covers, so a datatake that a later plan dropped or
+    moved is not counted twice. Some newer files are short (a few days): past such a
+    file's end, the older plan that still reaches further counts again."""
 
     by_satellite: dict[str, list[Plan]] = {}
     for plan in plans:
@@ -89,9 +90,10 @@ def combine(plans: list[Plan], *, modes=IMAGING_MODES) -> list[dict]:
     for series in by_satellite.values():
         series.sort(key=lambda p: p.published_from)
         for i, plan in enumerate(series):
-            stop = series[i + 1].published_from if i + 1 < len(series) else plan.until
+            newer = [(p.published_from, p.until) for p in series[i + 1:]]
             kept += [d for d in plan.datatakes
-                     if plan.published_from <= d["start"] < stop and (not modes or d["mode"] in modes)]
+                     if plan.published_from <= d["start"] < plan.until and (not modes or d["mode"] in modes)
+                     and not any(begin <= d["start"] < end for begin, end in newer)]
     return kept
 
 
@@ -105,6 +107,28 @@ def covered_until(plans: list[Plan]) -> dict[str, datetime]:
     out: dict[str, datetime] = {}
     for plan in plans:
         out[plan.satellite] = max(out.get(plan.satellite, plan.until), plan.until)
+    return out
+
+
+def holes(plans: list[Plan], first: date, last: date) -> dict[str, list[list[str]]]:
+    """For each satellite, the stretches of the window that no plan file covers. In such a
+    stretch no pass is counted, which would read as a gap in the radar when it is only a
+    missing file. The last day counts as covered if a plan reaches 18:00 on it, because
+    ESA's files end in the evening."""
+
+    begin = datetime(first.year, first.month, first.day)
+    finish = datetime(last.year, last.month, last.day, 18)
+    out: dict[str, list[list[str]]] = {}
+    for satellite in sorted({plan.satellite for plan in plans}):
+        reached, missing = begin, []
+        for start, until in sorted((p.published_from, p.until) for p in plans if p.satellite == satellite):
+            if start > reached and reached < finish:
+                missing.append([reached.isoformat(), min(start, finish).isoformat()])
+            reached = max(reached, until)
+        if reached < finish:
+            missing.append([reached.isoformat(), finish.isoformat()])
+        if missing:
+            out[satellite] = missing
     return out
 
 

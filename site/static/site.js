@@ -38,7 +38,9 @@
     var out = {};
     location.hash.replace(/^#/, "").split("&").forEach(function (pair) {
       var i = pair.indexOf("=");
-      if (i > 0) out[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+      try {  // a badly copied address must not stop the rest of the page's script
+        if (i > 0) out[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+      } catch (err) { /* skip this part */ }
     });
     return out;
   }
@@ -112,13 +114,19 @@
     for (var i = 0; i < EDGES.length; i++) if (v < EDGES[i]) return i;
     return EDGES.length;
   }
+  // Whole percents round an exact half to the even number, as Python does in build.py,
+  // so moving the slider away and back shows the number the page was built with.
+  function whole(p) {
+    var low = Math.floor(p);
+    return p - low === 0.5 ? low + (low % 2) : Math.round(p);
+  }
   function fmt(v, kind) {
     if (typeof v !== "number") return "no data";
     if (kind === "pct" || kind === "pct1") {
       var p = v * 100;
       if (kind === "pct1") return p.toFixed(1) + "%";
       if (p === 0) return "0%";
-      return (p < 1 ? p.toFixed(1) : p.toFixed(0)) + "%";
+      return (p < 1 ? p.toFixed(1) : whole(p)) + "%";
     }
     return v.toLocaleString();
   }

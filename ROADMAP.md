@@ -49,8 +49,8 @@ Where it and the older lists below differ, this ranking wins.
 6. **Sudan fire-record bias** (direction 1) and H7a. H7a ran 19 Dec and fails (vegetation
    does not explain the reversal); the 2003-04 State Department list gave a likely
    test that does not depend on fire data: MODIS holds 25% of confirmed burnings
-   (amendment 8). Next: rain on scene dates (CHIRPS) as the reversal's remaining
-   candidate; direction 1 for 2024.
+   (amendment 8). The reversal is explained (23 Dec): it follows when each year's rains
+   came, not the villages. Next: direction 1 for 2024.
 7. **Flight ledger retargeted**: stop the silencing line after three nulls (O, P, Q);
    radio occultation where flight data is deaf; allied hotspots.
 8. **Access ledger as a maintained dataset**, Indo-Pacific rules and direction 13 added.
@@ -102,7 +102,7 @@ pass on 17 December read 212 sources against our findings
 (`research/2026-12-17-reading-list/`, `research/2026-12-17-findings-in-context.md`) and
 ranks thirteen directions under "Next directions from the literature" below.
 
-- **Access ledger (started).** `access_ledger/`: 29 documented restrictions, delays and
+- **Access ledger (started).** `access_ledger/`: 41 dated rows on restrictions, delays and
   changes of priority in Earth observation, sourced and labelled. First measured
   counterfactual (what the free archives saw during a restriction) done for Iran and the
   Gulf, March to April 2026. Gaza from 22 October 2023 and Ukraine 7 to 12 March 2025
@@ -130,7 +130,7 @@ ranks thirteen directions under "Next directions from the literature" below.
 - **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product
   (a satellite sensor that flags heat from fires): 56 to 57% of the 55 confirmed burned
-  villages had a flag within 1 km, against 10 to 12% of discs 5 km away and of the same
+  villages had a flag within 1 km, against 7 to 12% of discs 5 km away and of the same
   places a year later. The misses were seen clear hundreds of times, so cloud does not
   explain them (`sudan_radar/docs/fire_flags.md`). The sites were partly found with
   VIIRS, and Yale's own per-village checks match these flags exactly (16 of 55 had no
@@ -144,10 +144,10 @@ ranks thirteen directions under "Next directions from the literature" below.
 - **Photo geolocation (started 16 Dec).** `geolocate/`: clue search over open Overture
   Maps data, tested on 527 pieces of footage Bellingcat and CIR geolocated in Ukraine.
   - 17 Dec: names (signs, streets) and clues read from captions; with the captions' own
-    clues, 6% of events end within 10 sites (31% in the best case). `OpenMap`, which
+    clues, 6.5% of the 527 events end within 10 sites (37% in the best case). `OpenMap`, which
     labels event points with what is around them, is the part other projects reuse.
   - 17 Dec, third test: an open image model (CLIP) read clue kinds from 110 street
-    photos with known GPS; 4.5% ended within 10 sites of a 12 km box, against 24.5% for
+    photos with known GPS; 4.5% ended within 10 sites of a 12 km box, against 25.5% for
     a perfect reader and 0% for guessing. Railways, water and factories read well;
     signed places never. Validation reruns the same day: the caption test and the photo
     test reproduce exactly; the first test reproduces with its own code and rises with
@@ -248,10 +248,10 @@ published work doing it; that is a claim about my search, so it is labelled like
 - **Status (16 December 2026).** First real test done (`planted_area/results/h2/`). On
   Sentinel-1 over the five Darfur states, 2019 to 2021, NISAR's season-variation signal
   matched the direction of FAO's harvest change in 7 of 10 state-years, the registered
-  pass mark. But a rule that knows only the year gets 9 of 10, and unsown land in the
-  same squares moved the same way in all 10. Correcting for unsown land leaves
-  differences the size of the noise. So this signal measures Darfur's season, not its
-  sowing. Also found: FAO's 2019 and 2020 mission reports disagree on Darfur's 2019/20
+  pass mark. But a rule that knows only the year gets 9 of 10, and land mapped as
+  grass, shrub or bare ground in the same squares moved the same way in all 10. Correcting for unsown land leaves
+  differences the size of the noise. So this signal mostly follows Darfur's season and
+  cannot show sowing. Also found: FAO's 2019 and 2020 mission reports disagree on Darfur's 2019/20
   area by up to a third. The sowing coherence dip (for Kordofan's tractor-farmed
   schemes) is still untested and needs complex radar pairs. Next, if this avenue
   continues: a signal a hand-sown field has and grass lacks, for example late-season
@@ -389,7 +389,9 @@ Next for 2b, in order:
 - **Result (17 Dec 2026, `gapwatch/ledger/conflict/`).** 1 to 3% of events and 1 to 7%
   of deaths, 2021 to 2025, fell where free radar was dark, against 23.5% of land. Sudan
   holds 85% of the dark deaths of 2022 to 2024 (90% of its own 2024 deaths dark).
-  Without Sudan the dark share of deaths is under 1% every year.
+  Without Sudan the dark share of deaths is under 1% every year. (23 Dec 2026: these are
+  shares of deaths recorded at a known place, about half of all. With finer outlines, 1 to
+  6% a year in 2022 to 2025 and 0.1% in 2021.)
 - **Checked.** Argentina 2022 (132 events, all dark) is one gang's violence in Rosario,
   a city the image itself shows was outside the satellite's strip (swath) in 2022.
 - **Split by kind (17 Dec 2026).** Sudan 2024: 92% of deaths in fighting and 87% in
@@ -446,7 +448,7 @@ Next for 2b, in order:
   passes, so if it reaches Darfur it is the village study's next test; if not, that is a
   second gap to report.
 - **Result.** July to September 2026: every one of the 36 crisis countries had at most
-  0.2% of its land below three NISAR looks (Sudan 143 passes). So NISAR reaches Darfur.
+  0.2% of its land below three NISAR looks. So NISAR reaches Darfur.
   `gapwatch/ledger/nisar/`. Next: the village test in L-band, which needs Vaish's free
   NASA Earthdata login to download images.
 
@@ -516,8 +518,9 @@ Next for 2b, in order:
   1998 to 2025, every day of both records. All three tests failed: the records did not
   drift apart (mean change in disagreement +0.000, 95% interval -0.073 to +0.078, against
   a level of about 0.7), and gauge days fell in only three of five pairs. Exploratory:
-  open gauge days in central and northern Mali and the Euphrates and Tigris area fell
-  close to zero after the onset years (`climate_extremism/results/tests.md`).
+  open gauge days in central and northern Mali fell sharply in the onset year, 2012
+  (`climate_extremism/results/tests.md`). Corrected 23 Dec: the Euphrates and Tigris drop
+  came in 2006, eight years before the onset there, so it is not a sign of the war.
 - **Part 2 (17 Dec 2026, after he allowed the UCDP and CHIRPS hosts).** Pre-registered
   separately (`climate_extremism/PREREGISTRATION_events.md`). UCDP events were not
   located or sourced worse in dry seasons (both tests failed). H5 passed as
@@ -635,6 +638,13 @@ machines.
    - State (22 Dec): H9 ran and fails. 2024 was wetter than 2021 at the image dates, but
      matching pairs on rain gives AUC 0.23 (0.10 to 0.37). Rain, vegetation and village
      size together do not explain the reversal. Left: what happens to emptied land.
+   - State (23 Dec): explained, and the line above is withdrawn. Looked at date by date,
+     the ground darkens in June and brightens by 3 to 5 dB when the rains arrive in late
+     July. How many images fall on each side of that jump sets the score: two years with
+     no burning swing from AUC 0.96 to 0.17 when one more image is let in. H9 could not
+     test rain, because 2024 was the wetter year in 38 of 39 pairs. The radar test still
+     failed; the reversal says nothing about burned villages. See the 23 December entry in
+     `sudan_radar/docs/critique.md`.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published

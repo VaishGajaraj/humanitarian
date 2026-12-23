@@ -94,12 +94,12 @@ def test_checked_means_rerun_plus_cited_source(store):
     assert any(v["result"] == "fail" and v["method"] == "citation_reread"
                for v in (g.get("Validation", vid) for vid in g.into("VALIDATES", "people-dark")))
     # one kind alone counts, at the lower tier, only where the other is recorded as not possible
-    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "citation_reread",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-23", "method": "citation_reread",
                                         "result": "pass", "note": "test"}, g, ROOT)
     one = A.apply(g, edits)
     assert A.tier(one, "sudan-fire") is None
     assert "no passing rerun of its figures, and none recorded as not possible" in A.publishable(one, "sudan-fire")
-    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "rerun_from_source",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-23", "method": "rerun_from_source",
                                         "result": "not_possible", "note": "test"}, one, ROOT)
     assert A.tier(A.apply(one, edits), "sudan-fire") == "single"
 
@@ -147,16 +147,16 @@ def test_queries_on_real_data(store):
 
 def test_a_later_failure_takes_checked_away(store):
     g = store.main()
-    assert A.tier(g, "conflict-dark") == "full"
-    edits = A.run("record_validation", {"finding": "conflict-dark", "date": "2026-12-19", "method": "rerun_from_source",
+    assert A.tier(g, "people-dark") == "full"
+    edits = A.run("record_validation", {"finding": "people-dark", "date": "2026-12-23", "method": "rerun_from_source",
                                         "result": "fail", "note": "test"}, g, ROOT)
     failed = A.apply(g, edits)
-    assert A.tier(failed, "conflict-dark") is None
-    assert "its latest rerun of its figures failed" in A.publishable(failed, "conflict-dark")
+    assert A.tier(failed, "people-dark") is None
+    assert "its latest rerun of its figures failed" in A.publishable(failed, "people-dark")
     # a pass on the same day after the failure restores it
-    edits = A.run("record_validation", {"finding": "conflict-dark", "date": "2026-12-19", "method": "rerun_from_source",
+    edits = A.run("record_validation", {"finding": "people-dark", "date": "2026-12-23", "method": "rerun_from_source",
                                         "result": "pass", "note": "test"}, failed, ROOT)
-    assert A.tier(A.apply(failed, edits), "conflict-dark") == "full"
+    assert A.tier(A.apply(failed, edits), "people-dark") == "full"
 
 
 def test_figures_match_whole_numbers_only():
@@ -211,4 +211,5 @@ def test_a_stated_figure_the_data_no_longer_gives_fails_the_rerun(store):
     changed.objects[("Finding", "geolocate")]["caveats"] = []
     edits = A.run("verify_stats", {"finding": "geolocate", "date": "2026-12-19"}, changed, ROOT)
     put = [e["props"] for e in edits if e["op"] == "put"][0]
-    assert put["result"] == "fail" and "4 of the 4 it states do not" in put["note"]
+    n = len(json.loads((ROOT / "site/views/geolocate.json").read_text(encoding="utf-8"))["checks"])
+    assert put["result"] == "fail" and f"{n} of the {n} it states do not" in put["note"]

@@ -16,9 +16,9 @@ In 2023 and 2024, Europe's free radar satellites produced 243 image products of 
 and 182 of Gaza. Of Khartoum, they produced none. Not a processed image, not even raw
 data [confirmed].[^1]
 
-Not a few. None. The same is true of Wad Madani, El Obeid and El Fasher. El Fasher
-spent most of 2024 under siege, and it appears once in NASA's copy of the archive, on
-5 October [confirmed].[^1]
+Not a few. None. The same is true of Wad Madani and El Obeid. El Fasher, under
+siege for most of 2024, appears once, on 5 October, and only in NASA's copy of the
+archive [confirmed].[^1]
 
 The war in Sudan began on 15 April 2023. The first free radar image of Khartoum after
 that was taken on 6 April 2025, nine days before the war's second anniversary, by a
@@ -72,9 +72,9 @@ Libya, where the city of Sabha got no data for three years [confirmed for Sabha 
 
 ![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
 
-Counted by people instead of land, the hole was smaller and sharper. In 2022 and 2023 at
-least 228 to 265 million people in an average quarter lived where free radar went dark,
-against a few million in 2021 [confirmed for one archive; a floor, because the best open population map leaves out Sudan, Russia and China, where only city-dwellers could be counted].[^15]
+Counted by people instead of land, the hole was smaller. From 2022 to 2024, 352 to 383
+million people in an average quarter lived where free radar went dark, 4.5% to 4.9% of
+everyone alive [confirmed for one archive].[^20]
 
 Most of the hole lay over desert and steppe. But where it reached cities it took whole
 ones: the centre of Rio de Janeiro got no pass in any quarter of 2023, and neither did
@@ -84,8 +84,8 @@ kept looking [confirmed for one archive].[^15]
 
 Counted by the fighting, the hole was narrow, and nearly all of it was Sudan. The
 Uppsala Conflict Data Program records conflict events around the world. Of the events
-it recorded from 2022 to 2024, about 2% fell where free radar was dark, with about 3% of
-the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria, Somalia, Mali and Ethiopia had no dark events at
+it could place on the map from 2022 to 2024, about 2% fell where free radar was dark, with about 3% of
+the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria, Somalia and Mali had no dark events at
 all. Sudan alone holds 85% of the dark deaths. In 2024, 90% of the deaths recorded in
 Sudan fell where free radar took fewer than three looks that quarter [confirmed for one archive].[^19]
 
@@ -223,12 +223,7 @@ V.
     https://eo4society.esa.int/training_uploads/LTC2022/1_Monday/MissionStatus/Sentinel-1_mission_status_and_evolution-S1-NG.pdf
 [^15]: `gapwatch` people ledger, `gapwatch/ledger/people/`: Natural Earth's populated
     places weighted by population, each checked in the 0.25 degree square around its
-    centre, Planetary Computer archive. The 228 to 265 million is the same count on
-    Meta and CIESIN's High Resolution Settlement Layer, each square judged at its
-    population-weighted centre, plus city-dwellers in the countries that map leaves
-    out, each judged at its own position:
-    `gapwatch/ledger/people/gridded_weighted_global.csv` (2022: 186.4 million plus 78.4
-    million; 2023: 149.6 million plus 78.5 million).
+    centre, Planetary Computer archive.
 [^16]: ESA, "Sentinel-2: Facts and figures": 10 m for four visible and near-infrared
     bands, 20 m and 60 m for the others.
     https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Facts_and_figures
@@ -242,6 +237,12 @@ V.
     share of each country's 0.25 degree squares with no Sentinel-1 pass, and with fewer
     than three, in a quarter, first half of 2016 against 2023, Microsoft Planetary
     Computer catalogue.
+
+[^20]: `gapwatch` people ledger, `gapwatch/ledger/people/ghsl_global.csv`: the European
+    Commission's GHSL population grid (GHS-POP R2023A), each 0.25 degree square judged at
+    the centre of where its people live, Microsoft Planetary Computer archive. Counted
+    19 December 2026; it replaces an earlier floor of 228 to 265 million from a map that
+    left out Sudan, Russia and China.
 
 [^19]: `gapwatch` conflict ledger, `gapwatch/ledger/conflict/`: UCDP Georeferenced Event
     Dataset 26.1, events with a precise location, each judged at its own position against

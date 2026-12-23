@@ -164,6 +164,14 @@ def cmd_events(args) -> None:
     treated = [pair.treated for pair in study.PAIRS]
     by_season = ev.area_season_events(found, shapes, treated)
     rows, q4 = ev.question4(by_season, ev.rain_z_from_results(RESULTS / "area_years.csv"))
+    if args.question4_only:  # needs no rainfall download: UCDP events and the committed area_years.csv
+        out = RESULTS / "events"
+        ledger_io.write_table(rows, out / "area_seasons.csv", EVENT_FIELDS,
+                              sort_key=lambda r: (r["area"], r["season_year"]))
+        record = json.loads((out / "tests.json").read_text(encoding="utf-8"))
+        ledger_io.atomic_write_json(out / "tests.json", {**record, "Q4": q4})
+        print(json.dumps(q4, indent=1))
+        return
     q5_rows, q5 = ev.question5(found, shapes, LOCAL)
     q5x_rows, q5x = ev.question5(found, shapes, LOCAL, periods=True)
     amendment1 = ev.amendment1(found, shapes, LOCAL)
@@ -238,6 +246,15 @@ def cmd_gdelt(args) -> None:
     print(json.dumps({k: v for k, v in record.items() if k != "G2"}, indent=1, default=str)[:4000])
 
 
+def cmd_detectable(args) -> None:
+    """How small a change part 1's main test could have seen, from the committed table."""
+    from . import detectable
+
+    out = detectable.report(ledger_io.read_table(RESULTS / "area_years.csv"))
+    ledger_io.atomic_write_json(RESULTS / "detectable.json", out)
+    print(json.dumps(out, indent=1))
+
+
 def ucdp_url() -> str:
     from hcommon.ucdp import GED_URL
 
@@ -255,7 +272,10 @@ def main(argv=None) -> None:
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("gdelt")
     p.set_defaults(func=cmd_gdelt)
+    p = sub.add_parser("detectable")
+    p.set_defaults(func=cmd_detectable)
     p = sub.add_parser("events")
+    p.add_argument("--question4-only", action="store_true", help="rerun Question 4 alone and keep the other results")
     p.set_defaults(func=cmd_events)
     args = parser.parse_args(argv)
     args.func(args)

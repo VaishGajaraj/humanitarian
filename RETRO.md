@@ -638,3 +638,70 @@ is now shared as `hcommon.imagetext` for any study with photos.
 Still weak: the photo set. Car photos outside towns carry few signs, so this sample
 cannot test sign reading well; a fair test needs town-centre photos, chosen before
 reading them.
+
+## Fresh re-review of the checks, the site and the front page, 23 December 2026
+
+Every tool, page builder, workflow and top-level document was read again from scratch.
+
+- **The rerun tool could pass without comparing anything.** An empty table, a column missing
+  on both sides or a misspelt check name all read as a pass. They now fail. The four live
+  reruns were run again that day and all matched.
+- **The claim checker let one label cover a whole list,** and did not see negative figures.
+  Both fixed; no document in the repository was relying on either.
+- **The made-up-data check read only `results/` and `ledger/` folders.** It now reads every
+  data file, script and draft caption. It found nothing. It still reads words, not numbers.
+- **The reading-list check accepted an address that was only mentioned in passing.** One
+  cited page (Khthon's Sudan index) had never been logged as opened. It was opened, says
+  what we quoted, and is now logged.
+- **Workflows could go green after a crash,** because a failing command piped into another
+  passed. Fixed in the coverage workflow; the NISAR job no longer hides its own failure.
+- **Wording corrected.** The manifesto said 21 to 26% of the world's land; the file gives
+  21.2% to 25.5%, so it now says 21 to 25%. It said flatly that nobody keeps these records;
+  that is a claim about a search and is now labelled likely. The access ledger has 41 rows,
+  not 37. The second draft post used a superseded count of people (228 to 265 million, a
+  floor); it now uses 352 to 383 million.
+- **El Fasher was not at zero.** Finding A, the second draft post and the draft video said four
+  Sudanese cities had no free radar image in 2023 and 2024. NASA's copy holds one of El Fasher
+  (section 1 above says so). The text is fixed and the video was made again, which also takes
+  the project's old address off its cards.
+- **Sources.** 49 cited pages, most of them picked at random, were opened and read against
+  our sentence. 46 say what we say. Three did not match and were corrected: a Bellingcat
+  quote that is not on the page, an 11.1% gain written as 11 points, and NISAR's return
+  visits (the same places twice every 12 days, not once).
+- **Front page.** The README listed folders before findings. It now says what the project is
+  and what it found first.
+
+## 23 December 2026: everything checked again from scratch
+
+Seven reviewers each took one part of the repository and trusted nothing written before.
+They recounted with new code, went back to the live public sources where those could be
+reached, and read every script. Details are in the `VALIDATION.md` of each folder.
+
+**Held:** the world and crisis radar counts, the number of people living in the gap, the sea
+and Pacific island counts, the days until a first picture, NISAR's coverage, the fire flags
+over burned villages, the planted-fields test, the footage search and the rainfall test.
+
+**Corrected:**
+
+| What we said | What is true |
+|---|---|
+| 1 to 6% of the world's war deaths fell where radar was dark | That is a share of the deaths recorded at a known place. 52% of recorded deaths have no such place and can't be checked |
+| US aid promises to 25 Asia-Pacific countries fell 40% | 26 countries, 39%. Small programs had been left out. One $554M military record explains part of the fall |
+| Rain gauges along the Euphrates nearly stopped after the Islamic State took over | They stopped in 2006, eight years earlier |
+| Parts of Guyana and Venezuela had "no free look of either kind" | They had fewer than three looks of each kind. Land with none at all was less |
+| The land that nobody sows moved with the fields | It is land the map does not mark as fields. Some may have been sown |
+| The archive cannot say why the land went dark | In seven of eight countries tested, all of it had been covered only by the satellite that failed |
+
+**Withdrawn:**
+
+- "Burned villages changed less than the same places in other years." The score follows when
+  the rains came that year, not what happened to the village. The radar test still failed.
+- "Rain is not the reason for that." The test could not tell, because nearly every pair of
+  years differed in rain in the same direction.
+- "The emptied villages changed least." The same pattern was there before the attacks.
+- "Sudan had 143 NISAR passes." The count included its neighbours.
+
+**The lesson.** Earlier checks reran the same code on the same data, so they could only
+find slips in copying. The errors above were in the question being asked: what a share is a
+share of, what else changed that year, when the drop began. A check should start from the
+sentence and ask what else could make it true.

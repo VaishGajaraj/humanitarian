@@ -10,7 +10,7 @@ to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
-New money the US agreed to spend each year: $124M on average in 2023-24, $23M in 2025 (-82%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/measured_channels.csv`.
+New money the US agreed to spend each year: $124M on average in 2023-24, $24M in 2025 (-81%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/obligations.csv`.
 
 | Area of work | Per year, 2023-24 | 2025 | What happened |
 |---|---:|---:|---|
@@ -20,24 +20,29 @@ New money the US agreed to spend each year: $124M on average in 2023-24, $23M in
 | Health | $17M | -$0.0M | stopped |
 | Program support | $16M | $3.8M | cut back |
 | Humanitarian | $8.4M | -$0.0M | stopped |
+| Everything else (under $1M a year in 2023-24) | $0.3M | $1.5M | not rated |
 
 Kept going means at least 75% of the money was left. Cut back means 10-75%. Stopped means under 10%.
 A negative amount means the US took back more old money than it agreed to spend new.
 
 ## What the US still pays for in 2026
 
-Each row is one type of program. The counts are separate funded programs in the government's data.
+Each row is one type of program. A program that does several kinds of work is counted in each of its
+rows, so the rows can't be added up.
 
 | Agency | Area of work | Carried out by | Programs in 2026 | Same type in 2024 |
 |---|---|---|---:|---:|
-| Peace Corps | Education and social services | the local government | 6 | 0 |
+| Peace Corps | Education and social services | the US government itself | 6 | 0 |
 | Treasury | Economic Development | companies | 4 | 3 |
 | State Department | Peace and Security | charities (NGOs) | 3 | 8 |
 | State Department | Health | companies | 1 | 0 |
 | State Department | Emergency relief | the UN and similar international bodies | 1 | 0 |
 | State Department | Peace and Security | the UN and similar international bodies | 1 | 3 |
-| Treasury | Economic Development | the local government | 1 | 2 |
+| Treasury | Economic Development | the US government itself | 1 | 2 |
 | USAID | Economic Development | companies | 1 | 8 |
+
+The Peace Corps books every country as about six cost lines (training, medical care, safety and so on), so
+its count shows that it is there, not how big it is.
 
 Full table: `fa_ledger/live_channels.csv` (from ForeignAssistance.gov).
 
@@ -48,8 +53,8 @@ Two rules pick programs from the list above.
 Rule 1: health or emergency-relief programs run by charities, the UN or religious groups. Past restarts began this way (lessons `narrow-first-channel`, `ngo-channels-are-the-bridge`).
 - State Department: Emergency relief, through the UN and similar international bodies (1 program)
 
-Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept nearly all their programs through the cuts. The State Department's count held too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
-- Peace Corps: Education and social services (6 programs)
+Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pacific these two paid out more in 2025 than in 2024. The State Department's number of programs held up too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
+- Peace Corps: one country program, booked under education and social services
 
 ## Timeline
 

@@ -74,8 +74,12 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
     """One row per finished quarter. A quarter that has not ended yet is left out,
     because a part-quarter would read as a gap."""
 
+    from shapely.geometry import shape
+    from shapely.prepared import prep
+
     cells = boundaries.grid_cells(geometry, cell)
     weights = coverage.cell_weights(cells, geometry)
+    target = prep(geometry)
     rows, provenance = [], []
     for year in years:
         if date(year, 1, 1) > today:
@@ -89,6 +93,9 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
                 continue
             in_quarter = [item for item in items if item["day"] and quarter_of(item["day"]) == quarter]
             counts = coverage.looks_per_cell(in_quarter, cells)
+            # The search box is a rectangle, so it also returns scenes over the neighbours.
+            # Only scenes that touch the place itself count as its passes and satellites.
+            over = [item for item in in_quarter if target.intersects(shape(item["geometry"]))]
             summary = coverage.summarise(counts, minimum=assess.minimum_looks((end - start).days + 1),
                                          weights=weights)
             rows.append({
@@ -96,8 +103,8 @@ def rows_for_area(area, geometry, years, *, cell, transport, today, archive: str
                 "cells": summary["cells"], "median": summary["median"],
                 "share_below_minimum": summary["share_below_minimum"],
                 "share_with_none": summary.get("share_with_none"), "minimum": summary["minimum"],
-                "passes": len({item["pass"] for item in in_quarter}),
-                "platforms": " ".join(sorted({item["platform"] for item in in_quarter if item["platform"]})),
+                "passes": len({item["pass"] for item in over}),
+                "platforms": " ".join(sorted({item["platform"] for item in over if item["platform"]})),
                 "area_share_below_minimum": summary.get("area_share_below_minimum"),
                 "area_share_with_none": summary.get("area_share_with_none"),
             })
@@ -157,7 +164,7 @@ def write_blind(rows: list[dict], meta: dict, provenance: list[dict], out: Path)
             writer.writerow({k: row[k] for k in BLIND_FIELDS})
     (out / "provenance.json").write_text(json.dumps({"meta": meta, "searches": provenance}, indent=1) + "\n")
     worst = sorted(rows, key=lambda r: -r["blind"])[:15]
-    lines = ["# Where nothing free saw", "",
+    lines = ["# Where neither free radar nor clear free photos looked three times", "",
              f"Read {meta['ran_at']}. Grid {meta['cell_degrees']} degrees. A cell is blind in a quarter if neither "
              f"Sentinel-1 radar nor a Sentinel-2 scene with at most {catalogue.OPTICAL.max_cloud:g}% cloud gave it "
              f"{meta['minimum']} looks. Scene cloud is a whole-scene figure, so a cell can be cloudy in a scene "

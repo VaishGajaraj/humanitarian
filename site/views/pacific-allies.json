@@ -12,7 +12,7 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/indopacific/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
     "Shares on the chart and in the figures are weighted by how much land each map square holds. The table of dark spells counts each square equally, as the ledger does.",
     "Compact states are Micronesia, the Marshall Islands and Palau. Long-term treaties with the US (the Compacts of Free Association) cover their defence and fund their governments.",
@@ -29,7 +29,7 @@
       "derive": [
         {"op": "period", "out": "period", "year": "year", "quarter": "quarter"}
       ],
-      "columns": ["iso3", "name", "year", "period", "cells", "passes", "area_share_below_minimum", "area_share_with_none"],
+      "columns": ["iso3", "name", "year", "period", "cells", "area_share_below_minimum", "area_share_with_none"],
       "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
     },
     {

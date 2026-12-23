@@ -137,7 +137,7 @@ could not check them against the full text.
   - Label: likely
 
 - **Zhang, X., Wu, Y., Zhang, B., Lin, C., Shen, C., Backes, M. and Zhang, Y. (2025). GEO-Detective: Unveiling Location Privacy Risks in Images with LLM Agents.** arXiv 2511.22441. https://arxiv.org/html/2511.22441v1 (opened 2026-12-17; full text as summarised)
-  - Found: Tool-using agent (segmentation, reverse image search) raises country accuracy by over 11 points vs base models and halves "unknown" answers; watermarking was the most effective defence tested.
+  - Found: Tool-using agent (segmentation, reverse image search) raises country accuracy by over 11.1% vs base models (the abstract's figure; in the tables the gain is 3 to 8 points) and halves "unknown" answers; watermarking was the most effective defence tested.
   - Bears on us: context: agents with external search are where capability is moving; our open, auditable clue search is a transparent counterpart rather than a competitor.
   - Label: likely
 

@@ -806,6 +806,15 @@ def test_exposure_merge_joins_parts_and_refuses_mixed_settings(tmp_path):
         exposure.merge_parts([tmp_path / "p1", tmp_path / "p4"])
 
 
+def test_exposure_summary_says_how_events_were_judged(tmp_path):
+    meta = {"cell_degrees": 0.25, "minimum": 3}
+    rows = [_row("AAA", 2021, 4, 1, 10, 5)]
+    point = exposure.write(rows, {**meta, "at": "point"}, tmp_path / "p").read_text()
+    square = exposure.write(rows, {**meta, "at": "square"}, tmp_path / "s").read_text()
+    assert "at the event's own position" in point
+    assert "at the centre of the event's own 0.25 degree square" in square
+
+
 def test_exposure_verdicts_stay_in_local_and_match_the_counts(tmp_path):
     t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19.64, -39))}
     local = tmp_path / "local"
@@ -957,3 +966,109 @@ def test_global_share_weights_countries_by_area(tmp_path):
     # a country without the area column is left out of the area figure, not counted as zero
     rows = gs.rows([led], outlines, "area_share_below_minimum")
     assert rows[0]["countries"] == 1 and rows[0]["share_dark"] == 0.4
+
+
+def test_ledger_passes_count_only_scenes_over_the_country_not_its_search_box():
+    from shapely.geometry import Polygon
+    from gapwatch import ledger
+    from gapwatch.watchlist import Area
+    # A triangle fills half its search box. The second scene lies in the empty corner:
+    # the archive returns it for the box, but it never saw the country.
+    triangle = Polygon([(0, 0), (4, 0), (0, 4)])
+    t = {("sentinel-1-grd", 2021): [("2021-01-05", (0, 0, 1, 1)), ("2021-01-06", (3.5, 3.5, 4, 4))]}
+    rows, _ = ledger.rows_for_area(Area("TRI", "Triangle", 0, "", ""), triangle, [2021], cell=1.0,
+                                   transport=FakeCatalogue(t), today=date(2021, 4, 2))
+    assert rows[0]["passes"] == 1
+
+
+def _short_and_long_plans():
+    from gapwatch import plans
+    square = "0,0 2,0 2,2 0,2 0,0"
+    long = plans.read_plan(_plan_kml("2030-01-01T17:00:00", "2030-01-21T20:00:00", [
+        ("S1X", "L1", "IW", "10", "2030-01-03T10:00:00", square),
+        ("S1X", "L2", "IW", "11", "2030-01-06T10:00:00", square),
+        ("S1X", "L3", "IW", "12", "2030-01-15T10:00:00", square)]))
+    short = plans.read_plan(_plan_kml("2030-01-05T17:00:00", "2030-01-08T20:00:00", [
+        ("S1X", "S1", "IW", "20", "2030-01-06T11:00:00", square)]))
+    return plans, long, short
+
+
+def test_a_short_newer_plan_does_not_erase_the_rest_of_the_older_one():
+    # ESA publishes some files that reach only a few days ahead (S1D, 9 Dec 2026).
+    plans, long, short = _short_and_long_plans()
+    assert sorted(d["datatake"] for d in plans.combine([long, short])) == ["L1", "L3", "S1"]
+
+
+def test_plan_holes_names_days_no_file_covers():
+    plans, long, short = _short_and_long_plans()
+    assert plans.holes([long, short], date(2030, 1, 2), date(2030, 1, 21)) == {}
+    before = plans.holes([long, short], date(2029, 12, 30), date(2030, 1, 10))
+    assert before == {"S1X": [["2029-12-30T00:00:00", "2030-01-01T17:00:00"]]}
+    after = plans.holes([short], date(2030, 1, 6), date(2030, 1, 10))
+    assert after == {"S1X": [["2030-01-08T20:00:00", "2030-01-10T18:00:00"]]}
+    past = plans.holes([long], date(2030, 2, 1), date(2030, 2, 2))
+    assert past == {"S1X": [["2030-02-01T00:00:00", "2030-02-02T18:00:00"]]}
+
+
+def test_a_cut_off_read_drops_one_area_not_the_run(tmp_path):
+    import http.client
+    calls, working = [], FakeCatalogue(ledger_table())
+
+    def cut_off_once(url, body):  # what default_transport raises once its retries run out
+        calls.append(url)
+        if len(calls) == 1:
+            raise http.client.IncompleteRead(b"")
+        return working(url, body)
+    out = run_ledger(tmp_path, "pc", transport=cut_off_once)
+    assert json.loads((out / "provenance.json").read_text())["meta"]["search_failed"] == ["AAA"]
+
+
+def test_one_satellite_says_which_countries_it_left_out(tmp_path, capsys):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "one_satellite", Path(__file__).resolve().parents[1] / "scripts" / "one_satellite.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    quarters = [(2016, 1), (2016, 2)] + [(y, q) for y in (2019, 2020, 2021, 2023) for q in (1, 2, 3, 4)]
+    lines = ["iso3,name,year,quarter,share_below_minimum,share_with_none"]
+    lines += [f"AAA,A,{y},{q},{0.5 if y == 2023 else 0.1},0.0" for y, q in quarters]
+    lines += [f"BBB,B,{y},{q},{0.5 if y == 2023 else 0.1},0.0" for y, q in quarters[1:]]
+    (tmp_path / "ledger.csv").write_text("\n".join(lines) + "\n")
+    outlines = json.loads(json.dumps(__import__("conftest").ATLANTIC))
+    (tmp_path / "outlines.json").write_text(json.dumps(outlines))
+    m.spearman = lambda x, y: 0.0  # one country has no ranking
+    m.main(["--early", str(tmp_path / "ledger.csv"), "--later", str(tmp_path / "ledger.csv"),
+            "--outlines", str(tmp_path / "outlines.json"), "--out", str(tmp_path / "o.csv")])
+    assert "LEFT OUT, not every quarter present: BBB" in capsys.readouterr().out
+
+
+def test_which_satellite_splits_dark_land_by_who_was_covering_it():
+    import importlib.util
+    from pathlib import Path
+    from shapely.geometry import box
+    spec = importlib.util.spec_from_file_location(
+        "which_satellite", Path(__file__).resolve().parents[1] / "scripts" / "which_satellite.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    cells = [box(i, 0, i + 1, 1) for i in range(4)]
+
+    def takes(platform, west, east):
+        return [{"pass": (d, platform), "platform": platform,
+                 "geometry": {"type": "Polygon", "coordinates": [[[west, 0], [east, 0], [east, 1], [west, 1], [west, 0]]]}}
+                for d in range(3)]
+    # 2021: 1A sees squares 0 and 1, 1B sees 2 and 3. Later 1A sees only square 0.
+    got = m.compare(takes("sentinel-1a", 0, 2) + takes("sentinel-1b", 2, 4), takes("sentinel-1a", 0, 1),
+                    cells, [1.0, 1.0, 1.0, 1.0])
+    assert got == {"both_2021": 0.0, "a_alone_2021": 0.5, "dark_2023": 0.75, "dark_2023_only_b": 0.667, "lost_from_a": 0.5}
+
+
+def test_a_country_with_two_codes_is_in_the_outlines_once(tmp_path):
+    """MADE-UP outlines. The plan forecast once listed South Sudan as SSD and as SDS."""
+    import json
+
+    from gapwatch import boundaries
+
+    shape = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+    body = json.dumps({"features": [{"properties": {"ISO_A3": "AAA", "ADM0_A3": "AAB"}, "geometry": shape}]}).encode()
+    assert list(boundaries.load_countries(tmp_path / "c.json", fetch=lambda url: body)) == ["AAA"]

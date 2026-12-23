@@ -185,15 +185,23 @@ def test_scroll_boxes_are_reachable_by_keyboard(repo):
     assert 'class="scroll" tabindex="0" role="region" aria-label="Rows, table"' in html
 
 
-def test_public_edition_holds_only_gated_findings_and_leaves_rows_out(tmp_path):
+@pytest.fixture(scope="module")
+def public_edition(tmp_path_factory):
+    """The public edition, built once for the tests that read it, with the toolkit that gated it.
+    Replaying the ontology's log takes most of the time, so the build uses the same toolkit."""
     kit = build.public_toolkit()
+    out = tmp_path_factory.mktemp("public") / "out"
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(build, "public_toolkit", lambda: kit)
+        built = build.build(out, use_map=False, public=True)
+        left_behind = build.LEAVE_OUT
+    return kit, built, out, left_behind
+
+
+def test_public_edition_holds_only_gated_findings_and_leaves_rows_out(public_edition):
+    kit, built, out, _ = public_edition
     gated = set(kit.public_ids())
-    try:
-        built = build.build(tmp_path / "out", use_map=False, public=True)
-    finally:
-        build.LEAVE_OUT = None
     assert {b.view["id"] for b in built} == gated
-    out = tmp_path / "out"
     assert (out / "data.html").exists() and (out / "api" / "findings.json").exists()
     left_codes = {e["iso3"] for e in kit.left_out}
     for f in (out / "data").rglob("*.csv"):
@@ -255,9 +263,8 @@ def test_refuses_bad_checked_date(repo):
         make(view(checked="19 Dec"))
 
 
-def test_public_build_does_not_leave_its_row_filter_behind():
-    build.build(None, public=True)
-    assert build.LEAVE_OUT is None
+def test_public_build_does_not_leave_its_row_filter_behind(public_edition):
+    assert public_edition[3] is None and build.GIT_ANSWERS is None
 
 
 def test_stat_where_lists_rules_mean_and_grouped_ratio(repo):
@@ -378,3 +385,146 @@ def test_pages_url_follows_the_repository_name():
     # after a rename the site address and the sample command follow the new name
     assert build.pages_url("VaishGajaraj/nightjar") == "https://vaishgajaraj.github.io/nightjar"
     assert build.pages_url("VaishGajaraj/humanitarian") == "https://vaishgajaraj.github.io/humanitarian"
+
+
+# ---------------------------------------------------------------- added in the 23 December 2026 re-review
+
+def _data(rows, columns):
+    return build.Dataset("d", "x.csv", rows, columns, build.FileStamp("x.csv", "uncommitted", "", ""))
+
+
+def test_nan_is_no_data_and_not_the_darkest_colour():
+    assert build.to_number("nan") is None and build.to_number("inf") is None
+    assert build.share_bin(build.to_number("nan")) is None
+
+
+def test_a_quarter_with_no_rows_keeps_its_place_and_breaks_the_line():
+    rows = [{"q": q, "v": v} for q, v in (("2022 Q3", 0.4), ("2022 Q4", 0.1), ("2023 Q2", 0.2), ("2023 Q3", 0.3))]
+    html, _, table = build.chart_lines({"x": "q", "y": "v", "title": "T"}, _data(rows, ["q", "v"]), None)
+    assert ["2023 Q1", "no data"] in table
+    path = html.split('class="line s1" d="')[1].split('"')[0]
+    assert path.count("M") == 2  # two strokes, none drawn across the empty quarter
+    rows = [{"p": "A", **r} for r in rows]
+    _, headers, _ = build.chart_heatmap({"row": "p", "col": "q", "value": "v", "title": "T"}, _data(rows, ["p", "q", "v"]))
+    assert "2023 Q1" in headers
+
+
+def test_a_point_between_two_gaps_still_shows():
+    rows = [{"q": "2022 Q1", "v": 0.4}, {"q": "2022 Q2", "v": None}, {"q": "2022 Q3", "v": 0.1}]
+    html, _, _ = build.chart_lines({"x": "q", "y": "v", "title": "T"}, _data(rows, ["q", "v"]), None)
+    assert html.count("l0,0") == 2
+
+
+def test_a_chart_refuses_two_rows_for_one_mark():
+    rows = [{"c": "A", "v": 0.1}, {"c": "A", "v": 0.9}]
+    with pytest.raises(build.ViewError, match="two rows"):
+        build.chart_bars({"category": "c", "value": "v", "title": "T"}, _data(rows, ["c", "v"]))
+
+
+def test_big_charts_scroll_on_a_phone_and_late_markers_stay_in_the_frame(repo):
+    rows = [{"c": "A", "v": 0.1}]
+    html, _, _ = build.chart_bars({"category": "c", "value": "v", "title": "T"}, _data(rows, ["c", "v"]))
+    assert 'class="scroll"' in html and "min-width:" in html
+    rows = [{"f": "P", "s": s, "y": y, "v": 1} for y in range(2000, 2011) for s in ("Long name", "Other name")]
+    marks = _data([{"f": "P", "y": 2009}], ["f", "y"])
+    chart = {"x": "y", "y": "v", "facet": "f", "series": "s", "title": "T", "format": "int",
+             "marker_x": "y", "marker_match": "f", "marker_label": "took hold"}
+    html, _, _ = build.chart_lines(chart, _data(rows, ["f", "s", "y", "v"]), marks)
+    assert 'text-anchor="end">took hold' in html
+    assert 'class="direct' not in html and "Long name" in html.split('class="legend"')[1]
+
+
+def test_doc_changed_later_on_the_checked_day_is_stale(git_repo):
+    """A check made in the morning says nothing about an edit made that evening."""
+    v = view(checked="2026-01-05")
+    (git_repo / "site" / "views" / "v.json").write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-05T09:00:00Z", "site/views/v.json")
+    assert make(v).stale == []
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-05T18:00:00Z", "doc.md")
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+
+
+def test_scope_and_legend_numbers_are_checked_too(repo):
+    finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
+    with pytest.raises(build.ViewError, match="77"):
+        make(view(finding=finding))
+
+
+def test_every_group_a_page_names_is_on_the_front_page(monkeypatch):
+    monkeypatch.setattr(build, "load_views", lambda only=None: [view(group="No such topic")])
+    with pytest.raises(build.ViewError, match="No such topic"):
+        build.build(None)
+
+
+def test_refuses_to_delete_a_folder_it_did_not_build(tmp_path):
+    keep = tmp_path / "notes"
+    keep.mkdir()
+    (keep / "mine.txt").write_text("keep", encoding="utf-8")
+    with pytest.raises(build.ViewError, match="not an earlier build"):
+        build.build(keep, use_map=False, only=["nisar"])
+    assert (keep / "mine.txt").exists()
+    build.build(tmp_path / "site", use_map=False, only=["nisar"])
+    build.build(tmp_path / "site", use_map=False, only=["nisar"])  # an earlier build is replaced
+
+
+def _node(script: str) -> str:
+    import shutil
+    import subprocess
+    if shutil.which("node") is None:
+        pytest.skip("needs node")
+    return subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def test_map_script_formats_shares_exactly_like_the_builder():
+    """The slider rewrites each tooltip, so both must round the same way (52.5% -> 52%)."""
+    source = (SITE / "static" / "site.js").read_text(encoding="utf-8")
+    start = source.index("  function whole(")
+    body = source[start:source.index("  Array.prototype", start)]
+    values = [n / 1000 for n in range(0, 1001)]
+    out = _node(f"{body}; console.log(JSON.stringify({json.dumps(values)}.map(v => fmt(v, 'pct'))))")
+    assert json.loads(out) == [build.fmt(v, "pct") for v in values]
+
+
+def test_lookup_never_says_zero_for_a_small_share_or_a_missing_one():
+    source = (SITE / "static" / "lookup.js").read_text(encoding="utf-8")
+    start = source.index("  function pct(")
+    body = source[start:source.index("  function load(", start)]
+    row = {"name": "X", "period": "2024 Q1", "sentinel1_dark": False, "nisar_share_under_3_passes": None}
+    rows = [{**row, "sentinel1_share_under_3_passes": s} for s in (0.003, 0, None)]
+    small, zero, none = json.loads(_node(f"{body}; console.log(JSON.stringify({json.dumps(rows)}.map(sentence)))"))
+    assert "0.3% of its land" in small and " 0% of its land" in zero and none.startswith("No number")
+
+
+@pytest.mark.parametrize("where, item", [
+    ("datasets", {"id": "d", "path": "a.csv", "columns": ["iso3", "share"], "filters": []}),
+    ("charts", {"type": "bars", "dataset": "d", "title": "T", "category": "iso3", "value": "share", "captoin": "x"}),
+])
+def test_a_key_the_builder_does_not_know_is_refused(repo, where, item):
+    with pytest.raises(build.ViewError, match="does not know"):
+        make(view(**{where: [item]}))
+
+
+def test_rows_keeps_the_named_rows_and_refuses_an_unknown_one(repo):
+    spec = {"id": "d", "path": "a.csv", "columns": ["iso3"], "rows": ["BBB"]}
+    assert build.load_dataset(spec, build.Names(), {}).rows == [{"iso3": "BBB"}]
+    with pytest.raises(build.ViewError, match="ZZZ"):
+        build.load_dataset({**spec, "rows": ["ZZZ"]}, build.Names(), {})
+
+
+def test_the_fire_page_lists_only_the_reports_its_villages_come_from():
+    """It once listed four: only the ontology read the view's "rows", the builder skipped it."""
+    spec = next(d for v in build.load_views(["sudan-fire"]) for d in v["datasets"] if d["id"] == "sources")
+    assert len(build.load_dataset(spec, build.Names(), {}).rows) == 2
+
+
+def test_public_figures_cover_every_row_the_text_covers(repo, monkeypatch):
+    """The public edition once worked out its tiles after dropping left-out places, so a
+    median in a tile (0.7%) disagreed with the same median in the text (2%)."""
+    monkeypatch.setattr(build, "LEAVE_OUT", lambda row: row.get("iso3") == "BBB")
+    count = {"label": "Areas", "dataset": "d", "col": "iso3", "agg": "count", "format": "int"}
+    b = make(view(stats=[count]))
+    assert '<p class="stat-value">2</p>' in b.html and "BBB" not in b.html
+    assert build.LEAVE_OUT is not None
+    with pytest.raises(build.ViewError, match="leaves out"):
+        make(view(stats=[{**count, "where": {"iso3": "BBB"}}]))

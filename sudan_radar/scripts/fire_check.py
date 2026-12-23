@@ -7,6 +7,15 @@ Settings are fixed in docs/preregistration_fire.md. Two steps:
                          per-site, per-overpass class counts to local/fire/ (git-ignored)
   fire_check.py summary  print aggregate rates and the test only
 
+Two more steps give the flag counts alone, in about 20 minutes instead of many hours, and
+write them where a site page or a check can read them:
+
+  fire_check.py fires    save the fire pixels each granule lists over the area, with the
+                         positions NOAA printed in the same file, to local/fire/ (no
+                         geolocation file needed, so no count of clear or cloudy looks)
+  fire_check.py totals   count flagged places from those pixels and write counts per area
+                         and kind of place to --write (no ids, no names, no positions)
+
 Any monitor can run it on its own confirmed burnings: pass --events (one or more CSVs in
 the events schema, each a reported group) and --aois (footprints keyed by event_id,
 under a local/ folder). The defaults are the pre-registered settings.
@@ -23,6 +32,7 @@ import io
 import json
 import math
 import re
+import statistics
 import sys
 import threading
 import urllib.request
@@ -368,13 +378,174 @@ def read_source_thermal(path) -> dict:
         return {r["event_id"]: r["thermal"].strip() in ("1", "true", "yes") for r in csv.DictReader(handle)}
 
 
+def still_failed(fail_text: str, done: set[str]) -> set[str]:
+    """Granules that failed and were never read later. The failure file is appended to on
+    every run, so a granule that failed once and was read on a rerun is not a failure."""
+    return {line.split("\t")[0] for line in fail_text.splitlines() if line.strip()} - done
+
+
+# --- flag counts from the fire pixels NOAA lists (steps "fires" and "totals") -------------
+
+HEADER_BYTES = "bytes=14000-26000"  # the outline sits here in v1r2 files; else read the file
+AREA_MARGIN_DEG = 0.1
+
+
+def area_box(ds: list[dict], margin: float = AREA_MARGIN_DEG) -> list[float]:
+    """West, south, east, north around every disc, with a margin wider than any radius used."""
+    lons, lats = [d["lon"] for d in ds], [d["lat"] for d in ds]
+    return [min(lons) - margin, min(lats) - margin, max(lons) + margin, max(lats) + margin]
+
+
+def outline_touches(raw: bytes, box) -> bool | None:
+    """Whether the granule outline printed in the file's header overlaps ``box``. None if
+    these bytes hold no outline. An outline wider than 90 degrees crosses the date line."""
+    m = re.search(rb"POLYGON\(\((.*?)\)\)", raw)
+    if not m:
+        return None
+    pts = [tuple(map(float, p.split())) for p in m.group(1).decode().split(",")]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    if max(xs) - min(xs) > 90:
+        return False
+    return min(xs) <= box[2] and max(xs) >= box[0] and min(ys) <= box[3] and max(ys) >= box[1]
+
+
+def listed_fires(raw: bytes, box) -> list[list[float]]:
+    """[lat, lon, class] of every fire pixel the file lists inside ``box``."""
+    f = h5py.File(io.BytesIO(raw), "r")
+    if "FP_Latitude" not in f:
+        return []
+    lat, lon, cls = f["FP_Latitude"][:], f["FP_Longitude"][:], f["FP_FireMask"][:]
+    keep = (lon >= box[0]) & (lon <= box[2]) & (lat >= box[1]) & (lat <= box[3])
+    return [[float(a), float(b), int(c)] for a, b, c in zip(lat[keep], lon[keep], cls[keep])]
+
+
+def fires(event_files=None, aois_path=None, threads: int = 24):
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    guard_settings(event_files, RADIUS_KM, SHIFT_KM)
+    ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
+    box = area_box(ds)
+    days = sorted({d["start"] + timedelta(n) for d in ds for n in range((d["end"] - d["start"]).days + 1)})
+    path = LOCAL / "fires.jsonl"
+    # One line per satellite and day; a day with a failed granule is read again next time.
+    saved = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            if not r["failed"]:
+                saved[(r["sat"], r["day"])] = r
+
+    def one(sat, key):
+        url = f"https://{BUCKETS[sat]}.s3.amazonaws.com/{key}"
+        name = key.rsplit("/", 1)[1]
+        try:
+            raw = None
+            touches = outline_touches(get(url, HEADER_BYTES), box)
+            if touches is None:
+                raw = get(url)
+                touches = outline_touches(raw, box)
+            if touches is None:
+                raise ValueError("no outline in the file")
+            if not touches:
+                return name, start_minute(key), None, None
+            return name, start_minute(key), listed_fires(raw or get(url), box), None
+        except Exception as e:  # counted and reported, per the pre-registration
+            return name, start_minute(key), None, type(e).__name__
+
+    epoch = days[0]
+    with ThreadPoolExecutor(threads) as pool:
+        for sat in BUCKETS:
+            passes: list[float] = []  # minutes since epoch of granules that covered the area
+            for i, d in enumerate(days):
+                base = (d - epoch).days * 1440
+                if (sat, d.isoformat()) not in saved:
+                    keys = [k for k, _ in list_day(sat, FIRE_PREFIX, d)
+                            if any(a <= start_minute(k) < b for a, b in WIDE)]
+                    # As in scan: two days in 16, and the first day of each run, are read wide.
+                    if i % CHECK_EVERY >= 2 and (d - days[i - 1]).days == 1 and passes:
+                        near = lambda m: any(abs((base + m - p + ORBIT_MIN / 2) % ORBIT_MIN - ORBIT_MIN / 2) <= MARGIN
+                                             for p in passes[-60:])
+                        keys = [k for k in keys if near(start_minute(k))]
+                    got = list(pool.map(lambda k: one(sat, k), keys))
+                    saved[(sat, d.isoformat())] = {
+                        "sat": sat, "day": d.isoformat(), "read": len(got),
+                        "minutes": [m for _, m, f, _ in got if f is not None],
+                        "fires": [[n, *p] for n, _, f, _ in got for p in (f or [])],
+                        "failed": [f"{n}: {e}" for n, _, _, e in got if e]}
+                    path.write_text("".join(json.dumps(r) + "\n" for r in saved.values()))
+                r = saved[(sat, d.isoformat())]
+                passes += [base + m for m in r["minutes"]]
+                print(f"{sat} {d}: headers {r['read']}, over the area {len(r['minutes'])}, "
+                      f"failed {len(r['failed'])}", flush=True)
+
+
+def flagged_places(ds: list[dict], days: list[dict], radius_km: float, min_class: int = 7) -> dict[str, bool]:
+    """{disc key: whether any listed fire pixel of at least ``min_class`` lies within
+    ``radius_km`` of it on a day in its window}."""
+    out = {}
+    for d in ds:
+        kx, ky = 111.32 * math.cos(math.radians(d["lat"])), 110.57
+        out[d["n"]] = any(
+            cls >= min_class and ((lon - d["lon"]) * kx) ** 2 + ((lat - d["lat"]) * ky) ** 2 <= radius_km ** 2
+            for r in days if d["start"].isoformat() <= r["day"] <= d["end"].isoformat()
+            for _, lat, lon, cls in r["fires"])
+    return out
+
+
+KINDS = {"site": "burned", "shift": "shifted 5 km", "placebo": "same weeks a year later"}
+
+
+def totals_rows(ds: list[dict], any_flag: dict[str, bool], strong_flag: dict[str, bool]) -> list[dict]:
+    """Counts per area and kind of place. Groups of fewer than five places are left out."""
+    rows = []
+    for group in dict.fromkeys(d["group"] for d in ds):
+        for kind, label in KINDS.items():
+            sel = [d["n"] for d in ds if d["group"] == group and d["kind"].startswith(kind)]
+            if len(sel) >= 5:
+                rows.append({"area": group.replace("_", " ").title(), "kind": label, "places": len(sel),
+                             "flagged": sum(any_flag[n] for n in sel),
+                             "flagged_nominal_or_high": sum(strong_flag[n] for n in sel)})
+    return rows
+
+
+def totals(event_files=None, aois_path=None, source_thermal=None, write=None):
+    ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
+    days = [json.loads(line) for line in (LOCAL / "fires.jsonl").read_text().splitlines()]
+    have = {(r["sat"], r["day"]) for r in days}
+    need = {(sat, (d["start"] + timedelta(n)).isoformat()) for sat in BUCKETS for d in ds
+            for n in range((d["end"] - d["start"]).days + 1)}
+    failed = sum(len(r["failed"]) for r in days)
+    if need - have or failed:
+        raise SystemExit(f"{len(need - have)} satellite-days missing and {failed} granules failed; run 'fires' again")
+    flag = flagged_places(ds, days, RADIUS_KM)
+    rows = totals_rows(ds, flag, flagged_places(ds, days, RADIUS_KM, 8))
+    tables = [("totals.csv", rows)]
+    if source_thermal:
+        cells = cross_with_source({d["site"]: flag[d["n"]] for d in ds if d["kind"] == "site"},
+                                  read_source_thermal(source_thermal))
+        tables.append(("against_source_check.csv", [
+            {"source_found_a_fire": "yes" if s else "no", "this_run_flagged": "yes" if m else "no",
+             "villages": n if n == 0 or n >= 5 else "fewer than 5"} for (s, m), n in cells.items()]))
+    for name, table in tables:
+        print(name)
+        for row in table:
+            print("  " + ", ".join(f"{k} {v}" for k, v in row.items()))
+        if write:
+            Path(write).mkdir(parents=True, exist_ok=True)
+            with open(Path(write) / name, "w", newline="", encoding="utf-8") as handle:
+                out = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+                out.writeheader()
+                out.writerows(table)
+
+
 def summary(event_files=None, aois_path=None, source_thermal=None):
     ds = discs(load_sites(event_files, aois_path), SHIFT_KM)
     recs = keyed([json.loads(l) for l in open(LOCAL / "records.jsonl")], ds)
     by = {}
     for r in recs:
         by.setdefault(r["disc"], []).append(r["counts"])
-    failed = len((LOCAL / "granules_failed.txt").read_text().split("\n")) - 1 if (LOCAL / "granules_failed.txt").exists() else 0
+    fail_path, done_path = LOCAL / "granules_failed.txt", LOCAL / "granules_done.txt"
+    done = set(done_path.read_text().split()) if done_path.exists() else set()
+    failed = len(still_failed(fail_path.read_text(), done)) if fail_path.exists() else 0
     print(f"granules that failed after retries: {failed}")
     out = {}
     for group in dict.fromkeys(d["group"] for d in ds):
@@ -389,7 +560,7 @@ def summary(event_files=None, aois_path=None, source_thermal=None):
             if len(seen) < 5:
                 print(f"{group} {kind}: fewer than 5 discs seen, withheld")
                 continue
-            med = lambda v: v[len(v) // 2]
+            med = lambda v: f"{statistics.median(v):g}"
             print(f"{group} {kind}: discs {len(sel)}, seen {len(seen)}; with a fire flag (7-9) {len(prim)} "
                   f"({len(prim) / len(seen):.0%}), nominal or high (8-9) {len(sec)} ({len(sec) / len(seen):.0%}); "
                   f"clear looks median {med(clear)} (range {clear[0]} to {clear[-1]}), "
@@ -402,7 +573,8 @@ def summary(event_files=None, aois_path=None, source_thermal=None):
         # If the source used fire satellites to find or date its sites, the hit rate
         # above is not independent of the product: compare site by site and report
         # only the pooled table (sudan_radar/docs/fire_flags.md, 17 Dec).
-        flagged = {d["site"]: any(look(c) == "fire" for c in by.get(d["n"], [])) for d in ds if d["kind"] == "site"}
+        flagged = {d["site"]: any(look(c) == "fire" for c in by[d["n"]])
+                   for d in ds if d["kind"] == "site" and d["n"] in by}  # a site never seen is not a miss
         cells = cross_with_source(flagged, read_source_thermal(source_thermal))
         total = sum(cells.values())
         print(f"against the source's own thermal check, pooled over {total} sites:")
@@ -418,7 +590,7 @@ def main(argv=None):
     import argparse
     global LOCAL, RADIUS_KM, SHIFT_KM
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["scan", "summary"])
+    ap.add_argument("step", choices=["scan", "summary", "fires", "totals"])
     ap.add_argument("--events", nargs="+", help="events CSVs (default: the two Yale HRL sets)")
     ap.add_argument("--aois", help="footprints GeoJSON under a local/ folder (default: local/aois.geojson)")
     ap.add_argument("--out", help="output folder under a local/ folder (default: local/fire)")
@@ -427,6 +599,7 @@ def main(argv=None):
     ap.add_argument("--processes", type=int, default=12)
     ap.add_argument("--source-thermal", help="CSV (event_id, thermal) of the source's own fire check per site, "
                                              "under a local/ folder; adds the independence table to the summary")
+    ap.add_argument("--write", help="folder for the totals CSVs of step 'totals', e.g. sudan_radar/results/fire")
     a = ap.parse_args(argv)
     if a.out:
         out = Path(a.out)
@@ -436,6 +609,10 @@ def main(argv=None):
     RADIUS_KM, SHIFT_KM = a.radius_km, a.shift_km
     if a.step == "scan":
         scan(a.events, a.aois, a.processes)
+    elif a.step == "fires":
+        fires(a.events, a.aois)
+    elif a.step == "totals":
+        totals(a.events, a.aois, a.source_thermal, a.write)
     else:
         summary(a.events, a.aois, a.source_thermal)
 

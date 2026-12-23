@@ -9,6 +9,7 @@ import zipfile
 from datetime import date
 
 import numpy as np
+import pytest
 
 from hcommon import gdelt, stats
 
@@ -38,7 +39,10 @@ def test_fetch_filter_and_read(tmp_path):
     got = gdelt.fetch_day(date(2020, 1, 6), tmp_path, roots=("18", "19", "20"), box=(0, 0, 40, 40),
                           fetcher=lambda url, **_: _zip(lines))
     assert got["kept"] == 5 and "20200106" in str(next(tmp_path.glob("*/*.tsv")))
-    assert gdelt.fetch_day(date(2020, 1, 6), tmp_path, roots=("18",), box=(0, 0, 1, 1))["status"] == "cached"
+    assert gdelt.fetch_day(date(2020, 1, 6), tmp_path, roots=("18", "19", "20"), box=(0, 0, 40, 40))["status"] == "cached"
+    for other in ({"roots": ("18",), "box": (0, 0, 40, 40)}, {"roots": ("18", "19", "20"), "box": (0, 0, 1, 1)}):
+        with pytest.raises(ValueError):  # the folder holds another slice; "cached" would return the wrong rows
+            gdelt.fetch_day(date(2020, 1, 6), tmp_path, **other)
     events = gdelt.read_events(tmp_path, date(2019, 1, 1), date(2020, 12, 31))
     assert len(events) == 3  # town-level, fresh, in the box (one duplicate still in)
     kept = gdelt.dedupe(events)

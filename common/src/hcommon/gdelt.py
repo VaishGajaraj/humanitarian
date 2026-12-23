@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import csv
 import io
+import json
+import os
 import zipfile
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -85,12 +87,31 @@ def filter_rows(lines, *, roots: tuple[str, ...], box: tuple[float, float, float
             yield {k: f[COL[k]] for k in KEPT}
 
 
+def check_slice(out_dir: Path, *, roots, box) -> None:
+    """Record which codes and box a local folder holds, and refuse a different request:
+    the daily files do not say what was filtered out, so reusing a folder with other
+    settings would quietly return the old slice."""
+
+    want = {"roots": sorted(roots), "box": [float(v) for v in box]}
+    record = out_dir / "slice.json"
+    if record.exists():
+        have = json.loads(record.read_text())
+        if have != want:
+            raise ValueError(f"{out_dir} holds {have}, not {want}; use another folder")
+        return
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = record.with_suffix(f".{os.getpid()}.part")
+    tmp.write_text(json.dumps(want))
+    tmp.replace(record)
+
+
 def fetch_day(day: date, out_dir: Path, *, roots: tuple[str, ...], box, fetcher=fetch) -> dict:
     """Fetch one day, keep the slice, write ``out_dir/YYYY/YYYYMMDD.tsv``. A day already
-    written is skipped. A day GDELT does not have (404) is recorded as missing."""
+    written is skipped; a folder that holds another slice is refused (``check_slice``). A day GDELT does not have (404) is recorded as missing."""
 
     import urllib.error
 
+    check_slice(out_dir, roots=roots, box=box)
     target = out_dir / f"{day:%Y}" / f"{day:%Y%m%d}.tsv"
     if target.exists():
         return {"day": day.isoformat(), "status": "cached"}

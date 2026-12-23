@@ -11,13 +11,13 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/world/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
-    "Counting only the radar setting used to map damage on land, the share was about 28% of the land of 139 countries, the same in both copies of the archive.",
+    "Counting only the radar setting used to map damage on land, the share was 28 to 29% of the land of 139 countries, in both copies of the archive.",
     "Dark means fewer than three passes in a quarter over a 0.25 degree map square. It is about the free Sentinel-1 archive, not commercial or military satellites.",
     "Results are by country only. No locations are stored.",
     "Land areas are approximate: map squares counted inside Natural Earth's country outlines.",
-    "Each 0.25 degree square counts equally. If each square is weighted by the land inside it, the share is about a point higher: 26.5% in 2022 Q1 instead of 25.5%, and Russia 64 to 67% dark instead of 60 to 64%. The data keeps both versions."
+    "Each 0.25 degree square counts equally. If each square is weighted by the land inside it, the share is about a point higher: 26.5% in 2022 Q1 instead of 25.5%, and Russia 64 to 67% dark instead of 59 to 64%. The data keeps both versions."
   ],
   "datasets": [
     {

@@ -139,8 +139,11 @@ Agency, which runs Sentinel-1) about Sudan (unverified either way).
   Sudan in particular. I found no statement by ESA about Sudan.
 - **Confirmed:** Sentinel-1C began delivering data in spring 2025 (user access
   opened 26 March 2025) and coverage over Sudan returned: around Khartoum and Wad
-  Madani at a higher rate than in 2021, around El Fasher at a lower one (15 against 24
-  in Planetary Computer).
+  Madani at a higher rate than in 2021, around El Fasher at a lower one (13 passes in
+  2025 against 24 in 2021 in Planetary Computer; an earlier version said 15, which did
+  not match the table above). In that archive the first image back was on 1 April 2025
+  over Wad Madani, 6 April over Khartoum, 5 May over El Obeid and not until 2 July over
+  El Fasher [confirmed for that archive, 23 December 2026].
 
 ## Who else noticed (confirmed, each from its own text)
 

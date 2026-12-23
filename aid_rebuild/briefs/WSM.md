@@ -10,23 +10,28 @@ to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
-New money the US agreed to spend each year: $1.2M on average in 2023-24, $1.2M in 2025 (+5%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/measured_channels.csv`.
+New money the US agreed to spend each year: $1.2M on average in 2023-24, $1.3M in 2025 (+13%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/obligations.csv`.
 
 | Area of work | Per year, 2023-24 | 2025 | What happened |
 |---|---:|---:|---|
 | Education and social services | $1.2M | $1.2M | kept going |
+| Everything else (under $1M a year in 2023-24) | $0.0M | $0.1M | not rated |
 
 Kept going means at least 75% of the money was left. Cut back means 10-75%. Stopped means under 10%.
 
 ## What the US still pays for in 2026
 
-Each row is one type of program. The counts are separate funded programs in the government's data.
+Each row is one type of program. A program that does several kinds of work is counted in each of its
+rows, so the rows can't be added up.
 
 | Agency | Area of work | Carried out by | Programs in 2026 | Same type in 2024 |
 |---|---|---|---:|---:|
-| Peace Corps | Education and social services | the local government | 6 | 6 |
-| Peace Corps | Environment | the local government | 6 | 6 |
+| Peace Corps | Education and social services | the US government itself | 6 | 6 |
+| Peace Corps | Environment | the US government itself | 6 | 6 |
 | USAID | Emergency relief | religious groups | 1 | 0 |
+
+The Peace Corps books every country as about six cost lines (training, medical care, safety and so on), so
+its count shows that it is there, not how big it is.
 
 Full table: `fa_ledger/live_channels.csv` (from ForeignAssistance.gov).
 
@@ -37,9 +42,8 @@ Two rules pick programs from the list above.
 Rule 1: health or emergency-relief programs run by charities, the UN or religious groups. Past restarts began this way (lessons `narrow-first-channel`, `ngo-channels-are-the-bridge`).
 - USAID: Emergency relief, through religious groups (1 program)
 
-Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept nearly all their programs through the cuts. The State Department's count held too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
-- Peace Corps: Education and social services (6 programs)
-- Peace Corps: Environment (6 programs)
+Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pacific these two paid out more in 2025 than in 2024. The State Department's number of programs held up too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
+- Peace Corps: one country program, booked under education and social services; environment
 
 ## Timeline
 

@@ -21,14 +21,20 @@ Terms used below:
 
 ## Question 4: is fighting recorded less well in dry seasons? No sign of it.
 
-62 area-seasons after the onset years, with 10,463 UCDP events.
+64 area-seasons after the onset years, with 10,645 UCDP events (62 and 10,463 for H4b).
+
+*Corrected 23 December 2026. The first version dropped two area-seasons from both tests
+because their events had no source counts. That should only matter for H4b, so H4a now uses
+all 64, as pre-registered. Its slope was -0.0093 (p 0.80) before. The verdict is the same.*
 
 | Test | Pass mark | Slope on rain z | One-sided p | Passed |
 |---|---|---|---|---|
-| H4a: share of events located within 25 km | slope > 0, p < 0.05 | -0.0093 | 0.80 | no |
+| H4a: share of events located within 25 km | slope > 0, p < 0.05 | -0.0163 | 0.92 | no |
 | H4b: mean log number of sources | slope > 0, p < 0.05 | -0.0358 | 0.88 | no |
 
 Both slopes point the other way, weakly: if anything, wetter seasons had slightly less precise, less sourced events. **likely**: in UCDP's curated data, how well an event is located and sourced does not get worse in dry seasons in these five areas. This says nothing about events that were never recorded at all.
+
+H4b has a gap. UCDP's codebook says source counts are complete only from 2014, mostly there for 2013, and patchy before. In these areas almost no event before 2012 has one, so the southern Somalia values for 2008 to 2012 and the Lake Chad value for 2012 rest on a handful of events each. Leaving out seasons before 2013 gives a slope of -0.028 (p 0.85, 57 area-seasons; unplanned check): same verdict.
 
 ## Question 5: does the choice of rainfall record change the answer? Yes as pre-registered (5 of 5 areas); after a validation check, clearly in 1 of 5; that one link was retired by Amendment 3 (below).
 
@@ -165,7 +171,13 @@ Euphrates and Tigris, 422 cells in 39 blocks:
   next work session): 1 of 45 intervals (5 areas, 3 records, this, previous and next
   season) excludes zero, against about 2.25 expected by chance at 95% (1 - 0.95^45 = 0.90
   chance of at least one, treating them as independent, which they are not quite). The
-  table as a whole looks like no link anywhere.
+  table as a whole shows no link. (Added 23 Dec 2026: these intervals are cautious. When
+  whole years of CMORPH rain were shuffled in the three Sahel areas, 2 to 4% of them
+  excluded zero, not 5%, so chance would give about 1 or 2.)
+- **No link found is not proof of no link** (added 23 Dec 2026). The this-season ranges
+  still allow drier seasons to raise the chance of fighting in a cell by 17 to 87% per
+  step in rain z, depending on area and record. Published average effects (2.5 to 14%) fit
+  inside every one. What is ruled out is a large effect.
 - One detail differs from the wording: the amendment said seasons 1999 to 2024 "so all
   three exist". The Euphrates area's season-years run 1999 to 2025, so its first usable
   season is 2000; the other four areas use 1999 to 2024 exactly.

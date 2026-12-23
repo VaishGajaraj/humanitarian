@@ -23,7 +23,12 @@ the land in each square (`area_share_below_minimum`), averaged over the quarters
 **Five Pacific states got no free radar at all, in any quarter since 2019, or nearly so:**
 the Marshall Islands (a Compact state that recognises Taiwan), Tuvalu (recognises Taiwan),
 Nauru, Niue and the Cook Islands. The archive holds no Sentinel-1 scene over them in 30 to
-31 of 31 quarters. [confirmed for this archive]
+31 of 31 quarters. [confirmed for this archive] This is not an effect of small islands and
+big squares. A search of wide boxes around each country, in every imaging mode, found the
+same: no picture of Nauru or Niue at all, and none that shows Tuvalu's islands. The
+Marshall Islands got one pass, in early 2024, over about a third of the land. In the last
+quarter of 2026, after this ledger ends, the first few scenes near Tuvalu and the Cook
+Islands appeared, but each covered 2% of the land or less. (Checked 23 December 2026.)
 
 **US territories and Compact states went dark when Sentinel-1B failed.** [confirmed for this archive]
 
