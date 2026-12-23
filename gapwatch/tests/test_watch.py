@@ -31,3 +31,12 @@ def test_quarters_are_ordered_by_year_then_quarter():
 def test_write_says_when_nothing_changed(tmp_path):
     md = watch.write([], tmp_path, "note")
     assert "No watched place" in md.read_text()
+
+
+def test_a_place_whose_search_failed_is_named_not_hidden(tmp_path):
+    import json
+    (tmp_path / "provenance.json").write_text(json.dumps({"meta": {"search_failed": ["TWN"], "skipped_no_outline": ["XXX"]}}))
+    missing = watch.left_out(tmp_path)
+    assert missing == ["TWN", "XXX"]
+    text = watch.write([], tmp_path, "note", missing).read_text()
+    assert "Not checked this time" in text and "TWN" in text
