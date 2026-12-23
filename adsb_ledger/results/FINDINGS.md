@@ -21,13 +21,18 @@ Copernicus countries are the EU 27, Norway and Iceland. EASA is the European Uni
 Safety Agency, which names regions where GPS jamming is common. A "p" value is the chance
 of a result this strong if there were no real effect.
 
-## K. Crisis countries are almost never measurable (confirmed)
+## K. Crisis countries are rarely measurable (confirmed)
 
 Across the 36 INFORM High and Very High countries, between 7% and 15% of the land that
 aircraft were seen or inferred to fly over was measurable in each quarter (area-weighted).
 In the Copernicus countries it was 84% to 93%. The median crisis country-quarter had 2% of
-its flown land measurable, and 282 of 323 were below half. Pre-registered test H1:
-supported.
+its flown land measurable, against 100% for the median Copernicus country-quarter, and 282
+of 323 were below half. Pre-registered test H1: supported.
+
+Of the 41 crisis country-quarters at half or more, 21 are Lebanon and the Palestinian
+territories, which only read as measurable because they share squares with their
+neighbours (below). Without those two, the median is 0.2% and 279 of 299 are below half
+(checked 23 December 2026).
 
 The pooled 7% to 15% range is the weakest of these figures. The number of crisis countries
 with any flown land in a quarter ranged from 15 to 35 (19 in 2024 Q1, the 7% quarter), so
@@ -53,7 +58,7 @@ does not mean "no interference".
 Pre-registered test H2 (every Copernicus country-quarter at 0.90 or more) failed: 66 of
 345 country-quarters fell short. Finland and Sweden were short in all 12 quarters, Norway
 and Iceland in 9 (Norway's land here includes Svalbard), Greece and Latvia in 5, the
-rest in fewer. Malta was 0% in 2024 Q1 and fully measurable by late 2025, because
+rest in fewer. Malta was 0% in 2024 Q1 and fully measurable from 2024 Q2, probably because
 adsb.lol's network grew.
 
 ## M. Where it can hear, the low-integrity signal points where EASA says (exploratory)
@@ -62,7 +67,10 @@ Not pre-registered. Countries were ranked by the share of airborne ADS-B positio
 reporting low GPS integrity (NIC below 7), in measurable squares only. 12 of the top 15 in
 2024, 10 of 15 in 2025 and 8 of 15 in 2026 sit in the regions EASA's bulletin of 3 July
 2026 names (south and eastern Mediterranean, Black Sea, Middle East, Baltic Sea, Arctic).
-About a third of all ranked countries sit there. Recounted on 17 December 2026 with ground
+About a third of all ranked countries sit there, so chance alone would give about 5 of 15:
+2024 is well above that, 2026 only a little. Neighbours that share squares (Lebanon,
+Syria, Israel, Jordan and the Palestinian territories in 2024) are not separate evidence.
+Recounted on 17 December 2026 with ground
 positions left out and Northern Cyprus added to the Mediterranean list; the first count
 gave 13, 8 and 8. High scorers outside the named regions are Belarus and Myanmar in every
 year, Nepal, Pakistan and Azerbaijan in 2026, and Switzerland, the Netherlands and Czechia
@@ -79,8 +87,9 @@ system's minimum. Sudan, Chad, Libya and South Sudan were dark to both in every 
 from 2024 Q1 to 2025 Q1, and Colombia in 2024 Q1 and Q2. All 22 radar-dark
 country-quarters were also dark to flight tracking. But flight tracking alone was dark in
 370 of the 396 crisis country-quarters, so the overlap itself is expected. What it adds is
-the list: for five quarters, the two largest open, free views of Sudan, Chad, Libya and
-South Sudan from above were both missing at once. Paid views existed.
+the list: for five quarters, free radar and open flight tracking were both missing over
+Sudan, Chad, Libya and South Sudan at once. Other views existed: free camera satellites on
+clear days, and paid imagery.
 
 ## O. Jamming trims open flight tracking at the edges; the pre-registered test was not supported
 
@@ -93,7 +102,9 @@ airborne positions had low integrity ("jammed"), against days when at most 2% di
 the test's rule, a median drop of at least two points, fails. More squares dip than rise
 (142 against 108; permutation p 0.002, which here measures that tilt, not its size;
 rechecked 19 Dec 2026 on the 35 days downloaded again: no float noise, the median is a
-real -0.0000015, and the p stands).
+real -0.0000015, and the p stands). The p treats every square as separate evidence. In
+fact neighbouring squares share the same few jammed days and the same aircraft, so the
+true p is larger (note added 23 Dec 2026).
 
 The dips are concentrated. A quarter of squares lose 5 points of heard share or more on
 jammed days and a tenth lose 12 or more; the mean is -3.2 points. Inside EASA's named
@@ -108,9 +119,10 @@ busiest such days moves the mean to -2.1 points. Second, gap paths can run thous
 kilometres, so a square's unheard slots can come from silence elsewhere. Third, the entry
 rule needs 200 judged positions, so 324 square-days with traffic but too few positions
 were left out, 255 of them with under 90% heard: the days jamming may have silenced most
-never entered. So this shows that jamming costs open tracking some coverage where EASA
-says it is strong. It cannot rule out open tracking going blind exactly where jamming is
-worst.
+never entered. So the dips are what we would expect if jamming cost open tracking some
+coverage where EASA says it is strong, but the test that could have shown it failed, and
+the split by region was only described. Nor can it rule out open tracking going blind
+exactly where jamming is worst.
 
 ## P. Judged from the neighbours, jamming still does not silence the typical square
 
@@ -176,6 +188,12 @@ EASA warns of interference. O can be cited with that caveat and this check besid
 - Squares are 1 degree. A small country shares its square's status with its neighbours
   (Liechtenstein inherits from Switzerland and Austria; Lebanon and the Palestinian
   territories from Israel and Cyprus).
+- The p-values in findings O, P and Q shuffle each square's days on their own, as if squares
+  were independent. Neighbours share days, receivers and aircraft, so a small p there
+  overstates the evidence. No verdict depends on it: each test failed on the size of the
+  effect.
+- "Jammed" is a label for a day when 10% or more of a square's positions had low
+  integrity. One plane with a faulty unit can cause that in a quiet square.
 - Unheard is not only unheard. An aircraft that loses GPS stops reporting a usable
   position, so heavy jamming can itself make a square look unmeasurable. Low measurability
   near known jamming areas may be partly interference, not missing receivers.

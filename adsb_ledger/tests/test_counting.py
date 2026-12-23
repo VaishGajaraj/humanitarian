@@ -127,3 +127,43 @@ def test_jamming_gaps_units_need_an_hour_of_cruise(tmp_path):
     assert list(u) == [(0, 0)]
     assert [(j, s, n) for j, _, s, n in u[(0, 0)]] == [(True, 7200, 4)]
     assert abs(u[(0, 0)][0][1] - jamming_gaps.log2_rate(7200, 4)) < 1e-12
+
+
+def test_release_urls_does_not_read_a_network_fault_as_a_missing_part(monkeypatch):
+    # A split day whose second part times out once must still list both parts, and a fault
+    # that lasts must stop the run instead of leaving a part out.
+    import urllib.error
+
+    import day_cells
+    import pytest
+
+    class Reply:
+        headers = {"Content-Length": "100"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    faults = {"n": 1}
+
+    def urlopen(req, timeout):
+        url = req.full_url
+        if "-prod-" in url and url.endswith(".tar.aa"):
+            return Reply()
+        if "-prod-" in url and url.endswith(".tar.ab"):
+            if faults["n"] > 0:
+                faults["n"] -= 1
+                raise TimeoutError("slow")
+            return Reply()
+        raise urllib.error.HTTPError(url, 404, "not found", None, None)
+
+    monkeypatch.setattr(day_cells.urllib.request, "urlopen", urlopen)
+    if hasattr(day_cells, "time"):
+        monkeypatch.setattr(day_cells.time, "sleep", lambda s: None)
+    _, urls = day_cells.release_urls("2026.11.15")
+    assert [u[-3:] for u in urls] == [".aa", ".ab"]
+    faults["n"] = 99
+    with pytest.raises(TimeoutError):
+        day_cells.release_urls("2026.11.15")

@@ -10,6 +10,40 @@ radio, with a trust score (NIC) that drops when GPS is jammed. "H5", "finding O"
 similar names refer to the tests and findings in `results/FINDINGS.md`. A p-value is the
 chance of a result this strong if there were no real effect.
 
+## 23 December 2026: fresh re-review
+
+Every script read line by line and every headline figure recomputed with new code that
+does not use this folder's helpers. The access ledger now has its own log,
+[`../access_ledger/VALIDATION.md`](../access_ledger/VALIDATION.md).
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| K, headline (H1) | Recomputed from `ledger.csv`: median 2.3%, printed as 2%; 282 of 323 below half; 7.1% to 14.7% pooled, 84.1% to 93.1% in the Copernicus countries | Holds. Wording corrected (below) |
+| K, the counting itself | One sample day (15 January 2024, 1.5 GB) downloaded and all 41,095 aircraft traces recounted by a second program: 0 of 810,116 square counts differed. Country totals from that day fit inside the 2024 Q1 row for all 242 countries, and give the same 19 crisis countries with flown land | Holds for that day. The other 34 days were not downloaded |
+| L (H2) | 66 of 345 short; Finland and Sweden 12, Norway and Iceland 9, Greece and Latvia 5 | Holds. Malta corrected: fully measurable from 2024 Q2, not "by late 2025" |
+| M | 12, 10 and 8 of the top 15, against about 5 expected by chance | Holds, with that comparison added |
+| N | 22 radar-dark country-quarters, all 22 also flight-dark; 370 of 396 flight-dark | Holds. "The two largest open, free views" corrected: free camera satellites also saw these countries |
+| O, P, Q (H3 to H5) | Code read. The day counts are not stored in the repository and 35 days are too much to download here | Not rerun. O's wording corrected (below) |
+
+What changed in the words:
+
+- **Like with like.** The site compared the *median* crisis country-quarter (2%) with a
+  *pooled* figure for the Copernicus countries (84% to 93%). The matching median there is
+  100%, and it now says so. The pooled pair is 7% to 15% against 84% to 93%.
+- **"Almost never" is now "rarely".** 41 of 323 crisis country-quarters are at half or more.
+  21 of those are Lebanon and the Palestinian territories, which borrow their neighbours'
+  squares.
+- **O said the test "shows that jamming costs open tracking some coverage".** The test
+  failed and the split by region was only described, so it now says the dips are what such
+  a cost would look like.
+- **The p-values in O, P and Q** treat neighbouring squares as separate evidence, which
+  they are not. Stated in the Limits. No verdict depends on it.
+
+One bug fixed, with no effect on published numbers: `day_cells.release_urls` read any
+network fault as "this file is not in the archive". A time-out could have dropped part of a
+split day or picked the smaller copy without saying so. Only a 404 now means missing
+(test: `test_release_urls_does_not_read_a_network_fault_as_a_missing_part`).
+
 ## 19 December 2026, reruns on the archive downloaded again
 
 All 35 sample days were downloaded again from adsb.lol's public archive and recounted,
