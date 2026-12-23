@@ -3,8 +3,9 @@
 This test asked whether free radar from satellites can show how much farmland in
 Darfur, Sudan, was planted in a season, as an early warning of famine. The signal
 tested is how much the radar echo from cropland varies over the growing season. It
-passed its pre-set mark by the smallest margin, but land that nobody sows moved the
-same way, so the signal tracks the weather, not planting.
+passed its pre-set mark by the smallest margin. But land the map marks as grass, shrub or
+bare ground moved the same way, so the signal mostly follows the season's weather and
+cannot show planting.
 
 Run 16 December 2026, with settings fixed in amendment 1 of
 [`../../docs/preregistration.md`](../../docs/preregistration.md) before any radar was
@@ -106,6 +107,14 @@ thousand hectares of sorghum and millet).
 
 ## Limits
 
+- **"Unsown" is what the map says, not what anyone checked** (added 23 December 2026).
+  The same map misses many small fields, as the next line says, so some of the land called
+  unsown here may have been sown. That could make it move with the fields for a reason
+  other than weather. FAO's report calls the 2020 rains "exceptionally abundant", which
+  fits the weather reading but does not prove it.
+- Seven of ten is weak evidence by itself: ten coin flips give seven or more matches 17%
+  of the time. Four of the ten (three misses and one match) rest on radar changes of 0.03
+  or less.
 - WorldCover 2020 is a single-year map and misses many small rain-fed fields in the
   Sahel; North Darfur reached only 31 squares in 3,000 draws.
 - FAO reports harvested, not planted, area.
