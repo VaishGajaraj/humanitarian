@@ -24,6 +24,7 @@ from .graph import Graph, digest
 SOURCE_ALIASES: dict[str, list[str]] = {
     "PERSIANN-CDR and CMORPH-CDR (NOAA)": ["noaa-persiann-cdr", "noaa-cmorph-cdr"],
     "GHCN-Daily (NOAA NCEI)": ["noaa-ghcn-daily"],
+    "VIIRS active fire files (NOAA, on AWS)": ["noaa-viirs-efire"],
     "UCDP Georeferenced Event Dataset 26.1": ["ucdp-ged-26.1"],
     "Sentinel-1 on Microsoft Planetary Computer": ["mpc-sentinel-1-grd"],
     "Microsoft Planetary Computer, Sentinel-1 GRD catalogue": ["mpc-sentinel-1-grd"],
@@ -47,6 +48,7 @@ CATALOGUES: dict[str, tuple[str, str]] = {
     "noaa-persiann-cdr": ("PERSIANN-CDR daily precipitation", "NOAA"),
     "noaa-cmorph-cdr": ("CMORPH-CDR daily precipitation", "NOAA"),
     "noaa-ghcn-daily": ("GHCN-Daily station records", "NOAA NCEI"),
+    "noaa-viirs-efire": ("VIIRS Enterprise Active Fire v1r2 on AWS", "NOAA"),
     "ucdp-ged-26.1": ("UCDP Georeferenced Event Dataset 26.1", "Uppsala Conflict Data Program"),
     "mpc-sentinel-1-grd": ("Sentinel-1 GRD catalogue on Microsoft Planetary Computer", "Microsoft; data from ESA Copernicus"),
     "mpc-sentinel-2-l2a": ("Sentinel-2 catalogue on Microsoft Planetary Computer", "Microsoft; data from ESA Copernicus"),

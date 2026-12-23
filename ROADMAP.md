@@ -49,8 +49,8 @@ Where it and the older lists below differ, this ranking wins.
 6. **Sudan fire-record bias** (direction 1) and H7a. H7a ran 19 Dec and fails (vegetation
    does not explain the reversal); the 2003-04 State Department list gave a likely
    test that does not depend on fire data: MODIS holds 25% of confirmed burnings
-   (amendment 8). Next: rain on scene dates (CHIRPS) as the reversal's remaining
-   candidate; direction 1 for 2024.
+   (amendment 8). The reversal is explained (23 Dec): it follows when each year's rains
+   came, not the villages. Next: direction 1 for 2024.
 7. **Flight ledger retargeted**: stop the silencing line after three nulls (O, P, Q);
    radio occultation where flight data is deaf; allied hotspots.
 8. **Access ledger as a maintained dataset**, Indo-Pacific rules and direction 13 added.
@@ -130,7 +130,7 @@ ranks thirteen directions under "Next directions from the literature" below.
 - **Did the fire satellites see the fire? (done, 17 Dec).** Pre-registered
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product
   (a satellite sensor that flags heat from fires): 56 to 57% of the 55 confirmed burned
-  villages had a flag within 1 km, against 10 to 12% of discs 5 km away and of the same
+  villages had a flag within 1 km, against 7 to 12% of discs 5 km away and of the same
   places a year later. The misses were seen clear hundreds of times, so cloud does not
   explain them (`sudan_radar/docs/fire_flags.md`). The sites were partly found with
   VIIRS, and Yale's own per-village checks match these flags exactly (16 of 55 had no
@@ -248,10 +248,10 @@ published work doing it; that is a claim about my search, so it is labelled like
 - **Status (16 December 2026).** First real test done (`planted_area/results/h2/`). On
   Sentinel-1 over the five Darfur states, 2019 to 2021, NISAR's season-variation signal
   matched the direction of FAO's harvest change in 7 of 10 state-years, the registered
-  pass mark. But a rule that knows only the year gets 9 of 10, and unsown land in the
-  same squares moved the same way in all 10. Correcting for unsown land leaves
-  differences the size of the noise. So this signal measures Darfur's season, not its
-  sowing. Also found: FAO's 2019 and 2020 mission reports disagree on Darfur's 2019/20
+  pass mark. But a rule that knows only the year gets 9 of 10, and land mapped as
+  grass, shrub or bare ground in the same squares moved the same way in all 10. Correcting for unsown land leaves
+  differences the size of the noise. So this signal mostly follows Darfur's season and
+  cannot show sowing. Also found: FAO's 2019 and 2020 mission reports disagree on Darfur's 2019/20
   area by up to a third. The sowing coherence dip (for Kordofan's tractor-farmed
   schemes) is still untested and needs complex radar pairs. Next, if this avenue
   continues: a signal a hand-sown field has and grass lacks, for example late-season
@@ -635,6 +635,13 @@ machines.
    - State (22 Dec): H9 ran and fails. 2024 was wetter than 2021 at the image dates, but
      matching pairs on rain gives AUC 0.23 (0.10 to 0.37). Rain, vegetation and village
      size together do not explain the reversal. Left: what happens to emptied land.
+   - State (23 Dec): explained, and the line above is withdrawn. Looked at date by date,
+     the ground darkens in June and brightens by 3 to 5 dB when the rains arrive in late
+     July. How many images fall on each side of that jump sets the score: two years with
+     no burning swing from AUC 0.96 to 0.17 when one more image is let in. H9 could not
+     test rain, because 2024 was the wetter year in 38 of 39 pairs. The radar test still
+     failed; the reversal says nothing about burned villages. See the 23 December entry in
+     `sudan_radar/docs/critique.md`.
 
 4. **Was the radar dark chosen or lost? Plan against archive.** (gapwatch; unparks 2c)
    - Question: for 2022 Q1 to 2025 Q1, how much dark land was never in ESA's published

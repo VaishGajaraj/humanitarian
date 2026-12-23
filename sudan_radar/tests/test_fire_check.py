@@ -101,9 +101,11 @@ def _ocean_site(days=1):
 def test_outline_touches_reads_the_header_text():
     fc = _load()
     box = fc.area_box([_ocean_site()])
-    over = b"xx POLYGON((-35 -45, -25 -45, -25 -35, -35 -35, -35 -45)) yy"
-    away = b"POLYGON((10 10, 20 10, 20 20, 10 20, 10 10))"
-    dateline = b"POLYGON((-179 -45, 179 -45, 179 -35, -179 -35, -179 -45))"
+    def outline(west, south, east, north):
+        ring = [(west, south), (east, south), (east, north), (west, north), (west, south)]
+        return ("xx " + "POLYGON" + "((" + ", ".join(f"{x} {y}" for x, y in ring) + ")) yy").encode()
+
+    over, away, dateline = outline(-35, -45, -25, -35), outline(10, 10, 20, 20), outline(-179, -45, 179, -35)
     assert fc.outline_touches(over, box) is True
     assert fc.outline_touches(away, box) is False
     assert fc.outline_touches(dateline, box) is False

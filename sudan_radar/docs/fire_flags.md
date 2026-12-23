@@ -9,19 +9,26 @@ Administration.
 
 The test was fixed in `preregistration_fire.md` and merged before any fire data for the
 sites was read. This page reports what `scripts/fire_check.py summary` printed, and
-nothing per site.
+nothing per site. The flag counts were recounted on 23 December 2026 from the public
+archive with outlines rebuilt from Yale's report. Every count came out the same
+(`../results/fire/totals.csv`, and `../VALIDATION.md` for how).
 
 ## Headline
 
 **About half of the confirmed burned villages carried a VIIRS fire flag within 1 km
-during their window, and the misses were not caused by cloud** [confirmed for this
-product and these 55 villages]. In North Darfur, 23 of the 41 villages Yale HRL confirmed
+during their window, and cloud does not explain the misses: the ground was clear on most
+passes** [confirmed for this product and these 55 villages]. In North Darfur, 23 of the 41 villages Yale HRL confirmed
 burned between 31 March and 12 June 2024 had a flag (56%), against 18 of 164 discs of the
 same size 5 km away (11%) and 4 of the same 41 places over the same weeks of 2025 (10%).
 For the 14 Kutum villages burned 2 to 12 October 2024, 8 had a flag (57%), against 7 of 56
 shifted discs (12%) and 1 of 14 a year later (7%). The burned villages beat the shifted
 discs in both sets (one-sided Fisher exact test, which gives the chance that a gap this
 large is luck: p < 0.001 for North Darfur, p = 0.001 for Kutum).
+
+The Fisher test treats every disc as separate. The four shifted discs belong to one
+village, and villages lie close together, so a second check asked how often a random pick
+of one disc out of each village's five would do as well: fewer than 1 in 10,000 tries for
+North Darfur and about 2 in 1,000 for Kutum [exploratory, 23 December].
 
 My prediction before looking was that fewer than half would carry a flag. That was wrong:
 slightly more than half did.
@@ -77,7 +84,9 @@ yes or no (9 of 14 yes). Set against this run's flags, pooled over the 55 villag
   where Yale's check had already found a detection. The 8 that Yale's check found and
   this run did not fit the difference in reach (2 km against 1 km, and FIRMS, NASA's
   Fire Information for Resource Management System, keeps low confidence detections)
-  [likely].
+  [likely]. Checked on 23 December: at a 2 km reach NOAA's product flags about half
+  of those 8, and Yale's detection for one of them is dated the day after this run's
+  window ends.
 - So this run adds no burned village that the source's own fire check had missed. What
   it adds is the comparison: the shifted discs and the year-later weeks, which show that
   a flag within 1 km is about five times as common at a burned village as nearby.
@@ -117,7 +126,7 @@ names burned communities with positions [confirmed for the reports read]:
   (Yale's "Kill Box" report gives no positions; the Sudan Witness map from the Centre for
   Information Resilience (CIR) uses NASA fire data).
 - So the one honest number from these lists is the floor already given: at least 29% of
-  confirmed burnings (16 of 55) left no detection in NASA's data within 2 km. A truly
+  confirmed burnings (16 of 55) left no detection in Yale's check of NASA's data. A truly
   independent test needs burnings found from imagery or ground reports alone; I have
   not found such a list in the open.
 
@@ -130,9 +139,11 @@ Department's 2003-04 Darfur list), MODIS flagged 25% of 1,484 confirmed burnings
 Not pre-registered. `scripts/fire_modis.py` runs the same discs through NASA's MODIS
 (Moderate Resolution Imaging Spectroradiometer) daily fire mask: MOD14A1 from the Terra
 satellite and MYD14A1 from Aqua, collection 6.1, read from Microsoft's Planetary
-Computer. MODIS matters because it is the only open fire record that reaches back to
-2000, so it is what anyone checking older burnings, such as Darfur in 2003 and 2004,
-would lean on.
+Computer. MODIS matters because it is the main open fire record that reaches back to
+2000, so it is what most people checking older burnings, such as Darfur in 2003 and 2004,
+would lean on. (Corrected 23 December: this page said "the only" record. The European
+Space Agency's [World Fire Atlas](https://due.esrin.esa.int/page_wfa.php), night fires
+from 1995 to 2012, is also open. It has not been tested here.)
 
 **MODIS flagged 5 of the 55 confirmed burned villages within 1 km, about one in eleven,
 against 31 for the NOAA VIIRS product, and it never flagged a village that VIIRS missed.**
@@ -158,8 +169,9 @@ against 31 for the NOAA VIIRS product, and it never flagged a village that VIIRS
   own archive has the gap is unverified]
 - 128 eight-day items read, none failed.
 
-The practical reading: a check of older burnings against MODIS would see roughly one in
-ten of them. "No MODIS fire" for a village in 2003 or 2004 says almost nothing. Totals
+The practical reading: "no MODIS fire" at a village says little about whether it burned.
+(This page first said a check of older burnings would see roughly one in ten. Tested on
+the 2003-04 list two days later, MODIS saw about one in four; see the follow-up above.) Totals
 only; the village outlines stay in `local/`.
 
 Rerun: `python3 sudan_radar/scripts/fire_modis.py scan --out sudan_radar/local/fire_modis`,
@@ -175,11 +187,14 @@ cross-checks).
   flag came from the attack rather than a cooking fire, a field burn or a neighbouring
   village. The shifted discs and the 2025 weeks say how often that happens by chance
   (about one in ten over a window of this length).
+- The shifted discs are mostly open land, and by 2025 many of the villages were empty.
+  So part of the gap could be that lived-in villages have more fires of every kind.
 - 2025 was also a war year in North Darfur, so the comparison year is not a quiet year.
 - For a monitor, the practical reading is that a missing fire flag says little about
   whether a village burned. How often it is missing depends on the product and the
   distance allowed: 43 to 44% of these burnings had no NOAA flag within 1 km, and 29%
-  had no detection in Yale's own check (NASA's data, within 2 km). Both are floors,
+  had no detection in Yale's own check of NASA's data (within 2 km for North Darfur; the
+  Kutum report gives no distance). Both are floors,
   since these sets were partly found with fire flags (see the section above). The
   missed villages were seen clear hundreds of times.
 - *Corrected 17 December (retrospective).* An earlier version of the editorial plan
@@ -187,5 +202,7 @@ cross-checks).
   product at a 2 km reach, which missed 29% of these villages, not close to half; the
   43 to 44% belongs to NOAA's product at 1 km.
 
-Rerun: `python3 sudan_radar/scripts/fire_check.py scan` (needs the private footprints in
-`sudan_radar/local/`), then `summary`.
+Rerun: `python3 sudan_radar/scripts/build_aois.py` rebuilds the private footprints in
+`sudan_radar/local/` from Yale's public report. Then `fire_check.py fires` and
+`fire_check.py totals --write sudan_radar/results/fire` recount the flags in under an
+hour. `scan` and `summary` also count clear and cloudy looks, and take many hours.

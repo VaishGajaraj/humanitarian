@@ -6,18 +6,27 @@
   "title": "Free radar could not tell whether Darfur's fields were planted",
   "question": "Can free radar from satellites show whether farmers in Darfur planted their fields, as an early warning of famine?",
   "finding": {
-    "text": "Not with this signal. From 2019 to 2021, the radar signal moved the same way as each Darfur state's harvest in 7 of 10 state-years, just reaching the pass mark set in advance. But land that nobody sows moved the same way in all 10, so the signal tracks the season's weather, not planting.",
-    "short": "The radar signal matched the harvest's direction in 7 of 10 state-years, but unsown land moved the same way in all 10: it tracks weather, not planting.",
+    "text": "Not with this signal. From 2019 to 2021, the radar signal moved the same way as each Darfur state's harvest in 7 of 10 state-years, just reaching the pass mark set in advance. But nearby land mapped as grass, shrub or bare ground moved the same way as the fields in all 10. So the signal mostly follows the season's weather and cannot show planting.",
+    "short": "The radar signal matched the harvest's direction in 7 of 10 state-years, but nearby grass, shrub and bare ground moved with the fields in all 10: it mostly follows the weather.",
     "label": "confirmed",
     "scope": "for the five Darfur states, 2019 to 2021",
     "from": "planted_area/results/h2/RESULT.md"
   },
-  "checked": "2026-12-19",
+  "notices": [
+    {
+      "kind": "corrected",
+      "date": "2026-12-23",
+      "from": "planted_area/VALIDATION.md",
+      "text": "This page said nobody sows the comparison land. That is only what the land map says, and the map misses many small fields. The figures did not change."
+    }
+  ],
+  "checked": "2026-12-23",
   "caveats": [
     "The signal tested is how much the radar echo from farmland changes over the growing season. It comes from Europe's free Sentinel-1 radar satellite, which sees through rainy-season cloud.",
     "The yardstick is FAO's harvest figures. FAO is the UN's Food and Agriculture Organization. It reports land harvested, not land planted, and two of its reports give different Darfur figures for 2019.",
     "A rule that only knew the year (harvests up in 2020, down in 2021) would score 9 of 10, better than the radar.",
-    "The check on land nobody sows was added after seeing the first results, so it was not set in advance. Resampling the map squares 2,000 times showed the small gap left between fields and unsown land is mostly noise.",
+    "The comparison land is what the map marks as grass, shrub or bare ground. The map misses many small fields, so some of it may have been sown.",
+    "The check on the comparison land was added after seeing the first results, so it was not set in advance. Resampling the map squares 2,000 times showed the small gap left between fields and that land is mostly noise.",
     "Only totals by state and season are published. No field locations."
   ],
   "datasets": [
@@ -43,9 +52,9 @@
         "keep": ["State"],
         "columns": {
           "crop_2020": "into 2020|Fields",
-          "unsown_2020": "into 2020|Land nobody sows",
+          "unsown_2020": "into 2020|Grass, shrub, bare ground",
           "crop_2021": "into 2021|Fields",
-          "unsown_2021": "into 2021|Land nobody sows"
+          "unsown_2021": "into 2021|Grass, shrub, bare ground"
         },
         "name": "key",
         "value": "change"
@@ -73,8 +82,8 @@
       "category_label": "State and season",
       "group_label": "Land",
       "value_label": "Change in the radar signal",
-      "title": "Fields and land nobody sows moved together",
-      "caption": "Each pair of bars is one Darfur state in one season: the change in the radar signal over fields, then over nearby land nobody sows. Bars to the left are falls. The two move the same way every time."
+      "title": "Fields and the land around them moved together",
+      "caption": "Each pair of bars is one Darfur state in one season: the change in the radar signal over fields, then over nearby grass, shrub and bare ground. Bars to the left are falls. The two move the same way every time. This is a second run that lost one map square in North Darfur, so its first bar differs a little from the table below."
     }
   ],
   "tables": [

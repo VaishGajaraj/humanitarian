@@ -517,3 +517,86 @@ less. [likely: one rain record, coarse five-day blocks] With vegetation (H7a) an
 (H9) both ruled out, and size explaining only part (H7b), the most direct reading left
 is the exploratory one: the emptied villages are the most reversed, so what happens to
 the ground after people leave may matter more than the burning itself.
+
+## 23 December 2026: the "reversal" comes from which image dates are averaged, and rain is not ruled out
+
+A fresh re-review rebuilt the outlines from Yale's public appendix, fetched the 2,242
+image clips again and scored them twice, once with this repo's code and once with code
+written from scratch. The pre-registered numbers hold: 0.203 against 2021 and 0.272 against
+2020 (from scratch: 0.202 and 0.274), 39 sites in each class, none above the threshold.
+Resampling whole pairs, or groups of villages within 5 km of each other (15 groups),
+keeps the interval below 0.5 (0.12 to 0.29, and 0.10 to 0.38).
+
+What does not hold is how this log came to read those numbers. The change score compares
+the average of all "before" images with the average of all "after" images. It had never
+been looked at date by date. `scripts/date_by_date.py` does that. Each figure is the
+median change from the same place's January to March images [exploratory: chosen after
+seeing the results]:
+
+| Image date | Village (dB) | Land around it (dB) |
+|---|---|---|
+| 24 June 2024 | -1.5 | -1.5 |
+| 6 July 2024 | -1.3 | -1.3 |
+| 18 July 2024 | -1.3 | -0.5 |
+| 30 July 2024 | +1.9 | +2.1 |
+| 11 August 2024 | +3.3 | +4.0 |
+| 22 June 2021 | -0.2 | -0.9 |
+| 16 July 2021 | -0.7 | -1.4 |
+| 28 July 2021 | +3.4 | +3.2 |
+| 9 August 2021 | +3.9 | +4.4 |
+
+The whole area gets darker in June and early July, then about 3 to 5 dB brighter within one or
+two passes at the end of July, village and open land alike. That jump fits the rains
+wetting the ground and the grass coming up [likely]. In 2024 the "after" average mixes
+three dark images with two bright ones, so they cancel and the score reads "little
+change". In 2021 half of the "after" images are bright, so it reads "large change". The
+2020 images mostly stop before the jump.
+
+So the AUC depends on where the "after" images stop:
+
+| "After" images used | 2024 against 2021 | 2024 against 2020 | 2021 against 2020 (no burning in either) |
+|---|---|---|---|
+| up to 24 July | 0.71 | 0.88 | 0.96 |
+| up to 5 August | 0.71 | 0.54 | 0.17 |
+| all (as pre-registered) | 0.20 | 0.27 | 0.66 |
+
+Two years with no reported burning swing from 0.96 to 0.17 when one more image is let in. A
+score that does that measures when each year's rains came, not whether a village burned.
+
+**What changes.**
+
+1. *The test's verdict stays.* It failed: scored this way, Sentinel-1 did not pick out
+   burned villages [confirmed]. An AUC of 0.71 or 0.88 in the table above is not a
+   detection either, since two unburned years score higher still.
+2. *"Burned villages changed less" is withdrawn as a finding about villages.* It is true
+   of the score, but the cause is which dates were averaged. The first-run entry above
+   said as much ("cannot be put down to the burning"); the 18, 19 and 22 December entries
+   drifted away from it.
+3. *H9 failed its mark, but "Rain is not why burned villages changed less" is withdrawn.*
+   The test could not answer that. In 38 of 39 pairs the 2024 site had the wetter "after"
+   images, so keeping the closest half still compared wetter with drier nearly every
+   time: there were almost no pairs matched on rain to keep. It also reduced rain to
+   one average over the "after" images, which is the same averaging that hides the jump.
+   What H9 does show is that the simple idea written down beforehand, that the 2021
+   "after" ground was wetter, is wrong: 2024's was.
+4. *H7a's "vegetation does not explain the reversal" is softened.* Matching moved the AUC
+   from 0.21 to 0.34, against a mark of 0.35, on 19 pairs with an interval of 0.19 to
+   0.47. That is a fail as registered, and not evidence that greening plays no part.
+5. *H7b (size) stands as registered*, with the same warning: a larger village may
+   follow the season's swing less than open land does [unverified].
+6. *The "emptied villages" reading is withdrawn.* The 28 villages with no visible life
+   afterwards are more reversed than the rest (0.17 against 0.31), and that split was
+   reproduced. But the same split shows up between 2021 and 2020, when nobody had burned
+   them (0.71 against 0.58, computed from scratch). The two sets of places behave differently in any year.
+
+**Was the control design sound?** Using the same ground in an earlier year removes
+differences between places, and leaves in every difference between years. With one burned
+year and one control year at a time, "burned" and "2024" are the same thing, so no
+statistic can pull them apart. The land around each village on the same date is the
+better control here, and the test that used it (amendment 5) also failed. Pairs were
+treated correctly in H7a and H9 (whole pairs resampled); `window_check.py` resamples the
+two groups separately, which changes the interval little (0.11 to 0.31).
+
+**For the next test.** Fix the image dates by the season's own state (before the first
+rains), compare with land around on the same date, and use at least two burned years or
+a set of unburned villages from the same year.
