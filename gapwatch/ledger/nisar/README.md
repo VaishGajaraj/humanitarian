@@ -10,14 +10,13 @@ on the crisis watchlist, how much of each country got at least three NISAR looks
 ## What it shows
 
 **From July to September 2026, NISAR looked at every one of the 36 crisis countries
-almost everywhere.** No country had more than 0.2% of its land below three looks. Sudan
-had 143 passes, Chad 104, South Sudan 102, the Democratic Republic of the Congo 220.
+almost everywhere.** No country had more than 0.2% of its land below three looks.
 [confirmed in the ASF catalogue]
 
 | Quarter of 2026 | Land below three NISAR looks (36 countries, by grid cell) | Why |
 |---|---|---|
 | January to March | 84% | only a test subset was released (BETA products) |
-| April to June | 44% | public products start on 17 June |
+| April to June | 44% | the public release (20 July) holds pictures taken from 17 June on |
 | July to September | under 0.2% in every country | full public coverage, despite a two-week instrument gap |
 
 Sentinel-1 covered the same countries fully in the same quarter (`countries.csv` puts the
@@ -47,6 +46,13 @@ this work does not have yet.
 
 ## Limits
 
+- **The pass counts are not per country (corrected 23 December 2026).** The two `passes`
+  columns count every pass in the rectangle that was searched around the country, so they
+  include passes that only crossed a neighbour. An earlier version of this page said "Sudan
+  had 143 passes"; that is the rectangle's number and has been taken out. For Sentinel-1,
+  where the search could be rerun, the rectangle around Sudan held 167 passes from July to
+  September 2026 and 140 of them touched Sudan. The shares are not affected: they test each
+  grid square on its own.
 - These are catalogue entries. No image was downloaded or checked for quality.
 - A NISAR "pass" is grouped the same way as Sentinel-1's (day, satellite, track), but
   NISAR images are cut into pieces differently, so pass counts cannot be compared between
@@ -62,5 +68,5 @@ this work does not have yet.
 
 ## Files
 
-- `countries.csv`: country, quarter, NISAR share below three looks and passes, and
-  Sentinel-1's for the same quarter. Country-quarter rows only.
+- `countries.csv`: country, quarter, NISAR share below three looks and passes in the
+  search rectangle, and Sentinel-1's for the same quarter. Country-quarter rows only.

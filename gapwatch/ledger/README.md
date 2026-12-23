@@ -26,10 +26,20 @@ radar passes):
 | Eritrea | 2019 Q1 only | 33% | Early in the catalogue; likely a plan change, not checked. |
 
 Every long spell starts in 2022 Q1, the first quarter after the Sentinel-1B satellite
-failed on 23 December 2021. Each ends in 2025 Q1 or Q2, when data from the next satellite,
-Sentinel-1C, became open. 2022 Q1 is darker than the quarters after it nearly everywhere.
-The European Space Agency (ESA) appears to have rebalanced the remaining satellite
-Sentinel-1A's plan in spring 2022 (likely; not checked against ESA's plans).
+failed on 23 December 2021. Four of the five end with 2025 Q1; Colombia's ends earlier, in
+2024 Q2. Data from the next satellite, Sentinel-1C, opened on 26 March 2025, and by the
+following quarter all of them were under the 25% line.
+
+In 2022 Q1 some countries were much darker than in the quarters after it: Chad, the Central
+African Republic and Colombia here, and 15 of the 38 countries in both ledgers where the
+gap showed at all. 17 of the 38 did not change and 6 were lighter. (An earlier version said
+"nearly everywhere".) The likely reason is that the European Space Agency (ESA) was still
+reworking the plan of the one satellite left, Sentinel-1A. ESA's weekly status reports say
+a review was "on-going" in January and March 2022, to "fill some gaps" left by Sentinel-1B
+"to some extent", and by early May that the plan was still being adjusted
+([report 389](https://sentinels.copernicus.eu/documents/247904/4742744/Sentinel-1-Mission_Status_Report_389-Period-11-17_Jan_2022.pdf),
+[report 403](https://sentinels.copernicus.eu/documents/247904/4742744/Sentinel-1-Mission_Status_Report_403-Period-26_Apr-2_May_2022.pdf)).
+They name no countries. [likely]
 
 ## Spot checks in a second archive (NASA's ASF, every product type, raw included)
 
@@ -53,7 +63,11 @@ differ by at most 10 points (South Sudan 40% against 30%). [confirmed]
 
 - `ledger.csv`: one row per country and finished quarter: grid squares (0.25 degrees,
   about 28 km), median separate passes per square, share of squares below the minimum,
-  share with none, number of passes, satellites.
+  share with none, number of passes, satellites. The `passes` and `platforms` columns in the
+  committed file count the whole rectangle searched around a country, neighbours included,
+  so they run high (Sudan 2026 Q3: 167, of which 140 touched Sudan). Don't quote them as a
+  country's passes. Runs after 23 December 2026 count only passes that touch the country.
+  The shares and medians were never affected.
 - `spells.csv`: the runs above.
 - `provenance.json`: every catalogue search, without its search box.
 
