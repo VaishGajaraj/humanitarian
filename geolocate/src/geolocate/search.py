@@ -95,8 +95,11 @@ def search(masks: dict[str, np.ndarray], clues: list[str], grid: Grid, min_match
     """Candidate sites where every clue in `clues` is near.
 
     With `min_match`, a cell needs only that many of the clues, which allows for one
-    clue that was misread or is missing from the map.
+    clue that was misread or is missing from the map. At least one clue is needed: with
+    none, every cell would count as a match.
     """
+    if not clues:
+        raise ValueError("a search needs at least one clue")
     need = len(clues) if min_match is None else max(1, min(min_match, len(clues)))
     score = np.zeros(grid.size, dtype=int)
     for kind in clues:

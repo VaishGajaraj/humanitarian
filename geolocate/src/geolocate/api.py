@@ -27,6 +27,14 @@ from .search import Grid, near_masks, search, site_table
 from .textclues import parse
 
 
+def name_kind(name: str) -> str | None:
+    """The clue kind a numbered name belongs to ("School No. 42" -> "school"), else None.
+
+    A bare number matches far too much, so `named_geometries` finds a numbered name only
+    when it is told which kind of place to look among."""
+    return next((k for n, k in parse(name).names if n.isdigit() and k), None)
+
+
 @dataclass
 class OpenMap:
     bbox: BBox
@@ -42,10 +50,10 @@ class OpenMap:
         bbox = BBox(west, south, east, north)
         return cls(bbox, fetch_area(bbox, Path(cache)))
 
-    def geometries(self, kind: str | None = None, name: str | None = None, name_kind: str | None = None) -> np.ndarray:
+    def geometries(self, kind: str | None = None, name: str | None = None, kind_of_name: str | None = None) -> np.ndarray:
         """Features (local metres) of one clue kind, or matching one name."""
         if name is not None:
-            return named_geometries(self.tables, self.frame, name, name_kind)
+            return named_geometries(self.tables, self.frame, name, kind_of_name or name_kind(name))
         if kind not in ALL_KINDS:
             raise KeyError(f"unknown clue kind {kind!r}; see geolocate.ALL_KINDS")
         if kind not in self._kinds:
@@ -75,8 +83,7 @@ class OpenMap:
         """Candidate sites (lon, lat, area) where the clues occur together, smallest first."""
         geoms = {k: self.geometries(k) for k in kinds}
         for n in names:
-            numbered = [k for nm, k in parse(n).names if nm.isdigit() and k]
-            geoms[f"name:{n}"] = self.geometries(name=n, name_kind=numbered[0] if numbered else None)
+            geoms[f"name:{n}"] = self.geometries(name=n)
         b = self.bbox
         grid = Grid.over(self.frame, b.west, b.south, b.east, b.north, cell)
         result = search(near_masks(geoms, grid, radius), list(geoms), grid, min_match)

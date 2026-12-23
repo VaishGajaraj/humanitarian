@@ -102,8 +102,8 @@ pass on 17 December read 212 sources against our findings
 (`research/2026-12-17-reading-list/`, `research/2026-12-17-findings-in-context.md`) and
 ranks thirteen directions under "Next directions from the literature" below.
 
-- **Access ledger (started).** `access_ledger/`: 29 documented restrictions, delays and
-  changes of priority in Earth observation, sourced and labelled. First measured
+- **Access ledger (started).** `access_ledger/`: 41 dated, sourced restrictions, delays
+  and changes of priority in Earth observation. First measured
   counterfactual (what the free archives saw during a restriction) done for Iran and the
   Gulf, March to April 2026. Gaza from 22 October 2023 and Ukraine 7 to 12 March 2025
   done the same way (16 Dec): the free archives' coverage did not move in either. Next:
@@ -144,10 +144,10 @@ ranks thirteen directions under "Next directions from the literature" below.
 - **Photo geolocation (started 16 Dec).** `geolocate/`: clue search over open Overture
   Maps data, tested on 527 pieces of footage Bellingcat and CIR geolocated in Ukraine.
   - 17 Dec: names (signs, streets) and clues read from captions; with the captions' own
-    clues, 6% of events end within 10 sites (31% in the best case). `OpenMap`, which
+    clues, 6.5% of the 527 events end within 10 sites (37% in the best case). `OpenMap`, which
     labels event points with what is around them, is the part other projects reuse.
   - 17 Dec, third test: an open image model (CLIP) read clue kinds from 110 street
-    photos with known GPS; 4.5% ended within 10 sites of a 12 km box, against 24.5% for
+    photos with known GPS; 4.5% ended within 10 sites of a 12 km box, against 25.5% for
     a perfect reader and 0% for guessing. Railways, water and factories read well;
     signed places never. Validation reruns the same day: the caption test and the photo
     test reproduce exactly; the first test reproduces with its own code and rises with

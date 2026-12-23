@@ -6,7 +6,7 @@ What is in each folder:
 
 - [`MANIFESTO.md`](MANIFESTO.md): why this exists, what it will and won't do, and the evidence rules it follows.
 - [`research/`](research/): notes written before a project starts, including checks on whether anyone has already done it, including how other groups state their purpose and the ranked next directions.
-- [`access_ledger/`](access_ledger/): who decided what Earth-watching satellites could show. 37 dated, sourced limits and changes in priority (entries 1 to 30 with sub-entries), and what the free archives still saw.
+- [`access_ledger/`](access_ledger/): who decided what Earth-watching satellites could show. 41 dated, sourced limits and changes in priority (entries 1 to 34 with sub-entries), and what the free archives still saw.
 - [`adsb_ledger/`](adsb_ledger/): where open flight tracking cannot hear aircraft well enough to judge GPS jamming, per country per quarter, 2024 to 2026.
 - [`sudan_radar/`](sudan_radar/): can free radar see a burned village in rural Sudan? A test against burnings that established monitors have already published.
 - [`planted_area/`](planted_area/): can free radar tell whether rain-fed fields were planted, as an early famine warning? First real test done: the signal followed the season's weather, not the sowing.

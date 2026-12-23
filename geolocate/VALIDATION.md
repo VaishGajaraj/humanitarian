@@ -6,6 +6,49 @@ Each pass reruns the headline numbers from the real sources, reads every citatio
 at its source, and checks that nothing rests on invented data. Claims are labelled
 confirmed, likely or unverified, as elsewhere in the repo.
 
+## 23 December 2026: fresh re-review
+
+Every script read line by line. The first test was run again for all 527 events with a
+second program that shares no code with this folder: its own event filter, map download,
+clue rules, distance search and grouping of cells. The other tests were recounted from
+their per-event files with new code.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| Best case, first version (3 to 9% one site; 31%, 21%, 50% within ten) | Full rerun from the public event table and Overture 2026-12-16.0 | Holds. Every city figure and all 527 clue counts are the same, 0 true spots missed |
+| Best case, current version (8 to 22%; 38%, 28%, 71%) | The same, with all 33 clue kinds | Holds, same |
+| Captions (58% name nothing; 128 of 221 found; 34 of 527, 6.5%, within ten) | Recounted from `text_clues.csv`; the clue-kind half (166 events, 122 found) also rerun from source with the separate search | Holds. The best case it is compared with was wrong (below) |
+| Photos (5 of 110, 4.5%, against 25.5% and 0%; country 46% and 75%) | Recounted from `photo_clues.csv` | Holds on the committed counts. Photos and image models not rerun |
+| Signs (18 of 110 with a usable line, 0 matched) | Recounted from `sign_clues.csv` | Holds on the committed counts. Not rerun |
+
+What was corrected in the words:
+
+- **Shares of what.** The README said "7% of 374 verified Kharkiv events". It is 7% of the
+  338 that had a clue on the map. Over all 527 events, ten or fewer sites were left for 28%
+  (first version) or 37% (current version).
+- **6.5% against 31% was not a fair pair.** The 6.5% is of all 527 events with the current
+  clue kinds; the 31% was Kharkiv only, events with a clue only, older kinds. Like for
+  like it is 6.5% against 37%.
+- **Two caption figures were left behind by the 19 December rerun** (45% missed, 6%). They
+  are 42% and 6.5%.
+- **One site is not always one spot.** Touching cells count as one site, so a single clue
+  can leave "one site" that is a whole road network. That was 12 of 30 one-site results in
+  the first version and 5 of 54 now. `scripts/all_clues.py` now writes these areas, and
+  `rerun_17dec/all_clues.csv` was made again with them; its older columns did not change.
+
+Does the answer leak into the search? In the first test it does, on purpose: the clues come
+from the map around the true spot, which is why it is called a best case. In the photo test
+it does not: boxes are moved off centre and sites are not ranked. "Within ten" counts all
+the sites left, with no ranking to flatter it.
+
+Bugs fixed, with no effect on published numbers:
+
+- `geolocate check --name "School No. 12"`, an example in the README, always answered "not
+  on the map here", because the kind of place was not passed on
+  (test: `test_distance_and_geometries_find_a_numbered_school`).
+- A search with no clues returned the whole area as one matching site. It is now refused
+  (test: `test_a_search_without_clues_is_refused`).
+
 ## Pass 3, 19 December 2026 (code review)
 
 **The photo, sign and text tests searched a slightly smaller circle than they judged.**

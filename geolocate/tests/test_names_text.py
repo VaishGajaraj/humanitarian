@@ -80,3 +80,12 @@ def test_openmap_distance_and_numbered_name():
     assert len(sites) == 1  # school 42 only, not school 142 or the post office numbered 42
     assert abs(sites[0]["lon"] + 30.0) < 0.001
     assert m.kinds_near(-30.0, 40.0, 150, ["school", "post_office", "tram"]) == {"school", "post_office"}
+
+
+def test_distance_and_geometries_find_a_numbered_school():
+    # `geolocate check --name "School No. 42"` goes through distance(); it used to say
+    # "not on the map here" for every numbered name, because the kind was not passed on.
+    m = _toy_map()
+    assert m.distance(-30.0, 40.0, name="School No. 42") < 1
+    assert len(m.geometries(name="School No. 42")) == 1
+    assert np.isnan(m.distance(-30.0, 40.0, name="School No. 7"))
