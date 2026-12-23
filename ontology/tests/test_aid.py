@@ -10,16 +10,10 @@ import pytest
 
 from hontology import aid
 from hontology.graph import Graph
-from hontology.ingest import ingest
 from hontology.schema import SchemaError
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "aid_rebuild/data"
-
-
-@pytest.fixture(scope="module")
-def g():
-    return ingest(ROOT)
 
 
 def test_every_claim_has_one_source_with_an_https_address(g):
@@ -124,14 +118,25 @@ def test_partners_and_ledger_agree():
             p[(r["country_code"], slug[r["us_category"]], r["fiscal_year"])] += float(r["obligations"])
     with (fa / "ledger.csv").open(encoding="utf-8") as fh:
         l = {(r["country_code"], r["us_category"], r["fiscal_year"]): float(r["obligations"]) for r in csv.DictReader(fh)}
+    # obligations.csv is the total everything quotes: it must hold every dollar, MCC aside
+    mcc = defaultdict(float)
+    with (fa / "partners.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["managing_agency"] == "MCC":
+                mcc[(r["country_code"], slug[r["us_category"]], r["fiscal_year"])] += float(r["obligations"])
+    with (fa / "obligations.csv").open(encoding="utf-8") as fh:
+        o = {(r["country_code"], r["us_category"]): r for r in csv.DictReader(fh)}
+    for year, col in (("2023", "obl_2023"), ("2024", "obl_2024"), ("2025", "obl_2025"), ("2026", "obl_2026_to_date")):
+        want = sum(v for k, v in p.items() if k[2] == year) - sum(v for k, v in mcc.items() if k[2] == year)
+        assert abs(sum(int(r[col]) for r in o.values()) - want) <= len(o)
     tracked = {c for c, _, _ in p}
     assert p and all(abs(v - l.get(k, 0.0)) <= 2 for k, v in p.items())
     assert all(abs(v - p.get(k, 0.0)) <= 2 for k, v in l.items() if k[0] in tracked and int(k[2]) >= 2022)
 
 
 def test_dossier_reports_other_donors_and_measured_us_obligations(g):
-    d = aid.rebuild_dossier(g, "PHL")
-    assert d["us_obligations_measured"]["obl_base"] > d["us_obligations_measured"]["obl_2025"] > 0
+    d = aid.rebuild_dossier(g, "PHL", ROOT)
+    assert d["us_obligations"]["obl_base"] > d["us_obligations"]["obl_2025"] > 0
     assert any(f["donor"] == "CHN" for f in d["other_donor_flows"])
 
 
@@ -147,14 +152,23 @@ def test_activity_totals_count_each_activity_once():
     from collections import defaultdict
     with (ROOT / "aid_rebuild/fa_ledger/activities.csv").open(encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
-    total = {(r["country_code"], r["fiscal_year"], r["transaction"]): int(r["activities"]) for r in rows if r["managing_agency"] == "ALL"}
-    biggest, summed = defaultdict(int), defaultdict(int)
-    for r in rows:
-        if r["managing_agency"] != "ALL":
-            k = (r["country_code"], r["fiscal_year"], r["transaction"])
-            biggest[k] = max(biggest[k], int(r["activities"]))
-            summed[k] += int(r["activities"])
-    assert total and all(biggest[k] <= v <= summed[k] for k, v in total.items())
+    country_total = [r for r in rows if r["managing_agency"] == "ALL"]
+    agency_total = [r for r in rows if r["managing_agency"] != "ALL" and r["us_category"] == "ALL"]
+    detail = [r for r in rows if r["us_category"] != "ALL"]
+
+    def total_sits_between_largest_and_sum(totals, parts, *key):
+        k = lambda r: tuple(r[c] for c in ("country_code", "fiscal_year", "transaction", *key))  # noqa: E731
+        biggest, summed = defaultdict(int), defaultdict(int)
+        for r in parts:
+            biggest[k(r)] = max(biggest[k(r)], int(r["activities"]))
+            summed[k(r)] += int(r["activities"])
+        assert totals and {k(r) for r in totals} == set(summed)
+        assert all(biggest[k(r)] <= int(r["activities"]) <= summed[k(r)] for r in totals)
+
+    total_sits_between_largest_and_sum(country_total, agency_total)
+    total_sits_between_largest_and_sum(agency_total, detail, "managing_agency")
+    # and the double count the agency totals exist to avoid is real
+    assert sum(int(r["activities"]) for r in agency_total) < sum(int(r["activities"]) for r in detail)
 
 
 def test_live_channels_are_fy2026_activities_from_the_activity_table(g):
@@ -195,7 +209,7 @@ def test_brief_figures_come_from_the_ledger(g):
     live = aid.live_channels(ROOT, "NPL")
     mcc = [r for r in live if r["managing_agency"] == "MCC"]
     assert mcc and f"Millennium Challenge Corporation: {aidbrief.area_word(mcc[0]['us_category'])} ({aidbrief.acts(mcc[0]['activities_fy2026'])})" in text
-    tot = aid.rebuild_dossier(g, "NPL", ROOT)["us_obligations_measured"]
+    tot = aid.rebuild_dossier(g, "NPL", ROOT)["us_obligations"]
     assert aidbrief.money(tot["obl_base"]) in text and aidbrief.money(tot["obl_2025"]) in text
     assert aidbrief.money(-6e6) == "-$6.0M" and aidbrief.money(231e6) == "$231M"
 
@@ -219,15 +233,21 @@ def test_brief_rules_list_exactly_the_qualifying_ledger_rows(g):
         r2 = [r for r in live if r["managing_agency"] in aidbrief.RULE2_AGENCIES]
         listed = lambda rule: [l for l in _section(text, rule) if l != "- None found here."]
         assert len(listed("Rule 1:")) == len(r1), area
-        assert len(listed("Rule 2:")) == len(r2), area
+        volunteers = [r for r in r2 if r["managing_agency"] == "PC"]  # one country program, however many rows
+        assert len(listed("Rule 2:")) == len(r2) - len(volunteers) + bool(volunteers), area
 
 
 def test_brief_sector_table_adds_up_to_the_headline(g):
     for area in aidbrief.COMMITTED:
         d = aid.rebuild_dossier(g, area, ROOT)
         rows = [c for c in d["measured_channels"] if c["measured"]["basis"] == "obligations"]
-        assert abs(sum(c["measured"]["obl_base"] for c in rows) - d["us_obligations_measured"]["obl_base"]) < 1
-        assert aidbrief.brief(g, area, ROOT).count("\n| ") >= len(rows)
+        small = d["us_obligations"]["obl_base"] - sum(c["measured"]["obl_base"] for c in rows)
+        table = aidbrief.brief(g, area, ROOT).split("| Area of work | Per year")[1].split("\n\n")[0]
+        assert table.count("\n| ") == len(rows) + ("Everything else" in table)
+        # what the channels leave out is either too small to show or has its own row
+        assert small >= -len(rows) and ("Everything else" in table or small < 50_000)
+        if "Everything else" in table:
+            assert aidbrief.money(small) in table
 
 
 def test_every_claim_id_in_a_brief_has_a_source_line(g):
@@ -279,3 +299,43 @@ def test_brief_puts_year_only_events_after_dated_ones_that_year(g):
     text = aidbrief.brief(g, "PNG", ROOT)
     timeline = text.split("## Timeline")[1].split("\n## ")[0]
     assert timeline.index("2025-03:") < timeline.index("2025 (month not known)")
+
+
+def test_totals_count_programs_too_small_for_a_channel(g):
+    """Fiji got $8.0M in FY2025, of which the channels (baseline $1M or more) hold under half."""
+    d = aid.rebuild_dossier(g, "FJI", ROOT)
+    in_channels = sum(c["measured"]["obl_2025"] for c in d["measured_channels"] if c["measured"]["basis"] == "obligations")
+    assert in_channels < 0.6 * d["us_obligations"]["obl_2025"]
+
+
+def test_brief_says_when_one_record_drives_the_fall(g):
+    d = aid.rebuild_dossier(g, "PHL", ROOT)
+    once, tot = d["one_off_military_fy2023_24"], d["us_obligations"]
+    assert once > 5e8
+    text = aidbrief.brief(g, "PHL", ROOT)
+    assert "One record weighs heavily" in text and aidbrief.pct(tot["obl_2025"], tot["obl_base"] - once / 2) in text
+    assert "One record weighs heavily" not in aidbrief.brief(g, "NPL", ROOT)
+
+
+def test_brief_does_not_call_a_us_agency_the_local_government(g):
+    row = {"partner_category": "Government", "partner_subcategory": "Government - United States"}
+    assert aidbrief.partner_word(row) == "the US government itself"
+    assert aidbrief.partner_word({**row, "partner_subcategory": "Government - Non United States"}) == "the local government"
+    assert aidbrief.partner_word({"partner_category": "NGO", "partner_subcategory": ""}) == "charities (NGOs)"
+    for area in aidbrief.COMMITTED:
+        for r in aid.live_channels(ROOT, area):
+            assert r["partner_subcategory"], (area, r)
+            if r["managing_agency"] in aidbrief.RULE2_AGENCIES and r["partner_category"] == "Government":
+                assert aidbrief.partner_word(r) == "the US government itself"
+
+
+def test_mcc_and_the_peace_corps_paid_out_more_in_2025():
+    """What Rule 2 of the briefs rests on. Counting activities cannot show it for the Peace Corps,
+    which books the same six cost lines in every country."""
+    import csv
+    paid = {}
+    with (ROOT / "aid_rebuild/fa_ledger/partners.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            k = (r["managing_agency"], r["fiscal_year"])
+            paid[k] = paid.get(k, 0) + float(r["disbursements"])
+    assert all(paid[(a, "2025")] > paid[(a, "2024")] for a in aidbrief.RULE2_AGENCIES)

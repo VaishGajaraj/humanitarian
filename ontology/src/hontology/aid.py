@@ -31,6 +31,7 @@ from .schema import DAY
 DATA = "aid_rebuild/data"
 LEDGER = "aid_rebuild/fa_ledger"
 MEASURED = f"{LEDGER}/measured_channels.csv"
+OBLIGATIONS = f"{LEDGER}/obligations.csv"
 FA_SOURCE = "foreignassistance-gov-usg-sector"
 
 AREA_NAMES = {
@@ -248,6 +249,28 @@ def live_channels(root: Path, area: str) -> list[dict]:
                   key=lambda r: (-r["activities_fy2026"], r["managing_agency"], r["us_category"]))
 
 
+def obligation_totals(root: Path, area: str) -> dict | None:
+    """All new US obligations to one country, from every agency but MCC, however small the program.
+    The measured channels leave out anything under $1M a year, so their sum is not the total."""
+    path = root / OBLIGATIONS
+    if not path.exists():
+        return None
+    with path.open(encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["country_code"] == area]
+    return {k: sum(int(r[k]) for r in rows) for k in ("obl_base", "obl_2025", "obl_2026_to_date")} if rows else None
+
+
+def one_off_military(root: Path, area: str) -> float:
+    """Military financing booked in single records of $100M or more in FY2023 and FY2024
+    (large_items.csv). One such record can make a whole country's aid look as if it collapsed."""
+    path = root / LEDGER / "large_items.csv"
+    if not path.exists():
+        return 0.0
+    with path.open(encoding="utf-8", newline="") as fh:
+        return sum(float(r["obligations"]) for r in csv.DictReader(fh) if r["country_code"] == area
+                   and r["fiscal_year"] in ("2023", "2024") and r["funding_account"].startswith("Foreign Military Financing"))
+
+
 def rebuild_dossier(g: Graph, area: str, root: Path | None = None) -> dict:
     """Everything the graph holds for restarting aid in one place."""
     a = g.get("Area", area)
@@ -272,8 +295,6 @@ def rebuild_dossier(g: Graph, area: str, root: Path | None = None) -> dict:
         if cl.get("donor") and cl["donor"] != "USA":
             flows.append({**_claim(g, c), "donor": cl["donor"], "flow": cl.get("flow"), "amount_usd": cl.get("amount_usd"),
                           "years": cl.get("years"), "scope": "region" if area not in g.out("CLAIM_ABOUT", c) else "this place"})
-    measured = [c for c in measured_all if c["measured"]["basis"] == "obligations"]
-    totals = {k: round(sum(c["measured"][k] for c in measured)) for k in ("obl_base", "obl_2025", "obl_2026_to_date")} if measured else None
     return {
         "area": {"id": area, **a}, "regions": regions,
         "channels": sorted(built, key=lambda c: c["id"]),
@@ -282,14 +303,15 @@ def rebuild_dossier(g: Graph, area: str, root: Path | None = None) -> dict:
         "channels_note": "channels: hand-built from sourced claims, with their history; they can overlap the measured channels, which split all US money in the place by sector (plus MCC). Count statuses only within one list.",
         "needs": sorted(needs),
         "gap_fillers": gaps,
-        "us_obligations_measured": totals,
-        "us_obligations_note": "New obligations by every US agency but MCC, constant dollars; MCC compacts are separate channels measured on disbursements.",
+        "us_obligations": obligation_totals(root, area) if root else None,
+        "one_off_military_fy2023_24": one_off_military(root, area) if root else 0.0,
+        "us_obligations_note": "All new obligations by every US agency but MCC, constant dollars, including programs too small for a measured channel; MCC compacts are separate channels measured on disbursements.",
         "other_donor_flows": sorted(flows, key=lambda f: (f["donor"], f["flow"] or "")),
         "cases_here": [dict(g.get("Case", c), id=c) for c in here],
         "analogue_cases": [{"id": c, "title": g.get("Case", c)["title"], "first_channel": g.get("Case", c)["first_channel"]} for c in analogues],
         "lessons": lessons(g, needs),
         "still_funded_fy2026": live_channels(root, area) if root else [],
-        "still_funded_note": "Programmatic channels (agency x US category x partner type) with at least one activity receiving money in FY2026 to about August; counts are activities, an activity spanning categories counts in each. A missing row is not proof that nothing runs.",
+        "still_funded_note": "Programmatic channels (agency x US category x partner type) with at least one activity receiving money in FY2026 to about August; counts are activities, and an activity spanning categories counts in each, so do not add rows up. A missing row is not proof that nothing runs.",
         "claims": [_claim(g, c) for c in claim_ids],
         "open_questions": open_qs,
     }

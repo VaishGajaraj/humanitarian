@@ -2,8 +2,12 @@
 
     python aid_rebuild/fa_ledger/measure.py
 
-One channel per country and US category, from new obligations by every US agency except
-the Millennium Challenge Corporation, plus one channel per country for MCC.
+Writes two tables:
+- obligations.csv: new obligations by country and US category for FY2023, FY2024, their mean,
+  FY2025 and FY2026 to date, from every US agency except the Millennium Challenge Corporation
+  (MCC). Nothing is left out for being small. Every total quoted anywhere comes from here.
+- measured_channels.csv: one channel per country and US category, plus one per country for
+  MCC, each with a status. Small channels are left out (see below), so never add this table up.
 
 Why MCC is apart: MCC obligates a whole multi-year compact in the year it is signed or
 enters into force (in partners.csv, Indonesia's $644M in FY2024 and Nepal's $484M in
@@ -31,6 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MIN_BASELINE = 1_000_000
+YEARS = (2023, 2024, 2025, 2026)
 SLUG = {"Peace and Security": "peace_security", "Democracy, Human Rights, and Governance": "democracy_governance",
         "Health": "health", "Education and Social Services": "education_social",
         "Economic Development": "economic_development", "Environment": "environment",
@@ -62,6 +67,15 @@ def main() -> int:
             dis[key] += float(r["disbursements"])
             if r["managing_agency"] == "MCC":
                 mcc_cat[c][SLUG[r["us_category"]]] += float(r["obligations"])
+    with (HERE / "obligations.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["country_code", "country_name", "region", "us_category", "obl_2023", "obl_2024", "obl_base", "obl_2025",
+                    "obl_2026_to_date"])
+        for c, region in order:
+            for cat in SLUG.values():
+                y23, y24, y25, y26 = (obl.get((c, cat, y), 0.0) for y in YEARS)
+                if any((y23, y24, y25, y26)):
+                    w.writerow([c, names[c], region, cat, *(round(v) for v in (y23, y24, (y23 + y24) / 2, y25, y26))])
     rows = []
     for c, region in order:
         for cat in [*SLUG.values(), "mcc"]:

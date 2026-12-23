@@ -59,12 +59,19 @@ works?" Asia-Pacific allies and partners first. Public data only.
   Tonga program in December 2026 (MCC's own page dates disagree, so marked likely). Both
   passed a second check.
 
+- Round 11 (23 December 2026, fresh review): the ledger was recomputed from the source file with
+  new code. The tables were right; five statements built on them were not, and are corrected in
+  `research/ledger.md`. The headline fall is 39% (was 40%), one $554M military record for the
+  Philippines is now disclosed, and briefs no longer call US agencies "the local government".
+  57 claims were reopened at their source: 53 matched and 4 were corrected.
+
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
    reports FY2026 by account.
 2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
-   (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
-   restarted.
+   (`python aid_rebuild/fa_ledger/build.py FILE --new-release`, then `extract_complete.py`,
+   `measure.py`, `live.py`, `summarize.py` and `python -m hontology briefs aid_rebuild/briefs`),
+   and record which channels restarted.
 3. **Vanuatu Peace Corps date.** No page found yet says when volunteers came back after
    2020. Add a channel once a dated source turns up.
 4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and

@@ -9,7 +9,7 @@ fixed rules pick out:
   bodies, or religious groups, that still get US money in 2026. Source: lessons
   narrow-first-channel and ngo-channels-are-the-bridge.
   Rule 2: Millennium Challenge Corporation (MCC) and Peace Corps programs that still get
-  money in 2026. These two agencies kept nearly all their programs through the 2025 cuts
+  money in 2026. These two agencies paid out more in 2025 than in 2024
   (research/ledger.md; case nepal-mcc-2025). The State Department also held, but partly
   by taking over USAID programs under new labels, so it counts only under Rule 1.
 
@@ -66,7 +66,7 @@ CHANGE_WORDS = {"removed": "removed", "paused": "paused", "terminated": "stopped
                 "reallocated": "another donor moved money", "not_deployed": "not sent", "law": "new law",
                 "certified": "government certified aid could resume"}
 PARTNER_WORDS = {"NGO": "charities (NGOs)", "Multilateral": "the UN and similar international bodies",
-                 "Church and Faith Based": "religious groups", "Government": "the local government",
+                 "Church and Faith Based": "religious groups",
                  "Enterprises": "companies", "Universities and Research Institutes": "universities"}
 AREA_WORDS = {"Humanitarian Assistance": "Emergency relief", "Democracy, Human Rights, and Governance": "Democracy and rights",
               "Education and Social Services": "Education and social services", "Program Support": "Running costs"}
@@ -78,6 +78,15 @@ LABEL_WORDS = {"likely": "one source, not yet confirmed", "unverified": "not che
 
 def area_word(category: str) -> str:
     return AREA_WORDS.get(category, category)
+
+
+def partner_word(r: dict) -> str:
+    """Who carries a program out. "Government" in the data can be either side's."""
+    if r["partner_category"] != "Government":
+        return PARTNER_WORDS.get(r["partner_category"], r["partner_category"])
+    sides = {"US" if "- United States" in s else "local" for s in r["partner_subcategory"].split("; ") if s}
+    return {frozenset({"US"}): "the US government itself", frozenset({"local"}): "the local government",
+            frozenset({"US", "local"}): "the US and local governments"}.get(frozenset(sides), "a government")
 
 
 def brief(g: Graph, area: str, root: Path) -> str:
@@ -93,13 +102,19 @@ def brief(g: Graph, area: str, root: Path) -> str:
            "to 2025 dollars. Amounts inside quoted sources are as the source gave them.", ""]
 
     out += ["## How much US aid there was", ""]
-    tot = d["us_obligations_measured"]
+    tot = d["us_obligations"]
     measured = d["measured_channels"]
     if tot:
         out.append(f"New money the US agreed to spend each year: {money(tot['obl_base'])} on average in 2023-24, "
                    f"{money(tot['obl_2025'])} in 2025 ({pct(tot['obl_2025'], tot['obl_base'])}). "
                    "This counts every agency except MCC (below). Source: ForeignAssistance.gov, "
-                   "`fa_ledger/measured_channels.csv`.")
+                   "`fa_ledger/obligations.csv`.")
+        once = d["one_off_military_fy2023_24"]
+        if once:
+            base = tot["obl_base"] - once / 2
+            out += ["", f"One record weighs heavily on that average: {money(once)} of military financing (money for weapons and "
+                    f"equipment), booked at once in 2024. Without it the average is {money(base)} and the change is "
+                    f"{pct(tot['obl_2025'], base)}. Source: `fa_ledger/large_items.csv`."]
         out.append("")
         rows = sorted((c for c in measured if c["measured"]["basis"] == "obligations"), key=lambda c: -c["measured"]["obl_base"])
         out += ["| Area of work | Per year, 2023-24 | 2025 | What happened |", "|---|---:|---:|---|"]
@@ -107,6 +122,9 @@ def brief(g: Graph, area: str, root: Path) -> str:
             m = c["measured"]
             out.append(f"| {SECTOR_NAMES[c['sector']]} | {money(m['obl_base'])} | {money(m['obl_2025'])} | "
                        f"{STATUS_WORDS.get(c['status'], c['status'])} |")
+        small = [tot[k] - sum(c["measured"][k] for c in rows) for k in ("obl_base", "obl_2025")]
+        if any(abs(x) >= 50_000 for x in small):
+            out.append(f"| Everything else (under $1M a year in 2023-24) | {money(small[0])} | {money(small[1])} | not rated |")
         out += ["", "Kept going means at least 75% of the money was left. Cut back means 10-75%. Stopped means under 10%."]
         if any(c["measured"]["obl_2025"] < 0 for c in rows):
             out.append("A negative amount means the US took back more old money than it agreed to spend new.")
@@ -123,12 +141,16 @@ def brief(g: Graph, area: str, root: Path) -> str:
     live = d["still_funded_fy2026"]
     out += ["## What the US still pays for in 2026", ""]
     if live:
-        out += ["Each row is one type of program. The counts are separate funded programs in the government's data.", "",
+        out += ["Each row is one type of program. A program that does several kinds of work is counted in each of its",
+                "rows, so the rows can't be added up.", "",
                 "| Agency | Area of work | Carried out by | Programs in 2026 | Same type in 2024 |", "|---|---|---|---:|---:|"]
         for r in live[:10]:
             out.append(f"| {AGENCY.get(r['managing_agency'], r['managing_agency'])} | {area_word(r['us_category'])} | "
-                       f"{PARTNER_WORDS.get(r['partner_category'], r['partner_category'])} | "
+                       f"{partner_word(r)} | "
                        f"{r['activities_fy2026']} | {r['activities_fy2024']} |")
+        if any(r["managing_agency"] == "PC" for r in live):
+            out += ["", "The Peace Corps books every country as about six cost lines (training, medical care, safety and so on), so",
+                    "its count shows that it is there, not how big it is."]
         more = f"{len(live) - 10} more rows are in " if len(live) > 10 else "Full table: "
         out += ["", f"{more}`fa_ledger/live_channels.csv` (from ForeignAssistance.gov)."]
     else:
@@ -143,17 +165,21 @@ def brief(g: Graph, area: str, root: Path) -> str:
     if r1:
         for r in r1:
             out.append(f"- {AGENCY.get(r['managing_agency'], r['managing_agency'])}: {area_word(r['us_category'])}, through "
-                       f"{PARTNER_WORDS[r['partner_category']]} ({acts(r['activities_fy2026'])})")
+                       f"{partner_word(r)} ({acts(r['activities_fy2026'])})")
     else:
         out.append("- None found here.")
     out.append("")
-    out.append("Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept nearly all their programs "
-               "through the cuts. The State Department's count held too, but partly because it took over USAID "
-               "programs under new labels, so State counts only under Rule 1 "
+    out.append("Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pacific these two paid out more in "
+               "2025 than in 2024. The State Department's number of programs held up too, but partly because it took over "
+               "USAID programs under new labels, so State counts only under Rule 1 "
                f"(`research/ledger.md`, case `{RULE2_CASE.removeprefix('case:')}`).")
     if r2:
         for r in r2:
-            out.append(f"- {AGENCY[r['managing_agency']]}: {area_word(r['us_category'])} ({acts(r['activities_fy2026'])})")
+            if r["managing_agency"] != "PC":
+                out.append(f"- {AGENCY[r['managing_agency']]}: {area_word(r['us_category'])} ({acts(r['activities_fy2026'])})")
+        volunteers = [area_word(r["us_category"]) for r in r2 if r["managing_agency"] == "PC"]
+        if volunteers:
+            out.append(f"- {AGENCY['PC']}: one country program, booked under {'; '.join(w.lower() for w in volunteers)}")
     else:
         out.append("- None found here.")
     out.append("")

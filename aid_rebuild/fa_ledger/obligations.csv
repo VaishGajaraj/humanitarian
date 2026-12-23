@@ -1,0 +1,173 @@
+country_code,country_name,region,us_category,obl_2023,obl_2024,obl_base,obl_2025,obl_2026_to_date
+PHL,Philippines,Southeast Asia,peace_security,56343590,564881603,310612596,45288304,0
+PHL,Philippines,Southeast Asia,democracy_governance,17922366,10504874,14213620,6466215,189074
+PHL,Philippines,Southeast Asia,health,56102495,35394093,45748294,46197147,3027372
+PHL,Philippines,Southeast Asia,education_social,25592943,20837223,23215083,1029492,571253
+PHL,Philippines,Southeast Asia,economic_development,79059937,45020667,62040302,1523989,20837862
+PHL,Philippines,Southeast Asia,environment,1615154,2186673,1900914,1458320,400731
+PHL,Philippines,Southeast Asia,humanitarian,8394785,16299148,12346966,9213105,2568511
+PHL,Philippines,Southeast Asia,program_support,34955448,43812450,39383949,19528554,416078
+IDN,Indonesia,Southeast Asia,peace_security,31683867,9970360,20827114,3700000,0
+IDN,Indonesia,Southeast Asia,democracy_governance,20660056,15262571,17961314,-135886,0
+IDN,Indonesia,Southeast Asia,health,70809915,74706899,72758407,66281980,2125166
+IDN,Indonesia,Southeast Asia,education_social,3997082,6808994,5403038,1759613,91717
+IDN,Indonesia,Southeast Asia,economic_development,46476463,39804261,43140362,19357008,9715106
+IDN,Indonesia,Southeast Asia,environment,3747454,1529515,2638484,-710,0
+IDN,Indonesia,Southeast Asia,humanitarian,9265487,9183243,9224365,3143820,-514901
+IDN,Indonesia,Southeast Asia,program_support,34450934,19179429,26815182,17186883,200902
+VNM,Vietnam,Southeast Asia,peace_security,35413334,149313964,92363649,20335251,0
+VNM,Vietnam,Southeast Asia,democracy_governance,18106061,21846027,19976044,-2108883,0
+VNM,Vietnam,Southeast Asia,health,51404146,50109644,50756895,28581584,476114
+VNM,Vietnam,Southeast Asia,education_social,33586403,28299209,30942806,24206017,523804
+VNM,Vietnam,Southeast Asia,economic_development,50096354,38388536,44242445,153394461,-297860
+VNM,Vietnam,Southeast Asia,environment,424934,757171,591052,-298801,0
+VNM,Vietnam,Southeast Asia,humanitarian,1262868,983716,1123292,0,1700143
+VNM,Vietnam,Southeast Asia,program_support,25252959,23522959,24387959,8654249,-1303365
+THA,Thailand,Southeast Asia,peace_security,33450903,15212672,24331788,13504940,0
+THA,Thailand,Southeast Asia,democracy_governance,9103211,7252118,8177664,3865242,0
+THA,Thailand,Southeast Asia,health,10382774,9102330,9742552,10664966,0
+THA,Thailand,Southeast Asia,education_social,2883369,5656360,4269864,3211580,419326
+THA,Thailand,Southeast Asia,economic_development,3782050,1774341,2778196,92300,0
+THA,Thailand,Southeast Asia,environment,2118910,1314450,1716680,0,0
+THA,Thailand,Southeast Asia,humanitarian,42862967,36499107,39681037,8874304,0
+THA,Thailand,Southeast Asia,program_support,7257344,10732160,8994752,5064669,2057623
+KHM,Cambodia,Southeast Asia,peace_security,10502030,12675363,11588696,9712085,0
+KHM,Cambodia,Southeast Asia,democracy_governance,31561947,23291980,27426964,97963,0
+KHM,Cambodia,Southeast Asia,health,36343296,36906820,36625058,37127022,573191
+KHM,Cambodia,Southeast Asia,education_social,9409157,7130879,8270018,3622520,531702
+KHM,Cambodia,Southeast Asia,economic_development,13981918,48435013,31208466,19454795,0
+KHM,Cambodia,Southeast Asia,environment,693089,0,346544,32498,0
+KHM,Cambodia,Southeast Asia,humanitarian,1052390,1026345,1039368,0,0
+KHM,Cambodia,Southeast Asia,program_support,17078772,18261219,17669996,6462486,-762505
+LAO,Laos,Southeast Asia,peace_security,12404536,52333781,32369158,39663697,0
+LAO,Laos,Southeast Asia,democracy_governance,9682831,12787267,11235049,1184086,0
+LAO,Laos,Southeast Asia,health,10222236,69288141,39755188,12646325,220533
+LAO,Laos,Southeast Asia,education_social,12207727,12110874,12159300,0,0
+LAO,Laos,Southeast Asia,economic_development,8323241,8144627,8233934,4249888,0
+LAO,Laos,Southeast Asia,environment,669230,0,334615,0,0
+LAO,Laos,Southeast Asia,humanitarian,1052390,1026345,1039368,-33182,777208
+LAO,Laos,Southeast Asia,program_support,4876509,11512097,8194303,16599490,-20954
+MMR,Burma (Myanmar),Southeast Asia,peace_security,-25448,2920522,1447537,539211,0
+MMR,Burma (Myanmar),Southeast Asia,democracy_governance,43244135,45177231,44210683,-1148106,0
+MMR,Burma (Myanmar),Southeast Asia,health,41897851,35535563,38716707,45271625,301168
+MMR,Burma (Myanmar),Southeast Asia,education_social,20097754,14823995,17460874,3255406,0
+MMR,Burma (Myanmar),Southeast Asia,economic_development,27363264,24873476,26118370,242000,0
+MMR,Burma (Myanmar),Southeast Asia,environment,185699,187549,186624,0,0
+MMR,Burma (Myanmar),Southeast Asia,humanitarian,101874277,113702582,107788430,25440234,0
+MMR,Burma (Myanmar),Southeast Asia,program_support,17579825,18064625,17822225,5742733,-436337
+TLS,Timor-Leste,Southeast Asia,peace_security,449639,393097,421368,400000,0
+TLS,Timor-Leste,Southeast Asia,democracy_governance,10002229,10097920,10050074,3819893,0
+TLS,Timor-Leste,Southeast Asia,health,2894690,2771132,2832911,1300000,0
+TLS,Timor-Leste,Southeast Asia,education_social,2015779,2221372,2118576,2182090,96615
+TLS,Timor-Leste,Southeast Asia,economic_development,7867862,1160790,4514326,3464116,0
+TLS,Timor-Leste,Southeast Asia,humanitarian,2262639,2714339,2488489,0,0
+TLS,Timor-Leste,Southeast Asia,program_support,7188383,6910641,7049512,3012855,-139665
+MYS,Malaysia,Southeast Asia,peace_security,7680355,4200987,5940671,6822247,0
+MYS,Malaysia,Southeast Asia,democracy_governance,0,128293,64146,0,0
+MYS,Malaysia,Southeast Asia,health,1122900,4675,563788,-802,0
+MYS,Malaysia,Southeast Asia,education_social,525403,-94,262654,0,-65746
+MYS,Malaysia,Southeast Asia,economic_development,4618440,438366,2528403,3459000,0
+MYS,Malaysia,Southeast Asia,environment,1324158,1265628,1294893,0,0
+MYS,Malaysia,Southeast Asia,humanitarian,2152303,2325240,2238772,-281213,-1380
+MYS,Malaysia,Southeast Asia,program_support,10368,2070904,1040636,51609,645
+PNG,Papua New Guinea,Pacific Islands,peace_security,408198,14516549,7462374,4700000,0
+PNG,Papua New Guinea,Pacific Islands,democracy_governance,1483870,9115895,5299882,-1211620,48460
+PNG,Papua New Guinea,Pacific Islands,health,4915921,9653957,7284939,9869864,1065871
+PNG,Papua New Guinea,Pacific Islands,education_social,741935,0,370968,0,0
+PNG,Papua New Guinea,Pacific Islands,economic_development,26209044,20914246,23561645,1891873,0
+PNG,Papua New Guinea,Pacific Islands,humanitarian,6345478,5430719,5888098,43017,0
+PNG,Papua New Guinea,Pacific Islands,program_support,5173569,9728553,7451061,4174452,-282442
+SLB,Solomon Islands,Pacific Islands,peace_security,1052390,2668498,1860444,2500000,0
+SLB,Solomon Islands,Pacific Islands,environment,35948,39772,37860,0,0
+SLB,Solomon Islands,Pacific Islands,humanitarian,1262868,821076,1041972,0,0
+SLB,Solomon Islands,Pacific Islands,program_support,42365,339794,191080,285531,505
+FJI,Fiji,Pacific Islands,peace_security,460921,3592209,2026565,290791,0
+FJI,Fiji,Pacific Islands,democracy_governance,263098,1539518,901308,0,0
+FJI,Fiji,Pacific Islands,health,0,1334249,667124,3500000,485755
+FJI,Fiji,Pacific Islands,education_social,2082695,1804031,1943363,1858777,419624
+FJI,Fiji,Pacific Islands,economic_development,789293,0,394646,754211,0
+FJI,Fiji,Pacific Islands,environment,1558853,-10845,774004,0,0
+FJI,Fiji,Pacific Islands,humanitarian,9924,1239566,624745,-2014,0
+FJI,Fiji,Pacific Islands,program_support,2088536,6500508,4294522,1600321,-85533
+VUT,Vanuatu,Pacific Islands,peace_security,5998625,0,2999312,0,0
+VUT,Vanuatu,Pacific Islands,health,732770,0,366385,1169084,270627
+VUT,Vanuatu,Pacific Islands,education_social,801086,0,400543,779390,210487
+VUT,Vanuatu,Pacific Islands,environment,0,102635,51318,0,0
+VUT,Vanuatu,Pacific Islands,humanitarian,4187227,2415833,3301530,248655,0
+VUT,Vanuatu,Pacific Islands,program_support,544504,1982319,1263412,-4587,0
+WSM,Samoa,Pacific Islands,peace_security,0,0,0,100000,0
+WSM,Samoa,Pacific Islands,education_social,1212937,1136658,1174798,1236357,111238
+WSM,Samoa,Pacific Islands,environment,2944,17488,10216,0,64400
+WSM,Samoa,Pacific Islands,humanitarian,-301,0,-150,0,0
+TON,Tonga,Pacific Islands,peace_security,363273,2463228,1413250,400000,0
+TON,Tonga,Pacific Islands,education_social,741733,1362840,1052286,890280,127105
+TON,Tonga,Pacific Islands,environment,0,0,0,468566,119628
+TON,Tonga,Pacific Islands,humanitarian,1578585,513173,1045879,0,0
+TON,Tonga,Pacific Islands,program_support,495748,10257,253002,-4790,0
+KIR,"Kiribati, Republic of",Pacific Islands,economic_development,0,5519074,2759537,0,0
+KIR,"Kiribati, Republic of",Pacific Islands,humanitarian,5062,1156691,580876,0,0
+FSM,"Micronesia, Federated States of",Pacific Islands,peace_security,0,1785841,892920,1000000,0
+FSM,"Micronesia, Federated States of",Pacific Islands,democracy_governance,319400,1077057,698228,596640,0
+FSM,"Micronesia, Federated States of",Pacific Islands,education_social,17172366,0,8586183,0,0
+FSM,"Micronesia, Federated States of",Pacific Islands,economic_development,0,890298,445149,0,0
+FSM,"Micronesia, Federated States of",Pacific Islands,humanitarian,16680826,1333988,9007407,-45367,971511
+FSM,"Micronesia, Federated States of",Pacific Islands,program_support,429788,547315,488552,29208,0
+FSM,"Micronesia, Federated States of",Pacific Islands,multi_sector,226260621,365945864,296103242,389195946,0
+PLW,Palau,Pacific Islands,peace_security,63143,1432293,747718,2796004,1943021
+PLW,Palau,Pacific Islands,democracy_governance,627646,323476,475561,238371,270817
+PLW,Palau,Pacific Islands,health,0,0,0,2370000,0
+PLW,Palau,Pacific Islands,economic_development,915580,19501,467540,0,0
+PLW,Palau,Pacific Islands,environment,1039236,322361,680798,0,0
+PLW,Palau,Pacific Islands,humanitarian,0,1585139,792570,0,7286330
+PLW,Palau,Pacific Islands,program_support,280149,654620,467384,1129006,68799
+PLW,Palau,Pacific Islands,multi_sector,6598647,91538393,49068520,80400000,0
+MHL,Marshall Islands,Pacific Islands,peace_security,3367588,0,1683794,0,0
+MHL,Marshall Islands,Pacific Islands,democracy_governance,1136055,634426,885240,414160,0
+MHL,Marshall Islands,Pacific Islands,education_social,8573310,0,4286655,0,0
+MHL,Marshall Islands,Pacific Islands,economic_development,0,19501,9750,8385250,0
+MHL,Marshall Islands,Pacific Islands,humanitarian,1683824,0,841912,4653,971511
+MHL,Marshall Islands,Pacific Islands,program_support,355999,418881,387440,391152,-9643
+MHL,Marshall Islands,Pacific Islands,multi_sector,102475243,453480748,277977996,298157733,0
+TUV,Tuvalu,Pacific Islands,peace_security,0,0,0,0,9715106
+TUV,Tuvalu,Pacific Islands,environment,0,3746160,1873080,0,0
+BGD,Bangladesh,South Asia,peace_security,55025323,6779544,30902434,1886100,0
+BGD,Bangladesh,South Asia,democracy_governance,43125999,23850852,33488426,22296261,825093
+BGD,Bangladesh,South Asia,health,50396792,89100632,69748712,104136811,0
+BGD,Bangladesh,South Asia,education_social,31661784,36572884,34117334,0,0
+BGD,Bangladesh,South Asia,economic_development,108069150,67997455,88033302,33477831,-90350
+BGD,Bangladesh,South Asia,environment,208899,57745,133322,0,0
+BGD,Bangladesh,South Asia,humanitarian,200757512,321426907,261092210,142257465,822580
+BGD,Bangladesh,South Asia,program_support,26521774,41828253,34175014,15364909,-1155688
+LKA,Sri Lanka,South Asia,peace_security,28997313,10145990,19571652,12700000,0
+LKA,Sri Lanka,South Asia,democracy_governance,12038828,32454074,22246451,1773613,77523
+LKA,Sri Lanka,South Asia,health,34202685,-824903,16688891,-1541,0
+LKA,Sri Lanka,South Asia,education_social,526195,-24054,251070,1518030,132065
+LKA,Sri Lanka,South Asia,economic_development,20947863,60937835,40942849,4308947,232706
+LKA,Sri Lanka,South Asia,environment,28625,111872,70248,0,0
+LKA,Sri Lanka,South Asia,humanitarian,13049332,3733689,8391510,-16902,2914533
+LKA,Sri Lanka,South Asia,program_support,13428293,17998718,15713506,3802890,-589698
+NPL,Nepal,South Asia,peace_security,15614894,4246533,9930714,1901381,0
+NPL,Nepal,South Asia,democracy_governance,6504761,17511169,12007965,3800502,96535
+NPL,Nepal,South Asia,health,83193388,69847812,76520600,35854324,1817698
+NPL,Nepal,South Asia,education_social,27794184,16625375,22209780,-5588590,123003
+NPL,Nepal,South Asia,economic_development,76959214,59658581,68308898,2892360,146
+NPL,Nepal,South Asia,environment,1938995,813082,1376038,0,46709
+NPL,Nepal,South Asia,humanitarian,5375480,5059561,5217520,129618,-41512
+NPL,Nepal,South Asia,program_support,30992084,40734096,35863090,16032115,-2641535
+MDV,Maldives,South Asia,peace_security,15561374,664943,8113158,500000,0
+MDV,Maldives,South Asia,democracy_governance,789293,307904,548598,0,0
+MDV,Maldives,South Asia,health,0,-255342,-127671,0,0
+MDV,Maldives,South Asia,economic_development,2322339,425166,1373752,263661,11666
+MDV,Maldives,South Asia,humanitarian,631434,0,315717,449994,0
+MDV,Maldives,South Asia,program_support,2168043,4017048,3092546,-43099,300
+BTN,Bhutan,South Asia,peace_security,129013,205269,167141,200000,0
+BTN,Bhutan,South Asia,environment,247312,0,123656,0,0
+MNG,Mongolia,East Asia,peace_security,11926465,-4984666,3470900,5988993,0
+MNG,Mongolia,East Asia,democracy_governance,2766321,1172120,1969220,4021682,0
+MNG,Mongolia,East Asia,health,447596,1331277,889436,1300000,0
+MNG,Mongolia,East Asia,education_social,1689330,2321336,2005333,2297839,298587
+MNG,Mongolia,East Asia,economic_development,4079707,7326390,5703048,12941,50294
+MNG,Mongolia,East Asia,environment,209212,82108,145660,0,0
+MNG,Mongolia,East Asia,humanitarian,-21137,224647,101755,0,0
+MNG,Mongolia,East Asia,program_support,406866,1932905,1169886,2163020,-198008
+MNG,Mongolia,East Asia,multi_sector,-26470,0,-13235,0,0

@@ -10,6 +10,10 @@ still exist. "Program Support" rows are operating costs (staff, offices, contrac
 keep a mission running), not programs, so each row says whether it is programmatic.
 FY2026 is a partial year and reporting lags, so a missing row is not proof
 that nothing is running; a present row is evidence that something is.
+
+partner_subcategory comes from partners.csv: it says whose company, charity or government
+the partner is. "Government" alone is ambiguous: for the Peace Corps, MCC, Treasury and the
+Defense Department it means the US government itself, not the country's.
 """
 
 from __future__ import annotations
@@ -29,12 +33,26 @@ def main() -> int:
     counts: dict[tuple, dict[int, int]] = defaultdict(dict)
     with (HERE / "activities.csv").open(encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            if r["transaction"] != "disbursements" or r["managing_agency"] == "ALL":
+            if r["transaction"] != "disbursements" or r["us_category"] == "ALL":  # a total row
                 continue
             key = (r["country_code"], r["managing_agency"], r["us_category"], r["partner_category"])
             counts[key][int(r["fiscal_year"])] = int(r["activities"])
+    detail: dict[tuple, set[str]] = defaultdict(set)
+    with (HERE / "partners.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            # This year's payments first; if they net to nothing, the same channel in earlier
+            # years; if it is new, the same agency and partner category in other countries.
+            pc = r["partner_category"]
+            for key, use in (((r["country_code"], r["managing_agency"], r["us_category"], pc),
+                              int(r["fiscal_year"]) == NOW and float(r["disbursements"]) != 0),
+                             ((r["country_code"], r["managing_agency"], r["us_category"], pc, "any year"), True),
+                             ((r["managing_agency"], pc), True)):
+                if use:
+                    detail[key].add(r["partner_subcategory"])
     rows = [{"country_code": c, "region": region_of.get(c, ""), "managing_agency": ag, "us_category": cat,
-             "partner_category": pc, "programmatic": "no" if cat == "Program Support" else "yes",
+             "partner_category": pc, "partner_subcategory": "; ".join(sorted(detail[(c, ag, cat, pc)] or detail[(c, ag, cat, pc, "any year")]
+                                                                             or detail[(ag, pc)])),
+             "programmatic": "no" if cat == "Program Support" else "yes",
              "activities_fy2024": v.get(BEFORE, 0), "activities_fy2026": v[NOW]}
             for (c, ag, cat, pc), v in sorted(counts.items()) if v.get(NOW, 0) > 0]
     with (HERE / "live_channels.csv").open("w", encoding="utf-8", newline="") as fh:

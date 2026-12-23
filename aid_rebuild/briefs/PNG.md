@@ -10,7 +10,7 @@ to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
-New money the US agreed to spend each year: $57M on average in 2023-24, $19M in 2025 (-66%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/measured_channels.csv`.
+New money the US agreed to spend each year: $57M on average in 2023-24, $19M in 2025 (-66%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/obligations.csv`.
 
 | Area of work | Per year, 2023-24 | 2025 | What happened |
 |---|---:|---:|---|
@@ -20,13 +20,15 @@ New money the US agreed to spend each year: $57M on average in 2023-24, $19M in 
 | Health | $7.3M | $9.9M | kept going |
 | Humanitarian | $5.9M | $0.0M | stopped |
 | Democracy and governance | $5.3M | -$1.2M | stopped |
+| Everything else (under $1M a year in 2023-24) | $0.4M | $0.0M | not rated |
 
 Kept going means at least 75% of the money was left. Cut back means 10-75%. Stopped means under 10%.
 A negative amount means the US took back more old money than it agreed to spend new.
 
 ## What the US still pays for in 2026
 
-Each row is one type of program. The counts are separate funded programs in the government's data.
+Each row is one type of program. A program that does several kinds of work is counted in each of its
+rows, so the rows can't be added up.
 
 | Agency | Area of work | Carried out by | Programs in 2026 | Same type in 2024 |
 |---|---|---|---:|---:|
@@ -36,7 +38,7 @@ Each row is one type of program. The counts are separate funded programs in the 
 | State Department | Economic Development | companies | 1 | 1 |
 | State Department | Health | companies | 1 | 0 |
 | State Department | Peace and Security | charities (NGOs) | 1 | 1 |
-| Treasury | Democracy and rights | the local government | 1 | 0 |
+| Treasury | Democracy and rights | the US government itself | 1 | 0 |
 | USAID | Democracy and rights | universities | 1 | 1 |
 | USAID | Economic Development | universities | 1 | 1 |
 
@@ -50,7 +52,7 @@ Rule 1: health or emergency-relief programs run by charities, the UN or religiou
 - State Department: Health, through charities (NGOs) (2 programs)
 - State Department: Emergency relief, through the UN and similar international bodies (2 programs)
 
-Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept nearly all their programs through the cuts. The State Department's count held too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
+Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pacific these two paid out more in 2025 than in 2024. The State Department's number of programs held up too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
 - None found here.
 
 ## Timeline

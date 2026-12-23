@@ -10,7 +10,7 @@ to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
-New money the US agreed to spend each year: $231M on average in 2023-24, $55M in 2025 (-76%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/measured_channels.csv`.
+New money the US agreed to spend each year: $231M on average in 2023-24, $55M in 2025 (-76%). This counts every agency except MCC (below). Source: ForeignAssistance.gov, `fa_ledger/obligations.csv`.
 
 | Area of work | Per year, 2023-24 | 2025 | What happened |
 |---|---:|---:|---|
@@ -30,20 +30,24 @@ MCC (the Millennium Challenge Corporation) signs large deals that run for years,
 
 ## What the US still pays for in 2026
 
-Each row is one type of program. The counts are separate funded programs in the government's data.
+Each row is one type of program. A program that does several kinds of work is counted in each of its
+rows, so the rows can't be added up.
 
 | Agency | Area of work | Carried out by | Programs in 2026 | Same type in 2024 |
 |---|---|---|---:|---:|
-| Millennium Challenge Corporation | Economic Development | the local government | 10 | 8 |
-| Peace Corps | Democracy and rights | the local government | 6 | 6 |
-| Peace Corps | Education and social services | the local government | 6 | 6 |
-| Peace Corps | Environment | the local government | 6 | 0 |
+| Millennium Challenge Corporation | Economic Development | the US government itself | 10 | 8 |
+| Peace Corps | Democracy and rights | the US government itself | 6 | 6 |
+| Peace Corps | Education and social services | the US government itself | 6 | 6 |
+| Peace Corps | Environment | the US government itself | 6 | 0 |
 | State Department | Health | charities (NGOs) | 3 | 0 |
 | State Department | Peace and Security | charities (NGOs) | 3 | 4 |
 | USAID | Economic Development | companies | 2 | 12 |
 | Agriculture Department | Economic Development | universities | 1 | 2 |
-| Transportation Department | Economic Development | the local government | 1 | 0 |
+| Transportation Department | Economic Development | the US government itself | 1 | 0 |
 | State Department | Health | companies | 1 | 0 |
+
+The Peace Corps books every country as about six cost lines (training, medical care, safety and so on), so
+its count shows that it is there, not how big it is.
 
 5 more rows are in `fa_ledger/live_channels.csv` (from ForeignAssistance.gov).
 
@@ -56,11 +60,9 @@ Rule 1: health or emergency-relief programs run by charities, the UN or religiou
 - State Department: Health, through the UN and similar international bodies (1 program)
 - State Department: Emergency relief, through charities (NGOs) (1 program)
 
-Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept nearly all their programs through the cuts. The State Department's count held too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
+Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pacific these two paid out more in 2025 than in 2024. The State Department's number of programs held up too, but partly because it took over USAID programs under new labels, so State counts only under Rule 1 (`research/ledger.md`, case `nepal-mcc-2025`).
 - Millennium Challenge Corporation: Economic Development (10 programs)
-- Peace Corps: Democracy and rights (6 programs)
-- Peace Corps: Education and social services (6 programs)
-- Peace Corps: Environment (6 programs)
+- Peace Corps: one country program, booked under democracy and rights; education and social services; environment
 
 ## Timeline
 

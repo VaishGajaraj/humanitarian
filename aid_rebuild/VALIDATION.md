@@ -116,6 +116,33 @@ a test checks that each country-year total counts every activity once.
   show dates that disagree with their own addresses or timestamps; the notes say so, and
   f-017 is marked likely.
 
+## 23 December 2026: fresh re-review
+
+Done by a new reviewer who treated everything above as unproven. The 3.7 GB activity file and the
+sector file were downloaded again (same SHA-256 as recorded) and totalled with separate code that
+uses none of the scripts here.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| Committed tables (`partners.csv`, `activities.csv`, `measured_channels.csv`) | All 8,548 amounts by country, year, category, agency and partner, all 254 country activity totals and all 119 ordinary channels | Holds: none differs by more than rounding |
+| New promises fell 40%, from $3,279M to $1,983M | Totalled with and without the $1M cut-off, by year, in current and constant dollars, with and without MCC | Corrected: 39%, from $3,299M to $2,011M. The old sum left out small programs |
+| 54% without the Compact states | Same | Holds |
+| "Only about $49M" so far in FY2026 | Same | Corrected: $71M |
+| Health -15%; governance (-81%) and education (-78%) "fell furthest" | By category | Corrected: -13%, -81% and -77%; environment fell further (-88%) |
+| The Philippines fell 74% | Largest single records listed | Holds, but one $554M military record in 2024 drives it; without it the fall is 44%. Now said wherever the figure is |
+| UN agencies lost least | By partner type | Corrected: only among types of $100M a year or more |
+| USAID activities 1,015 to 85 | Distinct activity ids | Corrected: 928 in FY2024 and 84 so far in FY2026; the old count took some activities twice |
+| MCC measured by money paid out | Obligations by year | Holds, now with its effect stated: with MCC counted by promises the fall would be 48% |
+| Briefs: who carries programs out | Partner sub-category of every live row | Corrected: all 24 brief rows that said "the local government" meant the US government itself |
+| Briefs: the Peace Corps "kept its programs" by count | Activity names and money | Corrected: the count is about six cost lines per country, whatever its size. The rule now rests on money paid out ($26.5M in FY2024, $28.1M in FY2025) |
+| Claims | 57 of 277 reopened: 40 drawn at random (seed 20261223) from groups a to e, and all 17 in group f. GAO, Pew and PBS were also reopened for the README's main figures | 53 match, 4 corrected (b-023, c-023, f-007, f-014). All 4 had been through an earlier recheck |
+| Private people named | Every capitalised name in the claims | None: only officials in their official role, and authors of cited work |
+
+The site's page prints no claim, and the first section of each brief quotes only the ledger, so
+there were no quoted claims to reopen there. Pages were read through a tool that summarises them;
+reopen a page before quoting it in public. One claim was added (f-018, the US and Philippine
+joint statement on the $500M).
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

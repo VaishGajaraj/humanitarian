@@ -15,8 +15,13 @@ repository. One pass writes, next to this file:
   identify people.
 - activities.csv: for the same countries and years, how many distinct activities had a
   positive obligation or disbursement, by country, fiscal year, managing agency, US
-  category and partner category, plus one "ALL" row per country, year and transaction
-  type that counts each activity once. Activity names and ids are not kept.
+  category and partner category. An activity that spans two categories is in two of those
+  rows, so they must not be added up. Two kinds of total row count each activity once: one
+  per managing agency (category and partner "ALL") and one per country (agency "ALL" too).
+  Activity names and ids are not kept.
+- large_items.csv: for the same countries and years, every single obligation record of
+  $100M or more, by the account that paid for it. One record this size can move a whole
+  country's total, so a reader should be able to see it.
 - complete_provenance.json: row counts and the SHA-256 of the bytes read.
 
 Amounts are the "Constant Dollar Amount" column.
@@ -34,6 +39,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TYPES = {"Obligations": "obligations", "Disbursements": "disbursements"}
+LARGE = 100_000_000
 
 
 class Hashing(io.RawIOBase):
@@ -64,6 +70,7 @@ def main(argv: list[str]) -> int:
     cross: dict[tuple, float] = defaultdict(float)
     parts: dict[tuple, float] = defaultdict(float)
     acts: dict[tuple, set] = defaultdict(set)
+    large: list[tuple] = []
     rows = kept = bad_year = 0
     for r in csv.DictReader(text):
         rows += 1
@@ -84,9 +91,13 @@ def main(argv: list[str]) -> int:
             kept += 1
             parts[(code, r["Country Name"], tracked[code], year, r["US Category Name"], r["Managing Agency Acronym"],
                    r["Implementing Partner Category Name"], r["Implementing Partner Sub-category Name"], kind)] += amount
+            if kind == "obligations" and abs(amount) >= LARGE:
+                large.append((code, r["Country Name"], year, r["Managing Agency Acronym"], r["US Category Name"],
+                              r["Funding Account Name"], round(amount)))
             if amount > 0:
                 aid = r["Activity ID"]
                 acts[(code, year, r["Managing Agency Acronym"], r["US Category Name"], r["Implementing Partner Category Name"], kind)].add(aid)
+                acts[(code, year, r["Managing Agency Acronym"], "ALL", "ALL", kind)].add(aid)
                 acts[(code, year, "ALL", "ALL", "ALL", kind)].add(aid)
 
     with (HERE / "crosswalk.csv").open("w", encoding="utf-8", newline="") as fh:
@@ -112,6 +123,10 @@ def main(argv: list[str]) -> int:
                     "activities"])
         for k, v in sorted(acts.items()):
             w.writerow([*k, len(v)])
+    with (HERE / "large_items.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["country_code", "country_name", "fiscal_year", "managing_agency", "us_category", "funding_account", "obligations"])
+        w.writerows(sorted(large, key=lambda r: (r[0], r[2], -r[-1])))
     prov = {"file": "us_foreign_aid_complete.csv", "rows_read": rows, "rows_kept_for_partners": kept,
             "rows_without_a_fiscal_year": bad_year,
             "bytes": hashed.n, "sha256": hashed.h.hexdigest()}

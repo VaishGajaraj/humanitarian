@@ -365,9 +365,10 @@
  },
  {
   "claim": "b-023",
-  "date": "2026-12-19",
-  "result": "pass",
-  "note": "OIG FY2026 TMC: heading 'Closing Out Awards and Ensuring Proper Disposition of Program Assets'; 'effectively shuttering and abandoning Agency-funded assets'; challenges 'reaching cognizant Agency staff and obtaining relevant records'."
+  "date": "2026-12-23",
+  "result": "corrected",
+  "note": "The page ties \"reaching cognizant Agency staff and obtaining relevant records\" to one audit check, of FY2024 purchase-card use, not to its work in general.",
+  "original": "text: USAID OIG FY2026 top challenges include closing out awards and disposing of assets, with some organizations shuttering and abandoning agency-funded assets, and difficulty reaching agency staff and obtaining records."
  },
  {
   "claim": "b-025",
@@ -596,9 +597,10 @@
  },
  {
   "claim": "c-023",
-  "date": "2026-12-19",
-  "result": "pass",
-  "note": "SIGAR-18-48: successes 'rarely lasted longer than the physical presence of coalition troops and civilians'."
+  "date": "2026-12-23",
+  "result": "corrected",
+  "note": "The sentence ends \"coalition troops and civilians\"; the claim and its quote had dropped the civilians.",
+  "original": "text: SIGAR found stabilization successes in Afghan districts rarely outlasted the physical presence of coalition troops.; quote: Successes in stabilizing Afghan districts rarely lasted longer than the physical presence of coalition troops"
  },
  {
   "claim": "c-024",
@@ -1269,10 +1271,10 @@
  },
  {
   "claim": "f-007",
-  "date": "2026-12-20",
+  "date": "2026-12-23",
   "result": "corrected",
-  "note": "Quote ended mid-sentence; full stop removed. $500 and the official's words confirmed. Reopened 20 Dec 2026 through a page-summarising fetch tool.",
-  "original": "quote: More than four years later, the Peace Corps has yet to arrive."
+  "note": "The $500 and the official's words match. Named commentators in the same story also suspected China, so \"one unnamed person's view\" fits only the claim about the cabinet.",
+  "original": "text: As of December 2023 no Peace Corps volunteers had arrived in Solomon Islands; Congress set aside $500 for the program for FY2024. A former US official blamed Chinese influence on the cabinet for the pause; China's embassy said it was a matter for the two governments. This attribution is one unnamed person's view. | corrected earlier from: quote: More than four years later, the Peace Corps has yet to arrive."
  },
  {
   "claim": "f-008",
@@ -1300,9 +1302,10 @@
  },
  {
   "claim": "f-014",
-  "date": "2026-12-20",
-  "result": "pass",
-  "note": "Narrative says $29.1M; project total $25.9M; committed and spent figures confirmed. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-23",
+  "result": "corrected",
+  "note": "The committed and spent figures are for the one project ($25.9M), not the whole $29.1M program.",
+  "original": "text: MCC signed a $29.1M threshold program with Kiribati on 25 September 2023 to help Kiribati workers take jobs abroad; by 30 June 2025, $23.4M was committed and $1.2M spent."
  },
  {
   "claim": "f-015",
@@ -1321,5 +1324,77 @@
   "date": "2026-12-20",
   "result": "pass",
   "note": "Sentence and the 9 Dec 2026 board date confirmed; the page's 'as of' stamp still reads Dec 2025. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "f-010",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "Slides: Fiji re-entry October 2022, average 70, over 2,500 all-time; Solomon Islands \"set to return; working on Country Agreement\"."
+ },
+ {
+  "claim": "f-011",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "Fijivillage, 27 October 2022: first volunteers in over two years; on hold since March 2020; over 50 by the end of 2023."
+ },
+ {
+  "claim": "a-kff-list",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "KFF, 17 April 2025: more than 6,200 awards, more than 5,300 terminated (86%), almost 900 active, $27.7B unobligated, 615 (80%) of global health awards."
+ },
+ {
+  "claim": "a-rescission-crs",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "R48624: $7.67 billion in FY2025 and $236.3 million in FY2024 balances."
+ },
+ {
+  "claim": "a-rescission-act",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "Enrolled bill: every named amount matches; the 19 foreign-affairs lines add up to $7.903B."
+ },
+ {
+  "claim": "a-std-iati-vocab",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "Codelist: codes 1 to 12, 98 and 99, as described."
+ },
+ {
+  "claim": "c-013",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "NDU Press: the DART \"validated and transmitted requests for military assistance\" to DoD. The ambassador's part is not on this page; it comes from the handbook in c-012."
+ },
+ {
+  "claim": "a-cgd-country",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "CGD table: Ukraine 1,433, DRC 387, Ethiopia 387, Colombia 309, Uganda 307 ($M); Liberia 2.59% of GNI."
+ },
+ {
+  "claim": "c-044",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "PACAF: 8-12 Sept 2025, Katunayake Air Base; search and rescue, aeromedical; USAID not mentioned."
+ },
+ {
+  "claim": "b-010",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "SIGIR final report, lessons 4 and 5."
+ },
+ {
+  "claim": "c-056",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "Appendix B: \"Section 1210A is not an authority for DoD to conduct stabilization activities directly\"."
+ },
+ {
+  "claim": "b-044",
+  "date": "2026-12-23",
+  "result": "pass",
+  "note": "Stimson, 14 Oct 2026: verdict and both quotes match."
  }
 ]

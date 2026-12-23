@@ -4,14 +4,15 @@ A sourced research base and a working ontology for re-establishing US humanitari
 development aid in places where it was removed, with weight on US allies, the
 Asia-Pacific and competition with China. Public, unclassified sources only.
 
-Built 19 December 2026 from 260 claims, each tied to the page it was read in (172
-sources): official records (GAO, CRS, inspectors general, statute, appropriations),
-public joint and DoD doctrine, budget documents, aid-tracking datasets, think-tank
-analysis from across the spectrum, and news. 184 claims were read in the primary page;
-76 rest on reputable secondary sources. A second reader reopened the source of 201
-claims, every one a channel, change, case or lesson rests on: 176 matched, 24 had one
-detail wrong and were rewritten to what the page says, and 1 was only partly re-read. Alongside the claims is a ledger of US obligations and disbursements from
-ForeignAssistance.gov's own data (`fa_ledger/`), down to agency and partner type.
+Built from 278 claims, each tied to the page it was read in (190 pages): official records
+(GAO, CRS, inspectors general, statute, appropriations), public joint and DoD doctrine,
+budget documents, aid-tracking datasets, think-tank analysis from across the spectrum, and
+news. 191 claims were read in the primary page; 87 rest on reputable secondary sources. A
+second reader reopened the source of 228 claims, including every one a channel, change, case
+or lesson rests on: 197 matched, 30 had one detail wrong and were rewritten to what the page
+says, and 1 was only partly re-read. Alongside the claims is a ledger of US obligations
+(money promised) and disbursements (money paid out) from ForeignAssistance.gov's own data
+(`fa_ledger/`), down to agency and partner type.
 
 ## What the research found
 
@@ -19,7 +20,7 @@ ForeignAssistance.gov's own data (`fa_ledger/`), down to agency and partner type
    for FY2026 (about $35.0B, down 3.6%) under new account names, but USAID staff went
    from about 13,600 to 241 and about 6,780 of 7,510 awards were terminated (GAO,
    September 2026). A rebuild is limited by people, partners and award mechanisms.
-2. **Every return in the record started with one narrow channel.** Burma 2012
+2. **Every return in the cases studied started with one narrow channel.** Burma 2012
    (health through NGOs from Bangkok, then a small mission), Vietnam 1991 to 2000
    (prosthetics, then an office nine years later), Ecuador 2014 to 2020 (migrant
    response, then an MOU, then a presence). Each was tied to a diplomatic step.
@@ -34,14 +35,18 @@ ForeignAssistance.gov's own data (`fa_ledger/`), down to agency and partner type
    (Cambodian demining, Rohingya cooking gas). Where it is large, its money is mostly
    non-concessional loans, and much of it was never spent: in the Philippines, under $1B
    of about $29B committed in 2015-22. The US had been the region's largest grant donor.
-5. **ForeignAssistance.gov's own data:** new US obligations (every agency but MCC) to 25
-   Asia-Pacific countries fell 40% in FY2025, 54% without the Compact states. Health held
-   up best (-15%); governance (-81%) and education (-78%) fell furthest. UN agencies lost
-   least among partners (-18%); local NGOs lost 56% and universities 84-98%. MCC compacts
-   kept spending everywhere. About $71M of other new aid was obligated in FY2026 to about
-   August (a floor, because reporting lags). In the six largest cuts, USAID activities
-   still receiving money fell from 1,015 (FY2024) to 85 (FY2026 so far); State, MCC and
-   Peace Corps activities held up, and they are the live channels to restart from.
+5. **ForeignAssistance.gov's own data:** new US promises of aid (obligations, every agency but
+   MCC) to 26 Asia-Pacific countries fell 39% in FY2025 from the FY2023-24 average, and 54%
+   without the three Compact states (Micronesia, the Marshall Islands, Palau), which get
+   payments under a treaty. One $554M military record for the Philippines swells the "before"
+   figure; without it the falls are 33% and 48%. Health fell least (-13%); environment (-88%, a
+   small budget), governance (-81%) and education (-77%) fell most. UN agencies lost least
+   among the large partner types (-18%); non-US NGOs lost 56%. Money paid out fell less (25%).
+   About $71M of new aid has been reported for FY2026, to about August; that year isn't
+   complete. In the six largest cuts 928 USAID activities got money in FY2024, 828 in FY2025
+   and 84 so far in FY2026. State's number held up better, and MCC (the Millennium Challenge
+   Corporation) and the Peace Corps paid out more in FY2025 than in FY2024, so those are the
+   live channels to restart from.
 6. **Past restarts after coups and sanctions** (Cambodia 1997-2007, Thailand 2006 and
    2014, Fiji 2006-2014, Indonesia 1992-2005, Pakistan 1990-2001, Myanmar 2021) came by an
    executive certification soon after an election, started smaller than before, and rode
@@ -68,8 +73,8 @@ mechanism x partner), with a status and a dated history of changes, including ot
 donors' pledges in the gap. Places, sectors and capabilities are facets. The comparison
 of shapes and the case tests that chose it are in [`DESIGN.md`](DESIGN.md).
 
-It lives in the existing `hontology` package (no second graph). Today: 164 channels (39
-built by hand from claims, 125 measured from ForeignAssistance.gov), 77 dated changes, 15
+It lives in the existing `hontology` package (no second graph). Today: 171 channels (46
+built by hand from claims, 125 measured from ForeignAssistance.gov), 95 dated changes, 17
 cut-and-return cases, 10 capabilities and 19 lessons. The sector facet is
 ForeignAssistance.gov's US categories.
 
@@ -84,12 +89,12 @@ python -m hontology query channels terminated  # every channel with one status
 
 | Path | What it is |
 |---|---|
-| `data/claims.jsonl` | 277 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/claims.jsonl` | 278 sourced claims: text, label, place, period, source and its address, any disagreement |
 | `data/channels.json`, `data/changes.json` | Aid channels and their dated changes, each tied to claims |
-| `data/cases.json` | Seven cut-and-return cases used as analogues |
+| `data/cases.json` | 17 cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |
 | `data/rechecks.json` | Claims a second reader reopened at the source, with the result and any original text |
-| `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names), `activities.csv` (how many activities received money each year, no names or ids) and `crosswalk.csv` (US categories to DAC codes). `measure.py` writes `measured_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
+| `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names), `activities.csv` (how many activities received money each year, no names or ids) `crosswalk.csv` (US categories to DAC codes) and `large_items.csv` (single records of $100M or more). `measure.py` writes `obligations.csv` (every total comes from here) and `measured_channels.csv` (a status per channel; small ones are left out, so never add it up); `live.py` writes `live_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
 | `research/cases.md` | Eight cut-and-restore cases checked at source: Cambodia, Myanmar, Thailand twice, Fiji, Indonesia, Nepal's MCC compact, Pakistan |
 | `research/china.md` | What China actually disbursed versus pledged, against US aid, by country |
 | `research/ledger.md` | What the ledger shows, and where it disagrees with CGD and Lowy estimates |
