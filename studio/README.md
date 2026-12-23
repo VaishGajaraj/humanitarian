@@ -21,8 +21,7 @@ studio new --since origin/main~1 --reel # drafts for findings added or changed s
    its own label, so a reel can carry confirmed lines and leave unverified ones out.
 2. **Writes a script from the finding's own sentences** (`script.py`). Hook first, then the
    sentences with figures, four at most. It drops unverified sentences, file paths, notes to
-   the author and any sentence on a topic the author has ruled out (Israel and Gaza, his rule
-   of 17 December 2026). No sentence is invented.
+   the author and any sentence on a topic the author has ruled out (the list is in `ground.py`). No sentence is invented.
 3. **Checks every line against the finding** (`ground.py`). Each number and number word in a
    draft must appear in the finding. Coordinate pairs and ruled-out topics are refused. A
    draft that fails is not written.

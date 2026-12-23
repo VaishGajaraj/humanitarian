@@ -93,3 +93,6 @@ jobs:
           enablement: true
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Say so when the site was not published
+        if: failure()
+        run: echo "::warning title=Site not published::This run built the site but could not publish it. Check Settings, Pages, Source is GitHub Actions."

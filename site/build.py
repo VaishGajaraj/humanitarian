@@ -51,7 +51,8 @@ LABELS = ("confirmed", "likely", "unverified")
 # A notice tells a reader of an old link that the page changed after a check.
 NOTICE_KINDS = {"corrected": "Corrected", "retired": "Part retired"}
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
+# The same words tools/check_real_data.py looks for (a test holds the two together).
+MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)")
 NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/"
            "geojson/ne_110m_admin_0_countries.geojson")
