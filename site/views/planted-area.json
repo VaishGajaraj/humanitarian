@@ -98,6 +98,7 @@
   "sources": [
     {"name": "Sentinel-1 radar, terrain corrected, Microsoft Planetary Computer", "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc", "link_text": "catalogue"},
     {"name": "FAO Crop and Food Supply Assessment Mission report on Sudan, 2020 mission", "url": "https://doi.org/10.4060/cb4159en", "link_text": "report"},
+    {"name": "FAO Crop and Food Supply Assessment Mission report on Sudan, 2022 mission", "url": "https://www.fao.org/3/cc5009en/cc5009en.pdf", "link_text": "report"},
     {"name": "ESA WorldCover 2020 land cover map", "url": "https://esa-worldcover.org/", "link_text": "map"}
   ]
 }
