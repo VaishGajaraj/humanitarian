@@ -46,6 +46,17 @@ the results could not shape the tests.
 
 ## Results
 
+**All three tests failed: the two rainfall records did not drift apart after armed groups
+took hold.** Disagreement D averages about 0.68 in the five areas, and its mean change was
+zero. The test could catch a big change but not a small one: it would have passed about 9
+times in 10 if D had risen by 0.15, and about 6 times in 10 for a rise of 0.10
+(`climex detectable`, [results/detectable.json](results/detectable.json)). Both records
+lean on rain gauges, so the test also cannot see them getting worse together.
+
+Open rain-gauge days in central and northern Mali fell from about 165 a season to about 38,
+starting in the onset year, 2012. The fall along the Euphrates and Tigris came in 2006,
+eight years before the Islamic State took hold, so it is not evidence about that group.
+
 See [results/tests.md](results/tests.md). Numbers for each area and season are in
 [results/area_years.csv](results/area_years.csv). Sources and file sizes are in
 [results/provenance.json](results/provenance.json). No coordinates or cell values are
@@ -55,7 +66,9 @@ published.
 
 See [results/events/tests.md](results/events/tests.md).
 
-- UCDP's events were not located or sourced any worse in dry seasons.
+- There was no sign that UCDP's events were located or sourced any worse in dry seasons.
+  (Most events before 2013 have no source count, so the sourcing test says little about
+  those years.)
 - The pre-registered test of rainfall records passed: the answer changed with the record
   in all five areas. But a validation pass on Dec 17 found that this rests partly on
   uncertainty ranges that were too narrow.
@@ -72,7 +85,9 @@ See [results/events/tests.md](results/events/tests.md).
   the link is **retired**. It came from slow cell-by-cell rainfall trends lining up with
   where fighting was recorded.
 
-The study now reports no rain-fighting link that survives in any of the five areas. What
+The study now reports no rain-fighting link that survives in any of the five areas. That
+is not proof of no link: the ranges are wide enough to hide an effect of the size other
+studies report on average ([research/claim_origins.md](research/claim_origins.md)). What
 still stands is that the choice of rainfall record changes what a simple study finds.
 
 ## Results, part 3
@@ -87,9 +102,11 @@ software codes from news reports.
   (4 of 5 needed).
 - In Mali, GDELT piles events onto one place far more than UCDP does.
 - With the decisive model from Amendment 3, GDELT shows no rain link in any area either:
-  0 of 45 uncertainty ranges exclude zero, about 2 expected by chance.
+  0 of 45 uncertainty ranges exclude zero. These ranges are cautious, so chance alone
+  would give about 1 or 2.
 
-The two event records agree there is no season-to-season rain-fighting link here.
+Neither event record shows a season-to-season rain-fighting link here. Together they rule
+out a large one, not a small one.
 
 `python scripts/validate.py` downloads a sample of every input again from the original
 publishers and checks the committed results against it (see RETRO.md, Dec 17).
@@ -116,7 +133,9 @@ publishers and checks the committed results against it (see RETRO.md, Dec 17).
 pip install -e ../common -e ".[test]"
 climex rain            # about 17 GB of daily files, summed by month into local/ (git-ignored)
 climex run             # gauges, measures, tests; writes results/
+climex detectable      # how big a change the main test could have seen (no download needed)
 climex events          # part 2: UCDP events and CHIRPS; writes results/events/
+                       #   (--question4-only reruns just Question 4, with no rainfall download)
 python scripts/fetch_gdelt.py   # part 3: GDELT daily files, filtered, into local/gdelt/
 climex gdelt           # part 3: GDELT against UCDP; writes results/gdelt/
 pytest

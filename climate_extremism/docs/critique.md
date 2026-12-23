@@ -80,3 +80,16 @@ weakness. It was written after the results were in.
    news-fed records can still share the same blind spot.
 4. **CHIRPS was read at monthly resolution** and averaged from 0.05 degree. A 0.25 degree
    cell counts only when all 25 small cells have data, which drops coastal cells.
+
+## Added 23 December 2026 (fresh re-review)
+
+1. **The gauge story was half wrong.** The Euphrates and Tigris fall came in 2006, eight
+   years before the onset there. A before-and-after average hid the date. Lesson: look at
+   the yearly numbers before calling a change "after onset".
+2. **Two and six stations.** The gauge counts rest on two stations (Euphrates and Tigris)
+   and six (central and northern Mali). They describe those stations, not a region's
+   gauges.
+3. **The main interval ignored the shared comparison area.** With years drawn once for all
+   pairs it widens from about 0.075 to about 0.09 either side. The verdict is the same.
+4. **"No link" was read too strongly.** The tests could only have caught large effects.
+   The pages now say so.

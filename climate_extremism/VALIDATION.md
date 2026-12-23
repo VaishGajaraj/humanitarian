@@ -83,3 +83,35 @@ header that marks test-only data.
   after onset), Question 4's null result, Question 5 as written (the rainfall record
   chosen changes what a simple study finds), and the near-stop of open GHCN-Daily gauges
   in central Mali and along the Euphrates (counts refetched above).
+
+## 23 December 2026: fresh re-review
+
+Everything below was computed with new code that does not use this project's helpers,
+except where it says so. Downloads were fresh, from the original publishers.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| H1: disagreement D did not rise after onset | All five changes, their mean (+0.0003) and the pass rule recomputed from `area_years.csv`. CMORPH rain anomalies for all four Sahel areas rebuilt from 3,416 daily files (June to September, 1998 to 2025): every area-season matches the table to its rounding (0.0005). PERSIANN was not rebuilt for all years: its reader matched an independent reader exactly on 25 random days, but its anomalies and D itself were not recomputed | holds; wording changed to say what size of change could have been missed |
+| H1 interval (-0.073 to +0.078) | Reproduced (-0.075 to +0.079 with another seed). Too narrow because three pairs share a comparison area; drawing years once for all pairs gives -0.093 to +0.090 | verdict holds; wider interval added |
+| H2 and H3 failed | Both recomputed from the table | holds |
+| Gauge-days fell in central and northern Mali (165 to 38) | Every station in all eight areas refetched and recounted: all 222 area-seasons equal the table | holds; now says it rests on six stations, five of which went silent in 2012 |
+| Gauge-days fell along the Euphrates and Tigris after the onset | Yearly counts read: the fall came in 2006, eight years before 2014 | corrected: not linked to the onset |
+| Question 4: events not recorded worse in dry seasons | Event counts, P and S recomputed from a fresh UCDP GED 26.1 download: all equal. H4a had wrongly dropped two area-seasons with no source counts | verdict holds; H4a corrected from -0.0093 (p 0.80) to -0.0163 (p 0.92) |
+| Question 5 and Amendment 3: no rain link survives | CMORPH slopes rebuilt from the daily files for Lake Chad, Mali and Liptako: equal to five decimals. PERSIANN, CHIRPS, Somalia and the Euphrates slopes were not rebuilt; pass marks were checked against the committed intervals | holds; "no link" reworded to "none found, large effects only ruled out" |
+| Amendment 3 intervals | Whole years of CMORPH rain shuffled 396 to 724 times per Sahel area: 1.8 to 3.5% of the "95%" intervals excluded zero | cautious, so the null is not caused by intervals that are too narrow |
+| GDELT follows UCDP in 3 of 5 areas | Correlations recomputed from `area_months.csv` (0.42, 0.28, 0.45, 0.01, 0.65), all UCDP months recounted, and GDELT for July 2014 and May 2022 downloaded again (122 files): all ten area-months equal | holds |
+| GDELT shows no rain link | Count of intervals excluding zero (0 of 45) and pass marks checked from the committed file; the model was not rerun | holds as computed; wording softened |
+
+Also checked:
+
+- UCDP's codebook for version 26.1 says source counts are complete only from 2014. The
+  Question 4 page now says so.
+- Sources opened again: Mach et al. 2019 and Burke et al. 2024 (abstract pages only),
+  Hsiang et al. 2013 (14% per standard deviation, confirmed), and the CTC Sentinel article
+  on Ansaroul Islam (first attack December 2016, 2015 events as described). The others were
+  not reopened.
+- The shuffled-years p of 0.000 for PERSIANN (Amendment 2) was written before the code
+  began counting the real order as one draw. Today's code would print 0.001. The
+  committed file was left alone because rerunning it needs all 17 GB of rainfall.
+- Natural Earth outlines come from the project's main branch, not a fixed version. Today's
+  copy gives the same cells and the same event counts.

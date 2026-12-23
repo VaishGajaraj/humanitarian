@@ -516,8 +516,9 @@ Next for 2b, in order:
   1998 to 2025, every day of both records. All three tests failed: the records did not
   drift apart (mean change in disagreement +0.000, 95% interval -0.073 to +0.078, against
   a level of about 0.7), and gauge days fell in only three of five pairs. Exploratory:
-  open gauge days in central and northern Mali and the Euphrates and Tigris area fell
-  close to zero after the onset years (`climate_extremism/results/tests.md`).
+  open gauge days in central and northern Mali fell sharply in the onset year, 2012
+  (`climate_extremism/results/tests.md`). Corrected 23 Dec: the Euphrates and Tigris drop
+  came in 2006, eight years before the onset there, so it is not a sign of the war.
 - **Part 2 (17 Dec 2026, after he allowed the UCDP and CHIRPS hosts).** Pre-registered
   separately (`climate_extremism/PREREGISTRATION_events.md`). UCDP events were not
   located or sourced worse in dry seasons (both tests failed). H5 passed as

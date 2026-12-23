@@ -88,9 +88,9 @@ records.
 
 **Check run for this note (re-reading committed results, no new data).** The study's
 uncertainty ranges can rule out only large effects. Using the Amendment 3 ranges, drier
-seasons do not raise the chance of fighting in a cell by more than about 17 to 32% per
+seasons do not raise the chance of fighting in a cell by more than about 17 to 34% per
 standard deviation in Lake Chad and southern Somalia. In the other three areas the
-bound is 22 to 79%, depending on the rainfall record. The research's average effect is
+bound is 22 to 87%, depending on the rainfall record. The research's average effect is
 about 14% (2013 meta-analysis) or 2.5 to 5% (2024 review) per standard deviation. Those
 fit inside every range. So **the study does not contradict the published average
 effect**. It rules out a large, fast rain-to-fighting effect in these places. That
@@ -101,7 +101,7 @@ matters only against a strong reading of the "threat multiplier" line.
 - It covers rainfall only, not temperature, which drove the 2009 paper.
 - It covers season-to-season shocks only, not multi-year drought or slow channels like
   lost herds, migration and recruitment.
-- Most years are after the armed groups took hold.
+- Only about half the years are after the armed groups took hold.
 - All organized violence counts, not recruitment or extremism as such.
 - It covers only five areas.
 
@@ -116,7 +116,9 @@ matters only against a strong reading of the "threat multiplier" line.
      theatre. They follow it only weakly in Mali (0.28), where GDELT puts almost a
      quarter of events at one place. Anyone warning or targeting from automated feeds in
      the Horn or the Sahel should check against curated data first.
-   - The choice of rainfall record changed a simple study's answer in all five areas.
+   - The choice of rainfall record changed a simple study's answer in all five areas as
+     pre-registered, but clearly in only one of them once the uncertainty ranges were
+     widened to a fair size.
      The one apparent link (Euphrates and Tigris) came from slow rainfall trends. Any US
      government or contractor climate-risk model at this scale needs cell trends and a
      placebo before its slopes are trusted.
@@ -154,3 +156,7 @@ matters only against a strong reading of the "threat multiplier" line.
 - Hsiang, Burke and Miguel 2013, *Science* (Princeton University news release, 1 Aug 2013).
 - Global Fragility Act priority places (announced 1 Apr 2022, reported by Devex).
 - Everything else: see `literature.md`, checked on 17 Dec 2026.
+
+*Corrected 23 December 2026:* the upper bounds in section 3 (32% and 79%) had been divided
+by the event share of a slightly different set of years; with the right share they are 34%
+and 87%. The conclusion does not change.

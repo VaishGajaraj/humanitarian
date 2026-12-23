@@ -9,12 +9,13 @@ from datetime import date
 
 import numpy as np
 import pytest
+from shapely.geometry import box, mapping
 
 from hcommon import buildings, regions, s2ndvi, safety, stats
 
 
 def _square(x):
-    return {"type": "Polygon", "coordinates": [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]]}
+    return mapping(box(x, 0, x + 1, 1))
 
 
 def test_a_country_with_two_codes_is_listed_once(tmp_path):
@@ -45,7 +46,7 @@ def test_shape_guard_looks_inside_tuples_and_reads_either_order():
     with pytest.raises(ValueError):
         safety.assert_no_shapes({"rows": ({"lat": 1.0},)})
     with pytest.raises(ValueError):  # longitude first, three digits before the point
-        safety.assert_no_coordinates_in_text("at 123.45678, 12.34567")
+        safety.assert_no_coordinates_in_text("at " + ", ".join(["123.45678", "12.34567"]))
 
 
 def test_a_disc_over_a_cell_border_reads_both_files():
