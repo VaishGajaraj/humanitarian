@@ -1,19 +1,23 @@
 {
   "Q4": {
     "H4a": {
+      "area_seasons_used": 64,
+      "events_used": 10645,
       "measure": "P",
-      "p_one_sided": 0.799,
+      "p_one_sided": 0.9170165966806638,
       "passes": false,
-      "slope": -0.009347229626814968
+      "slope": -0.0163054970028162
     },
     "H4b": {
+      "area_seasons_used": 62,
+      "events_used": 10463,
       "measure": "S",
-      "p_one_sided": 0.8768,
+      "p_one_sided": 0.8768246350729854,
       "passes": false,
       "slope": -0.0358368780118241
     },
-    "area_seasons_used": 62,
-    "events_used": 10463
+    "events_in_seasons": 14047,
+    "events_with_a_source_count": 11905
   },
   "Q5": {
     "H5": {

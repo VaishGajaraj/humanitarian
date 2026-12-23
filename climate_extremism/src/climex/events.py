@@ -58,13 +58,19 @@ def question4(by_season, rain_z: dict[tuple[str, int], float]) -> tuple[list[dic
                          "P": round(sum(e.where_prec in PRECISE for e in found) / len(found), 4) if found else "",
                          "S": round(sum(math.log(n) for n in sourced) / len(sourced), 4) if sourced else "",
                          "R": round(rain_z[(pair.treated, s)], 4)})
-    used = [r for r in rows if r["after_onset"] and r["events"] >= MIN_EVENTS and r["S"] != "" and math.isfinite(r["R"])]
-    groups = [r["area"] for r in used]
-    result = {"area_seasons_used": len(used), "events_used": sum(r["events"] for r in used)}
+    kept = [r for r in rows if r["after_onset"] and r["events"] >= MIN_EVENTS and math.isfinite(r["R"])]
+    result = {}
     for name, measure in (("H4a", "P"), ("H4b", "S")):
-        slope, p = stats.permutation_within([r[measure] for r in used], [r["R"] for r in used], groups,
-                                            draws=5000, seed=0)
-        result[name] = {"measure": measure, "slope": slope, "p_one_sided": p, "passes": slope > 0 and p < 0.05}
+        # Each test keeps the area-seasons where its own measure exists. UCDP gives no source
+        # count for most events before 2013; that must not drop a season from the precision test.
+        used = [r for r in kept if r[measure] != ""]
+        slope, p = stats.permutation_within([r[measure] for r in used], [r["R"] for r in used],
+                                            [r["area"] for r in used], draws=5000, seed=0)
+        result[name] = {"measure": measure, "slope": slope, "p_one_sided": p, "passes": slope > 0 and p < 0.05,
+                        "area_seasons_used": len(used), "events_used": sum(r["events"] for r in used)}
+    known = sum(1 for (area, _), found in by_season.items() for e in found if e.sources and e.sources >= 1)
+    result["events_in_seasons"] = sum(len(found) for found in by_season.values())
+    result["events_with_a_source_count"] = known
     return rows, result
 
 

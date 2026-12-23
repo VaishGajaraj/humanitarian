@@ -27,13 +27,23 @@ from .http import USER_AGENT
 V3_URL = "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/{token}_buildings.csv.gz"
 
 
-def cell_tokens(points: Iterable[tuple[float, float]], level: int = 4) -> list[str]:
-    """S2 cell tokens (Open Buildings' file names) holding the given (lon, lat) points."""
+def cell_tokens(points: Iterable[tuple[float, float]], level: int = 4, radius_m: float = 0.0) -> list[str]:
+    """S2 cell tokens (Open Buildings' file names) holding the given (lon, lat) points.
+
+    With ``radius_m``, also the cells a disc of that size around a point reaches into (its
+    edge is probed in 16 directions), so buildings across a file's border are not missed."""
     import s2sphere
 
     out = set()
     for lon, lat in points:
-        out.add(s2sphere.CellId.from_lat_lng(s2sphere.LatLng.from_degrees(lat, lon)).parent(level).to_token())
+        probes = [(lon, lat)]
+        if radius_m > 0:
+            dlat = radius_m / 110_574.0
+            dlon = radius_m / (111_320.0 * max(math.cos(math.radians(lat)), 1e-6))
+            probes += [(lon + dlon * math.cos(k * math.pi / 8), lat + dlat * math.sin(k * math.pi / 8))
+                       for k in range(16)]
+        for x, y in probes:
+            out.add(s2sphere.CellId.from_lat_lng(s2sphere.LatLng.from_degrees(y, x)).parent(level).to_token())
     return sorted(out)
 
 
@@ -79,11 +89,11 @@ def area_near(points: dict[str, tuple[float, float]], rows: Iterable[dict], *, r
 
 def area_near_from_v3(points: dict[str, tuple[float, float]], *, radius_m: float,
                       min_confidence: float = 0.7, opener=None) -> dict[str, dict]:
-    """``area_near`` over every Open Buildings v3 cell file the points fall in, streamed."""
+    """``area_near`` over every Open Buildings v3 cell file the discs reach into, streamed."""
     opener = opener or (lambda url: urllib.request.urlopen(  # noqa: S310 (fixed https host)
         urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=600))
     total = {k: {"area_m2": 0.0, "buildings": 0} for k in points}
-    for token in cell_tokens(points.values()):
+    for token in cell_tokens(points.values(), radius_m=radius_m):
         with opener(V3_URL.format(token=token)) as stream:
             part = area_near(points, rows_from(stream), radius_m=radius_m, min_confidence=min_confidence)
         for k, v in part.items():
