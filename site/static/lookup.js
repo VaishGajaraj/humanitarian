@@ -12,10 +12,17 @@
   var cache = {};
   var latest = 0; // ignore replies to an earlier choice that arrive late
 
-  function pct(x) { return Math.round(100 * x) + "%"; }
+  // "0%" only when no land was under 3 passes; a small share keeps one decimal.
+  function pct(x) {
+    var p = 100 * x;
+    return (p > 0 && p < 1 ? p.toFixed(1) : Math.round(p)) + "%";
+  }
 
   // The page asks "Was free radar watching?", so the answer starts with that yes or no.
   function sentence(r) {
+    if (typeof r.sentinel1_share_under_3_passes !== "number") {
+      return "No number for free Sentinel-1 radar over " + r.name + " in " + r.period + ".";
+    }
     var share = pct(r.sentinel1_share_under_3_passes);
     var head = r.sentinel1_dark
       ? "Not well. Free Sentinel-1 radar was dark over " + r.name + " in " + r.period
@@ -37,7 +44,9 @@
   }
 
   function hashChoice() {
-    var parts = decodeURIComponent(location.hash.replace(/^#/, "")).split("/");
+    var text = location.hash.replace(/^#/, "");
+    try { text = decodeURIComponent(text); } catch (err) { text = ""; }  // a badly copied address
+    var parts = text.split("/");
     return { country: (parts[0] || "").toUpperCase(), period: (parts[1] || "").replace("-", " ") };
   }
 

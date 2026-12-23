@@ -14,8 +14,9 @@ and must carry
 - a `- Bears on us:` line saying how it bears on our work;
 - a `- Label:` line that starts with confirmed, likely or unverified.
 
-With `--cited`, every web address in the named files must also appear in one of the
-reading lists, so a write-up cannot lean on a source nobody logged as opened.
+With `--cited`, every web address in the named files must also appear in an entry of one of
+the reading lists, so a write-up cannot lean on a source nobody logged as opened. An address
+that appears only in a reachability log or a note does not count.
 
 Works for any research question in the repository: the check knows nothing about the
 topic, only about the shape of an entry. The exit code is the number of problems,
@@ -28,10 +29,11 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 URL = re.compile(r"https?://[^\s)>\]]+")
-OPENED = re.compile(r"\(opened \d{4}-\d{2}-\d{2}")
+OPENED = re.compile(r"\(opened (\d{4}-\d{2}-\d{2})")
 LABEL = re.compile(r"^\s+- Label:\s*(confirmed|likely|unverified)\b", re.I)
 ENTRY = re.compile(r"^[-*] \*\*")
 BULLET = re.compile(r"^[-*+] ")
@@ -87,6 +89,13 @@ def entry_problems(entry: Entry) -> list[str]:
         out.append(f"{where}: no web address in the entry's heading line(s): {entry.title}")
     if not OPENED.search(entry.text):
         out.append(f"{where}: no '(opened YYYY-MM-DD' note: {entry.title}")
+    for day in OPENED.findall(entry.text):
+        try:
+            late = date.fromisoformat(day) > date.today()
+        except ValueError:
+            late = True
+        if late:
+            out.append(f"{where}: opened on {day}, which is not a past day: {entry.title}")
     if not any(FOUND.match(row) for row in entry.lines[1:]):
         out.append(f"{where}: no 'Found:' line: {entry.title}")
     if not any(BEARS.match(row) for row in entry.lines[1:]):
@@ -120,7 +129,9 @@ def problems(lists: list[Path], cited: list[Path]) -> tuple[list[str], int]:
         count += len(listed)
         for entry in listed:
             found.extend(entry_problems(entry))
-        known.update(normalise(u) for u in URL.findall(text))
+            known.update(normalise(u) for u in URL.findall(entry.text))
+    if not count:
+        found.append("no reading-list entry in any of the files given")
     for path in cited:
         for number, row in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             for url in URL.findall(row):

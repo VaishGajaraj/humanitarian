@@ -1,1 +1,1 @@
-"""Typed ontology layer for the humanitarian repository. See ontology/DESIGN.md."""
+"""Typed ontology layer for the Nightjar repository. See ontology/DESIGN.md."""

@@ -61,3 +61,22 @@ def test_findings_mode_catches_a_bold_sentence_opening_a_list_item(tmp_path):
     # a short name for the item is not a finding
     path.write_text("Intro.\n\n- **Libya (2024 Q3):** text.\n- **Option 2** - text.\n", encoding="utf-8")
     assert cc.check_findings(path) == []
+
+
+def test_one_items_label_does_not_cover_the_rest_of_the_list(tmp_path):
+    text = "- Sudan had 91% dark [likely].\n- Chad had 70% dark.\n  It lasted 13 quarters.\n"
+    problems = [p for p in cc.check(_write(tmp_path, text))]
+    assert [(p.rule, p.line) for p in problems] == [("label", 2)]
+    bold = "- **Sudan lost sight of 91% of its land.** [likely]\n- **Chad lost sight of about 70% of its land.**\n"
+    assert [p.line for p in cc.check_findings(_write(tmp_path, bold))] == [2]
+
+
+def test_a_negative_figure_is_a_figure_and_a_hyphenated_name_is_not(tmp_path):
+    assert rules(tmp_path, "Coverage changed by -20% there.\n") == ["label"]
+    assert rules(tmp_path, "Sentinel-1 flew in 2023-24.\n") == []
+
+
+def _write(tmp_path, text):
+    path = tmp_path / "x.md"
+    path.write_text(text, encoding="utf-8")
+    return path

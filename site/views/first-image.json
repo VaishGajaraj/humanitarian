@@ -115,7 +115,6 @@
       "series": "sensor_name",
       "facet": "country",
       "format": "int",
-      "y_max": 125,
       "x_label": "Year",
       "y_label": "Median days to the first image",
       "series_label": "Sensor",

@@ -5,9 +5,10 @@ is one of the three allowed, and every footnote is both cited and defined.
 
 Rules, each one a line in the report:
 
-- label:     a paragraph that states a figure (a number that is not a year or a day of
-             the month) must carry a label in square brackets that starts with
-             confirmed, likely or unverified.
+- label:     a paragraph or list item that states a figure (a number that is not a year
+             or a day of the month) must carry a label in square brackets that starts
+             with confirmed, likely or unverified. A count written like a year ("2000
+             homes") cannot be told from one, so write it with a comma ("2,000").
 - unknown:   a square-bracketed note in lower case (not a link) that starts with
              another word, such as [simulated].
 - made-up:   any mention of a simulation or of synthetic, fake or made-up data. Posts
@@ -17,7 +18,7 @@ Rules, each one a line in the report:
 
 With `--findings`, for the ledgers' and results' READMEs, only one rule runs:
 
-- finding:   a paragraph whose bold sentence states a figure must carry a label. A
+- finding:   a paragraph or list item whose bold sentence states a figure must carry a label. A
              bold name that ends in a colon, or that opens a list item, is a name, not a
              finding.
 
@@ -45,7 +46,9 @@ CITE = re.compile(r"\[\^([^\]\s]+)\](?!:)")
 DEFINE = re.compile(r"^\[\^([^\]\s]+)\]:", re.M)
 COMMENT = re.compile(r"<!--.*?-->", re.S)
 LINK_TARGET = re.compile(r"\]\([^)]*\)|`[^`]*`|https?://\S+")
-NUMBER = re.compile(r"(?<![\w.\-])\d[\d,.]*(?:\s?%)?")
+# Not the 1 of Sentinel-1 or the 24 of 2023-24, but the 20 of "fell by -20%".
+NUMBER = re.compile(r"(?<![\w.])(?<!\w-)\d[\d,.]*(?:\s?%)?")
+ITEM = re.compile(r"^\s*(?:[-*+]|\d+\.)\s")
 YEAR = re.compile(r"^(1[89]|20)\d\d$")
 DAY = re.compile(rf"^(?:\d{{1,2}})$")
 
@@ -74,6 +77,21 @@ def paragraphs(text: str):
             start, block = None, []
     if block:
         yield start, "\n".join(block)
+
+
+def claims(text: str):
+    """Paragraphs, with a list split into its items, so one item's label cannot cover the rest."""
+    for start, paragraph in paragraphs(text):
+        if NOT_A_CLAIM in paragraph:
+            yield start, paragraph
+            continue
+        first, block = start, []
+        for number, line in enumerate(paragraph.split("\n"), start):
+            if block and ITEM.match(line):
+                yield first, "\n".join(block)
+                first, block = number, []
+            block.append(line)
+        yield first, "\n".join(block)
 
 
 def _blank_comments(text: str) -> str:
@@ -118,7 +136,7 @@ def check(path: Path) -> list[Problem]:
         hit = MADE_UP.search(row)
         if hit:
             problems.append(Problem(str(path), number, "made-up", f"{hit.group(0)!r}: {row.strip()[:70]!r}"))
-    for line, paragraph in paragraphs(text):
+    for line, paragraph in claims(text):
         if skip(paragraph):
             continue
         labels = [m.group(1).strip() for m in LABEL.finditer(paragraph)]
@@ -161,7 +179,7 @@ def check_findings(path: Path) -> list[Problem]:
     """The headline rule for READMEs: bold findings with figures carry a label."""
     text = _blank_comments(path.read_text(encoding="utf-8"))
     problems = []
-    for line, paragraph in paragraphs(text):
+    for line, paragraph in claims(text):
         if skip(paragraph):
             continue
         # A list item's bold name ("- **Sudan:** ...") is a name, not a finding; a bold

@@ -14,6 +14,7 @@
   "checked": "2026-12-23",
   "caveats": [
     "On a GPS-jamming map built from this flight data, blank does not mean no jamming. It means the data cannot tell: either no receiver heard planes there, or jamming was strong enough to wipe out their positions.",
+    "A country-quarter is one country in one three-month period. The Copernicus countries are the EU's members plus Norway and Iceland.",
     "Days checked: the 15th of every month, January 2024 to November 2026.",
     "The map squares are 1 degree wide. Small countries share squares with their neighbours, so they cannot be measured on their own. That is why Lebanon and the Palestinian territories read as measurable: they make up 21 of the 41 crisis country-quarters at half or more.",
     "Adding up all flown land instead of taking the middle country, 84% to 93% was measurable in the Copernicus countries in each quarter.",

@@ -102,8 +102,8 @@ pass on 17 December read 212 sources against our findings
 (`research/2026-12-17-reading-list/`, `research/2026-12-17-findings-in-context.md`) and
 ranks thirteen directions under "Next directions from the literature" below.
 
-- **Access ledger (started).** `access_ledger/`: 41 dated, sourced restrictions, delays
-  and changes of priority in Earth observation. First measured
+- **Access ledger (started).** `access_ledger/`: 41 dated rows on restrictions, delays and
+  changes of priority in Earth observation, sourced and labelled. First measured
   counterfactual (what the free archives saw during a restriction) done for Iran and the
   Gulf, March to April 2026. Gaza from 22 October 2023 and Ukraine 7 to 12 March 2025
   done the same way (16 Dec): the free archives' coverage did not move in either. Next:

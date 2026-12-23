@@ -45,8 +45,8 @@ left gaps. One study of Khartoum reported more than two years without usable ima
 The second free one is NISAR, a satellite built by NASA and the Indian Space Research
 Organisation (ISRO). It uses L-band, a longer wavelength of about 25 cm. That passes
 through plants and picks up small changes in the ground. Its first public data came out
-on 20 July 2026, covering passes from 17 June onward, and it comes back over the same
-place every 12 days [confirmed].[^3]
+on 20 July 2026, covering passes from 17 June onward, and it images the same
+place twice every 12 days [confirmed].[^3]
 
 Radar has been used to map war damage before, mostly in cities. Concrete buildings give
 a strong echo, and when they collapse the echo changes a lot. One open method, which my
@@ -120,7 +120,7 @@ V.
     Accessed 16 December 2026.
 [^3]: NASA Earthdata, "NISAR L-band data released, expanding the record of surface
     changes": release began 20 July 2026 for observations from 17 June 2026, about
-    25 cm wavelength, 12-day revisit.
+    25 cm wavelength, the same places twice every 12 days.
     https://www.earthdata.nasa.gov/news/nisar-l-band-data-released-expanding-record-surface-changes
     and ASF, "NISAR L-Band Data Now Publicly Available",
     https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/

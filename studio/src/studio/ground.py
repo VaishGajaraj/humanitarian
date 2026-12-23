@@ -12,7 +12,8 @@ import re
 
 # Topics kept out of every draft, at the author's request (17 December 2026).
 AVOID = re.compile(r"\b(israel\w*|gaza\w*|palestin\w*|west bank)\b", re.I)
-MADE_UP = re.compile(r"\b(simulat\w*|synthetic|made-up|fake)\b", re.I)
+# The same words tools/check_real_data.py looks for.
+MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 PAIR = re.compile(r"(?<![\d.])-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}(?![\d.])")
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
 NUMBER_WORDS = re.compile(
