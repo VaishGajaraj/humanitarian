@@ -389,7 +389,9 @@ Next for 2b, in order:
 - **Result (17 Dec 2026, `gapwatch/ledger/conflict/`).** 1 to 3% of events and 1 to 7%
   of deaths, 2021 to 2025, fell where free radar was dark, against 23.5% of land. Sudan
   holds 85% of the dark deaths of 2022 to 2024 (90% of its own 2024 deaths dark).
-  Without Sudan the dark share of deaths is under 1% every year.
+  Without Sudan the dark share of deaths is under 1% every year. (23 Dec 2026: these are
+  shares of deaths recorded at a known place, about half of all. With finer outlines, 1 to
+  6% a year in 2022 to 2025 and 0.1% in 2021.)
 - **Checked.** Argentina 2022 (132 events, all dark) is one gang's violence in Rosario,
   a city the image itself shows was outside the satellite's strip (swath) in 2022.
 - **Split by kind (17 Dec 2026).** Sudan 2024: 92% of deaths in fighting and 87% in

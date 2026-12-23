@@ -64,7 +64,13 @@ image was 8 to 37 days, with 12% of 2022's events getting none within 120 days.
   the whole scene's cloud cover, not at the point. Radar may not show the damage at all
   (`../../../sudan_radar/`).
 - **Coarse outlines** (Natural Earth 110m, simplified country borders) decide which events
-  count. A few coastal events fall outside them (Ukraine 2022: 4,275 of 4,313 kept).
+  count. Events on coasts and small islands fall outside them: Sudan keeps 1,543 of 1,556
+  events, Ukraine 21,476 of 22,053 and Myanmar 2,597 of 2,636, but the Philippines only 428
+  of 540. Counted with every event, the radar results hold: 53% of Sudan's 1,422 events from
+  2022 to 2025 had no image, and the Philippines' median wait was 2 to 5 days a year
+  (`../../VALIDATION.md`, 23 December 2026).
+- **Each event counts once, so busy places count often.** Sudan's 1,422 events sit at 244
+  places. Giving each place equal weight, instead of each event, gives 52% with no image.
 
 ## Rerun
 

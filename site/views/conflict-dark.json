@@ -3,20 +3,28 @@
   "tool": "gapwatch exposure",
   "group": "Tests against confirmed harm",
   "title": "Did the radar gap fall on the wars?",
-  "question": "Of the war deaths recorded from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
+  "question": "Of the war deaths recorded at a known place from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
-    "text": "Mostly not. Worldwide, 1 to 6% of recorded conflict deaths fell where free radar was dark. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, and Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
-    "short": "Worldwide, 1 to 6% of recorded conflict deaths fell where free radar was dark; in Sudan in 2024, 90%.",
+    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, and Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
+    "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place fell where free radar was dark; in Sudan in 2024, 90%.",
     "label": "confirmed",
     "scope": "for this event list and this archive",
     "from": "gapwatch/ledger/conflict/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
     "UCDP, a Swedish university's database of war deaths, only records what its sources reported. A place nobody reported from shows no events, so a dark place with no recorded deaths may still have had fighting.",
-    "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out.",
+    "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out. They are 15% of the events but hold 52% of the deaths, most of them in Ethiopia and Ukraine, where no placed death was dark.",
     "Event locations are not stored here. Only counts per country and year are published.",
     "The world chart uses the most detailed country outlines from Natural Earth, a free map dataset. Rougher outlines missed 8,029 events. Counting them lowered the 2024 share from 6.8% to 5.7%."
+  ],
+  "notices": [
+    {
+      "kind": "corrected",
+      "date": "2026-12-23",
+      "from": "gapwatch/VALIDATION.md",
+      "text": "This page said 1 to 6% of recorded conflict deaths fell in the dark. That is the share of deaths recorded at a known place. The dataset ties 52% of its 2021 to 2025 deaths only to a region or a country, and those can't be checked. In 2021, before the gap, the share was 0.1%, so the 1 to 6% now says 2022 to 2025."
+    }
   ],
   "datasets": [
     {
@@ -68,7 +76,7 @@
   ],
   "stats": [
     {
-      "label": "Share of the world's recorded war deaths where radar was dark, 2024",
+      "label": "Share of the world's placed war deaths where radar was dark, 2024",
       "dataset": "world",
       "where": {
         "year": "2024"
@@ -88,7 +96,7 @@
       "x_max": 0.1,
       "format": "pct1",
       "title": "Worldwide, few recorded war deaths happened where radar was dark",
-      "caption": "Share of UCDP's recorded war deaths that happened where the free Sentinel-1 radar satellites passed fewer than three times in the quarter."
+      "caption": "Share of the war deaths UCDP could place on the map that happened where the free Sentinel-1 radar satellites passed fewer than three times in the quarter."
     },
     {
       "type": "lines",

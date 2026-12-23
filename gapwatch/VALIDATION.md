@@ -223,3 +223,39 @@ years) copy the standard one. Two of the three were scored.
 burned villages did not score higher than the same ground in earlier years. Details and
 the method are in `sudan_radar/docs/critique.md`; code is
 `sudan_radar/scripts/window_check.py`.
+
+## 23 December 2026: fresh re-review (conflict, people, sea, islands, first image)
+
+A reviewer who did not trust the earlier passes recounted these findings with new code
+that uses none of `gapwatch`'s counting functions: its own archive reader, its own
+geometry, and the public source files downloaded again. Everything is for one archive,
+Microsoft Planetary Computer.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| Conflict: 1 to 6% of deaths dark | Every UCDP GED 26.1 event of 2021 to 2025 recounted from a fresh download (121,587 read, 18,444 without a usable place). 150 random placed events outside Sudan, 2022 to 2025, checked one by one in the live archive: 0 dark, as expected from a dark share under 1%. Every placed event of 2022 to 2024 in Yemen, the Central African Republic and Chad: Yemen's dark events and dark deaths are identical to the ledger each year, and the other two differ only by events near a border that the coarse outline gives to a neighbour. Argentina, Mozambique and Colombia: 40 random events each, dark shares within 5 points of the ledger | **Corrected.** The figures are right, but the wording was not. They are shares of deaths *recorded at a known place*. 52% of all recorded deaths have no usable place and can't be checked. And 2021 was 0.1%, not 1 to 6% |
+| Conflict: Sudan 90% in 2024, 85% of dark deaths | All placed Sudan events of 2021 to 2025 against every live scene: dark events 1, 69, 232, 589 and 246 and dark deaths 39, 332, 2,355, 5,607 and 6,000 by year, each identical to the ledger, and by quarter too. 85.5% from `exposure.csv` | Holds |
+| First image: Sudan 53% and 88% with none, Ukraine 2 days | All 1,422 Sudan events (no country outline applied): 53.0% with no image, 87.6% in 2024. All Ukraine events of 2022 to 2025: median 2 days, none without an image; inside the outline the same 21,248 events and the same yearly medians. Philippines 2019 to 2025: same medians. Optical: 40 random Sudan events, median 3 days, none missing; 40 in Ukraine, 5 days | Holds. Page title changed: it said "never got" an image, but the test stops at 120 days |
+| People: 4.5% to 4.9% dark, 2022 to 2024 | Totals re-added from the country table. The four quarters of 2023 recounted with a different population map (Kontur) on all 195,932 live scenes: 4.7%, 4.2%, 4.6% and 4.5%, average 4.5% (344 million). The GHSL files could not be downloaded: the JRC server says it is temporarily unavailable. The grid's total does match the UN's: 7.81 billion counted plus 174 million left out in 2022 | Holds for 2023 by an independent count. 2022, 2024 and 2025: arithmetic only |
+| Sea: South China Sea about half, Spratlys 79%, Paracels 98% to 100% | Six zones, four quarters each (2020 Q2, 2021 Q4, 2023 Q3, 2024 Q2), live: South China Sea 54% to 57% (ledger 51% to 54%), Spratlys 79% to 81% (78% to 79%), Paracels 100% (100%), Solomons 58% and 99% (56% and 99%), Guam 68% to 96% (same), North Sea 0% (0%). The small difference is that the ledger also counts coast squares whose centre is on land | Holds |
+| Islands: five Pacific states almost never imaged | Wide boxes round eight places, every imaging mode, 2019 to December 2026. Nauru and Niue: no scene at all. Tuvalu and the Cook Islands: none before October 2026. Marshall Islands: one pass, early 2024, over 36% of the land. Guam: full passes each quarter equal the ledger's in every quarter with one. Scenes that cross the date line are stored correctly split | Holds |
+| Listed city-dwellers, faults | Totals re-added from the committed country tables; all match. No new search | Holds (arithmetic only) |
+
+**The deaths with no usable place.** 596,757 of 1,157,048 deaths from 2021 to 2025
+(`ledger/conflict/unplaced.csv`). 79% are in Ethiopia and Ukraine. As a rough test, each
+was given the dark share of its whole country's land in that quarter: the world's share would
+then be 0.0%, 0.5%, 1.9%, 6.5% and 3.5% for 2021 to 2025. The 2024 figure is too high,
+because most of what it adds is Russia, whose dark land is mostly Siberia. So "mostly not"
+survives; the exact share of *all* deaths is not known.
+
+**Also corrected.** Ethiopia was listed with "no dark events"; it had 2 of 1,428, with no
+deaths. One UCDP entry of 6,407 deaths in West Darfur, running from April to November 2023,
+makes up most of Sudan's 2023 Q2. Without it that quarter is 19% dark, not 6%, and the
+year 31%, not 17%. The conflict page now says so. The faults page still credited a talk to
+ESA's "mission manager", which this file had already withdrawn.
+
+**Code fixed, no published figure changed.** `EXPOSURE.md` said events were judged in their
+grid cell when they were judged at their own position. `latency.py` would have counted an
+event from the last 120 days as "no image", and reused a scene list saved in the middle of
+a year. `sea_ledger.py` would have reused an old count after a zone's box was redrawn. Each
+has a test that fails on the old code.

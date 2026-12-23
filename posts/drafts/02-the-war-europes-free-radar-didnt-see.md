@@ -84,8 +84,8 @@ kept looking [confirmed for one archive].[^15]
 
 Counted by the fighting, the hole was narrow, and nearly all of it was Sudan. The
 Uppsala Conflict Data Program records conflict events around the world. Of the events
-it recorded from 2022 to 2024, about 2% fell where free radar was dark, with about 3% of
-the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria, Somalia, Mali and Ethiopia had no dark events at
+it could place on the map from 2022 to 2024, about 2% fell where free radar was dark, with about 3% of
+the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria, Somalia and Mali had no dark events at
 all. Sudan alone holds 85% of the dark deaths. In 2024, 90% of the deaths recorded in
 Sudan fell where free radar took fewer than three looks that quarter [confirmed for one archive].[^19]
 

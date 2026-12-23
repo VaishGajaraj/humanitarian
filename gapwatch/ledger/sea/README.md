@@ -64,6 +64,10 @@ and back to 6%. The water east of Taiwan was the darkest of the five: 61%, 70% a
   the machine this ran on. The two archives agreed in 1,115 of 1,116 crisis
   country-quarters on land (`../README.md`), but sea zones have not been compared. Labels
   say "for this archive" for that reason.
+- **Coast squares count too.** A square is in a zone if it holds any sea, even when its
+  centre is on land, and coasts are covered better. Counting only squares whose centre is at
+  sea makes the zones a little darker: 54% to 57% of the South China Sea instead of 51% to
+  54% in four quarters checked (`../../VALIDATION.md`, 23 December 2026).
 - **Zone boxes are rough.** A zone is a box of whole degrees, so the shares depend on where
   the box is drawn. Open-ocean corners of a box pull its share up. The North Sea control
   is drawn the same way.
