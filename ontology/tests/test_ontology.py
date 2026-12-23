@@ -148,12 +148,12 @@ def test_a_later_failure_takes_checked_away(store):
     edits = A.run("record_validation", {"finding": "conflict-dark", "date": date.today().isoformat(), "method": "rerun_from_source",
                                         "result": "fail", "note": "test"}, g, ROOT)
     failed = A.apply(g, edits)
-    assert A.tier(failed, "people-dark") is None
-    assert "its latest rerun of its figures failed" in A.publishable(failed, "people-dark")
+    assert A.tier(failed, "conflict-dark") is None
+    assert "its latest rerun of its figures failed" in A.publishable(failed, "conflict-dark")
     # a pass on the same day after the failure restores it
     edits = A.run("record_validation", {"finding": "conflict-dark", "date": date.today().isoformat(), "method": "rerun_from_source",
                                         "result": "pass", "note": "test"}, failed, ROOT)
-    assert A.tier(A.apply(failed, edits), "people-dark") == "full"
+    assert A.tier(A.apply(failed, edits), "conflict-dark") == "full"
 
 
 def test_figures_match_whole_numbers_only():
@@ -308,7 +308,7 @@ def test_the_note_lists_numbers_no_check_covers():
 def test_recheck_stages_only_findings_whose_rerun_is_out_of_date(store):
     g = store.main()
     for fid in list(g.all("Finding")):
-        if fid not in ("radar-crisis", "sudan-fire"):
+        if fid != "radar-crisis":
             g = act(g, "verify_stats", finding=fid)
     g.objects[("Finding", "radar-crisis")]["data_digest"] = "0000000000000000"
     store._main = g

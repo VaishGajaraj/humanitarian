@@ -346,7 +346,10 @@ def publishable(g: Graph, fid: str) -> list[str]:
     if not checks:
         why.append("no check of this finding by name")
     elif tier(g, fid) is None:
-        stale = [v for v in checks if v["result"] == "pass" and v not in cur]
+        # The newest pass of each kind says why it no longer counts; older ones have been replaced.
+        passed = [v for v in checks if v["result"] == "pass"]
+        newest = [max(mine, key=_order) for mine in ([v for v in passed if v["method"] in m] for m in (RERUN, CITATION)) if mine]
+        stale = [v for v in newest if v not in cur]
         if any(v.get("finding_digest") != f["digest"] for v in stale):
             why.append("its text changed after the last passing check")
         elif any(v["method"] in RERUN and not same_data(v, f) for v in stale) and latest(cur, RERUN) is None:

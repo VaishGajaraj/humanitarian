@@ -9,9 +9,9 @@ repository's own findings, sources and Sudan event tables. Labels as elsewhere:
 This folder is a bookkeeping layer. It lists each finding the repository has made, the
 data and sources behind it, and the checks done on it. A finding may go into a public post
 only after two checks pass: its numbers are recomputed from the saved data, and its cited
-sources are read again. As of 23 December 2026, 14 of 15 findings pass once that day's
-reruns are merged. Only the Sudan fire finding does not, because its data (village outlines)
-is kept out of the repository. The rest of this document explains the design in more detail.
+sources are read again. On 23 December 2026 all 15 findings were checked again. Those checks
+are waiting in `branches/` for the owner to approve, and no finding passes until they are.
+The rest of this document explains the design in more detail.
 
 ## 1. The idea in one paragraph
 
@@ -193,8 +193,8 @@ Each answer lists ids, so an agent can cite exactly what it read.
    a post may state it now, and if not, why. **Run this before restating any finding
    anywhere.**
 2. `query ready`: every finding, its tier and what stands between it and a post. On
-   23 Dec, 14 of the 15 findings pass in full once that day's reruns are merged. Only `sudan-fire` does not: its
-   figures come from village outlines kept out of git.
+   23 Dec, all 15 findings pass in full once that day's checks are approved. `sudan-fire` joined them: its
+   village outlines stay out of git, but the counts per area are now saved.
 3. `query source <source>`: if this source turned out wrong, which data, findings and
    posts would need checking again. On 23 Dec, Sentinel-1 on Planetary Computer fed 14
    datasets and 9 findings.
