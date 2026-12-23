@@ -5,17 +5,19 @@
   "title": "How far landmarks narrow down where a video was filmed",
   "question": "If someone lists every landmark seen in a verified video, how many places in the city match all of them on free maps?",
   "finding": {
-    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of verified events and ten or fewer for a fifth to a half (8% to 22% and 28% to 71% with the current version of the tool). It turns a city into a short list to check on imagery, not into coordinates.",
+    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading, of the verified events with any mapped clue it left one site for 3 to 9% and ten or fewer for a fifth to a half (8% to 22% and 28% to 71% with the current version of the tool). It turns a city into a short list to check on imagery, not into coordinates.",
     "short": "A clue search turns a city into a short list to check; it rarely places footage on its own.",
     "label": "confirmed",
     "scope": "for these three cities",
     "from": "geolocate/results/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
     "Every figure is a best case. The clues are the map features within 100 m of the true spot, as if a perfect analyst had named all of them and nothing else.",
     "The test set is 527 public videos and photos that Bellingcat and the Centre for Information Resilience located in 2022, in three cities only.",
     "The chart uses the newest version of the tool, with 33 kinds of clue. The finding's 3 to 9% comes from the first version. With the newest version, 8 to 22% of events narrowed to a single site.",
+    "Shares are of events with at least one clue on the map: 499 of the 527.",
+    "One site means one group of touching map squares, which can be a whole road network. With the newest version, 5 of the 54 one-site results cover more than 1 square kilometre.",
     "The tool is for checking public footage of events. It is not for finding private people.",
     "A fourth test read the words on signs in 110 street photos. 18 gave text worth searching. All were dashcam overlays, photo credits or short codes, and none matched a place. So reading signs neither helped nor was ruled out."
   ],
@@ -23,19 +25,20 @@
     {"id": "events", "path": "geolocate/results/rerun_17dec/all_clues.csv",
      "filter": [{"column": "source", "equals": "event"}],
      "derive": [{"op": "rename", "out": "clues", "column": "vocab", "values": {"all": "Physical and signed", "physical": "Physical only"}}],
-     "columns": ["city", "clues", "points", "with_a_clue", "median_clues", "median_sites", "share_1", "share_le10", "share_le100"],
+     "columns": ["city", "clues", "points", "with_a_clue", "median_clues", "median_sites", "share_1", "share_le10", "share_le100", "n_1", "n_1_over_1km2"],
      "source": "Overture Maps release 2026-12-16.0; footage geolocated by Bellingcat and the Centre for Information Resilience"}
   ],
   "charts": [
     {"type": "bars", "dataset": "events", "category": "city", "group": "clues", "value": "share_le10", "x_max": 1,
      "category_label": "City", "group_label": "Clues", "value_label": "Events narrowed to 10 or fewer sites",
-     "title": "Share of verified events narrowed to ten or fewer candidate sites",
+     "title": "Share of verified events with a mapped clue narrowed to ten or fewer candidate sites",
      "caption": "Kharkiv, Kyiv and Mykolaiv, with every clue a perfect analyst could name."}
   ],
   "tables": [
     {"dataset": "events", "title": "Every measure, by city and clue set",
      "columns": [{"col": "city", "label": "City"}, {"col": "clues", "label": "Clues"},
                  {"col": "points", "label": "Events", "format": "int"},
+                 {"col": "with_a_clue", "label": "With a mapped clue", "format": "int"},
                  {"col": "median_sites", "label": "Median sites left", "format": "num1"},
                  {"col": "share_1", "label": "One site", "format": "pct"},
                  {"col": "share_le10", "label": "10 or fewer", "format": "pct"},
@@ -49,7 +52,11 @@
     {"label": "One site left, lowest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_1", "agg": "min", "format": "pct"},
     {"label": "One site left, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_1", "agg": "max", "format": "pct"},
     {"label": "Ten or fewer sites, lowest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "min", "format": "pct"},
-    {"label": "Ten or fewer sites, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "max", "format": "pct"}
+    {"label": "Ten or fewer sites, highest city, all clue kinds", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "share_le10", "agg": "max", "format": "pct"},
+    {"label": "Events tested", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "points", "agg": "sum", "format": "int"},
+    {"label": "Events with a mapped clue", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "with_a_clue", "agg": "sum", "format": "int"},
+    {"label": "Events left with one site", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "n_1", "agg": "sum", "format": "int"},
+    {"label": "Of those, sites larger than 1 square kilometre", "dataset": "events", "where": {"clues": "Physical and signed"}, "col": "n_1_over_1km2", "agg": "sum", "format": "int"}
   ],
   "sources": [
     {"name": "Overture Maps, release 2026-12-16.0", "url": "https://overturemaps.org/", "link_text": "site"},

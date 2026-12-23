@@ -28,14 +28,16 @@ them and only them. A "site" is a group of touching 50 m map cells that match ev
 | Kyiv (1,343 km2) | 108 | 5 (5%) | 2 | 60 | 3% | 21% | 62% |
 | Mykolaiv (252 km2) | 45 | 1 (2%) | 2 | 11 | 9% | 50% | 100% |
 
-Physical and signed clues together; shares are of events with at least one clue. With
+Physical and signed clues together; shares are of events with at least one clue (485 of
+the 527). Counted over all 527, ten or fewer sites were left for 28%. With
 physical clues only (things that look the same whatever the signs say), Kharkiv falls to
 21% within 10 sites and Kyiv to 10%.
 
 **Confirmed, for these three cities:** a clue search over open map data rarely places
-footage on its own. Even with perfect clue-reading it left one site for 3 to 9% of
-verified events and ten or fewer for a fifth to a half (8 to 22% and 28 to 71% with
-the 33 clue kinds of the current version; see the recheck below). It turns a city into a
+footage on its own. Even with perfect clue-reading, of the verified events with any
+mapped clue it left one site for 3 to 9% and ten or fewer for a fifth to a half (8 to
+22% and 28 to 71% with the 33 clue kinds of the current version; see the recheck
+below). It turns a city into a
 short list to check on imagery, which is how Bellingcat's guide presents its own
 tool. It is not a way to get coordinates.
 
@@ -55,9 +57,18 @@ event instead of two:
 | Kyiv | 8% | 28% | 65% |
 | Mykolaiv | 22% (10 of 45) | 71% | 100% |
 
+(Shares of the 499 events with a mapped clue; over all 527, 37% end within 10 sites.)
 Physical clues alone barely move (Kharkiv 17%, Kyiv 7% within 10 sites). The finding
 stands: a short list to check, rarely a single site. The rerun's tables are in
 [`rerun_17dec/`](rerun_17dec/).
+
+**How big is a "site"? (added 23 Dec 2026)** Touching cells count as one site, so a lone
+clue such as "a main road" can leave one site that is a road network across the city. In
+the first run 12 of the 30 one-site results covered more than 1 km2 (8 to 91 km2). With
+the current version it is 5 of 54, and 13 of the 195 results with ten or fewer sites.
+Where ten or fewer were left, the candidates together covered 0.04 to 0.12 km2 in the
+middle case, by city, so the usual short list really is short. The last columns of
+`rerun_17dec/all_clues.csv` hold these counts.
 
 ## 2. More clues help, but few places have many
 
@@ -110,6 +121,9 @@ so compare the coverage column across cities, not the site counts.
 - The map is from December 2026 and the footage from 2022. Destroyed, rebuilt and
   newly mapped features are wrong in both directions.
 - Three Ukrainian cities, one archive of events, one map provider.
+- Many events are different videos of the same place: grouping events less than 100 m
+  apart leaves 296 places. Counting each place once changes the shares within ten sites
+  to 26%, 23% and 47% (first run), so the finding does not rest on the repeats.
 
 ## 4. Second test, planned before running (17 Dec 2026): clues from the captions
 
@@ -162,8 +176,11 @@ matched something on the map somewhere in the city.
 
 **Confirmed, for these captions:** the clues people actually wrote place far fewer
 events than the best case. 58% of captions give nothing to search. Where they do, the
-true spot is missed 45% of the time. 6% of all events end within 10 sites, against 31%
-in Kharkiv in the first test. Names did most of the useful work.
+true spot is missed 42% of the time. 6.5% of all events end within 10 sites, against 37%
+of the same events in the first test with the same clue kinds. Names did most of the
+useful work. (Corrected 23 Dec 2026: this said 45%, 6% and 31% in Kharkiv. The first two
+predate the 19 December rerun. The third used the older clue kinds, one city, and only
+events with a clue.)
 
 **Likely:** markets miss because open map data lists few of them (about ten in all of
 Kharkiv). Changes in the city since 2022, and captions describing what is in view
@@ -269,7 +286,7 @@ narrower area, not a place.
 **Choosing the country,** among the 17 candidates: StreetCLIP right first time for 46%
 of photos and within its top three for 75%; plain CLIP 36% and 71%. Most photos are
 from Russia, Belarus and Kazakhstan, so these shares mostly measure telling those three
-apart.
+apart. Always answering "Russia" would have been right for 35% (39 of 110).
 
 **Limits found in the run.** The best case missed one photo it should not have. The true
 point is checked at its own position, but the map grid at cell centres up to 35 m away.

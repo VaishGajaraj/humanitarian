@@ -1,7 +1,11 @@
 """Unit tests. Geometries here are hand-placed in the open Atlantic to check the code; not real map data."""
 
+import sys
+from pathlib import Path
+
 import numpy as np
 import pyarrow as pa
+import pytest
 import shapely
 
 from geolocate.features import PHYSICAL, SIGNED, LocalFrame, kind_geometries
@@ -84,3 +88,21 @@ def test_kind_rules_and_place_confidence():
     out = kind_geometries({"place": place, "water": water}, frame, kinds)
     assert len(out["fuel_station"]) == 1  # low-confidence place dropped
     assert len(out["water_body"]) == 1  # swimming pool is not a water body
+
+
+def test_a_search_without_clues_is_refused():
+    # It used to return the whole area as one matching site.
+    _, grid = frame_and_grid()
+    with pytest.raises(ValueError):
+        search({}, [], grid)
+
+
+def test_area_columns_count_a_single_site_that_covers_a_road_network():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from all_clues import area_columns
+
+    # one site of 4 km2 (1,600 cells of 50 m), one of 0.01 km2, and a search left with 40 sites
+    got = area_columns([1, 1, 40], [1600, 4, 9000])
+    assert (got["n_1"], got["n_1_over_1km2"], got["n_le10"], got["n_le10_over_1km2"]) == (2, 1, 2, 1)
+    assert got["median_km2_le10"] == 2.005
+    assert area_columns([40], [9000])["median_km2_le10"] == ""
