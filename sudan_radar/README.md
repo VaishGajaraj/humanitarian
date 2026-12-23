@@ -10,8 +10,8 @@ Resilience (CIR) already document burned villages in Sudan. They use optical ima
 blind under cloud and smoke, and Sudan's rainy season runs from June to September.
 Radar sends out its own microwave signal and records the echo, so it sees through both.
 
-Nobody has published a test of whether free radar can detect burned mud and thatch
-villages in rural Sudan. The two free radars are Sentinel-1, a European satellite that
+We found no published test of whether free radar can detect burned mud and thatch
+villages in rural Sudan (searched 15 December 2026). The two free radars are Sentinel-1, a European satellite that
 uses shorter C-band waves, and NISAR (a radar satellite built jointly by NASA and ISRO,
 the US and Indian space agencies), which uses longer L-band waves. The open radar damage
 tools that exist were checked on cities in Ukraine, Gaza, Syria and Iraq. This project
@@ -24,8 +24,9 @@ sites.
 
 ## The exact question
 
-Take villages a monitor reported as burned, and nearby villages with no reported damage
-over the same dates:
+Take villages a monitor reported as burned, and comparison places (controls). In the runs
+so far the controls are the same villages over the same dates in 2021 and 2020, before the
+war, because an unreported village nearby may have burned too:
 
 1. Does a radar change score tell the two groups apart? This is measured three ways:
    AUC (a score from 0 to 1, where 0.5 means no better than a coin flip and 1 means
@@ -111,6 +112,12 @@ scripts/score_run.py      scores downloaded scenes; prints only the public summa
 scripts/fetch_series.py   dated per-site series for the step test (amendment 5)
 scripts/score_series.py   step and shift scores; prints only the public summary
 scripts/archive_gap.py    how much of a region Sentinel-1 imaged each year
+scripts/build_aois.py     rebuilds the private outlines from Yale's public report
+scripts/date_by_date.py   what each radar date looked like, and which dates drive the AUC
+scripts/fire_check.py     fire satellite flags at confirmed burned villages (VIIRS)
+scripts/fire_modis.py     the same for the older MODIS sensor
+results/fire/             flag counts per group, written by fire_check.py
+VALIDATION.md             what was rechecked, when and how
 docs/critique.md          running critique of this study, newest first
 tests/                    tests for every module; invented inputs only in tests/fixtures/
 local/                    (git-ignored) footprints, downloads, per-site results
@@ -143,6 +150,10 @@ prints counts and one-sided Fisher p values per group (a standard test of how li
 difference in counts is to be chance), never positions. A flag is a lead, not proof of
 arson: farm and bush fires look the same from orbit.
 
+A full scan reads the ground position of every pixel and takes hours. For the flag counts
+alone, `fires` then `totals` take under an hour: they use the list of fire pixels that
+NOAA puts in each file. They do not count clear and cloudy looks.
+
 First ask how your sites were found. If fire flags helped find or date them, the hit
 rate is not independent of the product and reads high. Pass `--source-thermal` a CSV
 (`event_id`, `thermal`: 1 if your own fire check found a detection at the site) and the
@@ -158,9 +169,19 @@ python -m pytest
 
 ## Status
 
-Fire flags (17 December 2026): NOAA's VIIRS fire product flagged 56 to 57% of the 55
+**In short: the first radar test failed.** Sentinel-1's change score did not pick out the
+burned villages (AUC 0.21; none of the 39 that could be scored passed the threshold). The
+score fell below 0.5 because of the weather: the ground darkens in June, then brightens
+sharply when the rains arrive in late July, and that swing is bigger than anything seen at
+the villages. So 0.21 does not mean that burned villages change less, and rain has not
+been ruled out. See the 23 December entry in `docs/critique.md`. What was rechecked, and
+how, is in [`VALIDATION.md`](VALIDATION.md).
+
+Fire flags (17 December 2026, recounted 23 December): NOAA's VIIRS fire product flagged 56 to 57% of the 55
 confirmed burned villages within 1 km, against about one in ten nearby or a year later.
-Cloud did not cause the misses. See `docs/fire_flags.md`.
+The ground was clear on most passes, so cloud
+does not explain the misses. The villages were partly found with fire data, so read the
+rate as an upper bound. See `docs/fire_flags.md`.
 
 - [x] Novelty check
 - [x] Guardrails, event schema, change detection, scoring, with tests
@@ -171,7 +192,9 @@ Cloud did not cause the misses. See `docs/fire_flags.md`.
 - [ ] Coverage probe and run plan on a machine that can reach ASF
 - [x] Raster loading (GeoTIFF for Sentinel-1 RTC and coherence, NISAR GCOV) and an end-to-end scoring script
 - [x] First real scores (16 December 2026): Sentinel-1 backscatter does not detect the 2024 burnings; AUC 0.21 on the primary comparison, no site above threshold. See `docs/critique.md`.
-- [x] Amendment 7 (18 December 2026): village size explains part of the reversed result (largest third AUC 0.36, smallest 0.12, all below 0.5) [likely]; the vegetation test waits on a blocked image host. See `docs/critique.md`.
+- [x] Amendment 7 (18 December 2026): village size explains part of the reversed result (largest third AUC 0.36, smallest 0.12, all below 0.5) [likely]; matching on vegetation (19 December) fails its mark (AUC 0.34). See `docs/critique.md`.
+- [x] Amendment 9 (22 December 2026): matching on rain fails its mark (AUC 0.23), but could not answer the question, because the 2024 images were wetter in 38 of 39 pairs. See `docs/critique.md`.
+- [x] The 2003-04 Darfur burnings against MODIS (amendment 8): 25% of 1,484 confirmed burnings flagged. See `docs/darfur_2003_fire.md`.
 - [x] A dry-season table (Yale's 14 Kutum communities, October 2024), pre-registered: could not run, because Sentinel-1 did not image those sites in 2022 or 2023 and imaged them once in 2024. See `docs/critique.md`.
 - [x] Per-site coverage counter (`scripts/pc_site_coverage.py`)
 - [x] Dry-months step test (amendment 5): fails; an exploratory hint that burned villages got darker in VH (one of the two radar polarisations) is pre-registered as amendment 6. See `docs/critique.md`.
@@ -231,11 +254,13 @@ The full path, including NISAR, needs an Earthdata login:
    Watch for months with zero Sentinel-1 scenes (the 2022 to 2025 gap) and for when
    NISAR scenes start.
 5. **Build private footprints** in `sudan_radar/local/aois.geojson`: one polygon per
-   community, with `properties.event_id` set to the matching `yhrl24-NN` id. The Yale
-   report's appendix lists the communities in the same order as the event table.
-6. **Pick control settlements**: nearby villages with no reported damage over the
-   same dates. Give them ids such as `ctrl24-NN` in a new table under `data/` with
-   `kind` set to `control` and no names, and add their footprints to `aois.geojson`.
+   community, with `properties.event_id` set to the matching `yhrl24-NN` id.
+   `scripts/build_aois.py` does this from the text of the Yale report, whose appendix
+   lists the communities in the same order as the event table.
+6. **Pick controls.** `data/controls_placebo_2021.csv` and `controls_placebo_2020.csv`
+   hold the ones used so far (the same villages, earlier years), and step 5 writes their
+   footprints. For your own, make a table under `data/` with `kind` set to `control` and
+   no names, and add the footprints to `aois.geojson`.
 7. **Plan the stacks** (a stack is the series of images of one place).
    ```
    python sudan_radar/scripts/plan_run.py \
@@ -291,4 +316,4 @@ Notes:
   released from 20 July 2026), so they can only test Sentinel-1. Most windows are the
   report's overall 31 March to 12 June 2024.
 - Blocked on: a NASA Earthdata account for NISAR downloads. The cloud machine this was
-  built on cannot reach ASF or Planetary Computer, so every real run happens locally.
+  built on can reach Planetary Computer but not ASF.

@@ -75,6 +75,11 @@ def test_scan_text_ignores_code_named_polygon():
         '    "lat": -20.1234,',  # pretty-printed JSON, one number per line
         "lon: -10.4567",
         "<coordinates>-10.45,-20.12,0</coordinates>",
+        "20.1234 S, 10.4567 W",  # compass letters after the numbers
+        "20.12S 10.45W",
+        "20.12° S, 10.45° W",
+        "S20.12 W10.45",  # compass letters before the numbers
+        "lat 20.12 lon 10.45",  # a space in place of the colon
     ],
 )
 def test_scan_text_catches_other_coordinate_layouts(text):

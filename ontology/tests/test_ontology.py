@@ -94,12 +94,12 @@ def test_checked_means_rerun_plus_cited_source(store):
     assert any(v["result"] == "fail" and v["method"] == "citation_reread"
                for v in (g.get("Validation", vid) for vid in g.into("VALIDATES", "people-dark")))
     # one kind alone counts, at the lower tier, only where the other is recorded as not possible
-    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "citation_reread",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-23", "method": "citation_reread",
                                         "result": "pass", "note": "test"}, g, ROOT)
     one = A.apply(g, edits)
     assert A.tier(one, "sudan-fire") is None
     assert "no passing rerun of its figures, and none recorded as not possible" in A.publishable(one, "sudan-fire")
-    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-19", "method": "rerun_from_source",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-23", "method": "rerun_from_source",
                                         "result": "not_possible", "note": "test"}, one, ROOT)
     assert A.tier(A.apply(one, edits), "sudan-fire") == "single"
 

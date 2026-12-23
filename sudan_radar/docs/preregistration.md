@@ -436,3 +436,9 @@ radar. A pass would point at rain, not prove it.
 
 **Amendment 9 outcome (22 December 2026).** H9 fails (matched-half AUC 0.23, 0.10 to
 0.37). See `critique.md`.
+
+**How the outcomes above should now be read (23 December 2026).** No rule or verdict
+changes: the primary test, H7a and H9 fail, H7b passes. But a date-by-date look showed
+that the change score follows when each year's rains arrive inside the "after" images, so
+the AUC below 0.5 is not evidence that burned villages change less, and H9 does not rule
+out rain. See the 23 December entry in `critique.md`.

@@ -12,8 +12,9 @@ cloud, can check those estimates in conflict areas. Background and sources:
 Status: the first real test has run. On Sentinel-1 radar (Europe's free radar
 satellite) over the five Darfur states, 2019 to 2021, the season-variation signal got
 the direction of FAO's harvest change right in 7 of 10 state-years, the registered pass
-mark. But unsown land in the same squares moved the same way in all 10. In Darfur this
-signal measures the season's weather, not sowing. Full result:
+mark. But land mapped as grass, shrub or bare ground in the same squares moved
+the same way in all 10. So in Darfur this signal mostly follows the season's weather, and
+it cannot show whether fields were sown. Full result:
 [`results/h2/RESULT.md`](results/h2/RESULT.md). The test was pre-registered (fixed in
 writing before any data was scored) in [`docs/preregistration.md`](docs/preregistration.md).
 
@@ -21,7 +22,7 @@ writing before any data was scored) in [`docs/preregistration.md`](docs/preregis
 
 | Signal | What it measures | Known weakness |
 |---|---|---|
-| `season_cv` | How much VH backscatter varies over the season. The signal in NISAR's own cropland algorithm (Sharp and others, *Remote Sensing* 17, 1094, 2025) | Grass greens with the rains too; the paper found grassland the main source of false positives in semi-arid areas (confirmed). On real Darfur radar, unsown land moved with cropland in 10 of 10 state-years (confirmed, `results/h2/`) |
+| `season_cv` | How much VH backscatter varies over the season. The signal in NISAR's own cropland algorithm (Sharp and others, *Remote Sensing* 17, 1094, 2025) | Grass greens with the rains too; the paper found grassland the main source of false positives in semi-arid areas (confirmed). On real Darfur radar, land not mapped as cropland moved with cropland in 10 of 10 state-years (confirmed, `results/h2/`) |
 | `sowing_dip` | A short, sharp drop in 12-day coherence early in the season, when soil is turned at sowing | Only works if the soil is disturbed. Darfur's fields are mostly sown by hand with a planting stick, so it is meant for Kordofan's and the east's tractor-farmed schemes (likely; critique entry 5) |
 
 What the terms mean: backscatter is how much of the radar signal bounces back to the
@@ -45,6 +46,8 @@ flip at telling planted from unplanted pixels).
 
 `python -m pytest planted_area` checks the code. Its invented seasons live in
 `tests/fixtures/` and never feed a result.
+
+What was rechecked against the sources, and how, is in [`VALIDATION.md`](VALIDATION.md).
 
 ## Safety
 

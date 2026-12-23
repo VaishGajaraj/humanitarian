@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import math
+import statistics
 import sys
 import urllib.request
 from collections import defaultdict
@@ -188,7 +189,7 @@ def summary(event_files=None, aois_path=None, source_thermal=None, viirs_records
             if len(seen) < 5:
                 print(f"{group} {kind}: fewer than 5 discs seen, withheld")
                 continue
-            med = clear[len(clear) // 2]
+            med = f"{statistics.median(clear):g}"
             print(f"{group} {kind}: discs {len(sel)}, seen {len(seen)}; with a MODIS flag (7-9) {len(prim)} "
                   f"({len(prim) / len(seen):.0%}), nominal or high (8-9) {len(sec)} ({len(sec) / len(seen):.0%}); "
                   f"clear satellite-days median {med} (range {clear[0]} to {clear[-1]})")
