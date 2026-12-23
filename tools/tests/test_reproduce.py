@@ -83,3 +83,21 @@ def test_shipped_manifest_lists_valid_checks():
         assert {"id", "what", "command", "produces", "committed", "keys", "columns"} <= set(check)
         assert (Path(__file__).resolve().parents[2] / check["committed"]).exists()
     assert manifest["not_rerun"], "say what is not rerun, and why"
+
+
+def test_a_check_that_compares_nothing_fails():
+    import pytest
+    good = rows(("AAA", 2022, 0.5, 20))
+    with pytest.raises(ValueError, match="no committed row"):
+        reproduce.compare([], [], ["iso3"], COLUMNS, {})
+    with pytest.raises(ValueError, match="no column gone"):
+        reproduce.compare(good, good, ["iso3", "year"], {"gone": {"abs": 1}}, {})
+    with pytest.raises(ValueError, match="two rows for AAA 2022"):
+        reproduce.compare(good + good, good, ["iso3", "year"], COLUMNS, {})
+
+
+def test_a_misspelt_check_id_is_an_error_not_a_pass():
+    import pytest
+    with pytest.raises(SystemExit) as stop:
+        reproduce.main(["--only", "no-such-check"], runner=None)
+    assert stop.value.code == 2

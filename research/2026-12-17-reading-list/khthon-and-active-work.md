@@ -101,6 +101,10 @@ graves (geolocation from ground footage) and DRC resource conflict.
   - Label: confirmed
 
 ### Fire records and verification circularity (other theatres)
+- **Khthon. Sudan research index.** https://khthon.org/research/sudan (opened 2026-12-23; page. First read 17 December for the table above, but not logged as an entry until this day)
+  - Found: a fire-mapping study of May and June 2024, still listed without a date, checks seven reported attacks against NASA's fire record. Quote: "FIRMS picks up fires at five locations but misses or lags others". The study's own page did not open on 17 December.
+  - Bears on us: context. A peer counts what the fire record caught among reported attacks; it shows no comparison places, which our Sudan fire test has.
+  - Label: confirmed (that the index says this)
 - **CIR Myanmar Witness (2023). Villages burn in Sagaing.** 29 May 2023. https://www.info-res.org/myanmar-witness/reports/villages-burn-in-sagaing/ (opened 2026-12-17; page; older, kept for method)
   - Found: Of 8 reported burnings, 6 were verified to some degree. "Fires in Inn Sa and Ta Pa Yin Kwe villages were verified using FIRMS, Sentinel and UGC." One village was verified by FIRMS plus Sentinel only.
   - Bears on us: confirms the circularity caveat on our VIIRS result. Peer "confirmed burned" sets are partly built with FIRMS, so FIRMS detection rates on them are inflated (Direction 1).

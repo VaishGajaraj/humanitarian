@@ -91,3 +91,18 @@ def test_an_index_readme_logs_no_address(tmp_path):
     cited = write(tmp_path, "w.md", "See https://example.org/only-in-the-index.\n")
     found, _ = check_sources.problems([write(tmp_path, "a.md", GOOD), readme], [cited])
     assert any("only-in-the-index" in f for f in found)
+
+
+def test_an_address_outside_an_entry_does_not_count_as_logged(tmp_path):
+    listed = write(tmp_path, "a.md", GOOD)
+    cites = write(tmp_path, "w.md", "It says so (https://example.org/unread).\n")
+    found, _ = check_sources.problems([listed], [cites])
+    assert len(found) == 1 and "no reading list logged" in found[0]
+
+
+def test_impossible_or_future_days_and_empty_lists_are_problems(tmp_path):
+    for day in ("2026-13-40", "2999-01-01"):
+        found, _ = check_sources.problems([write(tmp_path, "a.md", GOOD.replace("2026-12-17; page", f"{day}; page"))], [])
+        assert len(found) == 1 and "not a past day" in found[0]
+    found, _ = check_sources.problems([write(tmp_path, "README.md", "# Index\n")], [])
+    assert found == ["no reading-list entry in any of the files given"]

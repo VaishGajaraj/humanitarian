@@ -11,7 +11,8 @@ identify a row, and the columns to compare with their tolerance. A tolerance is 
 compared loosely and dark shares tightly.
 
 A row present on one side only is a difference too. Rows outside the check's years are
-ignored. The exit code is the number of checks that differ or could not run, so CI fails
+ignored. A check that compares nothing (no rows left, a column missing from a table, two rows
+with the same key, or an id nobody wrote) fails rather than passes. The exit code is the number of checks that differ or could not run, so CI fails
 when a committed headline no longer reproduces.
 
 Checks that cannot run here (their inputs are kept out of the repository, or need a login)
@@ -85,10 +86,19 @@ def compare(committed: list[dict], rerun: list[dict], keys: list[str], columns: 
         out = {}
         for row in rows:
             if keep(row, where):
-                out[tuple(str(row[k]) for k in keys)] = row
+                key = tuple(str(row[k]) for k in keys)
+                if key in out:
+                    raise ValueError(f"two rows for {' '.join(key)}")
+                out[key] = row
         return out
 
     a, b = index(committed), index(rerun)
+    if not a:
+        raise ValueError("no committed row to compare")
+    for side, rows in (("committed", a), ("rerun", b)):
+        for column in columns:
+            if any(row.get(column) is None for row in rows.values()):
+                raise ValueError(f"no column {column} in the {side} table")
     diffs = []
     for key in sorted(set(a) | set(b)):
         if key not in b:
@@ -119,8 +129,11 @@ def run_check(check: dict, scratch: Path, runner=subprocess.run) -> tuple[str, l
     produced = out / check["produces"]
     if not produced.exists():
         return "failed", [], f"{check['produces']} was not written"
-    diffs = compare(read_csv(ROOT / check["committed"]), read_csv(produced), check["keys"], check["columns"],
-                    check.get("where", {}))
+    try:
+        diffs = compare(read_csv(ROOT / check["committed"]), read_csv(produced), check["keys"], check["columns"],
+                        check.get("where", {}))
+    except (KeyError, ValueError) as error:
+        return "failed", [], f"could not compare: {error}"
     return ("differs" if diffs else "matches"), diffs, ""
 
 
@@ -137,6 +150,9 @@ def main(argv=None, runner=subprocess.run) -> int:
     checks = manifest["checks"]
     if args.only:
         wanted = {c.strip() for c in args.only.split(",")}
+        unknown = wanted - {c["id"] for c in checks}
+        if unknown:
+            parser.error(f"no check called {', '.join(sorted(unknown))}; see --list")
         checks = [c for c in checks if c["id"] in wanted]
     if args.list:
         for c in manifest["checks"]:
