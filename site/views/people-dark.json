@@ -11,7 +11,7 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/people/README.md"
   },
-  "checked": "2026-12-19",
+  "checked": "2026-12-23",
   "caveats": [
     "Population comes from GHSL, the EU's map of where people live, built from census data and UN estimates (World Population Prospects 2022). It does not track people who moved after that, including those who fled Sudan's war from April 2023. So Sudan's figure shows where its people lived before the war.",
     "GHSL publishes maps for 2020 and 2025. The years between are filled in with a straight line for each square. The 2025 map is a forecast.",

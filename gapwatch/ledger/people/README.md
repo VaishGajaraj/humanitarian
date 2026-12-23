@@ -74,6 +74,13 @@ Limits of this count:
   some small countries the outlines miss). They are not counted.
 - One archive only. The city count below was checked in NASA's archive too and agreed.
 
+**A second population map gives the same answer (23 December 2026).** Kontur's free map
+(June 2022, 7.67 billion people in hexagons a few km across, from the UN's Humanitarian Data
+Exchange) was laid over all 195,932 Sentinel-1 scenes of 2023, with each hexagon judged at
+its own centre and new code written for the check. It gives 4.5% of people dark in an
+average quarter of 2023, or 344 million, against 4.5% and 352 million here.
+[confirmed for this archive]
+
 Files: `ghsl_global.csv` (per year), `ghsl_countries.csv` (per country and year: squares,
 people per quarter, people dark per quarter, share), and `ghsl_2025_quarters.csv` and
 `ghsl_2025_quarter_countries.csv` (2025 by quarter). Made with

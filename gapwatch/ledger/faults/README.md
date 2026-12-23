@@ -23,7 +23,7 @@ the rest of the world got coverage "on a best effort basis, with extra focus on
 'seismically active' regions" (a user's words, not ESA's). This ledger tests the second
 half.
 
-ESA had said so itself, six months earlier. Its mission manager's talk at the Living Planet
+ESA had said so itself, six months earlier. An ESA talk at the Living Planet
 Symposium on 25 May 2022 lists the changes to Sentinel-1A's plan, all outside Europe:
 "Tectonic areas and priority volcanoes, in South America, Africa and New Zealand",
 Antarctic ice sheets, and small targets worldwide, with "Remaining gaps on tectonic mask

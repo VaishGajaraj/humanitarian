@@ -806,6 +806,15 @@ def test_exposure_merge_joins_parts_and_refuses_mixed_settings(tmp_path):
         exposure.merge_parts([tmp_path / "p1", tmp_path / "p4"])
 
 
+def test_exposure_summary_says_how_events_were_judged(tmp_path):
+    meta = {"cell_degrees": 0.25, "minimum": 3}
+    rows = [_row("AAA", 2021, 4, 1, 10, 5)]
+    point = exposure.write(rows, {**meta, "at": "point"}, tmp_path / "p").read_text()
+    square = exposure.write(rows, {**meta, "at": "square"}, tmp_path / "s").read_text()
+    assert "at the event's own position" in point
+    assert "at the centre of the event's own 0.25 degree square" in square
+
+
 def test_exposure_verdicts_stay_in_local_and_match_the_counts(tmp_path):
     t = {("sentinel-1-grd", 2022): every_month(2022, (-20, -40, -19.64, -39))}
     local = tmp_path / "local"

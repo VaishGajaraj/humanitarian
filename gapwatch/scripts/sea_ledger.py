@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -46,6 +47,14 @@ def sea_geometry(zone: dict, land) -> object:
     from shapely.geometry import box
 
     return box(zone["west"], zone["south"], zone["east"], zone["north"]).difference(land)
+
+
+def saved_as(zone: dict) -> str:
+    """The name a finished zone is saved under. It carries a fingerprint of the zone's box,
+    so a zone whose box was redrawn under the same id is counted again, not reused."""
+
+    box_ = ",".join(f"{zone[key]:g}" for key in ("west", "south", "east", "north"))
+    return f"planetary:sea2:{hashlib.sha256(box_.encode()).hexdigest()[:12]}"
 
 
 def land_union(local: Path, fetch=None):
@@ -77,7 +86,7 @@ def main(argv=None, *, transport=None, fetch_boundaries=None, today=None) -> int
     rows, provenance, failed = [], [], []
     for zone in zones:
         area = Area(zone["id"], zone["name"], 0.0, "sea zone", zone["why"])
-        saved = ledger.load_area(args.out, zone["id"], archive="planetary:sea2", years=years, cell=args.cell, today=today)
+        saved = ledger.load_area(args.out, zone["id"], archive=saved_as(zone), years=years, cell=args.cell, today=today)
         if saved is not None:
             zone_rows, zone_prov = saved
         else:
@@ -88,7 +97,7 @@ def main(argv=None, *, transport=None, fetch_boundaries=None, today=None) -> int
                 failed.append(zone["id"])
                 print(f"{zone['id']}: failed ({type(error).__name__}); left out", file=sys.stderr)
                 continue
-            ledger.save_area(args.out, zone["id"], zone_rows, zone_prov, archive="planetary:sea2", years=years,
+            ledger.save_area(args.out, zone["id"], zone_rows, zone_prov, archive=saved_as(zone), years=years,
                              cell=args.cell, today=today)
         print(f"{zone['id']}: {len(zone_rows)} quarters", file=sys.stderr)
         rows += zone_rows
