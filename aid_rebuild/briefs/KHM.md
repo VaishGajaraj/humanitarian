@@ -59,7 +59,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 - 1997-07: US assistance to Cambodia's central government: paused (United States). Assistance suspended for one month after the 5 July 1997 coup. [e-001]
 - 1997-08: US assistance to Cambodia's central government: restarted (United States). Humanitarian share of the year's aid restored first (Human Rights Watch). [e-003]
-- 1998: US assistance to Cambodia's central government: removed (US Congress). Appropriations barred most aid to the central government, with health, HIV, education and other exceptions. [e-004, e-005]
+- 1998 (month not known): US assistance to Cambodia's central government: removed (US Congress). Appropriations barred most aid to the central government, with health, HIV, education and other exceptions. [e-004, e-005]
 - 2005-08: US assistance to Cambodia's central government: allowed to continue (United States). Foreign Military Financing allowed for border control and counterterrorism. [e-006]
 - 2007-02: US assistance to Cambodia's central government: restarted (United States). Ten-year ban on direct bilateral aid lifted; about $56M that year (Cambodia Daily). [e-007, e-009]
 - 2018-02-27: US assistance to Cambodia's central government: paused (United States). Several Treasury, USAID and military programs for the government suspended or curtailed after the Senate elections. [e-010]
@@ -109,11 +109,11 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 - Here: Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018. First step back: Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar.
 - Here: Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap. First step back: Waiver for scheduled demining money, then a small new grant.
-- Elsewhere: Burma: aid halted in 1988, mission re-established in 2012. First step back: Limited health programs through NGOs, run from the Bangkok regional mission from 2003.
-- Elsewhere: Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005. First step back: Expanded IMET limited to human rights and civilian control.
-- Elsewhere: Thailand: military aid suspended after the 2006 coup, certified back in 2008. First step back: Military programs restored by certification 45 days after the election, at lower amounts.
-- Elsewhere: Thailand: military aid suspended after the 2014 coup, certified back in 2019. First step back: Certification after an elected government took office.
-- Elsewhere: Vietnam: humanitarian aid in 1991, USAID office in 2000. First step back: $1M of humanitarian aid, mainly prosthetics, in 1991.
+- In the region: Burma: aid halted in 1988, mission re-established in 2012. First step back: Limited health programs through NGOs, run from the Bangkok regional mission from 2003.
+- In the region: Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005. First step back: Expanded IMET limited to human rights and civilian control.
+- In the region: Thailand: military aid suspended after the 2006 coup, certified back in 2008. First step back: Military programs restored by certification 45 days after the election, at lower amounts.
+- In the region: Thailand: military aid suspended after the 2014 coup, certified back in 2019. First step back: Certification after an elected government took office.
+- In the region: Vietnam: humanitarian aid in 1991, USAID office in 2000. First step back: $1M of humanitarian aid, mainly prosthetics, in 1991.
 
 ## Not settled
 

@@ -61,8 +61,8 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). These two kept near
 
 ## Timeline
 
-- 1988: USAID mission re-established in Burma: removed (USAID). All economic assistance halted; no mission inside Burma after that. [a-mmr-2012]
-- 2003: USAID mission re-established in Burma: restarted (USAID). Limited health programs through NGOs, managed from the regional mission in Bangkok. [a-mmr-2012]
+- 1988 (month not known): USAID mission re-established in Burma: removed (USAID). All economic assistance halted; no mission inside Burma after that. [a-mmr-2012]
+- 2003 (month not known): USAID mission re-established in Burma: restarted (USAID). Limited health programs through NGOs, managed from the regional mission in Bangkok. [a-mmr-2012]
 - 2012-04-04: USAID mission re-established in Burma: reopened (United States). Start-up cost; 5-7 US direct hires and 8-10 local staff planned; about $38M a year through US and international organizations only. [a-mmr-2012]
 - 2021-02-02: US assistance benefiting Burma's government after the 2021 coup: removed (United States). Coup determination under section 7008. [e-011]
 - 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: another donor moved money (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]
@@ -117,11 +117,11 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - Here: Burma: aid halted in 1988, mission re-established in 2012. First step back: Limited health programs through NGOs, run from the Bangkok regional mission from 2003.
 - Here: Myanmar: 2021 coup determination; aid redirected to civil society; BURMA Act 2022. First step back: Civil society, private sector and humanitarian channels kept.
 - Here: Myanmar earthquake 2025: no US disaster team; China and others filled the visible gap. First step back: None: $9M pledged, no team deployed.
-- Elsewhere: Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018. First step back: Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar.
-- Elsewhere: Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap. First step back: Waiver for scheduled demining money, then a small new grant.
-- Elsewhere: Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005. First step back: Expanded IMET limited to human rights and civilian control.
-- Elsewhere: Thailand: military aid suspended after the 2006 coup, certified back in 2008. First step back: Military programs restored by certification 45 days after the election, at lower amounts.
-- Elsewhere: Thailand: military aid suspended after the 2014 coup, certified back in 2019. First step back: Certification after an elected government took office.
+- In the region: Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018. First step back: Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar.
+- In the region: Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap. First step back: Waiver for scheduled demining money, then a small new grant.
+- In the region: Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005. First step back: Expanded IMET limited to human rights and civilian control.
+- In the region: Thailand: military aid suspended after the 2006 coup, certified back in 2008. First step back: Military programs restored by certification 45 days after the election, at lower amounts.
+- In the region: Thailand: military aid suspended after the 2014 coup, certified back in 2019. First step back: Certification after an elected government took office.
 
 ## Not settled
 

@@ -81,7 +81,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Similar past cases
 
-- Elsewhere: Nepal: MCC compact halted in the 2025 freeze, resumed and extended. First step back: Select procurements allowed during the review.
+- In the region: Nepal: MCC compact halted in the 2025 freeze, resumed and extended. First step back: Select procurements allowed during the review.
 - Elsewhere: Bolivia: USAID expelled in 2013; diplomatic ties back in 2026. First step back: Ambassadors and drug-enforcement coordination (February 2026).
 - Elsewhere: Burma: aid halted in 1988, mission re-established in 2012. First step back: Limited health programs through NGOs, run from the Bangkok regional mission from 2003.
 - Elsewhere: Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018. First step back: Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar.

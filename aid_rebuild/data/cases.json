@@ -233,5 +233,38 @@
   "channels": [
    "pak:aid-1990"
   ]
+ },
+ {
+  "id": "case:pacific-peace-corps-2020-2023",
+  "area": "REGION/pacific-islands",
+  "title": "Fiji, Samoa and Tonga: all Peace Corps volunteers left in 2020 and came back in 2022-23",
+  "removed": "2020-03",
+  "returned": "2022-10",
+  "outcome": "returned",
+  "first_channel": "Volunteers back at each government's invitation, after the US promised their return at the Pacific Islands Forum in July 2022",
+  "conditions": [
+   "Removal was global and for health reasons, not a political break",
+   "The country offices kept a small local staff while no volunteers served"
+  ],
+  "channels": [
+   "fji:peace-corps",
+   "wsm:peace-corps",
+   "ton:peace-corps"
+  ]
+ },
+ {
+  "id": "case:solomon-peace-corps-2000-2026",
+  "area": "SLB",
+  "title": "Solomon Islands: Peace Corps left in 2000; a 2019 promise to return stalled; letter of intent in 2026",
+  "removed": "2000",
+  "outcome": "not_returned",
+  "first_channel": "Volunteer teachers, invited by the government in 2019; not yet arrived",
+  "conditions": [
+   "The government invited the return, but its cabinet then paused approval (2019-2024)",
+   "Solomon Islands switched recognition from Taiwan to China in 2019 and signed security agreements with China in 2022"
+  ],
+  "channels": [
+   "slb:peace-corps"
+  ]
  }
 ]

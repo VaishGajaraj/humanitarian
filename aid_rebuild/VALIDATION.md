@@ -76,6 +76,46 @@ a test checks that each country-year total counts every activity once.
   not explained. Tests now cover each.
 - Committed briefs must equal the generator's output (`test_committed_briefs_match_the_generator`).
 
+## Round 6 (19 December 2026, scheduled run): Pacific Peace Corps
+
+- Five new claims (f-001 to f-005) from Samoa's government, the Peace Corps, Newsline Samoa
+  and Matangi Tonga. Two come from official pages and are marked confirmed. Three are news
+  reports from one source each and are marked likely. None has a second check yet.
+- The quotes came through a tool that summarises pages. Open each page again before
+  quoting it in public.
+- A brief now lists past cases about the same place first, then cases in the same region.
+
+## Round 7 (20 December 2026, scheduled run): Solomon Islands
+
+- Five more claims (f-006 to f-010). One is a Peace Corps press release (confirmed). The rest
+  are news reports or slides read through an extraction tool (likely).
+- The claim that China caused the delay comes from one unnamed former US official quoted by
+  Al Jazeera. The data and the brief say so each time it appears.
+- No Vanuatu or Fiji channel was added: no page found gave the date volunteers came back.
+
+## Round 8 (20 December 2026, scheduled run): second check of the Pacific claims
+
+- Reopened nine pages (f-001 to f-009). Six matched. Three quotes were corrected to the
+  page's exact words: two had a straight apostrophe where the page has a curly one, and two
+  were cut mid-sentence. No claim's meaning changed.
+- Fiji added from a dated news report (f-011, October 2022). Vanuatu still has no dated source.
+
+## Round 9 (20 December 2026, scheduled run): Papua New Guinea and Kiribati
+
+- Four claims (f-012 to f-015): two MCC pages (confirmed), one AAP report and one RNZ report
+  (likely). Not yet checked a second time.
+- The PNG news report gives no month for Australia taking over the Bougainville project, so
+  the brief says "month not known" and lists it after the dated events of that year.
+- The new PNG items were joined to the existing PNG channel rather than a second one, so the
+  timeline does not list the same cut twice.
+
+## Round 10 (20 December 2026, scheduled run)
+
+- f-012 to f-015 reopened: all four matched their pages.
+- f-016 (Fiji, MCC press release) and f-017 (Tonga, MCC program page) added. Both MCC pages
+  show dates that disagree with their own addresses or timestamps; the notes say so, and
+  f-017 is marked likely.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

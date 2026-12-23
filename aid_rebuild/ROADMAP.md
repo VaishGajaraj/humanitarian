@@ -41,6 +41,23 @@ works?" Asia-Pacific allies and partners first. Public data only.
   points: still-paid health or humanitarian work through NGOs, the UN or faith-based groups,
   and still-paid MCC or Peace Corps channels. A test keeps the committed briefs equal to the
   generator's output. Samoa and Tonga added; amounts under $10M now show one decimal.
+- Round 6: Samoa and Tonga now have sourced Peace Corps channels: all volunteers left in
+  March 2020 and came back in 2023, after the US promised at the Pacific Islands Forum in
+  July 2022 to return them. This is recorded as a past case, so it shows up in briefs.
+- Round 7: Solomon Islands. The Peace Corps left in 2000. It promised in 2019 to return by
+  2021, but no volunteers came; one former US official blamed Chinese influence (not
+  confirmed). The two governments signed a letter of intent in July 2026. Brief added.
+- Round 8: second check of the Pacific claims (6 passed, 3 quotes corrected to the pages'
+  exact words). Fiji added: volunteers came back in October 2022. Brief added.
+- Round 9: Papua New Guinea and Kiribati. In PNG a US farming project was dropped in 2025
+  and Australia took over a US governance project in Bougainville. In Kiribati a $29.1M MCC
+  program (helping workers find jobs abroad) is still running. In August 2025 MCC picked
+  Fiji for a new compact and Tonga for a smaller program, so some US aid to the Pacific grew
+  while the rest was cut. Briefs added for both countries.
+- Round 10: the four newest claims passed a second check. MCC news added: Fiji signed a
+  funding agreement in February 2026 to design its compact, and MCC's board approved a
+  Tonga program in December 2026 (MCC's own page dates disagree, so marked likely). Both
+  passed a second check.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -48,9 +65,10 @@ works?" Asia-Pacific allies and partners first. Public data only.
 2. **Rerun the ledger when ForeignAssistance.gov posts FY2026 updates**
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`), and record which channels
    restarted.
-3. **Hand-built channels for the Pacific** (Peace Corps, faith-based humanitarian grants) so
-   lessons and capability needs attach to Samoa and Tonga, whose briefs now rest on the
-   ledger alone.
+3. **Vanuatu Peace Corps date.** No page found yet says when volunteers came back after
+   2020. Add a channel once a dated source turns up.
+4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
+   rerun the ledger when FY2026 data for the Pacific is posted.
 
 ## Not planned
 - Anything about Israel or Gaza.

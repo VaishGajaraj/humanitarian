@@ -84,7 +84,7 @@ python -m hontology query channels terminated  # every channel with one status
 
 | Path | What it is |
 |---|---|
-| `data/claims.jsonl` | 175 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/claims.jsonl` | 277 sourced claims: text, label, place, period, source and its address, any disagreement |
 | `data/channels.json`, `data/changes.json` | Aid channels and their dated changes, each tied to claims |
 | `data/cases.json` | Seven cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |

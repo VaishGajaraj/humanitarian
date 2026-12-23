@@ -161,10 +161,11 @@ def brief(g: Graph, area: str, root: Path) -> str:
     built = [c for c in d["channels"] if c["changes"]]
     if built:
         out += ["## Timeline", ""]
-        events = sorted(((x["when"], x, c) for c in built for x in c["changes"]), key=lambda e: (e[0], e[1]["id"]))
+        events = sorted(((x["when"], x, c) for c in built for x in c["changes"]), key=lambda e: (e[0] + ("-99" if len(e[0]) == 4 else ""), e[1]["id"]))
         for when, x, c in events:
             ev = sorted(set(g.out("CHANGE_EVIDENCE", x["id"])))
             note = f" {x['note']}" if x.get("note") else ""
+            when = f"{when} (month not known)" if len(when) == 4 else when
             out.append(f"- {when}: {c['name']}: {CHANGE_WORDS.get(x['kind'], x['kind'])} ({x['actor']}).{note} [{', '.join(ev)}]")
         out.append("")
 
@@ -192,14 +193,18 @@ def brief(g: Graph, area: str, root: Path) -> str:
     regions = set(d["regions"])
     def near(cid: str) -> bool:
         area_id = g.out("CASE_IN", cid)[0]
-        return any(area_id in aid.REGIONS[r][1] for r in regions)
-    analogues = sorted(d["analogue_cases"], key=lambda c: (not near(c["id"]), c["id"]))[:5]
+        return area_id in regions or any(area_id in aid.REGIONS[r][1] for r in regions)
+    mine = {x["id"] for x in d["channels"]}
+    def rank(cid: str) -> int:
+        return 0 if mine & set(g.out("CASE_OF", cid)) else 1 if near(cid) else 2
+    analogues = sorted(d["analogue_cases"], key=lambda c: (rank(c["id"]), c["id"]))[:5]
     if here or analogues:
         out += ["## Similar past cases", ""]
         for c in here:
             out.append(f"- Here: {c['title']}. First step back: {c['first_channel']}.")
         for c in analogues:
-            out.append(f"- Elsewhere: {c['title']}. First step back: {c['first_channel']}.")
+            where = ("Here", "In the region", "Elsewhere")[rank(c["id"])]
+            out.append(f"- {where}: {c['title']}. First step back: {c['first_channel']}.")
         out.append("")
 
     oq = d["open_questions"]
@@ -227,8 +232,9 @@ def brief(g: Graph, area: str, root: Path) -> str:
 
 # The six largest cuts in research/ledger.md (fa_ledger/summarize.py), plus Vietnam and Cambodia,
 # which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
-# plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md).
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON")
+# plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md),
+# plus Fiji (Peace Corps back in 2022) and Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:

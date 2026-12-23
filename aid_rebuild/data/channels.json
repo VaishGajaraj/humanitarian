@@ -300,7 +300,9 @@
   "evidence": [
    "a-cgd-png",
    "b-038",
-   "a-aus-119m"
+   "a-aus-119m",
+   "f-012",
+   "f-013"
   ]
  },
  {
@@ -732,6 +734,137 @@
    "e-041",
    "e-042",
    "e-043"
+  ]
+ },
+ {
+  "id": "wsm:peace-corps",
+  "area": "WSM",
+  "name": "Peace Corps volunteers, Samoa (primary-school English)",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2023",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-001",
+   "f-002"
+  ]
+ },
+ {
+  "id": "ton:peace-corps",
+  "area": "TON",
+  "name": "Peace Corps volunteers, Tonga (English education, environment)",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2023",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-004",
+   "f-005"
+  ]
+ },
+ {
+  "id": "slb:peace-corps",
+  "area": "SLB",
+  "name": "Peace Corps volunteers, Solomon Islands (education)",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "not_restarted",
+  "since": "2000",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-006",
+   "f-007",
+   "f-008",
+   "f-009"
+  ]
+ },
+ {
+  "id": "fji:peace-corps",
+  "area": "FJI",
+  "name": "Peace Corps volunteers, Fiji",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2022",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "f-011",
+   "f-010"
+  ]
+ },
+ {
+  "id": "kir:mcc-threshold",
+  "area": "KIR",
+  "name": "MCC threshold program, Kiribati (jobs abroad)",
+  "sector": "economic_development",
+  "mechanism": "MCC threshold program",
+  "partner_kind": "host_government",
+  "status": "operating",
+  "since": "2023",
+  "needs": [
+   "authority",
+   "people"
+  ],
+  "evidence": [
+   "f-014"
+  ]
+ },
+ {
+  "id": "fji:mcc-compact",
+  "area": "FJI",
+  "name": "MCC compact being developed, Fiji",
+  "sector": "multi",
+  "mechanism": "MCC compact",
+  "partner_kind": "host_government",
+  "status": "operating",
+  "since": "2025",
+  "note": "Selected in August 2025; development funding agreement signed February 2026; no compact signed yet.",
+  "needs": [
+   "authority"
+  ],
+  "evidence": [
+   "f-015",
+   "f-016"
+  ]
+ },
+ {
+  "id": "ton:mcc-threshold",
+  "area": "TON",
+  "name": "MCC threshold program being prepared, Tonga",
+  "sector": "multi",
+  "mechanism": "MCC threshold program",
+  "partner_kind": "host_government",
+  "status": "operating",
+  "since": "2025",
+  "note": "Approved by MCC's board; no signing or amount in the record.",
+  "needs": [
+   "authority"
+  ],
+  "evidence": [
+   "f-015",
+   "f-017"
   ]
  }
 ]

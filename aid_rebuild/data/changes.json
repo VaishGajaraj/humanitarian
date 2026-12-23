@@ -286,7 +286,8 @@
   "actor": "United States",
   "amount_usd": 23000000,
   "evidence": [
-   "a-cgd-png"
+   "a-cgd-png",
+   "f-012"
   ]
  },
  {
@@ -868,6 +869,206 @@
   "note": "Extended to August 2029; US $550M.",
   "evidence": [
    "e-039"
+  ]
+ },
+ {
+  "id": "wsm:pc-evacuated",
+  "channel": "wsm:peace-corps",
+  "kind": "paused",
+  "when": "2020-03",
+  "actor": "Peace Corps",
+  "note": "Global evacuation of all volunteers for COVID-19.",
+  "evidence": [
+   "f-001"
+  ]
+ },
+ {
+  "id": "wsm:pc-pledge",
+  "channel": "wsm:peace-corps",
+  "kind": "agreement",
+  "when": "2022-09",
+  "actor": "United States and Samoa",
+  "note": "Samoa announced the return planned for February 2023, after the US pledge at the Pacific Islands Forum in July 2022.",
+  "evidence": [
+   "f-002",
+   "f-003"
+  ]
+ },
+ {
+  "id": "wsm:pc-restarted",
+  "channel": "wsm:peace-corps",
+  "kind": "restarted",
+  "when": "2023-04-28",
+  "actor": "Peace Corps",
+  "note": "Seven volunteers sworn in after arriving in February.",
+  "evidence": [
+   "f-001"
+  ]
+ },
+ {
+  "id": "ton:pc-evacuated",
+  "channel": "ton:peace-corps",
+  "kind": "paused",
+  "when": "2020-03",
+  "actor": "Peace Corps",
+  "note": "Global evacuation of all volunteers for COVID-19.",
+  "evidence": [
+   "f-004"
+  ]
+ },
+ {
+  "id": "ton:pc-restarted",
+  "channel": "ton:peace-corps",
+  "kind": "restarted",
+  "when": "2023-06",
+  "actor": "Peace Corps",
+  "note": "Nine volunteers arrived for two-year service.",
+  "evidence": [
+   "f-004"
+  ]
+ },
+ {
+  "id": "slb:pc-suspended",
+  "channel": "slb:peace-corps",
+  "kind": "removed",
+  "when": "2000",
+  "actor": "Peace Corps",
+  "note": "Suspended because of political unrest.",
+  "evidence": [
+   "f-009"
+  ]
+ },
+ {
+  "id": "slb:pc-invited",
+  "channel": "slb:peace-corps",
+  "kind": "agreement",
+  "when": "2019-02",
+  "actor": "Solomon Islands",
+  "note": "Formal invitation; a Peace Corps assessment found strong government support.",
+  "evidence": [
+   "f-008"
+  ]
+ },
+ {
+  "id": "slb:pc-announced",
+  "channel": "slb:peace-corps",
+  "kind": "agreement",
+  "when": "2019-10-18",
+  "actor": "Peace Corps",
+  "note": "Return announced, first volunteers planned for mid-2021.",
+  "evidence": [
+   "f-006"
+  ]
+ },
+ {
+  "id": "slb:pc-stalled",
+  "channel": "slb:peace-corps",
+  "kind": "not_deployed",
+  "when": "2023-12",
+  "actor": "Solomon Islands and United States",
+  "note": "No volunteers yet; only $500 set aside for FY2024. A former US official blamed Chinese influence; not confirmed.",
+  "evidence": [
+   "f-007"
+  ]
+ },
+ {
+  "id": "slb:pc-letter",
+  "channel": "slb:peace-corps",
+  "kind": "agreement",
+  "when": "2026-07",
+  "actor": "United States and Solomon Islands",
+  "note": "Letter of intent signed; no arrival date yet.",
+  "evidence": [
+   "f-009"
+  ]
+ },
+ {
+  "id": "fji:pc-paused",
+  "channel": "fji:peace-corps",
+  "kind": "paused",
+  "when": "2020-03",
+  "actor": "Peace Corps",
+  "note": "Program put on hold when COVID-19 began.",
+  "evidence": [
+   "f-011"
+  ]
+ },
+ {
+  "id": "fji:pc-restarted",
+  "channel": "fji:peace-corps",
+  "kind": "restarted",
+  "when": "2022-10",
+  "actor": "Peace Corps",
+  "note": "First volunteers in over two years arrived.",
+  "evidence": [
+   "f-011"
+  ]
+ },
+ {
+  "id": "png:bougainville-australia",
+  "channel": "png:usaid-bilateral",
+  "kind": "gap_delivered",
+  "when": "2025",
+  "actor": "Australia",
+  "note": "Australia took over a US-funded governance project in Bougainville.",
+  "evidence": [
+   "f-012"
+  ]
+ },
+ {
+  "id": "kir:mcc-signed",
+  "channel": "kir:mcc-threshold",
+  "kind": "agreement",
+  "when": "2023-09-25",
+  "actor": "MCC and Kiribati",
+  "amount_usd": 29100000,
+  "note": "$29.1M to help workers take jobs abroad.",
+  "evidence": [
+   "f-014"
+  ]
+ },
+ {
+  "id": "fji:mcc-selected",
+  "channel": "fji:mcc-compact",
+  "kind": "agreement",
+  "when": "2025-08-21",
+  "actor": "MCC board",
+  "note": "Fiji chosen to develop a compact.",
+  "evidence": [
+   "f-015"
+  ]
+ },
+ {
+  "id": "fji:mcc-cdf",
+  "channel": "fji:mcc-compact",
+  "kind": "agreement",
+  "when": "2026-02",
+  "actor": "United States and Fiji",
+  "note": "Development funding agreement signed to pick the sectors a compact will fund.",
+  "evidence": [
+   "f-016"
+  ]
+ },
+ {
+  "id": "ton:mcc-eligible",
+  "channel": "ton:mcc-threshold",
+  "kind": "agreement",
+  "when": "2025-08-21",
+  "actor": "MCC board",
+  "note": "Tonga made eligible for a threshold program.",
+  "evidence": [
+   "f-015"
+  ]
+ },
+ {
+  "id": "ton:mcc-approved",
+  "channel": "ton:mcc-threshold",
+  "kind": "agreement",
+  "when": "2026-12-09",
+  "actor": "MCC board",
+  "note": "Board approved the program; MCC's own page dates conflict, so treat the date as unconfirmed.",
+  "evidence": [
+   "f-017"
   ]
  }
 ]
