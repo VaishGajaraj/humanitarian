@@ -211,4 +211,5 @@ def test_a_stated_figure_the_data_no_longer_gives_fails_the_rerun(store):
     changed.objects[("Finding", "geolocate")]["caveats"] = []
     edits = A.run("verify_stats", {"finding": "geolocate", "date": "2026-12-19"}, changed, ROOT)
     put = [e["props"] for e in edits if e["op"] == "put"][0]
-    assert put["result"] == "fail" and "4 of the 4 it states do not" in put["note"]
+    n = len(json.loads((ROOT / "site/views/geolocate.json").read_text(encoding="utf-8"))["checks"])
+    assert put["result"] == "fail" and f"{n} of the {n} it states do not" in put["note"]
