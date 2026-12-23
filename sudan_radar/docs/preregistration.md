@@ -402,3 +402,37 @@ ranges may record when damage was confirmed rather than when it happened.
 
 **Amendment 8 outcome (19 December 2026).** H8a and H8b both pass; 25% of confirmed
 burnings flagged. See `darfur_2003_fire.md`.
+
+## Amendment 9 (20 December 2026): is wet ground the reason for the reversal?
+
+Written after H7a failed (vegetation does not explain why burned villages changed less on
+radar than the same ground in 2021) and before any rainfall value for these sites has
+been read. Checked beforehand only that CHIRPS v3 pentad files for Africa exist for
+2020 to 2024 on the Climate Hazards Center's server.
+
+**Why.** Radar backscatter rises when soil is wet. If the ground was wetter when the
+2021 "after" images were taken than when the 2024 ones were, the 2021 sites would show
+more change for a reason that has nothing to do with burning.
+
+**Rain value.** CHIRPS v3 pentad totals (Africa, 0.05 degree cells; a pentad is a
+five-day block, six to a month, the sixth running to the month's end). For each scene
+used in a site's radar score, the rain in the pentad that holds the scene's date plus
+the pentad before it, at the cell holding the site's appendix point. A site-year's
+wetness change is the mean over its after-scenes minus the mean over its before-scenes,
+in millimetres.
+
+**H9, wetness matching.** Same design as H7a: pair yhrl24-NN with pl21-NN, keep the half
+of scored pairs (rounded down) with the smallest absolute difference in wetness change,
+ties to the lower id. Pass if the AUC on that half is at least 0.35 and the lower end of
+its 95% bootstrap interval (2,000 resamples of pairs, seed 7) is above 0.21.
+
+**Reported, no pass mark.** Mean wetness change for burned sites and their 2021 and
+2020 controls; the same test against 2020 controls; the share of pairs where the
+control's after-scenes were wetter than the burned site's.
+
+**Known weaknesses.** One cell per site; CHIRPS is a blend of satellite estimates and
+few gauges in Darfur; a pentad is coarser than the hours of drying that matter to
+radar. A pass would point at rain, not prove it.
+
+**Amendment 9 outcome (22 December 2026).** H9 fails (matched-half AUC 0.23, 0.10 to
+0.37). See `critique.md`.
