@@ -210,88 +210,58 @@ Each returns ids, so an agent can cite exactly what it read.
 5. `query search <words>`: BM25 over findings, sources, corrections and posts. It only
    picks where to start; each hit names the typed query to run next.
 
-## 9. Questions answered, and those still open
+## 9. Decisions made, and questions still open
 
-Answered on 18 Dec 2026:
+**What "checked" means (Vaish decided, 18 Dec 2026).** A finding is checked when two
+things pass:
 
-1. **What counts as checked.** A finding needs both a passing rerun of its figures
-   (`recomputed_from_dataset` or `rerun_from_source`) and a passing reread of its cited
-   source (`citation_reread`), both made on its present text and not followed by a
-   correction. That is tier `full`. One kind alone counts only where the other is recorded
-   with the result `not_possible` and a reason; that is tier `single`, and `query claim`
-   and `query ready` show the tier so a post can say which it is. On 18 Dec the sources
-   behind four findings were reread: conflict-dark, nisar and radar-crisis pass in full.
-   people-dark failed its reread: Natural Earth's own listing says its city populations are
-   old, of mixed dates and meant to size labels, and the finding counts people from them
-   without saying so. It needs that caveat, or a dated population source, before a post.
-   The validation notes in `log/main.jsonl` name each page read.
+- **A rerun:** its figures are worked out again from the saved data and match its text.
+- **A reread:** its cited sources are read again and still say what the finding says.
 
-   Fixed on 19 Dec 2026 after a code review: the most recent check of each kind decides, so a
-   later failure takes `full` away and a later pass restores it (before, any earlier pass
-   counted for ever). Figures must match as whole numbers, so "40" no longer matches inside
-   "140" and "1%" not inside "91%". Rerun that day, people-dark's two figures (167 million,
-   40 countries) are not in its text; the 18 Dec pass had matched "40" inside "140". Its tier
-   was already none, so nothing published changed. A merge now checks each staged line's role
-   against the policy again.
+Both together give the tier `full`. If one of the two cannot be done, and the log says
+why (result `not_possible`), the other alone gives the lower tier `single`. Only checks
+made on the finding's current wording count, and a dated correction cancels the checks
+made before it. The latest check of each kind decides, so a failed rerun takes the tier
+away until a new one passes.
 
-   Added on 19 Dec 2026: a view may list `checks`, the figures its finding states, written
-   like `stats` (a `where` can now take a list or a rule, `agg` can be `mean`, and a `ratio`
-   gives a sum over sum per group, such as an area-weighted share per quarter). `verify_stats`
-   recomputes stats and checks together, and every check must be found in the finding's
-   text or caveats, or the rerun fails: a figure the finding states that its own data no
-   longer gives is a disagreement, not a miss. With checks added, climate, flight-jamming,
-   geolocate, radar-blind and radar-world reproduce every figure they state, and their
-   cited sources were reread the same day, so all five pass in full. Two findings now state
-   the exact figures behind a rounded phrase: radar-world gives 21% to 25% beside "nearly a
-   quarter" and 0.7% to 2.9% in place of the rounded "1 to 3%", and
-   geolocate gives the current tool's 8% to 22% and 28% to 71% beside the first version's
-   figures, as its results README already did.
+**How the rerun works.** Each site page lists `stats` (number tiles on the page) and may
+list `checks` (figures the finding states). `verify_stats` works them out with the site's
+own code. Every check must appear in the finding's text or caveats, or the rerun fails.
+Figures match only as whole figures, sign included: "1%" does not match inside "91%",
+and "0.02" does not match inside "-0.02". A figure listed both as a tile and as a check
+is counted once (fixed 20 Dec; the notes on people-dark and sea-indo-pacific from 19 Dec
+count theirs twice, and their results do not change). Claims that are not a single
+figure, such as "China had the largest number in every year", rest on the project's
+write-up and the review notes. Each note in `log/main.jsonl` says which figures were
+recomputed and which pages were read.
 
-   people-dark, 19 Dec 2026: recounted from the EU Joint Research Centre's GHSL population grid
-   (GHS-POP R2023A, 2020 and 2025 epochs, straight-line years between), so it now counts
-   everyone in every country rather than Natural Earth's listed cities. From 2022 to 2024,
-   4.5% to 4.9% of the world's people, 350 to 380 million a quarter, lived where free radar
-   went dark; 1.5% in 2025. Its new text was rerun and its new source reread the same day,
-   so it passes in full; the 18 Dec failure was on the old text and no longer counts.
+**What the checks caught, 18 to 19 Dec.**
 
-   Reviewed the same afternoon by a second pass that had not written the work. Fixed: a
-   figure match now refuses a sign it was not computed with ("0.000" no longer passes inside
-   "+0.000"); people-dark's checks now cover its numbers of people (352 and 383 million), not
-   only its shares; its 2025 figure is split by quarter, because the yearly 1.5% averaged a
-   first quarter at 3.9% with three nearly covered ones; and flight-jamming quotes the median
-   crisis country-quarter (2%) and the count below half (282 of 323), because its pooled 7% to
-   15% range mixed a different set of countries each quarter (15 to 35). Claims a check
-   cannot test (such as "China had the largest number in every year") still rest on the
-   README and the review, and the validation note says which figures were checked.
+- **people-dark:** first failed its reread. It counted people from Natural Earth's city
+  list, which is old and meant for sizing map labels. It was redone with the EU's GHSL
+  population grid and now passes.
+- **people-dark, 2025:** the yearly 1.5% hid a dark first quarter (3.9%), so 2025 is now
+  given quarter by quarter.
+- **flight-jamming:** its range of 7% to 15% mixed a different set of countries each
+  quarter. It now gives the typical (median) crisis country-quarter, 2%.
+- **sea-indo-pacific:** it said Guam's waters lost the most coverage when the Sentinel-1B
+  satellite failed. Three other seas lost more. The page now says so, with a dated
+  correction.
 
-   Later on 19 Dec the three findings other work had added (aid-asia-pacific, first-image,
-   sea-indo-pacific) got checks for every figure they state and a reread of their sources;
-   all three pass in full, so 12 of 13 findings are ready and only sudan-fire is not. The
-   checks found one wrong claim: sea-indo-pacific said Guam's waters were among those that
-   lost the most when Sentinel-1B failed, but Guam's rise (73% to 90%) was smaller than the
-   Korea Strait's, the Sea of Japan's and the East China Sea's. The page now says so, with a
-   dated correction.
-2. **Which word for the Yale villages.** Keep "burned". It is the word most people in this
-   field use for villages seen destroyed by fire from space: Human Rights Watch ("at least
-   43 villages were burned", World Report 2025, Sudan chapter), the Centre for Information
-   Resilience's Sudan Witness ("partially or completely destroyed by fire", "burnt", 28 Mar
-   2024), and Yale HRL's own text ("deliberately burned down at least 41 rural farming
-   communities"). Yale's titles say "razed" and "systematic razing", and its El Fasher note
-   says "razed by apparent arson". So `events_yale_hrl_2024.csv` already uses the common
-   word and is unchanged. The rest of the repo was switched back to "burned" the same
-   day, with Yale's titles still quoted as written (`research/2026-12-18-burned-not-razed.md`).
+**Which word for the Yale villages (Vaish decided, 18 Dec).** "Burned", the word most
+groups in this field use: Human Rights Watch, the Centre for Information Resilience and
+Yale's own text. Yale's report titles say "razed" and are quoted as written. Details:
+`research/2026-12-18-burned-not-razed.md`.
+
+**Sources named per finding (done 19 Dec).** A page that uses a shared sources table can
+list only the rows its finding rests on. sudan-fire does this; other pages can too.
 
 Still open:
 
-3. **Should the site views name their sources per finding**, instead of a whole sources
-   table? Done for `sudan-fire` on 19 Dec: a dataset may list the `rows` of a sources table
-   the finding rests on (the two Yale reports), and only those count as its sources. Other
-   views can do the same when they use a sources table.
-4. **Split "likely" into two labels?** For example "likely" for consistent sources and
-   "searched" for novelty claims.
-5. **Try real Omnigraph?** It's worth it only if the graph grows past what plain files
-   handle, or if the aid proposal below goes ahead. It needs your yes to install the
-   binary.
+1. **Split the "likely" label in two?** For example "likely" for claims backed by
+   sources that agree, and "searched" for claims that nobody has done this before.
+2. **Try the real Omnigraph?** Only worth it if the graph outgrows plain files or the aid
+   plan in section 10 goes ahead. Installing it needs your yes.
 
 ## 10. Proposal only: the same model for aid work, through a US and allied lens
 

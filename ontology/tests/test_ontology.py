@@ -172,6 +172,15 @@ def test_figures_match_whole_numbers_only():
     assert A.figure_in("+0.000", "a mean change of +0.000")
 
 
+def test_a_figure_listed_as_stat_and_check_counts_once():
+    tile = {"label": "Matched", "dataset": "d", "where": {"m": "Yes"}, "col": "s", "agg": "count", "format": "int"}
+    same = dict(tile, label="State-years that matched")
+    other = dict(tile, where={"m": "No"})
+    figs = A.figure_specs([tile, other], [same])
+    # the duplicate stat is dropped and the check kept; a different filter is a different figure
+    assert [(f["where"]["m"], kind) for f, kind in figs] == [("No", "stat"), ("Yes", "check")]
+
+
 def test_merge_rechecks_each_staged_role(store):
     store.stage("t", "link_preregistration",
                 {"finding": "radar-crisis", "preregistration": "sudan_radar/docs/preregistration.md"}, "agent")

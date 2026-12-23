@@ -10,6 +10,7 @@ in the code or the data cannot silently rewrite history.
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -166,17 +167,28 @@ def verify_stats(g, p, root):
     lines, stated, missed = [], 0, 0
     # A stat is a page tile the text may or may not quote; a check is a figure the finding
     # states, so every check must be found, and a missing one means text and data disagree.
-    for s, kind in [(s, "stat") for s in stats] + [(c, "check") for c in checks]:
+    figures = figure_specs(stats, checks)
+    for s, kind in figures:
         shown = build.fmt(build.stat_value(s, loaded), s.get("format", "auto"))
         hit = figure_in(shown, words)
         stated += hit
         missed += kind == "check" and not hit
         lines.append(f"{s['label']}: {shown} ({'in the text' if hit else 'not in the text'})")
     result = "fail" if missed else "pass" if stated else "not_stated"
-    note = (f"Recomputed {len(stats) + len(checks)} figure(s) from the committed datasets; {stated} appear in the "
+    note = (f"Recomputed {len(figures)} figure(s) from the committed datasets; {stated} appear in the "
             f"text" + (f", and {missed} of the {len(checks)} it states do not" if missed else "") + ". " + "; ".join(lines))
     return record_validation(g, {"finding": p["finding"], "date": p["date"], "method": "recomputed_from_dataset",
                                  "result": result, "note": note, "doc": f"site/views/{p['finding']}.json"}, root)
+
+
+def figure_specs(stats: list[dict], checks: list[dict]) -> list[tuple[dict, str]]:
+    """A view's figures to recompute, each once. A stat that asks for the same figure as a
+    check (same dataset, filter, column, sum and format; the label may differ) is dropped,
+    and the check is kept, because a check must be found in the text."""
+    def key(s):
+        return json.dumps({k: v for k, v in s.items() if k != "label"}, sort_keys=True)
+    seen = {key(c) for c in checks}
+    return [(s, "stat") for s in stats if key(s) not in seen] + [(c, "check") for c in checks]
 
 
 def figure_in(shown: str, words: str) -> bool:
