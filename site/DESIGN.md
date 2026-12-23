@@ -44,9 +44,10 @@ run), a UCDP country page, the ACLED dashboard, an Our World in Data archive pag
    checksum. The builder refuses a number in the page's text that is not in a document the
    page cites.
 4. **No data is not zero.** Missing values are hatched, never drawn as the lightest colour,
-   and the legend says so. A tool with no committed results gets an empty page that says
+   and the legend says so. A line breaks at a quarter or year with no value. A tool with no committed results gets an empty page that says
    what it is waiting for; nothing is filled in.
-5. **Works without JavaScript and on a phone.** Charts are SVG drawn at build time. The
+5. **Works without JavaScript and on a phone.** Wide charts scroll sideways inside their box
+   on a phone, because shrinking them makes the labels too small to read. Charts are SVG drawn at build time. The
    script adds tooltips, table sorting and filtering, and the map's quarter slider. Pages
    make no requests to other sites when they load.
 6. **Nothing that places a person or a site.** The builder refuses any column named like a
@@ -56,7 +57,7 @@ run), a UCDP country page, the ACLED dashboard, an Our World in Data archive pag
 
 ## The page
 
-1. Breadcrumb and tool name.
+1. Breadcrumb and topic.
 2. Title and question.
 3. Any correction or retirement since the page first went up, dated and linked to the
    check that made it, above everything else. Pages are read from old links; the change
@@ -119,6 +120,6 @@ print style that drops the controls.
 
 The pages are generated from data, so most design work is in `build.py` and `site.css`,
 not in mock-ups. A design tool such as Figma would help with a visual identity (a name
-mark, a cover image for posts). An automated browser would let CI take screenshots and run
-an accessibility checker on every build; its browser download is blocked in the
-environment this was built in, so chart renders were checked as images instead.
+mark, a cover image for posts). CI opens every page in Chromium, takes screenshots and runs an
+accessibility checker (see `README.md`, Browser check). That browser cannot be installed in
+the environment the site was built in, so there the charts were checked as images.

@@ -638,3 +638,31 @@ is now shared as `hcommon.imagetext` for any study with photos.
 Still weak: the photo set. Car photos outside towns carry few signs, so this sample
 cannot test sign reading well; a fair test needs town-centre photos, chosen before
 reading them.
+
+## Fresh re-review of the checks, the site and the front page, 23 December 2026
+
+Every tool, page builder, workflow and top-level document was read again from scratch.
+
+- **The rerun tool could pass without comparing anything.** An empty table, a column missing
+  on both sides or a misspelt check name all read as a pass. They now fail. The four live
+  reruns were run again that day and all matched.
+- **The claim checker let one label cover a whole list,** and did not see negative figures.
+  Both fixed; no document in the repository was relying on either.
+- **The made-up-data check read only `results/` and `ledger/` folders.** It now reads every
+  data file, script and draft caption. It found nothing. It still reads words, not numbers.
+- **The reading-list check accepted an address that was only mentioned in passing.** One
+  cited page (Khthon's Sudan index) had never been logged as opened. It was opened, says
+  what we quoted, and is now logged.
+- **Workflows could go green after a crash,** because a failing command piped into another
+  passed. Fixed in the coverage workflow; the NISAR job no longer hides its own failure.
+- **Wording corrected.** The manifesto said 21 to 26% of the world's land; the file gives
+  21.2% to 25.5%, so it now says 21 to 25%. It said flatly that nobody keeps these records;
+  that is a claim about a search and is now labelled likely. The access ledger has 41 rows,
+  not 37. The second draft post used a superseded count of people (228 to 265 million, a
+  floor); it now uses 352 to 383 million.
+- **Sources.** 49 cited pages, most of them picked at random, were opened and read against
+  our sentence. 46 say what we say. Three did not match and were corrected: a Bellingcat
+  quote that is not on the page, an 11.1% gain written as 11 points, and NISAR's return
+  visits (the same places twice every 12 days, not once).
+- **Front page.** The README listed folders before findings. It now says what the project is
+  and what it found first.

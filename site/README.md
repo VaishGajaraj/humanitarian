@@ -30,17 +30,25 @@ leave-out list in `ontology/public.json`, and adds `data.html` (a coverage looku
 Add `site/views/<id>.json`. The builder reads only the files the view names, keeps only
 the columns it names, and refuses to build when:
 
+- the view, a dataset, a chart, a table or a stat has a key the builder does not know (a
+  misspelt filter would otherwise be skipped, and the rows shown);
 - a column is named like a coordinate, or a cell holds a coordinate pair;
 - a cell mentions made-up data;
+- a chart has two rows for the same mark;
+- the page's `group` is not one of the topics in `site.json`;
 - the finding has no label (`confirmed`, `likely` or `unverified`, as in `MANIFESTO.md`);
-- a number in the title, question, finding, caveats, captions, stat labels or notices is
-  not in a document the view cites (`finding.from`, the `method` paths and each notice's
+- a number in the title, question, finding, scope, caveats, captions, legends, stat labels
+  or notices is not in a document the view cites (`finding.from`, the `method` paths and each notice's
   `from`);
 - a notice has no kind, date, text or record, or its kind is not `corrected` or `retired`;
 - a file is not tracked by git.
 
 If a file the view names does not exist yet, the page says what it is waiting for
 (`waiting_for`) and shows nothing in its place.
+
+That number check is a safety net, not proof: it asks whether the number appears anywhere in
+the cited documents, not whether the sentence means the same thing. Someone still has to read
+both.
 
 ### The view file
 
@@ -51,7 +59,7 @@ If a file the view names does not exist yet, the page says what it is waiting fo
 | `title`, `question` | The page heading and the question the tool answers |
 | `finding` | `text`, `short` (for the index card), `label`, `scope` (for example "in two archives"), `from` (the document that states it) |
 | `caveats` | Plain sentences shown beside the finding |
-| `checked` | The day the view was last re-read against every document it cites (YYYY-MM-DD). The page shows it, and the build stops calling the page stale for changes on or before that day |
+| `checked` | The day the view was last re-read against every document it cites (YYYY-MM-DD). The page shows it, and the build stops calling the page stale for changes before that day |
 | `notices` | Changes made after a check: `kind` (`corrected` or `retired`), `date` (YYYY-MM-DD), `text`, and `from`, the validation log or retest that records it. Shown above the finding, newest first, and as a tag on the index card, so a reader of an old link sees the change first |
 | `datasets` | Files to read, see below |
 | `stats` | Up to three headline numbers |
@@ -110,7 +118,7 @@ the like.
   moves through the quarters.
 - `heatmap`: `row`, `col`, `value`, optional `rows_min_peak` to keep only rows that ever
   reach that share.
-- `lines`: `x`, `y`, optional `series` or `facet` (small multiples), `markers` (a dataset of
+- `lines` (a quarter or year with no row leaves a gap in the line): `x`, `y`, optional `series` or `facet` (small multiples), `markers` (a dataset of
   dated events drawn as dashed lines, with `marker_x`, `marker_label`, `marker_match`), `y_max`.
 - `bars`: `category`, `value`, optional `group` (up to three), `x_max`.
 
@@ -134,7 +142,7 @@ numbered in page order) and a table's sort (`#s-<table id>=<column><a or d>`).
 A page can fall behind its sources: a thread corrects a README or a validation log and
 nobody re-reads the page. The builder compares each cited document's last commit with the
 view file's last commit and its `checked` day. When a document changed later, the page
-says so under Changes, `--check` prints a `stale:` line (and a warning on the pull request
+says so under Changes (an edit later on the same day as the committed check counts too), `--check` prints a `stale:` line (and a warning on the pull request
 in CI), and `--strict` fails the build. To clear it, re-read the document, fix the view if
 it is now wrong, and set `checked` to the day you did.
 
@@ -153,9 +161,11 @@ node check.mjs ../../_build ../../_browser
 
 ## Pages built now
 
-Satellite coverage (radar ledger world and crisis views, the blind count, people in the
-dark, NISAR), flight tracking, tests against confirmed harm (conflict deaths in the dark,
-the Sudan fire check), verification tools (geolocate) and climate and conflict.
+Fifteen: seven on satellite coverage (the crisis countries, the world, Pacific islands and
+allies, Asian seas, people in the dark, places no satellite saw, NISAR), one on flight
+tracking, three tests against confirmed harm (war deaths in the dark, days to the first
+picture, the Sudan fire check), and one each on geolocation, climate and conflict, US aid, and
+farming. The public edition leaves out any that have not passed the ontology's check.
 
 ## Next
 
