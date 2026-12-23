@@ -1061,3 +1061,14 @@ def test_which_satellite_splits_dark_land_by_who_was_covering_it():
     got = m.compare(takes("sentinel-1a", 0, 2) + takes("sentinel-1b", 2, 4), takes("sentinel-1a", 0, 1),
                     cells, [1.0, 1.0, 1.0, 1.0])
     assert got == {"both_2021": 0.0, "a_alone_2021": 0.5, "dark_2023": 0.75, "dark_2023_only_b": 0.667, "lost_from_a": 0.5}
+
+
+def test_a_country_with_two_codes_is_in_the_outlines_once(tmp_path):
+    """MADE-UP outlines. The plan forecast once listed South Sudan as SSD and as SDS."""
+    import json
+
+    from gapwatch import boundaries
+
+    shape = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+    body = json.dumps({"features": [{"properties": {"ISO_A3": "AAA", "ADM0_A3": "AAB"}, "geometry": shape}]}).encode()
+    assert list(boundaries.load_countries(tmp_path / "c.json", fetch=lambda url: body)) == ["AAA"]

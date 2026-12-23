@@ -29,8 +29,8 @@
       : "Yes. Free Sentinel-1 radar could see " + r.name + " in " + r.period;
     var text = head + ": " + share + " of its land got fewer than 3 passes (the ledger calls a" +
       " country dark at 25% or more).";
-    if (r.nisar_passes !== null && r.nisar_passes !== undefined) {
-      text += " NISAR made " + r.nisar_passes + " passes, leaving " +
+    if (typeof r.nisar_share_under_3_passes === "number") {
+      text += " The newer radar satellite NISAR left " +
         pct(r.nisar_share_under_3_passes) + " of the land under 3.";
     }
     return text;

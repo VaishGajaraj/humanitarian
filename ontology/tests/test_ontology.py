@@ -147,16 +147,16 @@ def test_queries_on_real_data(store):
 
 def test_a_later_failure_takes_checked_away(store):
     g = store.main()
-    assert A.tier(g, "conflict-dark") == "full"
-    edits = A.run("record_validation", {"finding": "conflict-dark", "date": "2026-12-19", "method": "rerun_from_source",
+    assert A.tier(g, "people-dark") == "full"
+    edits = A.run("record_validation", {"finding": "people-dark", "date": "2026-12-23", "method": "rerun_from_source",
                                         "result": "fail", "note": "test"}, g, ROOT)
     failed = A.apply(g, edits)
-    assert A.tier(failed, "conflict-dark") is None
-    assert "its latest rerun of its figures failed" in A.publishable(failed, "conflict-dark")
+    assert A.tier(failed, "people-dark") is None
+    assert "its latest rerun of its figures failed" in A.publishable(failed, "people-dark")
     # a pass on the same day after the failure restores it
-    edits = A.run("record_validation", {"finding": "conflict-dark", "date": "2026-12-19", "method": "rerun_from_source",
+    edits = A.run("record_validation", {"finding": "people-dark", "date": "2026-12-23", "method": "rerun_from_source",
                                         "result": "pass", "note": "test"}, failed, ROOT)
-    assert A.tier(A.apply(failed, edits), "conflict-dark") == "full"
+    assert A.tier(A.apply(failed, edits), "people-dark") == "full"
 
 
 def test_figures_match_whole_numbers_only():

@@ -490,7 +490,7 @@ def test_lookup_never_says_zero_for_a_small_share_or_a_missing_one():
     source = (SITE / "static" / "lookup.js").read_text(encoding="utf-8")
     start = source.index("  function pct(")
     body = source[start:source.index("  function load(", start)]
-    row = {"name": "X", "period": "2024 Q1", "sentinel1_dark": False, "nisar_passes": None}
+    row = {"name": "X", "period": "2024 Q1", "sentinel1_dark": False, "nisar_share_under_3_passes": None}
     rows = [{**row, "sentinel1_share_under_3_passes": s} for s in (0.003, 0, None)]
     small, zero, none = json.loads(_node(f"{body}; console.log(JSON.stringify({json.dumps(rows)}.map(sentence)))"))
     assert "0.3% of its land" in small and " 0% of its land" in zero and none.startswith("No number")
@@ -516,3 +516,15 @@ def test_the_fire_page_lists_only_the_reports_its_villages_come_from():
     """It once listed four: only the ontology read the view's "rows", the builder skipped it."""
     spec = next(d for v in build.load_views(["sudan-fire"]) for d in v["datasets"] if d["id"] == "sources")
     assert len(build.load_dataset(spec, build.Names(), {}).rows) == 2
+
+
+def test_public_figures_cover_every_row_the_text_covers(repo, monkeypatch):
+    """The public edition once worked out its tiles after dropping left-out places, so a
+    median in a tile (0.7%) disagreed with the same median in the text (2%)."""
+    monkeypatch.setattr(build, "LEAVE_OUT", lambda row: row.get("iso3") == "BBB")
+    count = {"label": "Areas", "dataset": "d", "col": "iso3", "agg": "count", "format": "int"}
+    b = make(view(stats=[count]))
+    assert '<p class="stat-value">2</p>' in b.html and "BBB" not in b.html
+    assert build.LEAVE_OUT is not None
+    with pytest.raises(build.ViewError, match="leaves out"):
+        make(view(stats=[{**count, "where": {"iso3": "BBB"}}]))

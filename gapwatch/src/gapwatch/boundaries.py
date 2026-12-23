@@ -45,6 +45,7 @@ def load_countries(cache: Path, *, fetch=None, resolution: str = "110m") -> dict
             code = str(props.get(key) or "").upper()
             if len(code) == 3 and code != "-99" and code not in countries:
                 countries[code] = shape(feature["geometry"])
+                break  # one code per country, or a loop over the map would count it twice
     return countries
 
 

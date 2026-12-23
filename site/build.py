@@ -1152,6 +1152,28 @@ class BuiltView:
     stale: list[dict] = field(default_factory=list)
 
 
+def whole_datasets(view: dict, names: Names, datasets: dict[str, Dataset]) -> dict[str, Dataset]:
+    """The datasets a page's figures are worked out from. The public edition leaves some
+    places out of its rows, but a total or a median must still cover everything the finding's
+    text covers, or the page would show one number in its text and another in its tile. A
+    figure about a left-out place itself is refused."""
+
+    global LEAVE_OUT
+    if not LEAVE_OUT:
+        return datasets
+    for item in view.get("stats", []) + view.get("checks", []):
+        if LEAVE_OUT(item.get("where", {})):
+            raise ViewError(f"view {view['id']}: {item['label']!r} is about a place the public edition leaves out")
+    keep, LEAVE_OUT = LEAVE_OUT, None
+    try:
+        out: dict[str, Dataset] = {}
+        for spec in view.get("datasets", []):
+            out[spec["id"]] = load_dataset(spec, names, out)
+        return out
+    finally:
+        LEAVE_OUT = keep
+
+
 def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> BuiltView:
     vid = view["id"]
     for key in ("id", "tool", "title", "question", "finding", "group"):
@@ -1185,11 +1207,12 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         blocks.append(f'<div class="empty"><p><strong>No real data yet for part of this page.</strong> '
                       f'{esc(view.get("waiting_for", "The results it needs are not in the repository yet."))}</p>'
                       f'<p>Missing: {", ".join(f"<code>{esc(m)}</code>" for m in missing)}</p></div>')
-    if view.get("stats") and not missing:
-        blocks.append(render_stats(view["stats"], datasets))
     if not missing:
+        whole = whole_datasets(view, names, datasets)
+        if view.get("stats"):
+            blocks.append(render_stats(view["stats"], whole))
         for item in view.get("checks", []):
-            stat_value(item, datasets)  # a check that no longer computes fails the build
+            stat_value(item, whole)  # a check that no longer computes fails the build
     for n, chart in enumerate(view.get("charts", [])):
         data = datasets.get(chart["dataset"])
         if data is None:
@@ -1496,7 +1519,7 @@ ledger's method</a>. Country and quarter level only.</p>
 <li><a href="api/findings.json">findings.json</a>: the findings that passed the check (a passing
 rerun and a cited source), with their caveats, sources, checks and corrections.</li>
 <li><a href="api/coverage.csv">coverage.csv</a> and <a href="api/coverage.json">coverage.json</a>:
-every crisis country and quarter, free Sentinel-1 radar passes and dark share, and NISAR where it exists.</li>
+every crisis country and quarter, the share of land that free Sentinel-1 radar left dark, and NISAR where it exists.</li>
 <li><code>api/coverage/&lt;ISO3&gt;.json</code>, for example <a href="api/coverage/SDN.json">SDN.json</a>:
 one country's quarters. <a href="api/countries.json">countries.json</a> lists the codes.</li>
 {geo}

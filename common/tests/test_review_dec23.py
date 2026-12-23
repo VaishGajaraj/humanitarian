@@ -66,3 +66,41 @@ def test_shared_years_widen_the_interval_when_pairs_share_a_control():
     shared = stats.bootstrap_mean_did(pairs, draws=1000, seed=0, shared_years=True)
     assert alone[0] == shared[0]
     assert shared[2] - shared[1] > 1.5 * (alone[2] - alone[1])  # four copies of one control are one, not four
+
+
+def test_a_busy_host_is_asked_again_after_the_wait_it_names(monkeypatch):
+    import io
+    import urllib.error
+    import urllib.request
+
+    from hcommon import http
+
+    calls, waits = [], []
+
+    def opened(request, timeout):
+        calls.append(request.full_url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(request.full_url, 429, "busy", {"Retry-After": "9"}, None)
+        return io.BytesIO(b"ok")
+
+    monkeypatch.setattr(urllib.request, "urlopen", opened)
+    assert http.fetch("https://example.org/x", sleep=waits.append) == b"ok"
+    assert waits == [9.0]
+
+
+def test_a_refusal_is_not_retried(monkeypatch):
+    import urllib.error
+    import urllib.request
+
+    from hcommon import http
+
+    calls = []
+
+    def opened(request, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(request.full_url, 403, "no", {}, None)
+
+    monkeypatch.setattr(urllib.request, "urlopen", opened)
+    with pytest.raises(urllib.error.HTTPError):
+        http.fetch("https://example.org/x", sleep=lambda s: None)
+    assert calls == [1]

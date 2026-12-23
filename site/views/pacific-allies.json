@@ -29,7 +29,7 @@
       "derive": [
         {"op": "period", "out": "period", "year": "year", "quarter": "quarter"}
       ],
-      "columns": ["iso3", "name", "year", "period", "cells", "passes", "area_share_below_minimum", "area_share_with_none"],
+      "columns": ["iso3", "name", "year", "period", "cells", "area_share_below_minimum", "area_share_with_none"],
       "source": "Microsoft Planetary Computer, Sentinel-1 GRD catalogue"
     },
     {

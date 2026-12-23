@@ -68,4 +68,4 @@ def test_added_countries_match_the_world_ledger(kit):
     for r in added:
         w = world[(r["iso3"], r["period"])]
         assert r["sentinel1_share_under_3_passes"] == float(w["share_below_minimum"])
-        assert r["sentinel1_passes"] == int(w["passes"])
+        assert not [k for k in r if k.endswith("_passes") and "median" not in k and "share" not in k]  # counts of the search box
