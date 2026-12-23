@@ -75,9 +75,9 @@ def test_export_writes_country_files_without_positions(kit, tmp_path):
 
 def test_no_export_file_carries_a_left_out_place(kit, tmp_path):
     codes = {e["iso3"] for e in kit.left_out}
-    square = {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [1, 1], [0, 0]]]}
+    shape = None  # the export copies shapes without reading them
     outlines = tmp_path / "outlines.json"
-    outlines.write_text(json.dumps({"features": [{"properties": {"ISO_A3": c}, "geometry": square} for c in sorted(codes | {"SDN"})]}))
+    outlines.write_text(json.dumps({"features": [{"properties": {"ISO_A3": c}, "geometry": shape} for c in sorted(codes | {"SDN"})]}))
     written = kit.write(tmp_path / "out", outlines)
     assert "coverage.geojson" in written
     for rel in written:
