@@ -80,6 +80,14 @@ def _is_plausible_pair(match: re.Match[str]) -> bool:
     if max(a, b) < 1.0:
         return False
     return min(a, b) <= 90.0 and max(a, b) <= 180.0
+# Decimal degrees with compass letters, "12.34 N, 23.45 E" or "N12.34 E23.45", with or
+# without a degree sign; and "lat 12.34 lon 23.45" with a space in place of a colon (both
+# names are needed: "row at lat 12.34" alone gives a band, not a place).
+_COMPASS = r"(?:\d{1,3}\.\d{2,}\s*°?\s*[NSEW]\b|\b[NSEW]\s*\d{1,3}\.\d{2,}\s*°?)"
+_COMPASS_PAIR = re.compile(rf"{_COMPASS}[\s,;/]*(?:and\s+)?{_COMPASS}")
+_NAMED_WITH_SPACE = re.compile(
+    r"\blat(?:itude)?\s+[-+]?\d{1,3}\.\d{2,}.{0,20}\blon(?:gitude)?\s+[-+]?\d{1,3}\.\d{2,}"
+    r"|\blon(?:gitude)?\s+[-+]?\d{1,3}\.\d{2,}.{0,20}\blat(?:itude)?\s+[-+]?\d{1,3}\.\d{2,}", re.I)
 # Degrees-minutes-seconds such as 13°37'12"N.
 _DMS = re.compile(r"\d{1,3}\s*°\s*\d{1,2}\s*['′]\s*(\d{1,2}(\.\d+)?\s*[\"″])?\s*[NSEW]")
 # WKT and GeoJSON geometry markers.
@@ -116,6 +124,8 @@ def scan_text(text: str) -> list[Finding]:
             findings.append(Finding(number, "coordinate pair", _mask(line)))
         for kind, pattern in (
             ("named coordinate", _KEYED_COORD),
+            ("named coordinate", _NAMED_WITH_SPACE),
+            ("coordinate pair", _COMPASS_PAIR),
             ("degrees-minutes-seconds", _DMS),
             ("geometry", _GEOMETRY),
             ("map link", _MAP_LINK),

@@ -83,3 +83,54 @@ def test_a_scan_folder_refuses_other_settings(tmp_path, monkeypatch):
         fc.guard_settings(["events_b.csv"], 1.0, 5.0)
     with pytest.raises(SystemExit):
         fc.guard_settings(["events_a.csv"], 2.0, 5.0)
+
+
+def test_a_granule_read_on_a_rerun_is_no_longer_a_failure():
+    fc = _load()
+    log = "a.nc\tURLError\na.nc\tURLError\nb.nc\tOSError\n"
+    assert fc.still_failed(log, {"a.nc"}) == {"b.nc"}
+    assert fc.still_failed("", set()) == set()
+
+
+def _ocean_site(days=1):
+    # A made-up site in the open South Atlantic.
+    return {"id": "x", "group": "some_area", "lon": -30.0, "lat": -40.0,
+            "start": date(2024, 4, 1), "end": date(2024, 4, days)}
+
+
+def test_outline_touches_reads_the_header_text():
+    fc = _load()
+    box = fc.area_box([_ocean_site()])
+    over = b"xx POLYGON((-35 -45, -25 -45, -25 -35, -35 -35, -35 -45)) yy"
+    away = b"POLYGON((10 10, 20 10, 20 20, 10 20, 10 10))"
+    dateline = b"POLYGON((-179 -45, 179 -45, 179 -35, -179 -35, -179 -45))"
+    assert fc.outline_touches(over, box) is True
+    assert fc.outline_touches(away, box) is False
+    assert fc.outline_touches(dateline, box) is False
+    assert fc.outline_touches(b"no outline here", box) is None
+
+
+def test_flagged_places_needs_the_right_day_distance_and_class():
+    fc = _load()
+    ds = fc.discs([_ocean_site(days=2)])
+    near, far = -40.0 + 0.9 / 110.57, -40.0 + 1.1 / 110.57
+
+    def flags(day, lat, cls, min_class=7):
+        return fc.flagged_places(ds, [{"day": day, "fires": [["g", lat, -30.0, cls]]}], 1.0, min_class)
+
+    assert flags("2024-04-02", near, 7)["x/site"] is True
+    assert flags("2024-04-03", near, 7)["x/site"] is False  # the day after the window
+    assert flags("2024-04-02", far, 7)["x/site"] is False
+    assert flags("2024-04-02", near, 7, min_class=8)["x/site"] is False
+    assert flags("2025-04-02", near, 9)["x/placebo"] is True
+
+
+def test_totals_hold_counts_only_and_leave_small_groups_out():
+    fc = _load()
+    ds = [d for n in range(5) for d in fc.discs([{**_ocean_site(), "id": f"s{n}"}])]
+    ds += fc.discs([{**_ocean_site(), "id": "lone", "group": "small"}])
+    flagged = {d["n"]: d["n"] in ("s0/site", "s1/site", "s2/shift_n") for d in ds}
+    rows = fc.totals_rows(ds, flagged, {d["n"]: False for d in ds})
+    assert [(r["area"], r["kind"], r["places"], r["flagged"]) for r in rows] == [
+        ("Some Area", "burned", 5, 2), ("Some Area", "shifted 5 km", 20, 1), ("Some Area", "same weeks a year later", 5, 0)]
+    assert set(rows[0]) == {"area", "kind", "places", "flagged", "flagged_nominal_or_high"}
