@@ -497,15 +497,22 @@ def test_lookup_never_says_zero_for_a_small_share_or_a_missing_one():
 
 
 @pytest.mark.parametrize("where, item", [
-    ("datasets", {"id": "d", "path": "a.csv", "columns": ["iso3", "share"], "rows": ["AAA"]}),
+    ("datasets", {"id": "d", "path": "a.csv", "columns": ["iso3", "share"], "filters": []}),
     ("charts", {"type": "bars", "dataset": "d", "title": "T", "category": "iso3", "value": "share", "captoin": "x"}),
 ])
 def test_a_key_the_builder_does_not_know_is_refused(repo, where, item):
-    """The Sudan fire page once listed four reports instead of two: its "rows" filter was not a thing."""
     with pytest.raises(build.ViewError, match="does not know"):
         make(view(**{where: [item]}))
 
 
+def test_rows_keeps_the_named_rows_and_refuses_an_unknown_one(repo):
+    spec = {"id": "d", "path": "a.csv", "columns": ["iso3"], "rows": ["BBB"]}
+    assert build.load_dataset(spec, build.Names(), {}).rows == [{"iso3": "BBB"}]
+    with pytest.raises(build.ViewError, match="ZZZ"):
+        build.load_dataset({**spec, "rows": ["ZZZ"]}, build.Names(), {})
+
+
 def test_the_fire_page_lists_only_the_reports_its_villages_come_from():
+    """It once listed four: only the ontology read the view's "rows", the builder skipped it."""
     spec = next(d for v in build.load_views(["sudan-fire"]) for d in v["datasets"] if d["id"] == "sources")
     assert len(build.load_dataset(spec, build.Names(), {}).rows) == 2

@@ -374,6 +374,13 @@ def load_dataset(spec: dict, names: Names, loaded: dict[str, Dataset]) -> Datase
         else:
             lines = [line for line in text.splitlines() if not line.startswith("#")]
             rows += list(csv.DictReader(io.StringIO("\n".join(lines))))
+    if "rows" in spec:
+        # ids in the file's first column; the ontology links a finding to its sources by the same list
+        first = next(iter(rows[0])) if rows else ""
+        absent = set(spec["rows"]) - {r[first] for r in rows}
+        if absent:
+            raise ViewError(f"{rel}: no row called {', '.join(sorted(absent))}")
+        rows = [r for r in rows if r[first] in spec["rows"]]
     if LEAVE_OUT:
         rows = [r for r in rows if not LEAVE_OUT(r)]
     for rule in spec.get("filter", []):
@@ -1013,7 +1020,7 @@ def check_prose(view: dict, docs_text: str) -> None:
 KEYS = {
     "view": {"id", "tool", "group", "order", "title", "question", "finding", "caveats", "checked", "notices",
              "datasets", "stats", "checks", "charts", "tables", "method", "sources", "waiting_for"},
-    "datasets": {"id", "path", "table", "records", "filter", "derive", "aggregate", "melt", "then_derive", "columns",
+    "datasets": {"id", "path", "table", "records", "rows", "filter", "derive", "aggregate", "melt", "then_derive", "columns",
                  "source", "note"},
     "charts": {"type", "dataset", "title", "caption", "legend", "format", "label_width", "row", "col", "row_label",
                "rows_min_peak", "sort", "x", "y", "x_label", "y_label", "y_max", "facet", "facet_label", "series",

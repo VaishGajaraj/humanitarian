@@ -133,7 +133,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 ## Retrospective, 23 December 2026 (fresh re-review)
 
 - **What was wrong on the pages.** The Sudan fire page listed four source reports; its
-  villages come from two (the builder skipped a filter it did not know). The Sudan deaths
+  villages come from two (only the ontology read the view's list of rows; the builder skipped it). The Sudan deaths
   chart drew a line straight across 2023 Q1, a quarter with no recorded deaths, and closed
   the gap on its axis. Panel labels were cut off on the first-image page, and one on the
   climate page. Moving a map's slider changed 43 of 7,003 readings by a point, because the

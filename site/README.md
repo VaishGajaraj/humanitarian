@@ -83,6 +83,8 @@ both.
   or a committed Markdown report with `table` naming the heading above the table to read.
   For JSON, `records` names the list to read (dotted path); a table keyed by name (an object of
   objects) reads as one row per entry, with its name in `key`.
+- `rows`: keep only the rows with these ids in the file's first column. For a table of sources,
+  the ontology links the finding to the same rows.
 - `filter`: `equals`, `not_equals`, `in`, `not_in`, `gt`, `gte`, `lt`, `lte`, or `in_dataset`
   (keep rows whose value appears in an earlier dataset).
 - `derive`: `period` (from `year` and `quarter` columns, or `from` a "2024Q1" style
