@@ -17,7 +17,7 @@ import argparse
 import csv
 import json
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -45,9 +45,20 @@ def read_ucdp(path: Path, countries: set[str], years: range) -> dict:
     return out
 
 
-def cached_items(local: Path, iso3: str, source, year: int, geometry, transport) -> list[dict]:
+def full_wait(events: list[Event], today: date, horizon: int = HORIZON) -> list[Event]:
+    """The events whose whole waiting window has passed. A more recent event with no image
+    yet has not waited ``horizon`` days, so counting it as "no image" would invent a gap."""
+
+    return [e for e in events if e.day + timedelta(days=horizon) < today]
+
+
+def cached_items(local: Path, iso3: str, source, year: int, geometry, transport, today: date) -> list[dict]:
+    """The year's scenes, from the local cache if it was saved after the year had ended.
+    A list saved mid-year misses the scenes taken since, so it is fetched again."""
+
     path = local / "latency_cache" / f"{iso3}_{source.key}_{year}.json"
-    if path.exists():
+    saved = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date() if path.exists() else None
+    if saved and (saved.year > year or saved == today):
         items = json.loads(path.read_text())
     else:
         items, _ = ledger.year_items(geometry, year, source=source, transport=transport)
@@ -57,7 +68,7 @@ def cached_items(local: Path, iso3: str, source, year: int, geometry, transport)
     return items
 
 
-def main(argv=None, *, transport=None) -> int:
+def main(argv=None, *, transport=None, today=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--events", type=Path, required=True)
     p.add_argument("--areas", default="SDN,UKR,MMR")
@@ -67,6 +78,7 @@ def main(argv=None, *, transport=None) -> int:
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args(argv)
     transport = transport or catalogue.default_transport
+    today = today or date.today()
     codes = [c.strip() for c in args.areas.split(",") if c.strip()]
     years = range(args.from_year, args.to_year + 1)
     events = read_ucdp(args.events, {UCDP_NAMES[c] for c in codes}, years)
@@ -79,10 +91,10 @@ def main(argv=None, *, transport=None) -> int:
                 evs = events.get((UCDP_NAMES[iso3], year), [])
                 # Keep events inside the outline used for the search, so a scene can hold them.
                 grouped, _ = place_in_areas(evs, {iso3: geometry})
-                evs = grouped.get(iso3, [])
-                items = cached_items(args.local, iso3, source, year, geometry, transport)
-                if year < date.today().year:
-                    items = items + cached_items(args.local, iso3, source, year + 1, geometry, transport)
+                evs = full_wait(grouped.get(iso3, []), today)
+                items = cached_items(args.local, iso3, source, year, geometry, transport, today)
+                if year < today.year:
+                    items = items + cached_items(args.local, iso3, source, year + 1, geometry, transport, today)
                 values = latency.first_look_days(evs, items, horizon=HORIZON)
                 lags[(iso3, source.key, year)] = latency.censored(values, HORIZON)
                 rows.append({"iso3": iso3, "year": year, "sensor": source.key,

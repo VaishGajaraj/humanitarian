@@ -60,3 +60,20 @@ def test_passes_count_only_scenes_over_the_sea(tmp_path):
                     today=date(2022, 1, 5))
     rows = list(csv.DictReader((out / "ledger.csv").open()))
     assert all(r["passes"] == "0" for r in rows)
+
+
+def test_a_redrawn_zone_is_counted_again_not_reused(tmp_path):
+    zones, out = tmp_path / "zones.csv", tmp_path / "out"
+    table = {("sentinel-1-grd", 2021): every_month(2021, (-21, -41, -19, -39))}
+
+    def run(box_):
+        zones.write_text(f"id,name,west,south,east,north,why\nZ-A,Alpha sea,{box_},test\n")
+        sea_ledger.main(["--zones", str(zones), "--from-year", "2021", "--to-year", "2021",
+                         "--local", str(tmp_path / "local"), "--out", str(out)],
+                        transport=FakeCatalogue(table), fetch_boundaries=lambda url: json.dumps(ATLANTIC).encode(),
+                        today=date(2022, 1, 5))
+        return next(csv.DictReader((out / "ledger.csv").open()))
+
+    assert float(run("-21,-41,-19,-39")["share_below_minimum"]) == 0.0
+    # Same id, new box where nothing was imaged: the old answer must not come back.
+    assert float(run("-31,-41,-30,-40")["share_below_minimum"]) == 1.0

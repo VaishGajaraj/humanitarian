@@ -1,6 +1,6 @@
 # Events where free radar was dark
 
-Grid 0.25 degrees; dark means fewer than 3 radar looks in the event's own cell and quarter. Counts only; no event or place is published.
+Dark means fewer than 3 radar looks at the event's own position, in the event's own quarter. Weight is the sum of the events file's weight column (deaths, for UCDP's best estimate). Counts only; no event or place is published.
 
 | Year | Countries | Events | In the dark | Weight | Weight in the dark |
 |---|---|---|---|---|---|

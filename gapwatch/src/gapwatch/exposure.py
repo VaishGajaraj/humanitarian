@@ -227,9 +227,13 @@ def write(rows: list[dict], meta: dict, out: Path) -> Path:
         writer.writeheader()
         writer.writerows(years)
     (out / "meta.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Say how each event was judged: at its own point, or at the centre of its grid square.
+    where = ("at the event's own position" if meta.get("at") == "point"
+             else f"at the centre of the event's own {meta['cell_degrees']} degree square")
     lines = ["# Events where free radar was dark", "",
-             f"Grid {meta['cell_degrees']} degrees; dark means fewer than {meta['minimum']} radar looks in the "
-             "event's own cell and quarter. Counts only; no event or place is published.", "",
+             f"Dark means fewer than {meta['minimum']} radar looks {where}, in the event's own quarter. "
+             "Weight is the sum of the events file's weight column (deaths, for UCDP's best estimate). "
+             "Counts only; no event or place is published.", "",
              "| Year | Countries | Events | In the dark | Weight | Weight in the dark |",
              "|---|---|---|---|---|---|"]
     for t in years:
