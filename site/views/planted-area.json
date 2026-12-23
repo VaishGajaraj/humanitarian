@@ -23,7 +23,7 @@
   "checked": "2026-12-23",
   "caveats": [
     "The signal tested is how much the radar echo from farmland changes over the growing season. It comes from Europe's free Sentinel-1 radar satellite, which sees through rainy-season cloud.",
-    "The yardstick is FAO's harvest figures. FAO is the UN's Food and Agriculture Organization. It reports land harvested, not land planted, and two of its reports give different Darfur figures for 2019.",
+    "The yardstick is FAO's harvest figures. FAO is the UN's Food and Agriculture Organization. It reports land harvested, not land planted. Two of its reports also give different Darfur figures for 2019.",
     "A rule that only knew the year (harvests up in 2020, down in 2021) would score 9 of 10, better than the radar.",
     "The comparison land is what the map marks as grass, shrub or bare ground. The map misses many small fields, so some of it may have been sown.",
     "The check on the comparison land was added after seeing the first results, so it was not set in advance. Resampling the map squares 2,000 times showed the small gap left between fields and that land is mostly noise.",

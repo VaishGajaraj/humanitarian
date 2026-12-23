@@ -670,3 +670,38 @@ Every tool, page builder, workflow and top-level document was read again from sc
   visits (the same places twice every 12 days, not once).
 - **Front page.** The README listed folders before findings. It now says what the project is
   and what it found first.
+
+## 23 December 2026: everything checked again from scratch
+
+Seven reviewers each took one part of the repository and trusted nothing written before.
+They recounted with new code, went back to the live public sources where those could be
+reached, and read every script. Details are in the `VALIDATION.md` of each folder.
+
+**Held:** the world and crisis radar counts, the number of people living in the gap, the sea
+and Pacific island counts, the days until a first picture, NISAR's coverage, the fire flags
+over burned villages, the planted-fields test, the footage search and the rainfall test.
+
+**Corrected:**
+
+| What we said | What is true |
+|---|---|
+| 1 to 6% of the world's war deaths fell where radar was dark | That is a share of the deaths recorded at a known place. 52% of recorded deaths have no such place and can't be checked |
+| US aid promises to 25 Asia-Pacific countries fell 40% | 26 countries, 39%. Small programs had been left out. One $554M military record explains part of the fall |
+| Rain gauges along the Euphrates nearly stopped after the Islamic State took over | They stopped in 2006, eight years earlier |
+| Parts of Guyana and Venezuela had "no free look of either kind" | They had fewer than three looks of each kind. Land with none at all was less |
+| The land that nobody sows moved with the fields | It is land the map does not mark as fields. Some may have been sown |
+| The archive cannot say why the land went dark | In seven of eight countries tested, all of it had been covered only by the satellite that failed |
+
+**Withdrawn:**
+
+- "Burned villages changed less than the same places in other years." The score follows when
+  the rains came that year, not what happened to the village. The radar test still failed.
+- "Rain is not the reason for that." The test could not tell, because nearly every pair of
+  years differed in rain in the same direction.
+- "The emptied villages changed least." The same pattern was there before the attacks.
+- "Sudan had 143 NISAR passes." The count included its neighbours.
+
+**The lesson.** Earlier checks reran the same code on the same data, so they could only
+find slips in copying. The errors above were in the question being asked: what a share is a
+share of, what else changed that year, when the drop began. A check should start from the
+sentence and ask what else could make it true.
