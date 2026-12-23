@@ -1328,6 +1328,9 @@ def how_to_read_page(config: dict) -> str:
 <dt>Pass</dt><dd>One satellite flying over a place and taking a picture of it.</dd>
 <dt>Quarter</dt><dd>Three months. 2024 Q1 is January to March 2024.</dd>
 <dt>Dark</dt><dd>A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark.</dd>
+<dt>Country-quarter</dt><dd>One country in one three-month period. Ten countries over a year make 40 country-quarters.</dd>
+<dt>Archive</dt><dd>A public store of satellite pictures. The same pictures are kept in two copies, by Microsoft and by NASA. "In two archives" means both copies gave the same answer.</dd>
+<dt>Pre-registered</dt><dd>We wrote down the test, and what would count as a pass, before looking at the data. That way we cannot pick a test because it gives a good answer.</dd>
 <dt>Radar</dt><dd>Satellite pictures made with radio waves. They see through cloud and at night. Sentinel-1 is Europe's free radar satellite.</dd>
 <dt>Optical</dt><dd>Ordinary photos from space. Cloud blocks them. Sentinel-2 is Europe's free optical satellite.</dd>
 </dl>

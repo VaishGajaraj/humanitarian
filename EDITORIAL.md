@@ -71,8 +71,8 @@ Planetary Computer and NASA's Alaska Satellite Facility (ASF).
   Khartoum. Over the same two years they took 243 of Kyiv and 182 of Gaza.
 - **Evidence (confirmed).** Counts from two independent copies of the Sentinel-1
   archive (Microsoft's Planetary Computer and NASA's ASF). In 2023 to 2024, two thirds
-  of Sudan and three quarters of Darfur had no image at all; Khartoum, Wad Madani, El
-  Obeid and El Fasher had none. `sudan_radar/docs/radar_blind_spot.md`.
+  of Sudan and three quarters of Darfur had no image at all; Khartoum, Wad Madani and El
+  Obeid had none, and El Fasher had one, in NASA's copy only. `sudan_radar/docs/radar_blind_spot.md`.
 - **Why it is more than a footnote.** The gap began when Sentinel-1B failed in
   December 2021, more than a year before the war. So nobody chose to stop watching
   Sudan in wartime; the war simply started inside a hole that already existed. Others

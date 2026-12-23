@@ -22,6 +22,7 @@
   "checked": "2026-12-19",
   "caveats": [
     "This measures the rainfall records. It does not test whether climate change causes extremism.",
+    "Pre-registered means the tests, and what would count as a pass, were written down before the data was looked at.",
     "Nobody has confirmed why the rain gauges in Mali and along the Euphrates stopped reporting. War is one possible reason. Another is a change in which stations a country sends to NOAA, the US weather agency.",
     "The two comparison areas outside the Sahel have had no public daily rain-gauge data at all since 1998, so those pairs compare a conflict area with nothing.",
     "Each area is a group of provinces or states. No locations or map-square values are published."

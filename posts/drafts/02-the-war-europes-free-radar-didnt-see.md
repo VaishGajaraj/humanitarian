@@ -16,9 +16,9 @@ In 2023 and 2024, Europe's free radar satellites produced 243 image products of 
 and 182 of Gaza. Of Khartoum, they produced none. Not a processed image, not even raw
 data [confirmed].[^1]
 
-Not a few. None. The same is true of Wad Madani, El Obeid and El Fasher. El Fasher
-spent most of 2024 under siege, and it appears once in NASA's copy of the archive, on
-5 October [confirmed].[^1]
+Not a few. None. The same is true of Wad Madani and El Obeid. El Fasher, under
+siege for most of 2024, appears once, on 5 October, and only in NASA's copy of the
+archive [confirmed].[^1]
 
 The war in Sudan began on 15 April 2023. The first free radar image of Khartoum after
 that was taken on 6 April 2025, nine days before the war's second anniversary, by a

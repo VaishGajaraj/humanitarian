@@ -660,6 +660,10 @@ Every tool, page builder, workflow and top-level document was read again from sc
   that is a claim about a search and is now labelled likely. The access ledger has 41 rows,
   not 37. The second draft post used a superseded count of people (228 to 265 million, a
   floor); it now uses 352 to 383 million.
+- **El Fasher was not at zero.** Finding A, the second draft post and the draft video said four
+  Sudanese cities had no free radar image in 2023 and 2024. NASA's copy holds one of El Fasher
+  (section 1 above says so). The text is fixed and the video was made again, which also takes
+  the project's old address off its cards.
 - **Sources.** 49 cited pages, most of them picked at random, were opened and read against
   our sentence. 46 say what we say. Three did not match and were corrected: a Bellingcat
   quote that is not on the page, an 11.1% gain written as 11 points, and NISAR's return
