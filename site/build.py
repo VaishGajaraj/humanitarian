@@ -74,12 +74,20 @@ def esc(value) -> str:
 
 # ---------------------------------------------------------------- git and files
 
+# Answers from git kept for one build: many pages ask about the same file. None outside a build.
+GIT_ANSWERS: dict | None = None
+
+
 def git(*args: str) -> str:
+    if GIT_ANSWERS is not None and args in GIT_ANSWERS:
+        return GIT_ANSWERS[args]
     try:
-        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True)
+        answer = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
-        return ""
-    return out.stdout.strip()
+        answer = ""
+    if GIT_ANSWERS is not None:
+        GIT_ANSWERS[args] = answer
+    return answer
 
 
 @dataclass
@@ -114,19 +122,25 @@ def history(paths: list[str], limit: int = 6) -> list[dict]:
 
 def stale_docs(view: dict, docs: list[str]) -> list[dict]:
     """Cited documents changed in a commit after the view file, and after the view's
-    ``checked`` day. Such a page may now say something its sources no longer do."""
+    ``checked`` day. Such a page may now say something its sources no longer do. When the
+    ``checked`` day is already in the committed view, the check was made before that commit,
+    so a document changed later on the same day counts too."""
 
     view_ts = git("log", "-1", "--format=%ct", "--", f"site/views/{view['id']}.json")
     if not view_ts:
         return []
     checked = view.get("checked", "")
+    try:
+        committed = json.loads(git("show", f"HEAD:site/views/{view['id']}.json") or "{}").get("checked", "")
+    except ValueError:
+        committed = ""
     out = []
     for rel in docs:
         line = git("log", "-1", "--format=%ct|%cs|%H", "--", rel)
         if not line:
             continue
         ts, day, commit = line.split("|")
-        if int(ts) > int(view_ts) and (not checked or day > checked):
+        if int(ts) > int(view_ts) and (not checked or day > checked or (day == checked == committed)):
             out.append({"path": rel, "date": day, "commit": commit})
     return out
 
@@ -153,6 +167,8 @@ def to_number(text):
         number = float(text)
     except ValueError:
         return text
+    if not math.isfinite(number):  # "nan" is a missing value, never a share of 75% or more
+        return None
     return int(number) if number.is_integer() and "." not in text else number
 
 
@@ -177,6 +193,29 @@ def period_of(row: dict, spec: dict) -> str:
     if not match:
         raise ViewError(f"cannot read a quarter from {row[spec['from']]!r}")
     return f"{match.group(1)} Q{match.group(2)}"
+
+
+def every_quarter(periods: list) -> list:
+    """The quarters from the first to the last of ``periods``. A quarter no row mentions still
+    takes its place on the axis, so a gap in the data looks like a gap. Values that are not
+    quarters (years, say) come back as they are."""
+
+    keys = [PERIOD.match(str(p)) for p in periods]
+    if not periods or not all(keys):
+        return periods
+    count = [int(m.group(1)) * 4 + int(m.group(2)) - 1 for m in keys]
+    return [f"{n // 4} Q{n % 4 + 1}" for n in range(min(count), max(count) + 1)]
+
+
+def one_value_each(chart: dict, rows: list[dict], *columns) -> None:
+    """Two rows for one mark would draw the later one and hide the earlier."""
+
+    seen = set()
+    for row in rows:
+        key = tuple(row[c] for c in columns if c)
+        if key in seen:
+            raise ViewError(f"{chart['title']}: two rows for {', '.join(map(str, key))}")
+        seen.add(key)
 
 
 def matches(row: dict, rule: dict) -> bool:
@@ -470,10 +509,11 @@ def svg_open(width: float, height: float, title: str, desc: str, cls: str, min_w
 def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
     row_col, col_col, val_col = chart["row"], chart["col"], chart["value"]
     kind = chart.get("format", "pct")
+    one_value_each(chart, data.rows, row_col, col_col)
     cells: dict[tuple[str, str], float] = {}
     for row in data.rows:
         cells[(row[row_col], row[col_col])] = row[val_col]
-    periods = sorted({c for _, c in cells}, key=period_key)
+    periods = every_quarter(sorted({c for _, c in cells}, key=period_key))
     entities = sorted({r for r, _ in cells})
     worst = {e: max((v for (r, _), v in cells.items() if r == e and isinstance(v, (int, float))), default=0)
              for e in entities}
@@ -532,7 +572,8 @@ def chart_lines(chart: dict, data: Dataset, markers: Dataset | None) -> tuple[st
     x_col, y_col, kind = chart["x"], chart["y"], chart.get("format", "pct")
     facet_col, series_col = chart.get("facet"), chart.get("series")
     facets = sorted({r[facet_col] for r in data.rows}) if facet_col else [None]
-    xs = sorted({r[x_col] for r in data.rows}, key=period_key)
+    one_value_each(chart, data.rows, facet_col, series_col, x_col)
+    xs = every_quarter(sorted({r[x_col] for r in data.rows}, key=period_key))
     values = [r[y_col] for r in data.rows if isinstance(r[y_col], (int, float))]
     lo = min(0, min(values, default=0))
     hi = nice_max(max(values, default=1)) if chart.get("y_max") is None else chart["y_max"]
@@ -555,7 +596,7 @@ def chart_lines(chart: dict, data: Dataset, markers: Dataset | None) -> tuple[st
             raise ViewError(f"{chart['title']}: more than three series; use a facet")
         title = f"{facet}" if facet is not None else chart["title"]
         parts = [svg_open(width, height, f"{chart['title']}: {title}" if facet else title,
-                          chart.get("caption", ""), "chart lines")]
+                          chart.get("caption", ""), "chart lines", min_width=0 if small else int(width * 0.85))]
         for k in range(5):
             y_val = lo + (hi - lo) * k / 4
             y = sy(y_val)
@@ -585,17 +626,23 @@ def chart_lines(chart: dict, data: Dataset, markers: Dataset | None) -> tuple[st
             for m in markers.rows:
                 if m[chart["marker_match"]] == facet and m[chart["marker_x"]] in xs:
                     mx = sx(m[chart["marker_x"]])
+                    # past the middle the words go on the left of the line, or the frame cuts them off
+                    tx, side = (mx - 4, "end") if mx > left + plot_w / 2 else (mx + 4, "start")
                     parts.append(f'<line class="marker" x1="{mx:.1f}" x2="{mx:.1f}" y1="{top}" y2="{top + plot_h}"/>'
-                                 f'<text class="marker-label" x="{mx + 4:.1f}" y="{top + 10}">{esc(chart["marker_label"])}</text>')
+                                 f'<text class="marker-label" x="{tx:.1f}" y="{top + 10}" text-anchor="{side}">{esc(chart["marker_label"])}</text>')
         for s_index, s in enumerate(series):
-            pts = sorted(((r[x_col], r[y_col]) for r in rows if (s is None or r[series_col] == s)),
-                         key=lambda t: period_key(t[0]))
+            # one entry per place on the axis, so the line breaks where a quarter or year has no row
+            by_x = {r[x_col]: r[y_col] for r in rows if s is None or r[series_col] == s}
+            pts = [(x, by_x.get(x)) for x in xs]
             path, pen = [], "M"
-            for x, y in pts:
+            for n, (x, y) in enumerate(pts):
                 if not isinstance(y, (int, float)):
                     pen = "M"
                     continue
                 path.append(f"{pen}{sx(x):.1f},{sy(y):.1f}")
+                alone = pen == "M" and not (n + 1 < len(pts) and isinstance(pts[n + 1][1], (int, float)))
+                if alone:
+                    path.append("l0,0")  # a point between two gaps shows as a dot
                 pen = "L"
             parts.append(f'<path class="line s{s_index + 1}" d="{" ".join(path)}"/>')
             for x, y in pts:
@@ -604,13 +651,15 @@ def chart_lines(chart: dict, data: Dataset, markers: Dataset | None) -> tuple[st
                     parts.append(f'<circle class="hit" cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="6" data-tip="{esc(tip)}">'
                                  f'<title>{esc(tip)}</title></circle>')
                 table.append(["" if facet is None else facet, "" if s is None else s, x, fmt(y, kind)])
-            if s is not None and pts:
-                lx, ly = pts[-1]
-                if isinstance(ly, (int, float)):
+            drawn = [(x, y) for x, y in pts if isinstance(y, (int, float))]
+            if s is not None and drawn and not small:  # a small panel has no room; its legend names the lines
+                lx, ly = drawn[-1]
+                if lx == xs[-1]:
                     parts.append(f'<text class="direct s{s_index + 1}" x="{sx(lx) + 6:.1f}" y="{sy(ly) + 4:.1f}">{esc(s)}</text>')
         parts.append("</svg>")
         block = "".join(parts)
-        out.append(f'<div class="multiple"><p class="multiple-title">{esc(facet)}</p>{block}</div>' if small else block)
+        out.append(f'<div class="multiple"><p class="multiple-title">{esc(facet)}</p>{block}</div>' if small
+                   else scroll_box(block, chart["title"] + ", scrolls sideways"))
     wrap = f'<div class="multiples">{"".join(out)}</div>' if small else "".join(out)
     if series_col and len({r[series_col] for r in data.rows}) > 1:
         names = sorted({r[series_col] for r in data.rows})
@@ -637,6 +686,7 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
             groups.append(g)
     if len(groups) > 3:
         raise ViewError(f"{chart['title']}: more than three groups")
+    one_value_each(chart, data.rows, cat_col, group_col)
     values = {(r[cat_col], r[group_col] if group_col else None): r[val_col] for r in data.rows}
     numbers = [v for v in values.values() if isinstance(v, (int, float))]
     # A change can fall as well as rise: with any value below zero the axis runs from -top
@@ -655,7 +705,9 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
     x0 = xpos(0)
     group_h = len(groups) * (bar + 2)
     height = top + len(cats) * (group_h + gap) + 24
-    parts = [svg_open(width, height, chart["title"], chart.get("caption", ""), "chart bars")]
+    # 11 px text on a 640 px drawing is unreadable squeezed onto a phone, so it scrolls instead
+    parts = [svg_open(width, height, chart["title"], chart.get("caption", ""), "chart bars",
+                      min_width=int(width * 0.85))]
     for k in range(5):
         tick = lo + (hi - lo) * k / 4
         x = xpos(tick)
@@ -680,7 +732,7 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
                 parts.append(f'<text class="value" x="{x0 + 4:.1f}" y="{y + bar - 3}">no data</text>')
             table.append([c] + ([g] if group_col else []) + [fmt(v, kind)])
     parts.append(f'<line class="axis" x1="{x0:.1f}" x2="{x0:.1f}" y1="{top}" y2="{height - 20}"/></svg>')
-    out = "".join(parts)
+    out = scroll_box("".join(parts), chart["title"] + ", scrolls sideways")
     if group_col:
         out += '<div class="legend"><ul>' + "".join(
             f'<li><span class="sw s{i + 1}"></span>{esc(g)}</li>' for i, g in enumerate(groups)) + "</ul></div>"
@@ -761,6 +813,7 @@ class WorldMap:
     def render(self, chart: dict, data: Dataset, names: Names) -> tuple[str, list[str], list[list]]:
         iso_col, period_col, val_col = chart["iso3"], chart["period"], chart["value"]
         kind = chart.get("format", "pct")
+        one_value_each(chart, data.rows, iso_col, period_col)
         by_period: dict[str, dict[str, float]] = {}
         for row in data.rows:
             by_period.setdefault(str(row[period_col]), {})[row[iso_col]] = row[val_col]
@@ -793,7 +846,7 @@ class WorldMap:
                        f' step="1" aria-label="Quarter shown on the map"></label>'
                        f'<button type="button" class="play" aria-pressed="false">Play</button></div>')
         missing = sorted(set(self.paths) - set().union(*[set(v) for v in by_period.values()]))
-        note = (f'<p class="note">Hatched: not in this ledger ({len(missing)} map outlines). '
+        note = (f'<p class="note">Hatched: no number here ({len(missing)} map outlines). '
                 'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
         out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
                f'{control}' + scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'</div>{note}'
@@ -939,8 +992,8 @@ def check_prose(view: dict, docs_text: str) -> None:
 
     corpus = numbers_in(docs_text)
     fields = [view["title"], view.get("question", ""), view["finding"]["text"], view["finding"].get("short", ""),
-              *view.get("caveats", [])]
-    fields += [c.get("title", "") + " " + c.get("caption", "") for c in view.get("charts", [])]
+              view["finding"].get("scope", ""), view.get("waiting_for", ""), *view.get("caveats", [])]
+    fields += [" ".join(str(c.get(k, "")) for k in ("title", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
     fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
     fields += [s["label"] for s in view.get("stats", []) + view.get("checks", [])]
     fields += [n["text"] for n in view.get("notices", [])]
@@ -1295,12 +1348,13 @@ def public_toolkit():
 
 def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None,
           public: bool = False) -> list[BuiltView]:
-    global LEAVE_OUT
+    global LEAVE_OUT, GIT_ANSWERS
+    GIT_ANSWERS = {}
     try:
         return _build(out, use_map=use_map, cache=cache, only=only, public=public)
     finally:
-        # the public edition's row filter must not outlive its build
-        LEAVE_OUT = None
+        # neither the public edition's row filter nor git's answers may outlive the build
+        LEAVE_OUT = GIT_ANSWERS = None
 
 
 def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public: bool) -> list[BuiltView]:
@@ -1326,10 +1380,17 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
     world = WorldMap(cache or SITE / ".cache", enabled=use_map and out is not None)
     if public and not only:
         raise ViewError("no finding passes the public gate; nothing to publish")
-    built = [build_view(v, names, world, config) for v in load_views(only)]
+    built = []
+    for v in load_views(only):
+        if v.get("group") not in config["groups"]:  # the front page lists only these, so the page would have no link
+            raise ViewError(f"view {v['id']}: group {v.get('group')!r} is not one of the groups in site.json")
+        built.append(build_view(v, names, world, config))
     if out is None:
         return built
     if out.exists():
+        inside = out.resolve()
+        if inside == ROOT or inside in ROOT.parents or any(out.iterdir()) and not (out / "data" / "index.json").exists():
+            raise ViewError(f"{out} is not an earlier build; it would be deleted. Give --out a new or built folder")
         shutil.rmtree(out)
     (out / "views").mkdir(parents=True)
     shutil.copytree(SITE / "static", out / "static")
