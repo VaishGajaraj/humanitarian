@@ -35,14 +35,20 @@ def token() -> str:
 
 def search(lon: float, lat: float, start: date, end: date, pad_deg: float = 0.01) -> list[dict]:
     """Sentinel-2 L2A items over a small box around (lon, lat) between start and end."""
-    body = json.dumps({
+    query = {
         "collections": ["sentinel-2-l2a"],
         "bbox": [lon - pad_deg, lat - pad_deg, lon + pad_deg, lat + pad_deg],
         "datetime": f"{start.isoformat()}T00:00:00Z/{end.isoformat()}T23:59:59Z",
         "limit": 200,
-    }).encode()
-    out = json.loads(fetch(STAC, body=body, headers={"Content-Type": "application/json"}))
-    return out.get("features", [])
+    }
+    found: list[dict] = []
+    while True:  # a long window has more than one page; stopping at the first would drop scenes
+        out = json.loads(fetch(STAC, body=json.dumps(query).encode(), headers={"Content-Type": "application/json"}))
+        found += out.get("features", [])
+        more = next((link for link in out.get("links", []) if link.get("rel") == "next"), None)
+        if more is None or not out.get("features"):
+            return found
+        query = {**query, **more["body"]}
 
 
 def _read(href: str, tok: str, lon: float, lat: float, radius_m: float, shape: tuple[int, int]):

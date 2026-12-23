@@ -57,11 +57,11 @@ Method: the decisive model from Amendment 3 of part 2. It puts this, previous an
 | Southern Somalia | 407 | -0.000 (-0.027 to +0.029) | +0.003 (-0.024 to +0.026) | -0.000 (-0.028 to +0.026) |
 | Euphrates and Tigris | 422 | +0.016 (-0.030 to +0.074) | -0.006 (-0.024 to +0.017) | +0.003 (-0.029 to +0.035) |
 
-No area passes. Of all 45 intervals (5 areas, 3 records, this, previous and next season), **0 exclude zero**, against about 2.25 expected by chance at 95%. **likely**: the two event records agree that, once slow rainfall trends are removed, there is no season-to-season rain-fighting link in these five areas. This is a check on the measuring stick, not new evidence about climate and conflict. Two records with a shared blind spot (fighting nobody reports) would agree too.
+No area passes. Of all 45 intervals (5 areas, 3 records, this, previous and next season), **0 exclude zero**, against about 2.25 expected by chance at 95%. (Added 23 Dec 2026: the intervals are cautious, so chance would give fewer, about 1 or 2.) **likely**: once slow rainfall trends are removed, neither event record shows a season-to-season rain-fighting link in these five areas. Small effects could still be hidden: GDELT's ranges allow a rise of 3 to 41% in the chance of an event per step of dryness. This is a check on the measuring stick, not new evidence about climate and conflict. Two records with a shared blind spot (fighting nobody reports) would agree too.
 
 ## What this changes
 
-- The study's answer to "is there a rain link" no longer rests on UCDP alone; GDELT agrees there is none.
+- The study's answer to "is there a rain link" no longer rests on UCDP alone; GDELT shows none either.
 - GDELT is not a safe stand-in for UCDP in southern Somalia, and is weak in Mali. Anyone using GDELT for those areas should check it against hand-coded data first.
 - Shared parts added: `hcommon.gdelt` (download, filter and read GDELT daily files for any region and event type), and `hcommon.stats.detrend`, `moving_block_indexes` and `block_bootstrap_corr` (correlation between two monthly series, with uncertainty from resampling blocks of months). Both work for other questions.
 

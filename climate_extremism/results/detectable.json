@@ -1,0 +1,37 @@
+{
+  "H1_pass_rate_if_D_rose_by": {
+    "0.00": 0.04,
+    "0.05": 0.25,
+    "0.10": 0.58,
+    "0.15": 0.91,
+    "0.20": 0.98
+  },
+  "correlation_of_the_two_records": {
+    "D = 0.68": 0.64,
+    "D = 0.73": 0.59,
+    "D = 0.78": 0.53,
+    "D = 0.83": 0.46,
+    "D = 0.88": 0.4
+  },
+  "mean_D_by_area": {
+    "euphrates_tigris": 0.758,
+    "horn_control": 0.85,
+    "lake_chad": 0.699,
+    "liptako_east": 0.681,
+    "mali_north_centre": 0.675,
+    "sahel_control": 0.679,
+    "somalia_south": 0.572,
+    "south_iraq_control": 0.74
+  },
+  "mean_D_treated_areas": 0.677,
+  "mean_did_D_years_drawn_once_for_all_pairs": [
+    0.0003,
+    -0.0934,
+    0.0896
+  ],
+  "mean_did_F_years_drawn_once_for_all_pairs": [
+    -0.0433,
+    -0.1336,
+    0.0424
+  ]
+}
