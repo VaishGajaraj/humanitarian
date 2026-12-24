@@ -134,8 +134,13 @@ ASF_RADAR = Source("asf-sentinel-1", "GRD_HD", "radar")
 ASF_NISAR = Source("asf-nisar", "GCOV", "radar")
 ASF_MISSIONS = {
     "sentinel-1": {"platform": "SENTINEL-1", "processingLevel": ASF_RADAR.collection, "beamMode": "IW"},
+    # Every detected (GRD) image in every mode: the usual land mode, the wide sea mode (EW)
+    # and the narrow island mode (stripmap). For places at sea, where IW alone misses scenes.
+    "sentinel-1-all": {"platform": "SENTINEL-1", "processingLevel": "GRD_HD,GRD_HS,GRD_MD,GRD_MS,GRD_FD"},
     "nisar": {"dataset": "NISAR", "processingLevel": ASF_NISAR.collection},
 }
+# The --archive names that mean ASF, and the search each one runs there.
+ASF_ARCHIVES = {"asf": "sentinel-1", "asf-all": "sentinel-1-all", "asf-nisar": "nisar"}
 
 
 def asf_transport(url: str, retries: int = 5) -> bytes:
