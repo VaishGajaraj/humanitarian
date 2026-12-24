@@ -455,6 +455,24 @@ def test_doc_changed_later_on_the_checked_day_is_stale(git_repo):
     assert [d["path"] for d in make(v).stale] == ["doc.md"]
 
 
+def test_editing_a_view_without_rechecking_keeps_it_stale(git_repo):
+    """A rename or a new caption is not a re-read of the sources; only a new checked day is."""
+    v = view(checked="2026-01-05")
+    path = git_repo / "site" / "views" / "v.json"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-05T09:00:00Z", "site/views/v.json")
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-07T10:00:00Z", "doc.md")
+    v["title"] = "A new title"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-08T10:00:00Z", "site/views/v.json")
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+    v["checked"] = "2026-01-08"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-08T11:00:00Z", "site/views/v.json")
+    assert make(v).stale == []
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):

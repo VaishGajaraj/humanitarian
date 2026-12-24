@@ -121,13 +121,38 @@ def history(paths: list[str], limit: int = 6) -> list[dict]:
     return rows
 
 
+def checked_since(rel: str) -> str:
+    """Commit time of the commit that set the view's current ``checked`` day (or created the
+    view, when it has none). A later edit that leaves ``checked`` alone, such as a rename or
+    a new caption, does not count as re-reading the sources."""
+
+    history = git("log", "--format=%H|%ct", "--", rel).splitlines()
+    if not history:
+        return ""
+
+    def checked_at(commit: str) -> str:
+        try:
+            return json.loads(git("show", f"{commit}:{rel}") or "{}").get("checked", "")
+        except ValueError:
+            return ""
+
+    current = checked_at(history[0].split("|")[0])
+    since = history[0].split("|")[1]
+    for line in history[1:]:
+        commit, ts = line.split("|")
+        if checked_at(commit) != current:
+            break
+        since = ts
+    return since
+
+
 def stale_docs(view: dict, docs: list[str]) -> list[dict]:
     """Cited documents changed in a commit after the view file, and after the view's
     ``checked`` day. Such a page may now say something its sources no longer do. When the
     ``checked`` day is already in the committed view, the check was made before that commit,
     so a document changed later on the same day counts too."""
 
-    view_ts = git("log", "-1", "--format=%ct", "--", f"site/views/{view['id']}.json")
+    view_ts = checked_since(f"site/views/{view['id']}.json")
     if not view_ts:
         return []
     checked = view.get("checked", "")

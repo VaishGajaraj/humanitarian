@@ -144,7 +144,12 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
   after a page was checked passed as read: five pages. Numbers in a finding's scope and a
   chart's legend were not checked. All fixed, each with a test.
 - **Still weak.** A number in the text only has to appear somewhere in a cited document.
-  Editing a view for any reason, even a rename, clears its stale mark.
+  (Fixed 24 December, item 18: editing a view no longer clears its stale mark.)
 17. Done 24 December: a Corrections page lists every dated correction and retirement on the
     site, newest first, with a link to each page, and the top menu links to it. It lists
     only the pages in the edition being built.
+18. Done 24 December: a page now counts as checked from the commit that set its `checked`
+    day, not from its last edit. Before, any edit to a page (a rename, a new caption) hid
+    every source change made before it. Turning this on showed two pages whose sources had
+    changed on 23 December after their last check: the conflict page and the planted-area
+    page. Both were re-read; neither needed a change.
