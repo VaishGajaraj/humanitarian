@@ -38,7 +38,7 @@ import subprocess
 import sys
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
@@ -51,6 +51,7 @@ LABELS = ("confirmed", "likely", "unverified")
 # A notice tells a reader of an old link that the page changed after a check.
 NOTICE_KINDS = {"corrected": "Corrected", "retired": "Part retired"}
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+CHECKED = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}Z)?$")  # a day, or a UTC time for a same-day re-read
 # The same words tools/check_real_data.py looks for (a test holds the two together).
 MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)")
@@ -150,7 +151,9 @@ def stale_docs(view: dict, docs: list[str]) -> list[dict]:
     """Cited documents changed in a commit after the view file, and after the view's
     ``checked`` day. Such a page may now say something its sources no longer do. When the
     ``checked`` day is already in the committed view, the check was made before that commit,
-    so a document changed later on the same day counts too."""
+    so a document changed later on the same day counts too. A ``checked`` time in UTC (such
+    as 2026-12-24T21:30Z) records a second read on the same day: anything committed after it
+    counts as changed."""
 
     view_ts = checked_since(f"site/views/{view['id']}.json")
     if not view_ts:
@@ -166,6 +169,11 @@ def stale_docs(view: dict, docs: list[str]) -> list[dict]:
         if not line:
             continue
         ts, day, commit = line.split("|")
+        if "T" in checked:  # a time of day: anything committed after it was not read
+            fresh = int(ts) <= int(datetime.strptime(checked, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
+            if not fresh:
+                out.append({"path": rel, "date": day, "commit": commit})
+            continue
         if int(ts) > int(view_ts) and (not checked or day > checked or (day == checked == committed)):
             out.append({"path": rel, "date": day, "commit": commit})
     return out
@@ -173,7 +181,7 @@ def stale_docs(view: dict, docs: list[str]) -> list[dict]:
 
 def human_date(day: str) -> str:
     try:
-        d = date.fromisoformat(day)
+        d = date.fromisoformat(day[:10])
     except ValueError:
         return day
     return f"{d.day} {d.strftime('%b')} {d.year}"
@@ -1208,8 +1216,10 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         raise ViewError(f"view {vid}: the finding needs a label, one of {', '.join(LABELS)}")
     check_keys(view)
     check_notices(view)
-    if "checked" in view and not DAY.match(str(view["checked"])):
-        raise ViewError(f"view {vid}: checked must be YYYY-MM-DD, not {view['checked']!r}")
+    if "checked" in view and not CHECKED.match(str(view["checked"])):
+        raise ViewError(f"view {vid}: checked must be YYYY-MM-DD or YYYY-MM-DDTHH:MMZ, not {view['checked']!r}")
+    if "T" in str(view.get("checked", "")) and view["checked"] > datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"):
+        raise ViewError(f"view {vid}: checked {view['checked']} is in the future; it would hide later changes")
     docs = cited_docs(view)
     docs_text = ""
     for rel in docs:

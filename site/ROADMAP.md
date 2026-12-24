@@ -153,3 +153,6 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     every source change made before it. Turning this on showed two pages whose sources had
     changed on 23 December after their last check: the conflict page and the planted-area
     page. Both were re-read; neither needed a change.
+19. Done 24 December: `checked` can also be a UTC time (`2026-12-24T21:19Z`), so a page
+    re-read twice in one day can say so. Item 18 had made that impossible: a day can't move
+    forward twice in a day. A time in the future is refused, since it would hide changes.

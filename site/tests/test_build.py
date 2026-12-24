@@ -473,6 +473,26 @@ def test_editing_a_view_without_rechecking_keeps_it_stale(git_repo):
     assert make(v).stale == []
 
 
+def test_a_checked_time_records_a_second_read_on_the_same_day(git_repo):
+    """A day can't be moved forward twice in one day; a UTC time can."""
+    v = view(checked="2026-01-05")
+    path = git_repo / "site" / "views" / "v.json"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-05T09:00:00Z", "site/views/v.json")
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-05T18:00:00Z", "doc.md")
+    assert make(v).stale
+    v["checked"] = "2026-01-05T19:30Z"
+    b = make(v)
+    assert b.stale == [] and "Page last checked against its sources 5 Jan 2026" in b.html
+    v["checked"] = "2026-01-05T17:00Z"
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+    with pytest.raises(build.ViewError, match="checked"):
+        make(view(checked="2026-01-05 19:30"))
+    with pytest.raises(build.ViewError, match="future"):
+        make(view(checked="2999-01-01T00:00Z"))
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):

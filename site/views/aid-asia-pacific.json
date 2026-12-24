@@ -12,7 +12,7 @@
     "scope": "in ForeignAssistance.gov's data",
     "from": "aid_rebuild/fa_ledger/summary.md"
   },
-  "checked": "2026-12-24",
+  "checked": "2026-12-24T21:19Z",
   "caveats": [
     "An obligation is money the US promised in a year, minus old promises it took back. It is not money paid out, which fell less: about 25% by the same measure. FY is the US government's budget year, which starts in October.",
     "One record makes the fall look bigger. In September 2024 the US booked $554M of military financing for the Philippines, from a special law. Without it the fall is 33%, or 48% without the Compact states, and the Philippines' own fall is 44% instead of 74%.",
