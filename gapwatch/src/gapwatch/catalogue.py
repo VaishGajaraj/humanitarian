@@ -16,6 +16,8 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import date
 
+from hcommon.http import fetch  # noqa: E402 (shared retries; see common/src/hcommon/http.py)
+
 STAC_SEARCH_URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 
 
@@ -38,19 +40,19 @@ SOURCES = {source.key: source for source in (RADAR, RADAR_IW, OPTICAL, LANDSAT)}
 
 
 def default_transport(url: str, body: bytes, retries: int = 3) -> bytes:
-    request = urllib.request.Request(url, data=body, method="POST",
-                                     headers={"Content-Type": "application/json", "User-Agent": "gapwatch"})
-    for attempt in range(retries + 1):
-        try:
-            with urllib.request.urlopen(request, timeout=180) as response:  # noqa: S310 (fixed https host)
-                return response.read()
-        except (urllib.error.HTTPError, urllib.error.URLError, http.client.IncompleteRead, ConnectionError,
-                TimeoutError) as error:
-            # A page cut off mid-read (IncompleteRead) is retried like a server error.
-            if attempt == retries or (isinstance(error, urllib.error.HTTPError) and error.code < 500):
-                raise
-            time.sleep(2 ** attempt)
-    raise AssertionError("unreachable")
+    """POST a STAC search, with the shared retries in ``hcommon.http.fetch``.
+
+    Server errors, dropped connections and cut-off reads are retried; a 429 waits for the
+    host's Retry-After. When every try fails, the last network error is raised as itself
+    (not wrapped), because callers such as the CLI catch ``URLError`` to note a failed
+    part and go on."""
+    try:
+        return fetch(url, body=body, headers={"Content-Type": "application/json"}, retries=retries,
+                     backoff_base=2.0, timeout=180, sleep=lambda s: time.sleep(s))
+    except RuntimeError as error:
+        if isinstance(error.__cause__, Exception):
+            raise error.__cause__ from None
+        raise
 
 
 def search(source: Source, bbox, start: date, end: date, *, transport=default_transport, max_pages: int = 100) -> tuple[list[dict], dict]:

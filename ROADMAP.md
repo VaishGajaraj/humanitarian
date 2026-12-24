@@ -55,6 +55,9 @@ Where it and the older lists below differ, this ranking wins.
    radio occultation where flight data is deaf; allied hotspots.
 8. **Access ledger as a maintained dataset**, Indo-Pacific rules and direction 13 added.
 9. **Shared parts into `hcommon`**, tests before and after.
+   Started 24 Dec: gapwatch's catalogue search and the rain-file downloader now use the
+   shared retry code in `hcommon.http` (it also waits when a server says "too many
+   requests"). Next: the radar downloaders in `sudan_radar`.
 10. to 14. **Park or retire**: climate's question of cause (keep a rain-gauge ledger;
     Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
