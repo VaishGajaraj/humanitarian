@@ -145,3 +145,6 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
   chart's legend were not checked. All fixed, each with a test.
 - **Still weak.** A number in the text only has to appear somewhere in a cited document.
   Editing a view for any reason, even a rename, clears its stale mark.
+17. Done 24 December: a Corrections page lists every dated correction and retirement on the
+    site, newest first, with a link to each page, and the top menu links to it. It lists
+    only the pages in the edition being built.

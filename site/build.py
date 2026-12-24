@@ -1083,7 +1083,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
     up = "../" * depth
     data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
     nav = (f'<a href="{up}index.html">All findings</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
-           f'<a href="{esc(config['repo_url'])}">Code and data</a>')
+           f'<a href="{up}corrections.html">Corrections</a><a href="{esc(config['repo_url'])}">Code and data</a>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1348,6 +1348,35 @@ def index_page(built: list[BuiltView], config: dict) -> str:
     return page("All findings", body, config)
 
 
+def corrections_page(built: list[BuiltView], config: dict) -> str:
+    """Every correction and retirement on the site in one list, newest first, so a reader
+    can see what changed without opening each page. Only pages in this edition are listed."""
+
+    rows = []
+    for b in built:
+        for n in b.view.get("notices", []):
+            rows.append((n["date"], b.view["title"], b.view["id"], n))
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    items = "".join(
+        f'<li class="notice {esc(n["kind"])}"><p class="notice-head"><strong>{esc(NOTICE_KINDS[n["kind"]])}</strong> '
+        f'<time datetime="{esc(day)}">{esc(human_date(day))}</time>: <a href="views/{esc(vid)}.html">{esc(title)}</a></p>'
+        f'<p>{esc(n["text"])}</p>'
+        f'<p class="notice-from">Recorded in <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/{esc(n["from"])}">'
+        f'<code>{esc(n["from"])}</code></a>.</p></li>'
+        for day, title, vid, n in rows)
+    listing = f'<ol class="corrections">{items}</ol>' if rows else "<p>No page has been corrected yet.</p>"
+    body = f"""
+<article class="view prose">
+<h1>Corrections</h1>
+<p>When a check finds that a page said something wrong, the page is fixed and keeps a dated note saying what
+changed. When part of a finding no longer holds, it is marked retired. This list gathers those notes from every
+page, newest first.</p>
+{listing}
+</article>
+"""
+    return page("Corrections", body, config)
+
+
 def how_to_read_page(config: dict) -> str:
     rules = "".join(f"<li>{esc(r)}</li>" for r in config["rules"])
     labels = "".join(f"<dt>{badge(k)}</dt><dd>{esc(v)}</dd>" for k, v in config["labels"].items())
@@ -1467,6 +1496,7 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
                                   "as_of": b.as_of, "label": b.view["finding"]["label"]})
     (out / "index.html").write_text(index_page(built, config), encoding="utf-8")
     (out / "how-to-read.html").write_text(how_to_read_page(config), encoding="utf-8")
+    (out / "corrections.html").write_text(corrections_page(built, config), encoding="utf-8")
     (out / "data" / "index.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     if kit is not None:
         outlines = (cache or SITE / ".cache") / "ne_110m_admin_0_countries.geojson"
