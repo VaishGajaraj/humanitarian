@@ -493,6 +493,17 @@ def test_a_checked_time_records_a_second_read_on_the_same_day(git_repo):
         make(view(checked="2999-01-01T00:00Z"))
 
 
+def test_finding_numbers_must_be_in_the_document_it_is_from(repo):
+    """A headline figure can't lean on a number that only a method note gives."""
+    (repo / "method.md").write_text("We used 77 places.\n", encoding="utf-8")
+    method = [{"path": "method.md", "text": "Method"}]
+    with pytest.raises(build.ViewError, match="the document the finding is from"):
+        make(view(finding={"text": "Share was 40% in 77 places.", "label": "confirmed", "from": "doc.md"},
+                  method=method))
+    # a caveat may still cite the method note
+    make(view(caveats=["The method used 77 places."], method=method))
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):
