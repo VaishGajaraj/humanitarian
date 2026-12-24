@@ -1072,3 +1072,17 @@ def test_a_country_with_two_codes_is_in_the_outlines_once(tmp_path):
     shape = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
     body = json.dumps({"features": [{"properties": {"ISO_A3": "AAA", "ADM0_A3": "AAB"}, "geometry": shape}]}).encode()
     assert list(boundaries.load_countries(tmp_path / "c.json", fetch=lambda url: body)) == ["AAA"]
+
+
+def test_default_transport_raises_the_network_error_itself_after_retries(monkeypatch):
+    """The CLI catches URLError to note a failed part; a wrapped error would escape it."""
+    import urllib.error
+    from gapwatch import catalogue
+
+    def always_502(*a, **k):
+        raise urllib.error.HTTPError("https://example.org", 502, "Bad Gateway", {}, None)
+
+    monkeypatch.setattr(catalogue.urllib.request, "urlopen", always_502)
+    monkeypatch.setattr(catalogue.time, "sleep", lambda s: None)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogue.default_transport("https://example.org", b"{}", retries=2)
