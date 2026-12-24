@@ -11,7 +11,7 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/world/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "caveats": [
     "Counting only the radar setting used to map damage on land, the share was 28 to 29% of the land of 139 countries, in both copies of the archive.",
     "Dark means fewer than three passes in a quarter over a 0.25 degree map square. It is about the free Sentinel-1 archive, not commercial or military satellites.",
