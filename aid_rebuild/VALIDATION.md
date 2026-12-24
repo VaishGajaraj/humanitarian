@@ -150,6 +150,23 @@ joint statement on the $500M).
   does. Human Rights Watch blames the July 2025 camp cuts on US cuts plus other donors'
   shortfalls; g-003 says so.
 
+## Round 13 (24 December 2026, scheduled run): Timor-Leste and Vanuatu
+
+- h-001 to h-005 added and reopened: all five matched their pages. h-001's arrival day
+  (22 July 2024) comes from the word "yesterday" in a 23 July story and matches the date h-002
+  gave in advance. h-004 was read in the Pulitzer Center's copy of the New York Times story.
+
+## Round 14 (24 December 2026, scheduled run): Mongolia
+
+- i-001 to i-003 added and reopened: all three matched. i-001 (The Diplomat) has no byline or
+  date on the page and reports an internal instruction second-hand, so it stays marked likely;
+  MCC's own pages (i-002, i-003) confirm the compact finished on 31 March 2026.
+
+## Round 15 (24 December 2026, scheduled run): the Maldives
+
+- j-001 to j-003 added and reopened: all three matched. CRS's "at least 11 agencies" figure
+  is CRS citing local media; j-001's note says so.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

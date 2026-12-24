@@ -297,5 +297,51 @@
   "channels": [
    "lao:uxo-clearance"
   ]
+ },
+ {
+  "id": "case:timor-leste-mcc-2025",
+  "area": "TLS",
+  "title": "Timor-Leste: MCC ended its $420M compact in 2025 before the Dili sewage plant was built",
+  "removed": "2025-08",
+  "outcome": "not_returned",
+  "first_channel": "None yet",
+  "conditions": [
+   "The president called the decision unprecedented between friends",
+   "The government had already spent its own money on land and put US$11M into the compact's account"
+  ],
+  "channels": [
+   "tls:mcc-compact"
+  ]
+ },
+ {
+  "id": "case:mongolia-mcc-2025",
+  "area": "MNG",
+  "title": "Mongolia: MCC's $350M water compact was told to wind down in April 2025, then finished on schedule in March 2026",
+  "removed": "2025-04",
+  "returned": "2026-03",
+  "outcome": "returned",
+  "first_channel": "The same compact, allowed to run to its planned end date",
+  "conditions": [
+   "Mongolian officials said they would seek other partners if the US did not finish",
+   "Mongolia had put up about $112M of its own"
+  ],
+  "channels": [
+   "mng:mcc-compact"
+  ]
+ },
+ {
+  "id": "case:maldives-2025",
+  "area": "MDV",
+  "title": "Maldives: US aid programs stopped in 2025, two years after the US opened an embassy there",
+  "removed": "2025-01",
+  "outcome": "not_returned",
+  "first_channel": "None yet; the Red Crescent kept some disaster work going with the national disaster agency",
+  "conditions": [
+   "Chinese lenders held two thirds of the Maldives' foreign government debt in 2024",
+   "The US had raised bilateral aid to $9.5M for FY2024"
+  ],
+  "channels": [
+   "mdv:usaid-programs"
+  ]
  }
 ]

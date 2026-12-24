@@ -1127,5 +1127,109 @@
    "g-004",
    "g-005"
   ]
+ },
+ {
+  "id": "vut:pc-restarted",
+  "channel": "vut:peace-corps",
+  "kind": "restarted",
+  "when": "2024-07-22",
+  "actor": "Peace Corps",
+  "note": "First 11 volunteers arrived; none had served since the pandemic.",
+  "evidence": [
+   "h-001",
+   "h-002"
+  ]
+ },
+ {
+  "id": "tls:mcc-signed",
+  "channel": "tls:mcc-compact",
+  "kind": "agreement",
+  "when": "2022-07-19",
+  "actor": "MCC",
+  "note": "Compact signed.",
+  "evidence": [
+   "h-003"
+  ]
+ },
+ {
+  "id": "tls:mcc-vote-2025",
+  "channel": "tls:mcc-compact",
+  "kind": "removed",
+  "when": "2025-08",
+  "actor": "MCC board",
+  "note": "Board voted to end the compact, one of 13 MCC programs ended that month.",
+  "evidence": [
+   "h-003",
+   "h-004",
+   "h-005"
+  ]
+ },
+ {
+  "id": "tls:mcc-terminated",
+  "channel": "tls:mcc-compact",
+  "kind": "terminated",
+  "when": "2025-12-19",
+  "actor": "MCC",
+  "note": "Compact terminated; the local office was dissolved and returned the government's US$11M in March 2026.",
+  "evidence": [
+   "h-003",
+   "h-005"
+  ]
+ },
+ {
+  "id": "mng:mcc-wind-down-2025",
+  "channel": "mng:mcc-compact",
+  "kind": "paused",
+  "when": "2025-04-19",
+  "actor": "MCC",
+  "note": "Staff told MCC's programs would end; the compact was given three months to wind down.",
+  "evidence": [
+   "i-001"
+  ]
+ },
+ {
+  "id": "mng:mcc-completed-2026",
+  "channel": "mng:mcc-compact",
+  "kind": "completed",
+  "when": "2026-03-31",
+  "actor": "MCC",
+  "note": "Finished on its planned end date; the wastewater recycling plant opened on 16 March 2026.",
+  "evidence": [
+   "i-002",
+   "i-003"
+  ]
+ },
+ {
+  "id": "mdv:fy2024-aid",
+  "channel": "mdv:usaid-programs",
+  "kind": "law",
+  "when": "2024",
+  "actor": "Congress",
+  "note": "Congress directed $9.5M of bilateral aid to the Maldives for FY2024 (P.L. 118-47); the US had opened an embassy in Malé in 2023.",
+  "evidence": [
+   "j-001"
+  ]
+ },
+ {
+  "id": "mdv:usaid-halted-2025",
+  "channel": "mdv:usaid-programs",
+  "kind": "paused",
+  "when": "2025-01-27",
+  "actor": "USAID",
+  "note": "The Red Crescent's US-funded disaster-preparedness work halted.",
+  "evidence": [
+   "j-003"
+  ]
+ },
+ {
+  "id": "mdv:iri-ended-2025",
+  "channel": "mdv:usaid-programs",
+  "kind": "terminated",
+  "when": "2025-05",
+  "actor": "USAID",
+  "note": "All 12 local staff of IRI's US$19M democracy program made redundant by the end of May.",
+  "evidence": [
+   "j-003"
+  ]
  }
 ]

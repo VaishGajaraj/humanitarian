@@ -70,6 +70,23 @@ works?" Asia-Pacific allies and partners first. Public data only.
   US bomb clearance stopped in January 2025 for about two months, then the US paid 71% of it
   for the year (79% in 2024). Five new claims, all passed a second check. The Laos restart makes
   the lesson `waivers-saved-ally-work` strong.
+- Round 13 (24 December 2026, scheduled run): Timor-Leste and Vanuatu briefs. Timor-Leste: MCC
+  signed a $420M compact in 2022 (sewage and water for Dili, teacher training); its board voted to
+  end it in August 2025 and it was terminated on 19 December 2025. Vanuatu: Peace Corps volunteers
+  came back on 22 July 2024, three days after a US embassy opened in Port Vila. Rule 2 in the
+  briefs now says when a hand-built record shows an MCC or Peace Corps program has ended, because
+  the spending data still shows closing payments as running programs. Five new claims, all passed a
+  second check.
+- Round 14 (24 December 2026, scheduled run): Mongolia brief. MCC's $350M water compact was told
+  in April 2025 to wind down within three months, then ran to its planned end on 31 March 2026 and
+  opened Mongolia's first wastewater recycling plant. New status `completed` (and change kind), so a
+  finished program is not confused with a cut one; Rule 2 flags it too. Three new claims, all passed
+  a second check.
+- Round 15 (24 December 2026, scheduled run): Maldives brief. The US opened an embassy in Malé in
+  2023 and directed $9.5M of aid for FY2024 (CRS); in 2025 the Red Crescent's US-funded disaster
+  work stopped on 27 January and IRI's $19M democracy program let its 12 local staff go by May
+  (Maldives Independent). Chinese lenders held 66% of the Maldives' foreign government debt in 2024
+  (CRS). Three new claims, all passed a second check.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -78,13 +95,12 @@ works?" Asia-Pacific allies and partners first. Public data only.
    (`python aid_rebuild/fa_ledger/build.py FILE --new-release`, then `extract_complete.py`,
    `measure.py`, `live.py`, `summarize.py` and `python -m hontology briefs aid_rebuild/briefs`),
    and record which channels restarted.
-3. **Vanuatu Peace Corps date.** No page found yet says when volunteers came back after
-   2020. Add a channel once a dated source turns up.
+3. **Vanuatu Peace Corps date.** Done in round 13: 22 July 2024 (Vanuatu Daily Post).
 4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
    rerun the ledger when FY2026 data for the Pacific is posted.
-5. **Briefs for the other measured countries without one**: Timor-Leste, Mongolia,
-   Malaysia, the Maldives and Vanuatu (each lost money in 2025), with sourced records
-   of what was cut there and any restart.
+5. **Brief for Malaysia**, the last measured country without one, with sourced records of
+   what was cut there and any restart (Timor-Leste and Vanuatu done in round 13, Mongolia in
+   round 14, the Maldives in round 15).
 
 ## Not planned
 - Anything about Israel or Gaza.
