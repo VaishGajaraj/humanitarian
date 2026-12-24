@@ -266,5 +266,36 @@
   "channels": [
    "slb:peace-corps"
   ]
+ },
+ {
+  "id": "case:thailand-border-camps-2025",
+  "area": "THA",
+  "title": "Thailand: US-funded care in Myanmar refugee camps paused in January 2025, partly reopened, ended in July",
+  "removed": "2025-01",
+  "outcome": "not_returned",
+  "first_channel": "Some health services in seven camps, allowed again by the State Department in February 2025",
+  "conditions": [
+   "The reopening left out hospital referrals, family planning and mental health care",
+   "Thailand's health ministry reportedly planned to let the refugees use provincial hospitals instead"
+  ],
+  "channels": [
+   "tha:border-camps"
+  ]
+ },
+ {
+  "id": "case:laos-uxo-2025",
+  "area": "LAO",
+  "title": "Laos: US-funded bomb clearance stopped in January 2025 and restarted about two months later",
+  "removed": "2025-01",
+  "returned": "2025",
+  "outcome": "returned",
+  "first_channel": "State Department grants to the same clearance groups",
+  "conditions": [
+   "Laos's clearance coordinators helped the stopped groups find short-term money from others",
+   "The US share of clearance money fell from 79% in 2024 to 71% in 2025"
+  ],
+  "channels": [
+   "lao:uxo-clearance"
+  ]
  }
 ]

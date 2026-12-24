@@ -143,6 +143,13 @@ there were no quoted claims to reopen there. Pages were read through a tool that
 reopen a page before quoting it in public. One claim was added (f-018, the US and Philippine
 joint statement on the $500M).
 
+## Round 12 (24 December 2026, scheduled run): Thailand and Laos
+
+- g-001 to g-005 added and reopened: all five matched their pages. g-005's text was reworded
+  before the check to say that the 71% is the State Department's own estimate, as the report
+  does. Human Rights Watch blames the July 2025 camp cuts on US cuts plus other donors'
+  shortfalls; g-003 says so.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and
