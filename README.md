@@ -35,7 +35,7 @@ The work, folder by folder:
 - [`planted_area/`](planted_area/): whether free radar can tell if rain-fed fields were planted, as an early warning of famine. In the first real test it followed the weather, not the planting.
 - [`climate_extremism/`](climate_extremism/): whether free rainfall records get worse where armed groups take over. The tests found no sign of it, though a small change could have been missed. In Mali, most open rain gauges went silent in 2012, the year armed groups took the north.
 - [`geolocate/`](geolocate/): a search that turns the landmarks in a video into a short list of places in a city. It rarely finds the exact place on its own.
-- [`aid_rebuild/`](aid_rebuild/): where US aid was cut in 2025, who stepped in, and how aid restarted after past breaks, with a one-page brief for each of 16 countries.
+- [`aid_rebuild/`](aid_rebuild/): where US aid was cut in 2025, who stepped in, and how aid restarted after past breaks, with a one-page brief for each of 20 countries.
 
 The parts that keep it honest:
 

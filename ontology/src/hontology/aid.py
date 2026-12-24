@@ -41,6 +41,7 @@ AREA_NAMES = {
     "NPL": "Nepal", "PHL": "Philippines", "PNG": "Papua New Guinea", "RUS": "Russia", "USA": "United States",
     "VNM": "Vietnam", "THA": "Thailand", "TLS": "Timor-Leste", "SLB": "Solomon Islands", "VUT": "Vanuatu",
     "MNG": "Mongolia", "PAK": "Pakistan", "WSM": "Samoa", "TON": "Tonga", "KIR": "Kiribati",
+    "MDV": "Maldives", "MYS": "Malaysia",
 }
 REGIONS = {
     "REGION/southeast-asia": ("Southeast Asia", ("PHL", "IDN", "VNM", "THA", "KHM", "LAO", "MMR", "TLS", "MYS")),
