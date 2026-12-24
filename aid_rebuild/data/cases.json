@@ -328,5 +328,20 @@
   "channels": [
    "mng:mcc-compact"
   ]
+ },
+ {
+  "id": "case:maldives-2025",
+  "area": "MDV",
+  "title": "Maldives: US aid programs stopped in 2025, two years after the US opened an embassy there",
+  "removed": "2025-01",
+  "outcome": "not_returned",
+  "first_channel": "None yet; the Red Crescent kept some disaster work going with the national disaster agency",
+  "conditions": [
+   "Chinese lenders held two thirds of the Maldives' foreign government debt in 2024",
+   "The US had raised bilateral aid to $9.5M for FY2024"
+  ],
+  "channels": [
+   "mdv:usaid-programs"
+  ]
  }
 ]

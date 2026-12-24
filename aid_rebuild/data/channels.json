@@ -966,5 +966,24 @@
    "i-003"
   ],
   "note": "Told to wind down in April 2025, but finished on its planned end date. The 2026 spending rows cover months both before and after it finished."
+ },
+ {
+  "id": "mdv:usaid-programs",
+  "area": "MDV",
+  "name": "USAID programs through aid groups, Maldives (democracy, disaster preparedness)",
+  "sector": "multi",
+  "mechanism": "USAID awards to US and local aid groups",
+  "partner_kind": "ngo",
+  "status": "terminated",
+  "since": "2025",
+  "needs": [
+   "partners",
+   "people"
+  ],
+  "evidence": [
+   "j-001",
+   "j-003"
+  ],
+  "note": "The Red Crescent kept some disaster-preparedness work going with the national disaster agency, at a smaller scale."
  }
 ]

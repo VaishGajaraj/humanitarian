@@ -82,6 +82,11 @@ works?" Asia-Pacific allies and partners first. Public data only.
   opened Mongolia's first wastewater recycling plant. New status `completed` (and change kind), so a
   finished program is not confused with a cut one; Rule 2 flags it too. Three new claims, all passed
   a second check.
+- Round 15 (24 December 2026, scheduled run): Maldives brief. The US opened an embassy in Malé in
+  2023 and directed $9.5M of aid for FY2024 (CRS); in 2025 the Red Crescent's US-funded disaster
+  work stopped on 27 January and IRI's $19M democracy program let its 12 local staff go by May
+  (Maldives Independent). Chinese lenders held 66% of the Maldives' foreign government debt in 2024
+  (CRS). Three new claims, all passed a second check.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -93,9 +98,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
 3. **Vanuatu Peace Corps date.** Done in round 13: 22 July 2024 (Vanuatu Daily Post).
 4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
    rerun the ledger when FY2026 data for the Pacific is posted.
-5. **Briefs for Malaysia and the Maldives**, the measured countries still without one, with
-   sourced records of what was cut there and any restart (Timor-Leste and Vanuatu done in
-   round 13, Mongolia in round 14).
+5. **Brief for Malaysia**, the last measured country without one, with sourced records of
+   what was cut there and any restart (Timor-Leste and Vanuatu done in round 13, Mongolia in
+   round 14, the Maldives in round 15).
 
 ## Not planned
 - Anything about Israel or Gaza.

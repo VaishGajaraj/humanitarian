@@ -1474,5 +1474,23 @@
   "date": "2026-12-24",
   "result": "pass",
   "note": "End date 31 March 2026 and 'The compact is now closed.' match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "j-001",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Embassy sentence, FY2024 $9.5M sentence and 'at least 11 agencies' (citing local media) match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "j-002",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "66% of about $912M (as of Q3 2024) and India Ex-Im 20% match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "j-003",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Shafaa Hameed, 2 Feb 2026: US$19M IRI program, 12 staff by end May 2025, Red Crescent halt 27 Jan 2025, work kept with NDMA, 23 to 10 staff match. Reopened through a page-summarising fetch tool."
  }
 ]

@@ -162,6 +162,11 @@ joint statement on the $500M).
   date on the page and reports an internal instruction second-hand, so it stays marked likely;
   MCC's own pages (i-002, i-003) confirm the compact finished on 31 March 2026.
 
+## Round 15 (24 December 2026, scheduled run): the Maldives
+
+- j-001 to j-003 added and reopened: all three matched. CRS's "at least 11 agencies" figure
+  is CRS citing local media; j-001's note says so.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

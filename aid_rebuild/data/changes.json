@@ -1198,5 +1198,38 @@
    "i-002",
    "i-003"
   ]
+ },
+ {
+  "id": "mdv:fy2024-aid",
+  "channel": "mdv:usaid-programs",
+  "kind": "law",
+  "when": "2024",
+  "actor": "Congress",
+  "note": "Congress directed $9.5M of bilateral aid to the Maldives for FY2024 (P.L. 118-47); the US had opened an embassy in Malé in 2023.",
+  "evidence": [
+   "j-001"
+  ]
+ },
+ {
+  "id": "mdv:usaid-halted-2025",
+  "channel": "mdv:usaid-programs",
+  "kind": "paused",
+  "when": "2025-01-27",
+  "actor": "USAID",
+  "note": "The Red Crescent's US-funded disaster-preparedness work halted.",
+  "evidence": [
+   "j-003"
+  ]
+ },
+ {
+  "id": "mdv:iri-ended-2025",
+  "channel": "mdv:usaid-programs",
+  "kind": "terminated",
+  "when": "2025-05",
+  "actor": "USAID",
+  "note": "All 12 local staff of IRI's US$19M democracy program made redundant by the end of May.",
+  "evidence": [
+   "j-003"
+  ]
  }
 ]

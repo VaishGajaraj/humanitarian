@@ -372,3 +372,10 @@ def test_a_finished_program_is_not_called_cut(g):
     text = aidbrief.brief(g, "MNG", ROOT)
     assert "  - Not a starting point: the record `mng:mcc-compact` says this program was finished as planned" in text
     assert "- 2026-03-31: MCC water compact, Mongolia (water for Ulaanbaatar): finished as planned (MCC)." in text
+
+
+def test_maldives_brief_cites_the_crs_record(g):
+    text = aidbrief.brief(g, "MDV", ROOT)
+    timeline = text.split("## Timeline")[1].split("\n## ")[0]
+    assert timeline.index("2024 (month not known)") < timeline.index("2025-01-27")
+    assert "- j-001: Maldives: Background and Issues Facing Congress" in text
