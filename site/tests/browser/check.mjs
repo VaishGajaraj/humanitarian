@@ -27,7 +27,7 @@ const server = createServer(async (req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const pages = ["index.html", "how-to-read.html", ...(existsSync(join(root, "data.html")) ? ["data.html"] : []), ...(await readdir(join(root, "views"))).filter((f) => f.endsWith(".html")).sort().map((f) => "views/" + f)];
+const pages = ["index.html", "how-to-read.html", "corrections.html", ...(existsSync(join(root, "data.html")) ? ["data.html"] : []), ...(await readdir(join(root, "views"))).filter((f) => f.endsWith(".html")).sort().map((f) => "views/" + f)];
 const modes = [
   { name: "phone-light", width: 390, height: 844, scheme: "light" },
   { name: "desktop-light", width: 1280, height: 900, scheme: "light" },

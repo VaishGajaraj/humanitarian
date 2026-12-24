@@ -152,6 +152,16 @@ def test_front_page_links_each_topic_and_pages_say_their_topic(repo):
     assert f'index.html#{anchor}"' in b.html
 
 
+def test_corrections_page_lists_every_notice_newest_first(repo):
+    older = {**NOTICE, "date": "2026-01-01"}
+    a = make(view(id="a", title="Page A", notices=[older]))
+    b = make(view(id="b", title="Page B", notices=[NOTICE]))
+    html = build.corrections_page([a, b], CONFIG)
+    assert html.index("Page B") < html.index("Page A")  # 2 Jan before 1 Jan
+    assert 'href="views/a.html"' in html and "1 Jan 2026" in html
+    assert "No page has been corrected yet" in build.corrections_page([make(view())], CONFIG)
+
+
 def test_group_anchor():
     assert build.group_anchor("US aid") == "g-us-aid"
     assert build.group_anchor("Tests against confirmed harm") == "g-tests-against-confirmed-harm"
