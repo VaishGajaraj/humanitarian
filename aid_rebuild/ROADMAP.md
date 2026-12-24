@@ -64,6 +64,12 @@ works?" Asia-Pacific allies and partners first. Public data only.
   `research/ledger.md`. The headline fall is 39% (was 40%), one $554M military record for the
   Philippines is now disclosed, and briefs no longer call US agencies "the local government".
   57 claims were reopened at their source: 53 matched and 4 were corrected.
+- Round 12 (24 December 2026, scheduled run): Thailand and Laos briefs. Thailand: the US-funded
+  clinics in the nine Myanmar refugee camps on the border (about 100,000 people) were paused in
+  January 2025, partly reopened in February and ended with most food aid on 31 July 2025. Laos:
+  US bomb clearance stopped in January 2025 for about two months, then the US paid 71% of it
+  for the year (79% in 2024). Five new claims, all passed a second check. The Laos restart makes
+  the lesson `waivers-saved-ally-work` strong.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -76,6 +82,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
    2020. Add a channel once a dated source turns up.
 4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
    rerun the ledger when FY2026 data for the Pacific is posted.
+5. **Briefs for the other measured countries without one**: Timor-Leste, Mongolia,
+   Malaysia, the Maldives and Vanuatu (each lost money in 2025), with sourced records
+   of what was cut there and any restart.
 
 ## Not planned
 - Anything about Israel or Gaza.

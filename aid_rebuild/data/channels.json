@@ -866,5 +866,45 @@
    "f-015",
    "f-017"
   ]
+ },
+ {
+  "id": "tha:border-camps",
+  "area": "THA",
+  "name": "Health care and food in the refugee camps on the Thai-Myanmar border",
+  "sector": "health",
+  "mechanism": "State Department grants to aid groups (IRC for health)",
+  "partner_kind": "ngo",
+  "status": "terminated",
+  "since": "2025-07",
+  "needs": [
+   "partners",
+   "supply",
+   "consent"
+  ],
+  "evidence": [
+   "g-001",
+   "g-002",
+   "g-003"
+  ],
+  "note": "Paused in January 2025, partly reopened in February, ended on 31 July 2025."
+ },
+ {
+  "id": "lao:uxo-clearance",
+  "area": "LAO",
+  "name": "Clearing unexploded US bombs",
+  "sector": "peace_security",
+  "mechanism": "State Department grants to clearance groups and the national clearance agency",
+  "partner_kind": "mixed",
+  "status": "restarted",
+  "since": "2025",
+  "needs": [
+   "partners",
+   "consent"
+  ],
+  "evidence": [
+   "g-004",
+   "g-005"
+  ],
+  "note": "Stopped in January 2025 for about two months; the US was still the biggest donor in 2025."
  }
 ]

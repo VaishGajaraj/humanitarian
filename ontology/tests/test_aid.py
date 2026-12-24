@@ -339,3 +339,17 @@ def test_mcc_and_the_peace_corps_paid_out_more_in_2025():
             k = (r["managing_agency"], r["fiscal_year"])
             paid[k] = paid.get(k, 0) + float(r["disbursements"])
     assert all(paid[(a, "2025")] > paid[(a, "2024")] for a in aidbrief.RULE2_AGENCIES)
+
+
+def test_thai_camp_history_runs_in_date_order(g):
+    timeline = aidbrief.brief(g, "THA", ROOT).split("## Timeline")[1].split("\n## ")[0]
+    lines = [l for l in timeline.splitlines() if "Thai-Myanmar border" in l]
+    assert [l.split(":")[0] for l in lines] == ["- 2025-01-24", "- 2025-02", "- 2025-07-31"]
+    assert ": stopped " in lines[-1]
+
+
+def test_new_channels_rest_on_claims_about_their_place(g):
+    for chid, area in (("tha:border-camps", "THA"), ("lao:uxo-clearance", "LAO")):
+        assert g.out("CHANNEL_IN", chid) == [area]
+        for cid in g.out("CHANNEL_EVIDENCE", chid):
+            assert area in g.out("CLAIM_ABOUT", cid)

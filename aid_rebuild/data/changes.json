@@ -1070,5 +1070,62 @@
   "evidence": [
    "f-017"
   ]
+ },
+ {
+  "id": "tha:camps-paused-2025",
+  "channel": "tha:border-camps",
+  "kind": "paused",
+  "when": "2025-01-24",
+  "actor": "State Department",
+  "note": "The IRC's 90-day suspension began; clinics were ordered shut.",
+  "evidence": [
+   "g-001",
+   "g-002"
+  ]
+ },
+ {
+  "id": "tha:camps-partly-reopened-2025",
+  "channel": "tha:border-camps",
+  "kind": "restarted",
+  "when": "2025-02",
+  "actor": "State Department",
+  "note": "Some health services allowed again in seven camps; hospital referrals, family planning and mental health care stayed suspended.",
+  "evidence": [
+   "g-002"
+  ]
+ },
+ {
+  "id": "tha:camps-ended-2025",
+  "channel": "tha:border-camps",
+  "kind": "terminated",
+  "when": "2025-07-31",
+  "actor": "State Department",
+  "note": "IRC primary health care and most food aid ended.",
+  "evidence": [
+   "g-003"
+  ]
+ },
+ {
+  "id": "lao:uxo-paused-2025",
+  "channel": "lao:uxo-clearance",
+  "kind": "paused",
+  "when": "2025-01",
+  "actor": "State Department",
+  "note": "Stop-work order during the dry season.",
+  "evidence": [
+   "g-004"
+  ]
+ },
+ {
+  "id": "lao:uxo-restarted-2025",
+  "channel": "lao:uxo-clearance",
+  "kind": "restarted",
+  "when": "2025",
+  "actor": "State Department",
+  "note": "Funding resumed; HALO was stopped for about two months.",
+  "evidence": [
+   "g-004",
+   "g-005"
+  ]
  }
 ]

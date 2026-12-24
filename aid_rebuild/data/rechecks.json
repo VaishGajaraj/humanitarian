@@ -1396,5 +1396,35 @@
   "date": "2026-12-23",
   "result": "pass",
   "note": "Stimson, 14 Oct 2026: verdict and both quotes match."
+ },
+ {
+  "claim": "g-001",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Reuters byline, 29 Jan 2025; quote, nine camps of some 100,000 people and the waiver sentence match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "g-002",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Suspension from 24 Jan; 19 Feb email, some health care in seven camps; referrals, family planning and mental health care stopped. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "g-003",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Quote, 31 July 2025 end of TBC food and IRC care, over 107,000 refugees match; HRW blames US cuts plus other donor shortfalls. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "g-004",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "'resumed funding' sentence and HALO's two-month halt after the end-January order match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "g-005",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "71% (79% the year before) and US$51.7M / US$48.9M match; text now says 71% is the State Department's own estimate, as the report does. Reopened through a page-summarising fetch tool."
  }
 ]
