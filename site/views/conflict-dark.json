@@ -11,7 +11,7 @@
     "scope": "for this event list and this archive",
     "from": "gapwatch/ledger/conflict/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "caveats": [
     "UCDP, a Swedish university's database of war deaths, only records what its sources reported. A place nobody reported from shows no events, so a dark place with no recorded deaths may still have had fighting.",
     "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out. They are 15% of the events but hold 52% of the deaths, most of them in Ethiopia and Ukraine, where no placed death was dark.",
