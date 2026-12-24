@@ -297,5 +297,20 @@
   "channels": [
    "lao:uxo-clearance"
   ]
+ },
+ {
+  "id": "case:timor-leste-mcc-2025",
+  "area": "TLS",
+  "title": "Timor-Leste: MCC ended its $420M compact in 2025 before the Dili sewage plant was built",
+  "removed": "2025-08",
+  "outcome": "not_returned",
+  "first_channel": "None yet",
+  "conditions": [
+   "The president called the decision unprecedented between friends",
+   "The government had already spent its own money on land and put US$11M into the compact's account"
+  ],
+  "channels": [
+   "tls:mcc-compact"
+  ]
  }
 ]

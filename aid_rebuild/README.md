@@ -4,12 +4,12 @@ A sourced research base and a working ontology for re-establishing US humanitari
 development aid in places where it was removed, with weight on US allies, the
 Asia-Pacific and competition with China. Public, unclassified sources only.
 
-Built from 283 claims, each tied to the page it was read in (194 pages): official records
+Built from 288 claims, each tied to the page it was read in (199 pages): official records
 (GAO, CRS, inspectors general, statute, appropriations), public joint and DoD doctrine,
 budget documents, aid-tracking datasets, think-tank analysis from across the spectrum, and
-news. 195 claims were read in the primary page; 88 rest on reputable secondary sources. A
-second reader reopened the source of 233 claims, including every one a channel, change, case
-or lesson rests on: 202 matched, 30 had one detail wrong and were rewritten to what the page
+news. 199 claims were read in the primary page; 89 rest on reputable secondary sources. A
+second reader reopened the source of 238 claims, including every one a channel, change, case
+or lesson rests on: 207 matched, 30 had one detail wrong and were rewritten to what the page
 says, and 1 was only partly re-read. Alongside the claims is a ledger of US obligations
 (money promised) and disbursements (money paid out) from ForeignAssistance.gov's own data
 (`fa_ledger/`), down to agency and partner type.
@@ -89,7 +89,7 @@ python -m hontology query channels terminated  # every channel with one status
 
 | Path | What it is |
 |---|---|
-| `data/claims.jsonl` | 283 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/claims.jsonl` | 288 sourced claims: text, label, place, period, source and its address, any disagreement |
 | `data/channels.json`, `data/changes.json` | Aid channels and their dated changes, each tied to claims |
 | `data/cases.json` | 17 cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |

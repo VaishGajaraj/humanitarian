@@ -1127,5 +1127,53 @@
    "g-004",
    "g-005"
   ]
+ },
+ {
+  "id": "vut:pc-restarted",
+  "channel": "vut:peace-corps",
+  "kind": "restarted",
+  "when": "2024-07-22",
+  "actor": "Peace Corps",
+  "note": "First 11 volunteers arrived; none had served since the pandemic.",
+  "evidence": [
+   "h-001",
+   "h-002"
+  ]
+ },
+ {
+  "id": "tls:mcc-signed",
+  "channel": "tls:mcc-compact",
+  "kind": "agreement",
+  "when": "2022-07-19",
+  "actor": "MCC",
+  "note": "Compact signed.",
+  "evidence": [
+   "h-003"
+  ]
+ },
+ {
+  "id": "tls:mcc-vote-2025",
+  "channel": "tls:mcc-compact",
+  "kind": "removed",
+  "when": "2025-08",
+  "actor": "MCC board",
+  "note": "Board voted to end the compact, one of 13 MCC programs ended that month.",
+  "evidence": [
+   "h-003",
+   "h-004",
+   "h-005"
+  ]
+ },
+ {
+  "id": "tls:mcc-terminated",
+  "channel": "tls:mcc-compact",
+  "kind": "terminated",
+  "when": "2025-12-19",
+  "actor": "MCC",
+  "note": "Compact terminated; the local office was dissolved and returned the government's US$11M in March 2026.",
+  "evidence": [
+   "h-003",
+   "h-005"
+  ]
  }
 ]

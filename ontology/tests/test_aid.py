@@ -234,7 +234,8 @@ def test_brief_rules_list_exactly_the_qualifying_ledger_rows(g):
         listed = lambda rule: [l for l in _section(text, rule) if l != "- None found here."]
         assert len(listed("Rule 1:")) == len(r1), area
         volunteers = [r for r in r2 if r["managing_agency"] == "PC"]  # one country program, however many rows
-        assert len(listed("Rule 2:")) == len(r2) - len(volunteers) + bool(volunteers), area
+        top = [l for l in listed("Rule 2:") if l.startswith("- ")]  # "  - " lines are caveats under a row
+        assert len(top) == len(r2) - len(volunteers) + bool(volunteers), area
 
 
 def test_brief_sector_table_adds_up_to_the_headline(g):
@@ -353,3 +354,15 @@ def test_new_channels_rest_on_claims_about_their_place(g):
         assert g.out("CHANNEL_IN", chid) == [area]
         for cid in g.out("CHANNEL_EVIDENCE", chid):
             assert area in g.out("CLAIM_ABOUT", cid)
+
+
+def test_rule_two_flags_an_agency_program_that_was_ended(g):
+    rule2 = aidbrief.brief(g, "TLS", ROOT).split("Rule 2:")[1].split("\n## ")[0].splitlines()
+    mcc = next(i for i, l in enumerate(rule2) if l.startswith("- Millennium Challenge Corporation"))
+    assert rule2[mcc + 1].startswith("  - Not a starting point: the record `tls:mcc-compact`")
+    assert all("Not a starting point" not in l for l in rule2 if l.startswith("- Peace Corps"))
+
+
+def test_vanuatu_peace_corps_restart_is_dated(g):
+    timeline = aidbrief.brief(g, "VUT", ROOT).split("## Timeline")[1].split("\n## ")[0]
+    assert "- 2024-07-22: Peace Corps volunteers, Vanuatu: restarted" in timeline

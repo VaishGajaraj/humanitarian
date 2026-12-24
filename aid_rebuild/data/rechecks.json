@@ -1426,5 +1426,35 @@
   "date": "2026-12-24",
   "result": "pass",
   "note": "71% (79% the year before) and US$51.7M / US$48.9M match; text now says 71% is the State Department's own estimate, as the report does. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "h-001",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Quote, first 11 volunteers, 23 July 2024 date and the no-volunteers-during-the-pandemic sentence match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "h-002",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Embassy sentence, Peace Corps arrival on Monday 22 July and about 860 volunteers since January 1990 match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "h-003",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Board-vote sentence, signed 19 Jul 2022, terminated 19 Dec 2025, $308,205,050 and $40,190,538 with $0 committed (as of 30 June 2025) match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "h-004",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Ted Alcorn, NYT 1 Oct 2025: MCC to contribute $420M (Timor-Leste $64M); board recommended ending it in August; Ramos-Horta quote matches. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "h-005",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Opening quote, 13 compact and threshold programs, US$10,999,910 plus US$286,188.06 returned 23 Mar 2026, closure 20 Apr 2026 match. Reopened through a page-summarising fetch tool."
  }
 ]

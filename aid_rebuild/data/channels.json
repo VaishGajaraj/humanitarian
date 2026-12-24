@@ -906,5 +906,45 @@
    "g-005"
   ],
   "note": "Stopped in January 2025 for about two months; the US was still the biggest donor in 2025."
+ },
+ {
+  "id": "vut:peace-corps",
+  "area": "VUT",
+  "name": "Peace Corps volunteers, Vanuatu",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2024-07",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "h-001",
+   "h-002"
+  ],
+  "note": "Back in July 2024, a year or more after Fiji, Samoa and Tonga, the same week a US embassy opened in Port Vila."
+ },
+ {
+  "id": "tls:mcc-compact",
+  "area": "TLS",
+  "name": "MCC compact, Timor-Leste (Dili sewage and water, teacher training)",
+  "sector": "multi",
+  "mechanism": "MCC compact",
+  "partner_kind": "host_government",
+  "status": "terminated",
+  "since": "2025-12",
+  "needs": [
+   "authority",
+   "consent"
+  ],
+  "evidence": [
+   "h-003",
+   "h-004",
+   "h-005"
+  ],
+  "note": "MCC still paid out money in 2025 and 2026 while it closed the compact (closure date 20 April 2026), so the spending data shows it as running."
  }
 ]
