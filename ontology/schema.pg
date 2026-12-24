@@ -130,7 +130,7 @@ node Channel {
 // A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.
 node AidChange {
   id: String @key,
-  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified", "completed"]),
+  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified", "completed", "reduced"]),
   when: String,
   actor: String,
   amount_usd: F64?,

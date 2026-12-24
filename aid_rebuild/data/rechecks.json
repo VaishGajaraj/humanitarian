@@ -1492,5 +1492,29 @@
   "date": "2026-12-24",
   "result": "pass",
   "note": "Shafaa Hameed, 2 Feb 2026: US$19M IRI program, 12 staff by end May 2025, Red Crescent halt 27 Jan 2025, work kept with NDMA, 23 to 10 staff match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "k-001",
+  "date": "2026-12-25",
+  "result": "pass",
+  "note": "US row 1,760,762, $22.5M needed, $13,903,802 received, 62% match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "k-002",
+  "date": "2026-12-25",
+  "result": "pass",
+  "note": "US row 628,588, USA for UNHCR row 586,237 (separate), $21.8M needed, $9,823,646 received, 45% match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "k-003",
+  "date": "2026-12-25",
+  "result": "pass",
+  "note": "About 214,000 registered, 90% from Myanmar, and both sentences on US aid match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "k-004",
+  "date": "2026-12-25",
+  "result": "pass",
+  "note": "RM2M sentence and Arrupe Clinic five-to-three days match; the page shows no date or byline. Reopened through a page-summarising fetch tool."
  }
 ]

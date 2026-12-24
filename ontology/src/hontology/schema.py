@@ -176,7 +176,7 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("id", "str", key=True),
         P("kind", "enum", values=("removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement",
                                    "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified",
-                                   "completed")),
+                                   "completed", "reduced")),
         P("when", "text", doc="YYYY, YYYY-MM or YYYY-MM-DD."),
         P("actor", "text"),
         P("amount_usd", "float", required=False),

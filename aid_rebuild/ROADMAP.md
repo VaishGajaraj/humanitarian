@@ -87,6 +87,11 @@ works?" Asia-Pacific allies and partners first. Public data only.
   work stopped on 27 January and IRI's $19M democracy program let its 12 local staff go by May
   (Maldives Independent). Chinese lenders held 66% of the Maldives' foreign government debt in 2024
   (CRS). Three new claims, all passed a second check.
+- Round 16 (25 December 2026, scheduled run): Malaysia brief, the last measured country. US
+  government money to UNHCR in Malaysia fell from $1.76M in 2023 to $0.63M in 2025, when UNHCR was
+  45% funded and had about 214,000 refugees registered, 90% from Myanmar. A refugee health group
+  lost about RM2M a year of US money in January 2025. New change kind `reduced` ("cut back") for a
+  cut that is not a stop. Four new claims, all passed a second check.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -98,9 +103,10 @@ works?" Asia-Pacific allies and partners first. Public data only.
 3. **Vanuatu Peace Corps date.** Done in round 13: 22 July 2024 (Vanuatu Daily Post).
 4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
    rerun the ledger when FY2026 data for the Pacific is posted.
-5. **Brief for Malaysia**, the last measured country without one, with sourced records of
-   what was cut there and any restart (Timor-Leste and Vanuatu done in round 13, Mongolia in
-   round 14, the Maldives in round 15).
+5. **Briefs for every measured country without a Compact of Free Association**: done in
+   rounds 5-16 (21 countries). The three Compact states (Micronesia, Marshall Islands, Palau) and
+   Tuvalu are left: the Compact states get most US money under separate treaties, and Tuvalu
+   got under $2M a year.
 
 ## Not planned
 - Anything about Israel or Gaza.
