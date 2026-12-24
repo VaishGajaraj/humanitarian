@@ -17,7 +17,8 @@ Guinea and Kiribati (US partners where China competes for influence); Thailand (
 ally; US-funded care in the Myanmar refugee camps on its border ended in July 2025) and
 Laos (US-funded clearance of unexploded US bombs stopped in January 2025 and came back);
 Timor-Leste (MCC ended a $420M deal in 2025 before a sewage plant for the capital was built)
-and Vanuatu (Peace Corps volunteers came back in July 2024, the week a US embassy opened).
+Vanuatu (Peace Corps volunteers came back in July 2024, the week a US embassy opened); and
+Mongolia (an MCC water deal told to wind down in April 2025 finished on schedule in March 2026).
 
 To rebuild the pages after the data changes: `python -m hontology briefs aid_rebuild/briefs`.
 A test fails if a page is out of date. For any other country: `python -m hontology brief PHL`.

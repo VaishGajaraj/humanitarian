@@ -77,6 +77,11 @@ works?" Asia-Pacific allies and partners first. Public data only.
   briefs now says when a hand-built record shows an MCC or Peace Corps program has ended, because
   the spending data still shows closing payments as running programs. Five new claims, all passed a
   second check.
+- Round 14 (24 December 2026, scheduled run): Mongolia brief. MCC's $350M water compact was told
+  in April 2025 to wind down within three months, then ran to its planned end on 31 March 2026 and
+  opened Mongolia's first wastewater recycling plant. New status `completed` (and change kind), so a
+  finished program is not confused with a cut one; Rule 2 flags it too. Three new claims, all passed
+  a second check.
 
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
@@ -88,9 +93,9 @@ works?" Asia-Pacific allies and partners first. Public data only.
 3. **Vanuatu Peace Corps date.** Done in round 13: 22 July 2024 (Vanuatu Daily Post).
 4. **Watch MCC's pages** for a signed Tonga threshold program or a signed Fiji compact, and
    rerun the ledger when FY2026 data for the Pacific is posted.
-5. **Briefs for Mongolia, Malaysia and the Maldives**, the measured countries still without
-   one, with sourced records of what was cut there and any restart (Timor-Leste and Vanuatu
-   done in round 13).
+5. **Briefs for Malaysia and the Maldives**, the measured countries still without one, with
+   sourced records of what was cut there and any restart (Timor-Leste and Vanuatu done in
+   round 13, Mongolia in round 14).
 
 ## Not planned
 - Anything about Israel or Gaza.

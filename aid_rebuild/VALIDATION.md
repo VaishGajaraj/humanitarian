@@ -156,6 +156,12 @@ joint statement on the $500M).
   (22 July 2024) comes from the word "yesterday" in a 23 July story and matches the date h-002
   gave in advance. h-004 was read in the Pulitzer Center's copy of the New York Times story.
 
+## Round 14 (24 December 2026, scheduled run): Mongolia
+
+- i-001 to i-003 added and reopened: all three matched. i-001 (The Diplomat) has no byline or
+  date on the page and reports an internal instruction second-hand, so it stays marked likely;
+  MCC's own pages (i-002, i-003) confirm the compact finished on 31 March 2026.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

@@ -37,7 +37,8 @@ RULE1_PARTNERS = {"NGO", "Multilateral", "Church and Faith Based"}
 RULE2_AGENCIES = {"MCC", "PC"}
 # Hand-built channels name the agency at the start of their id suffix (fji:mcc-compact, vut:peace-corps).
 CHANNEL_AGENCY = {"mcc": "MCC", "peace-corps": "PC"}
-ENDED = {"terminated": "was ended", "paused": "has been paused", "not_restarted": "has not restarted"}
+ENDED = {"terminated": "was ended", "paused": "has been paused", "not_restarted": "has not restarted",
+         "completed": "was finished as planned"}
 RULE1_LESSONS = ("lesson:narrow-first-channel", "lesson:ngo-channels-are-the-bridge")
 RULE2_CASE = "case:nepal-mcc-2025"
 RULE1_CITE = ", ".join("`" + l.removeprefix("lesson:") + "`" for l in RULE1_LESSONS)
@@ -64,11 +65,12 @@ def pct(new: float, base: float) -> str:
 # Plain words for the codes in the data.
 STATUS_WORDS = {"operating": "kept going", "reduced": "cut back", "terminated": "stopped", "paused": "paused",
                 "waived": "allowed to continue", "restarted": "restarted", "replaced": "replaced",
-                "not_restarted": "not restarted"}
+                "not_restarted": "not restarted", "completed": "finished as planned"}
 CHANGE_WORDS = {"removed": "removed", "paused": "paused", "terminated": "stopped", "waived": "allowed to continue",
                 "restarted": "restarted", "reopened": "reopened", "agreement": "agreement",
                 "gap_pledged": "another donor promised money", "gap_delivered": "another donor paid",
                 "reallocated": "another donor moved money", "not_deployed": "not sent", "law": "new law",
+                "completed": "finished as planned",
                 "certified": "government certified aid could resume"}
 PARTNER_WORDS = {"NGO": "charities (NGOs)", "Multilateral": "the UN and similar international bodies",
                  "Church and Faith Based": "religious groups",
@@ -278,7 +280,7 @@ def brief(g: Graph, area: str, root: Path) -> str:
 # which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
 # plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md),
 # plus Fiji (Peace Corps back in 2022) and Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR", "THA", "LAO", "TLS", "VUT")
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR", "THA", "LAO", "TLS", "VUT", "MNG")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:

@@ -1175,5 +1175,28 @@
    "h-003",
    "h-005"
   ]
+ },
+ {
+  "id": "mng:mcc-wind-down-2025",
+  "channel": "mng:mcc-compact",
+  "kind": "paused",
+  "when": "2025-04-19",
+  "actor": "MCC",
+  "note": "Staff told MCC's programs would end; the compact was given three months to wind down.",
+  "evidence": [
+   "i-001"
+  ]
+ },
+ {
+  "id": "mng:mcc-completed-2026",
+  "channel": "mng:mcc-compact",
+  "kind": "completed",
+  "when": "2026-03-31",
+  "actor": "MCC",
+  "note": "Finished on its planned end date; the wastewater recycling plant opened on 16 March 2026.",
+  "evidence": [
+   "i-002",
+   "i-003"
+  ]
  }
 ]

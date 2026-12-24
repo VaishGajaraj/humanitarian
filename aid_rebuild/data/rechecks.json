@@ -1456,5 +1456,23 @@
   "date": "2026-12-24",
   "result": "pass",
   "note": "Opening quote, 13 compact and threshold programs, US$10,999,910 plus US$286,188.06 returned 23 Mar 2026, closure 20 Apr 2026 match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "i-001",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "Quote, the 19 April meeting, the July 2025 end 'well short of' March 2026, and 'seek out other partners' match; no byline or date shown, and the main thediplomat.com address refused the fetch. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "i-002",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "'successful completion' of the $350M compact, $112M from Mongolia, 50 million cubic metres a year and the 16 March plant opening match. Reopened through a page-summarising fetch tool."
+ },
+ {
+  "claim": "i-003",
+  "date": "2026-12-24",
+  "result": "pass",
+  "note": "End date 31 March 2026 and 'The compact is now closed.' match. Reopened through a page-summarising fetch tool."
  }
 ]

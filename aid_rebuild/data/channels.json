@@ -946,5 +946,25 @@
    "h-005"
   ],
   "note": "MCC still paid out money in 2025 and 2026 while it closed the compact (closure date 20 April 2026), so the spending data shows it as running."
+ },
+ {
+  "id": "mng:mcc-compact",
+  "area": "MNG",
+  "name": "MCC water compact, Mongolia (water for Ulaanbaatar)",
+  "sector": "multi",
+  "mechanism": "MCC compact",
+  "partner_kind": "host_government",
+  "status": "completed",
+  "since": "2026-03-31",
+  "needs": [
+   "authority",
+   "consent"
+  ],
+  "evidence": [
+   "i-001",
+   "i-002",
+   "i-003"
+  ],
+  "note": "Told to wind down in April 2025, but finished on its planned end date. The 2026 spending rows cover months both before and after it finished."
  }
 ]

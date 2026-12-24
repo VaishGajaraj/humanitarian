@@ -312,5 +312,21 @@
   "channels": [
    "tls:mcc-compact"
   ]
+ },
+ {
+  "id": "case:mongolia-mcc-2025",
+  "area": "MNG",
+  "title": "Mongolia: MCC's $350M water compact was told to wind down in April 2025, then finished on schedule in March 2026",
+  "removed": "2025-04",
+  "returned": "2026-03",
+  "outcome": "returned",
+  "first_channel": "The same compact, allowed to run to its planned end date",
+  "conditions": [
+   "Mongolian officials said they would seek other partners if the US did not finish",
+   "Mongolia had put up about $112M of its own"
+  ],
+  "channels": [
+   "mng:mcc-compact"
+  ]
  }
 ]
