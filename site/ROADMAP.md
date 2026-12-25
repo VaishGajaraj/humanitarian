@@ -123,8 +123,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     line (they drew a sliver to the right before), with a `points` format for changes in
     a share. Seven pages were re-read after the plain-English rewrite of their sources;
     no number or label changed.
-15. Next: the access ledger page once its Gaza rows can be left out by rule; the aid
-    channel statuses once they are a committed table.
+15. Next: the access ledger page once its Gaza rows can be left out by rule. (The aid
+    channel statuses are done: item 22.)
 16. Done 22 December: the site is called Nightjar. The repository is now
     `VaishGajaraj/nightjar`, so links, the sample download command and the site address
     (`vaishgajaraj.github.io/nightjar`) follow the new name. In GitHub Actions the build
@@ -156,3 +156,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 19. Done 24 December: `checked` can also be a UTC time (`2026-12-24T21:19Z`), so a page
     re-read twice in one day can say so. Item 18 had made that impossible: a day can't move
     forward twice in a day. A time in the future is refused, since it would hide changes.
+22. Done 25 December: the US aid page has a table of each kind of aid in each country, with
+    its status (running, cut back or stopped), from `aid_rebuild/fa_ledger/measured_channels.csv`.
+    The caption gives the rule from `measure.py`, which the page now cites. MCC's channels
+    are left out of the table because they are measured on money paid out, not promised.
+    Every row's status was checked against its own two figures; none disagreed.
