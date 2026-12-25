@@ -104,7 +104,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 7. Done 19 December: a US aid page from the ForeignAssistance.gov ledger (Asia-Pacific
    obligations before and after the 2025 cuts), with reusable `aggregate`, `melt` and
    `change` steps. Next: the channel statuses once they are a committed table.
-8. The China rows in the lookup, once the toolkit thread commits them; check the answer
+8. Done 25 December (see item 21). The China rows in the lookup, once the toolkit thread commits them; check the answer
    wording reads right for a country outside the crisis list.
 9. Done 19 December: a sea coverage page from the maritime ledger (17 Indo-Pacific zones and
    a North Sea control). Row labels on grids and bar charts now size to the longest name;
@@ -156,3 +156,9 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 19. Done 24 December: `checked` can also be a UTC time (`2026-12-24T21:19Z`), so a page
     re-read twice in one day can say so. Item 18 had made that impossible: a day can't move
     forward twice in a day. A time in the future is refused, since it would hide changes.
+21. Done 25 December: China's rows are in the lookup (item 8). The page's answer reads right
+    for it, but the same answer from the command line and the Python toolkit
+    (`python -m hontology coverage CHN 2024Q1`) still began "No. Free Sentinel-1 radar
+    could see China": it answered "was it dark?" while the page asks "was free radar
+    watching?". It now uses the page's words, and shows a share under 1% with one decimal
+    as the page does. A test holds the two to the same words.
