@@ -20,11 +20,12 @@ ADMIN1_URL = _BASE + "ne_10m_admin_1_states_provinces.geojson"
 
 
 def _features(cache: Path, url: str, fetch=None) -> list[dict]:
+    # Written whole or not at all, so a download cut off halfway never leaves a broken
+    # file that later runs would read as the map.
     if fetch is None:
         fetch_cached(url, cache)
-    elif not cache.exists():
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_bytes(fetch(url))
+    else:
+        fetch_cached(url, cache, fetcher=lambda u: fetch(u))
     return json.loads(cache.read_text(encoding="utf-8"))["features"]
 
 

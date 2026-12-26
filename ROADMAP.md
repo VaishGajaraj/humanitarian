@@ -57,7 +57,12 @@ Where it and the older lists below differ, this ranking wins.
 9. **Shared parts into `hcommon`**, tests before and after.
    Started 24 Dec: gapwatch's catalogue search and the rain-file downloader now use the
    shared retry code in `hcommon.http` (it also waits when a server says "too many
-   requests"). Next: the radar downloaders in `sudan_radar`.
+   requests"). 26 Dec: gapwatch's country map loader was a second copy of the one in
+   `hcommon.regions`; gapwatch now uses the shared one. A map download that breaks off
+   halfway no longer leaves a broken file behind. Next: the radar downloaders in
+   `sudan_radar`, which would make `hcommon` a required install there (a choice for
+   Vaish), and the flight study's map script, whose country areas should be checked
+   before it changes.
 10. to 14. **Park or retire**: climate's question of cause (keep a rain-gauge ledger;
     Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
