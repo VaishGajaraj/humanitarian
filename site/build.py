@@ -92,6 +92,20 @@ def git(*args: str) -> str:
     return answer
 
 
+def git_ok(*args: str) -> bool:
+    """Whether a git command succeeds, such as ``merge-base --is-ancestor A B``."""
+    key = ("ok?",) + args
+    if GIT_ANSWERS is not None and key in GIT_ANSWERS:
+        return GIT_ANSWERS[key] == "yes"
+    try:
+        ok = subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode == 0
+    except FileNotFoundError:
+        ok = False
+    if GIT_ANSWERS is not None:
+        GIT_ANSWERS[key] = "yes" if ok else "no"
+    return ok
+
+
 @dataclass
 class FileStamp:
     path: str
@@ -122,14 +136,14 @@ def history(paths: list[str], limit: int = 6) -> list[dict]:
     return rows
 
 
-def checked_since(rel: str) -> str:
-    """Commit time of the commit that set the view's current ``checked`` day (or created the
-    view, when it has none). A later edit that leaves ``checked`` alone, such as a rename or
-    a new caption, does not count as re-reading the sources."""
+def checked_since(rel: str) -> tuple[str, str]:
+    """The commit that set the view's current ``checked`` value (or created the view, when
+    it has none), and its time. A later edit that leaves ``checked`` alone, such as a rename
+    or a new caption, does not count as re-reading the sources."""
 
     history = git("log", "--format=%H|%ct", "--", rel).splitlines()
     if not history:
-        return ""
+        return "", ""
 
     def checked_at(commit: str) -> str:
         try:
@@ -137,46 +151,50 @@ def checked_since(rel: str) -> str:
         except ValueError:
             return ""
 
-    current = checked_at(history[0].split("|")[0])
-    since = history[0].split("|")[1]
+    commit, since = history[0].split("|")
+    current = checked_at(commit)
     for line in history[1:]:
-        commit, ts = line.split("|")
-        if checked_at(commit) != current:
+        older, ts = line.split("|")
+        if checked_at(older) != current:
             break
-        since = ts
-    return since
+        commit, since = older, ts
+    return commit, since
 
 
 def stale_docs(view: dict, docs: list[str]) -> list[dict]:
-    """Cited documents changed in a commit after the view file, and after the view's
-    ``checked`` day. Such a page may now say something its sources no longer do. When the
-    ``checked`` day is already in the committed view, the check was made before that commit,
-    so a document changed later on the same day counts too. A ``checked`` time in UTC (such
-    as 2026-12-24T21:30Z) records a second read on the same day: anything committed after it
-    counts as changed."""
+    """Cited documents that changed after the page was last checked against them. Such a
+    page may now say something its sources no longer do.
 
-    view_ts = checked_since(f"site/views/{view['id']}.json")
-    if not view_ts:
+    When the page's ``checked`` value is committed, the question is whether the commit that
+    set it already held the document as it is now: if the document's last change is not in
+    that commit's history, nobody checking the page saw it. This holds however the work was
+    merged, and whatever dates the commits carry (a change written on another branch on
+    Monday and merged on Wednesday keeps Monday's date). When ``checked`` has just been
+    changed and is not yet committed, it is compared by date: a day, or a UTC time such as
+    2026-12-24T21:30Z for a second read on the same day."""
+
+    rel_view = f"site/views/{view['id']}.json"
+    check_commit, _ = checked_since(rel_view)
+    if not check_commit:
         return []
     checked = view.get("checked", "")
     try:
-        committed = json.loads(git("show", f"HEAD:site/views/{view['id']}.json") or "{}").get("checked", "")
+        committed = json.loads(git("show", f"HEAD:{rel_view}") or "{}").get("checked", "")
     except ValueError:
         committed = ""
     out = []
     for rel in docs:
-        # When the change reached this branch: a commit made on another branch days earlier
-        # and merged in now counts from the merge, or a page read before the merge would pass.
-        line = git("log", "-1", "--first-parent", "--format=%ct|%cs|%H", "--", rel)
+        line = git("log", "-1", "--format=%ct|%cs|%H", "--", rel)
         if not line:
             continue
         ts, day, commit = line.split("|")
-        if "T" in checked:  # a time of day: anything committed after it was not read
-            fresh = int(ts) <= int(datetime.strptime(checked, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
-            if not fresh:
-                out.append({"path": rel, "date": day, "commit": commit})
-            continue
-        if int(ts) > int(view_ts) and (not checked or day > checked or (day == checked == committed)):
+        if checked == committed:
+            seen = commit == check_commit or git_ok("merge-base", "--is-ancestor", commit, check_commit)
+        elif "T" in checked:  # a time of day: anything committed after it was not read
+            seen = int(ts) <= int(datetime.strptime(checked, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
+        else:
+            seen = day <= checked
+        if not seen:
             out.append({"path": rel, "date": day, "commit": commit})
     return out
 

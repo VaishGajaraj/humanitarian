@@ -166,9 +166,11 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     The caption gives the rule from `measure.py`, which the page now cites. MCC's channels
     are left out of the table because they are measured on money paid out, not promised.
     Every row's status was checked against its own two figures; none disagreed.
-23. Done 26 December: a source change counts from when it reached the branch, not from when
-    it was first written. The US aid research's Malaysia change was written on 24 December
-    and merged on 26 December, after the US aid page was last read, but carried its older
-    date, so a timed check would have missed it. The site now dates each source change by
-    the commit that brought it in. The US aid page was re-read (only the research's claim
-    counts changed, which the page does not use).
+23. Done 26 December: a page is out of date when the commit that recorded its check did not
+    yet hold a source's latest change. Dates alone failed both ways: the US aid research's
+    Malaysia change was written on 24 December and merged on 26 December, after the US aid
+    page was last read, yet carried the older date, so it would have passed; and dating
+    changes by their merge flagged 15 documents that the 23 December review had read on its
+    own branch. Asking git whether the check's commit contains the change gets both right.
+    A check not yet committed is still compared by day or time. The US aid page was
+    re-read (only the research's claim counts changed, which the page does not use).
