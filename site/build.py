@@ -907,7 +907,8 @@ class WorldMap:
                        f' step="1" aria-label="Quarter shown on the map"></label>'
                        f'<button type="button" class="play" aria-pressed="false">Play</button></div>')
         missing = sorted(set(self.paths) - set().union(*[set(v) for v in by_period.values()]))
-        note = (f'<p class="note">Hatched: no number here ({len(missing)} map outlines). '
+        note = (f'<p class="note">Use + and − to zoom, or double-click a place; drag to move a zoomed map. '
+                f'Hatched: no number here ({len(missing)} map outlines). '
                 'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
         out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
                f'{control}' + scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'</div>{note}'
@@ -1013,13 +1014,32 @@ def stat_value(item: dict, datasets: dict[str, Dataset]):
     return pick[agg](values)
 
 
+def stat_where(item: dict, data: Dataset) -> str:
+    """Where in which file a tile's number is, so a reader can find it: the file at its
+    commit, the column, and the rows it was taken from."""
+
+    files = " and ".join(f'<a href="{{repo}}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a>'
+                         for st in data.stamps)
+    col = item.get("col", "")
+    where = ", ".join(f"{k} = {v}" for k, v in item.get("where", {}).items())
+    how = {"sum": "the total of", "mean": "the average of", "median": "the middle value of", "max": "the largest value in",
+           "min": "the smallest value in", "count": "the number of rows with a value in", "count_distinct": "how many different values in"}.get(item.get("agg", ""), "")
+    part = f", {how} column <code>{esc(col)}</code>" if how else (f", column <code>{esc(col)}</code>" if col else "")
+    if "ratio" in item:
+        r = item["ratio"]
+        part = (f", {how or esc(item.get('agg', ''))} over <code>{esc(r['by'])}</code> of the total of "
+                f"<code>{esc(r['num'])}</code> divided by the total of <code>{esc(r['den'])}</code>")
+    rows = f" where {esc(where)}" if where else ""
+    return f"{files}{part}{rows}"
+
+
 def render_stats(items: list[dict], datasets: dict[str, Dataset]) -> str:
     tiles = []
     for item in items:
         value = stat_value(item, datasets)
         tiles.append(f'<div class="stat"><p class="stat-value">{esc(fmt(value, item.get("format", "auto")))}</p>'
                      f'<p class="stat-label">{esc(item["label"])}</p>'
-                     f'<p class="stat-source">From <code>{esc(datasets[item["dataset"]].path)}</code></p></div>')
+                     f'<p class="stat-source">From {stat_where(item, datasets[item["dataset"]])}</p></div>')
     return f'<div class="stats">{"".join(tiles)}</div>'
 
 
@@ -1030,6 +1050,32 @@ def source_line(data: Dataset) -> str:
     word = "Files" if len(data.stamps) > 1 else "File"
     return (f'<p class="source">Source: {upstream}{word} {files}, last changed {esc(human_date(data.stamp.date))}'
             f' (<code>{esc(data.stamp.commit[:7])}</code>).</p>')
+
+
+def link_terms(text_html: str, terms: list[dict], href: str) -> str:
+    """Link the first use of each site term in already-escaped text to its plain definition
+    on the how-to-read page. Matches whole words only and never inside a tag or a link."""
+
+    used: set[str] = set()
+    pats = sorted(((w, t) for t in terms for w in t.get("match", [])), key=lambda wt: -len(wt[0]))
+    if not pats:
+        return text_html
+    rx = re.compile(r"<a\b.*?</a>|<[^>]+>|(?<![\w-])(" + "|".join(re.escape(w) for w, _ in pats) + r")(?![\w-])",
+                    re.IGNORECASE | re.DOTALL)
+    by_word = {w.lower(): t for w, t in pats}
+
+    def sub(m: re.Match) -> str:
+        word = m.group(1)
+        if word is None:
+            return m.group(0)
+        t = by_word[word.lower()]
+        if t["id"] in used:
+            return word
+        used.add(t["id"])
+        return (f'<a class="term" href="{href}#t-{esc(t["id"])}" '
+                f'title="{esc(t["means"])}">{word}</a>')
+
+    return rx.sub(sub, text_html)
 
 
 def data_table_details(headers: list[str], rows: list[list], label: str = "Show the numbers as a table") -> str:
@@ -1063,9 +1109,16 @@ def check_prose(view: dict, docs_text: str, finding_text: str | None = None) -> 
                 if number not in own and short not in own:
                     raise ViewError(f"view {view['id']}: the number {number} in the finding's {key} is not in"
                                     f" {view['finding']['from']}, the document the finding is from")
+        # a chart's "what to notice" line is a claim too: held to the finding's own document
+        for chart in view.get("charts", []):
+            for number in numbers_in(chart.get("notice", "")):
+                short = number.rstrip("0").rstrip(".") if "." in number else number
+                if number not in own and short not in own:
+                    raise ViewError(f"view {view['id']}: the number {number} in the notice above "
+                                    f"{chart['title'][:40]!r} is not in {view['finding']['from']}")
     fields = [view["title"], view.get("question", ""), view["finding"]["text"], view["finding"].get("short", ""),
               view["finding"].get("scope", ""), view.get("waiting_for", ""), *view.get("caveats", [])]
-    fields += [" ".join(str(c.get(k, "")) for k in ("title", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
+    fields += [" ".join(str(c.get(k, "")) for k in ("title", "notice", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
     fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
     fields += [s["label"] for s in view.get("stats", []) + view.get("checks", [])]
     fields += [n["text"] for n in view.get("notices", [])]
@@ -1086,7 +1139,7 @@ KEYS = {
              "datasets", "stats", "checks", "charts", "tables", "method", "sources", "waiting_for"},
     "datasets": {"id", "path", "table", "records", "rows", "filter", "derive", "aggregate", "melt", "then_derive", "columns",
                  "source", "note"},
-    "charts": {"type", "dataset", "title", "caption", "legend", "format", "label_width", "row", "col", "row_label",
+    "charts": {"type", "dataset", "title", "notice", "caption", "legend", "format", "label_width", "row", "col", "row_label",
                "rows_min_peak", "sort", "x", "y", "x_label", "y_label", "y_max", "facet", "facet_label", "series",
                "series_label", "markers", "marker_x", "marker_match", "marker_label", "category", "category_label",
                "value", "value_label", "group", "group_label", "x_max", "iso3", "period", "default_period"},
@@ -1195,6 +1248,70 @@ No position of a person, village or site is published here.</p>
 """
 
 
+EVIDENCE: dict | None = None
+
+
+def evidence_registry() -> dict:
+    """site/evidence.json: for each data file, the code that wrote it, the record of where its
+    inputs came from, where the rebuild steps are written and any gap in that chain."""
+
+    global EVIDENCE
+    if EVIDENCE is None:
+        path = SITE / "evidence.json"
+        EVIDENCE = json.loads(path.read_text(encoding="utf-8"))["files"] if path.exists() else {}
+    return EVIDENCE
+
+
+def evidence_for(rel: str) -> dict:
+    entry = evidence_registry().get(rel)
+    if entry is None:
+        return {"made_by": [], "record": None, "rebuild": None, "missing": True,
+                "gaps": ["Not yet traced: which code wrote this file and where its inputs came from."]}
+    for ref in entry.get("made_by", []) + [r for r in (entry.get("record"), (entry.get("rebuild") or {}).get("doc")) if r]:
+        if not (ROOT / ref).exists():
+            raise ViewError(f"site/evidence.json: {rel} points to {ref}, which does not exist")
+    return entry
+
+
+def pinned(repo: str, rel: str, line: int | None = None) -> str:
+    """A link to a file as it stands at the commit that last changed it."""
+    st = stamp(rel)
+    anchor = f"#L{line}" if line else ""
+    return f'<a href="{repo}/blob/{st.commit}/{esc(rel)}{anchor}"><code>{esc(rel)}</code></a>'
+
+
+def render_evidence(datasets: list, repo: str) -> tuple[str, int]:
+    """One entry per data file on the page: file, code, source record, rebuild steps, gaps.
+    Returns the HTML and how many gaps it shows."""
+
+    seen: set[str] = set()
+    items, gaps = [], 0
+    for d in datasets:
+        for st in d.stamps:
+            if st.path in seen:
+                continue
+            seen.add(st.path)
+            e = evidence_for(st.path)
+            if e.get("by_hand"):
+                code = "Made by hand, not by code."
+            elif e["made_by"]:
+                code = "Written by " + " and ".join(pinned(repo, m) for m in e["made_by"]) + "."
+            else:
+                code = 'Code that wrote it: <span class="gap-word">not recorded.</span>'
+            record = (f"Source record: {pinned(repo, e['record'])}." if e.get("record")
+                      else 'Source record: <span class="gap-word">none committed.</span>')
+            rb = e.get("rebuild")
+            rebuild = f" Rebuild steps: {pinned(repo, rb['doc'], rb.get('line'))}." if rb else ""
+            gap_list = "".join(f'<li><strong>Gap:</strong> {esc(g)}</li>' for g in e.get("gaps", []))
+            gaps += len(e.get("gaps", []))
+            gap_html = f'<ul class="gaps" aria-label="Gaps in the record">{gap_list}</ul>' if gap_list else ""
+            items.append(f'<li><p><a href="{repo}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a> '
+                         f'<span class="hash" title="SHA-256 of the file">sha256 {esc(st.sha256[:12])}</span>, '
+                         f'last changed {esc(human_date(st.date))}.</p>'
+                         f'<p>{code} {record}{rebuild}</p>{gap_html}</li>')
+    return "".join(items), gaps
+
+
 def render_downloads(vid: str, datasets: list, repo: str) -> str:
     """One line per table on the page; a committed file read by two tables is linked once."""
 
@@ -1230,6 +1347,7 @@ class BuiltView:
     as_of: str
     files: list[dict] = field(default_factory=list)
     stale: list[dict] = field(default_factory=list)
+    untraced: list[str] = field(default_factory=list)  # data files with no entry in site/evidence.json
 
 
 def whole_datasets(view: dict, names: Names, datasets: dict[str, Dataset]) -> dict[str, Dataset]:
@@ -1295,6 +1413,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             blocks.append(render_stats(view["stats"], whole))
         for item in view.get("checks", []):
             stat_value(item, whole)  # a check that no longer computes fails the build
+    toc: list[tuple[str, str]] = []
     for n, chart in enumerate(view.get("charts", [])):
         data = datasets.get(chart["dataset"])
         if data is None:
@@ -1309,13 +1428,19 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             body, headers, table = world.render(chart, data, names)
         else:
             raise ViewError(f"view {vid}: unknown chart type {chart['type']!r}")
-        caption = f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        caption = (f'<p class="chart-notice"><strong>What to notice:</strong> '
+                   f'{link_terms(esc(chart["notice"]), config.get("terms", []), "../how-to-read.html")}</p>'
+                   if chart.get("notice") else "")
+        caption += f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        toc.append((f"{vid}-chart-{n + 1}", chart["title"]))
         blocks.append(f'<figure class="chart-figure" id="{esc(vid)}-chart-{n + 1}"><h2 class="figure-title">{esc(chart["title"])}</h2>'
                       f'{caption}{body}{data_table_details(headers, table)}{source_line(data)}</figure>')
     for n, spec in enumerate(view.get("tables", [])):
         data = datasets.get(spec["dataset"])
         if data is not None:
-            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}"))
+            toc.append((f"{vid}-table-{n + 1}-fig", spec["title"]))
+            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}").replace(
+                '<figure class="table-figure">', f'<figure class="table-figure" id="{esc(vid)}-table-{n + 1}-fig">', 1))
 
     stamps = [st for d in datasets.values() for st in d.stamps] + [stamp(rel) for rel in docs]
     as_of = max((s.date for s in stamps if s.date != "uncommitted"), default="uncommitted")
@@ -1328,6 +1453,9 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
                                                    if s.get("url") else "") + "</li>"
                       for s in view.get("sources", []))
     downloads = render_downloads(vid, list(datasets.values()), repo)
+    evidence, gap_count = render_evidence(list(datasets.values()), repo)
+    gap_note = (f"Gaps found in this record: {gap_count}. Each is listed under its file." if gap_count
+                else "No gap is known in this record.")
     changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
                         f'<a href="{repo}/commit/{esc(c["commit"])}">{esc(c["subject"])}</a></li>' for c in changes)
     status = "waiting" if missing else "live"
@@ -1350,7 +1478,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 <section class="finding" aria-labelledby="finding-h">
 <h2 id="finding-h" class="kicker">What we found</h2>
 <p>{badge(finding["label"], finding.get("scope", ""))}</p>
-<p class="finding-text">{esc(finding["text"])}</p>
+<p class="finding-text">{link_terms(esc(finding["text"]), config.get("terms", []), "../how-to-read.html")}</p>
 <p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
 Data as of {esc(human_date(as_of))}.{checked_html}</p>
 </section>
@@ -1359,6 +1487,7 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <ul>{caveats}</ul>
 </aside>
 </div>
+{on_this_page(toc)}
 {"".join(blocks)}
 <section class="provenance" aria-labelledby="prov-h">
 <h2 id="prov-h">How we got this</h2>
@@ -1368,6 +1497,19 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <div><h3>Download</h3><ul>{downloads or "<li>No data file on this page.</li>"}</ul></div>
 <div><h3>Changes</h3>{stale_html}<ul class="changelog">{changelog}</ul></div>
 </div>
+</section>
+<section class="cite" aria-labelledby="cite-h">
+<h2 id="cite-h">Cite this page</h2>
+<p class="note">The page and its data can change. This names the exact version you read.</p>
+<blockquote class="citation">Nightjar, &ldquo;{esc(view["title"])}&rdquo;, data as of {esc(human_date(as_of))}, built from commit
+<code>{esc(config["commit"][:7])}</code>. {esc(pages_url(config["repo"]))}/views/{esc(vid)}.html.
+Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{repo}/tree/{esc(config["commit"][:7])}</a>.</blockquote>
+</section>
+<section class="evidence" aria-labelledby="evidence-h">
+<h2 id="evidence-h">Evidence chain</h2>
+<p class="note">For each file this page reads: the code that wrote it, the record of where its inputs came from,
+and where the steps to rebuild it are written. Links open each file as it was at the commit shown. {gap_note}</p>
+<ul class="chain">{evidence}</ul>
 </section>
 </article>
 """
@@ -1380,13 +1522,24 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
         writer.writeheader()
         writer.writerows(d.rows)
         files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
-    return BuiltView(view, page_html, status, as_of, files, stale)
+    untraced = sorted({st.path for d in datasets.values() for st in d.stamps if st.path not in evidence_registry()})
+    return BuiltView(view, page_html, status, as_of, files, stale, untraced)
 
 
 def pages_url(repo: str) -> str:
     """Where GitHub Pages serves a project site: "Owner/name" -> https://owner.github.io/name."""
     owner, name = repo.split("/", 1)
     return f"https://{owner.lower()}.github.io/{name}"
+
+
+def on_this_page(toc: list[tuple[str, str]]) -> str:
+    """A short list of links to each chart and table, then the record sections, so a long
+    page can be read in pieces, above all on a phone."""
+
+    links = [(i, t) for i, t in toc] + [("prov-h", "How we got this"), ("evidence-h", "Evidence chain"),
+                                        ("cite-h", "Cite this page")]
+    items = "".join(f'<li><a href="#{esc(i)}">{esc(t)}</a></li>' for i, t in links)
+    return f'<nav class="on-page" aria-label="On this page"><p class="kicker">On this page</p><ol>{items}</ol></nav>'
 
 
 def group_anchor(group: str) -> str:
@@ -1418,9 +1571,20 @@ def index_page(built: list[BuiltView], config: dict) -> str:
             jumps.append(f'<li><a href="#{anchor}">{esc(group)}</a> <span class="count">{len(cards)} page{"s" if len(cards) > 1 else ""}</span></li>')
             sections.append(f'<section class="group" id="{anchor}" aria-labelledby="{anchor}-h">'
                             f'<h2 id="{anchor}-h">{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
+    lead = next((b for b in built if b.view["id"] == config.get("lead")), None)
+    lead_html = ""
+    if lead is not None:
+        lv = lead.view
+        lead_html = f"""<div class="lead">
+<p class="kicker">The main finding</p>
+<p class="lead-text">{esc(lv["finding"].get("short", lv["finding"]["text"]))}</p>
+<p class="lead-meta">{badge(lv["finding"]["label"])} <span>Data as of {esc(human_date(lead.as_of))}</span>
+<a href="views/{esc(lv["id"])}.html">See the evidence</a></p>
+</div>"""
     body = f"""
 <section class="intro">
 <h1>{esc(config["headline"])}</h1>
+{lead_html}
 <p class="lede">{esc(config["intro"])}</p>
 <p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
 <a href="how-to-read.html">What the labels mean</a></p>
@@ -1463,20 +1627,15 @@ page, newest first.</p>
 def how_to_read_page(config: dict) -> str:
     rules = "".join(f"<li>{esc(r)}</li>" for r in config["rules"])
     labels = "".join(f"<dt>{badge(k)}</dt><dd>{esc(v)}</dd>" for k, v in config["labels"].items())
+    glossary = "".join(f'<dt id="t-{esc(t["id"])}">{esc(t["term"])}</dt><dd>{esc(t["means"])}'
+                       + (f' Source: <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/{esc(t["from"])}">'
+                          f'<code>{esc(t["from"])}</code></a>.' if t.get("from") else "") + "</dd>"
+                       for t in config.get("terms", []))
     body = f"""
 <article class="view prose">
 <h1>How to read this site</h1>
 <h2>Words used on every page</h2>
-<dl class="labels">
-<dt>Pass</dt><dd>One satellite flying over a place and taking a picture of it.</dd>
-<dt>Quarter</dt><dd>Three months. 2024 Q1 is January to March 2024.</dd>
-<dt>Dark</dt><dd>A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark.</dd>
-<dt>Country-quarter</dt><dd>One country in one three-month period. Ten countries over a year make 40 country-quarters.</dd>
-<dt>Archive</dt><dd>A public store of satellite pictures. The same pictures are kept in two copies, by Microsoft and by NASA. "In two archives" means both copies gave the same answer.</dd>
-<dt>Pre-registered</dt><dd>We wrote down the test, and what would count as a pass, before looking at the data. That way we cannot pick a test because it gives a good answer.</dd>
-<dt>Radar</dt><dd>Satellite pictures made with radio waves. They see through cloud and at night. Sentinel-1 is Europe's free radar satellite.</dd>
-<dt>Optical</dt><dd>Ordinary photos from space. Cloud blocks them. Sentinel-2 is Europe's free optical satellite.</dd>
-</dl>
+<dl class="labels">{glossary}</dl>
 <h2>How sure we are</h2>
 <p>Every finding carries one of three labels, the same ones used in
 <a href="{esc(config['repo_url'])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
@@ -1490,6 +1649,10 @@ def how_to_read_page(config: dict) -> str:
 <p>Every chart is drawn from a file saved in the project. The file is named under the chart, with the
 date it last changed. The site will not build if a page's text has a number that is not in the
 document the page points to, or if a table holds a location.</p>
+<p>At the end of each finding page, the evidence chain lists every file the page reads: the code that
+wrote it, the record of where its inputs came from, and where the steps to rebuild it are written.
+Anything missing from that chain is listed there as a gap, not hidden. The "Cite this page" box names
+the exact version you read.</p>
 </article>
 """
     return page("How to read this site", body, config, path="how-to-read.html")
@@ -1685,6 +1848,18 @@ def main(argv: list[str] | None = None) -> int:
                 # shows on the pull request as a warning beside the view file
                 print(f"::warning file=site/views/{b.view['id']}.json::{d['path']} changed {d['date']},"
                       f" after this page was last checked. Re-read it, then update the view or set checked.")
+    unread = [f"{b.view['id']}: {c['title']}" for b in built for c in b.view.get("charts", []) if not c.get("notice")]
+    for u in unread:
+        print(f"  no what-to-notice line: {u}")
+    if unread and args.strict:
+        print(f"error: {len(unread)} chart(s) with no what-to-notice line", file=sys.stderr)
+        return 1
+    untraced = sorted({p for b in built for p in b.untraced})
+    for p in untraced:
+        print(f"  untraced: {p} is not in site/evidence.json; record the code that wrote it and its source record")
+    if untraced and args.strict:
+        print(f"error: {len(untraced)} data file(s) with no evidence entry", file=sys.stderr)
+        return 1
     if stale and args.strict:
         print(f"error: {stale} cited document(s) changed after their pages were checked", file=sys.stderr)
         return 1

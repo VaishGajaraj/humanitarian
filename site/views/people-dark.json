@@ -119,6 +119,7 @@
       "value_label": "Share of people dark",
       "x_max": 0.1,
       "title": "Share of the world's people where free radar was dark",
+      "notice": "From 2022 to 2024, 4.5% to 4.9% of the world's people lived where free radar was dark.",
       "caption": "Each 0.25 degree square is checked at the centre of where its people live."
     },
     {
@@ -131,6 +132,7 @@
       "value_label": "Share of people dark",
       "x_max": 0.1,
       "title": "2025 by quarter: the gap closed after the first quarter",
+      "notice": "Still 3.9% in the first quarter of 2025; by the second half of 2025 it was 0.5%, most of it in China.",
       "caption": "Each quarter counted on its own. The yearly figure, 1.5%, is their average."
     }
   ],

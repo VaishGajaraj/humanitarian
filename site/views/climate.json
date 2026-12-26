@@ -112,6 +112,7 @@
       "marker_x": "onset",
       "marker_label": "armed group took hold",
       "title": "Days of public rain-gauge data per season",
+      "notice": "In central and northern Mali the open gauge record thinned, from about 165 gauge-days a season before 2012 to about 38 after.",
       "caption": "Days of data from public rain gauges (NOAA's GHCN-Daily) in each area, by season. The dashed line marks the year the armed group took hold."
     },
     {
@@ -129,6 +130,7 @@
       "marker_x": "onset",
       "marker_label": "armed group took hold",
       "title": "How far apart the two rainfall records were",
+      "notice": "Disagreement rose in 3 of 5 areas, but the mean change was +0.000. A small loss of agreement could have been missed.",
       "caption": "D is the average gap between the two rainfall records, once both are put on the same scale. Higher means they agree less."
     }
   ],

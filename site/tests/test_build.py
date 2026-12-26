@@ -540,6 +540,48 @@ def test_a_shared_link_shows_the_finding(repo):
     assert f'<meta property="og:url" content="{build.pages_url(CONFIG["repo"])}/">' in home
 
 
+def test_every_page_shows_its_evidence_chain_and_its_gaps(repo, monkeypatch):
+    """Each file a page reads is traced to the code that wrote it and its source record,
+    and a gap in that chain is shown on the page, not hidden."""
+    (repo / "make.py").write_text("print('x')\n", encoding="utf-8")
+    (repo / "prov.json").write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(build, "EVIDENCE", {"a.csv": {"made_by": ["make.py"], "record": "prov.json",
+                                                     "rebuild": {"doc": "doc.md", "line": 1},
+                                                     "gaps": ["The download date is not recorded."]}})
+    html = make(view()).html
+    chain = html.split("Evidence chain", 1)[1]
+    assert "<code>make.py</code>" in chain and "<code>prov.json</code>" in chain and "doc.md#L1" in chain
+    assert "The download date is not recorded." in chain and "Gaps found in this record: 1." in chain
+
+
+def test_a_file_with_no_evidence_entry_says_so_and_fails_strict(repo, monkeypatch):
+    monkeypatch.setattr(build, "EVIDENCE", {})
+    b = make(view())
+    assert b.untraced == ["a.csv"]
+    assert "Not yet traced" in b.html.split("Evidence chain", 1)[1]
+
+
+def test_evidence_entries_must_point_to_real_files(repo, monkeypatch):
+    monkeypatch.setattr(build, "EVIDENCE", {"a.csv": {"made_by": ["gone.py"], "record": None, "rebuild": None, "gaps": []}})
+    with pytest.raises(build.ViewError, match="gone.py"):
+        make(view())
+
+
+def test_a_stat_tile_says_where_its_number_is(repo):
+    v = view(stats=[{"label": "Share", "dataset": "d", "col": "share", "agg": "max", "format": "pct"}])
+    tile = make(v).html.split('class="stat-source"', 1)[1].split("</p>", 1)[0]
+    assert "<code>a.csv</code>" in tile and "the largest value in column <code>share</code>" in tile
+
+
+def test_the_real_evidence_registry_points_to_committed_files():
+    for rel, entry in build.evidence_registry().items():
+        refs = [rel] + entry["made_by"] + [r for r in (entry["record"], (entry["rebuild"] or {}).get("doc")) if r]
+        for ref in refs:
+            assert (build.ROOT / ref).exists(), f"{rel}: {ref}"
+        if not entry["made_by"] and not entry.get("by_hand"):
+            assert entry["gaps"], f"{rel}: no code recorded, so a gap must say so"
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):
@@ -623,3 +665,35 @@ def test_public_figures_cover_every_row_the_text_covers(repo, monkeypatch):
     assert build.LEAVE_OUT is not None
     with pytest.raises(build.ViewError, match="leaves out"):
         make(view(stats=[{**count, "where": {"iso3": "BBB"}}]))
+
+
+def test_site_terms_link_once_to_their_definition_and_never_inside_a_link():
+    terms = [{"id": "dark", "match": ["dark"], "means": "Few passes."},
+             {"id": "s1b", "match": ["Sentinel-1B"], "means": "A satellite."}]
+    out = build.link_terms('Dark, then dark again after Sentinel-1B. <a href="x">dark</a> darkness', terms, "h.html")
+    assert out.count('href="h.html#t-dark"') == 1 and out.startswith('<a class="term" href="h.html#t-dark"')
+    assert 'href="h.html#t-s1b"' in out and '<a href="x">dark</a>' in out and out.endswith(" darkness")
+
+
+def test_every_site_term_with_a_source_points_to_a_committed_file():
+    for t in json.loads((build.SITE / "site.json").read_text(encoding="utf-8"))["terms"]:
+        assert t["means"].strip()
+        if t.get("from"):
+            assert (build.ROOT / t["from"]).exists(), t["from"]
+
+
+def test_a_long_page_lists_its_charts_and_record_sections(repo):
+    html = make(view()).html
+    nav = html.split('class="on-page"', 1)[1].split("</nav>", 1)[0]
+    assert 'href="#v-table-1-fig">Rows<' in nav
+    assert 'href="#evidence-h"' in nav and 'href="#cite-h"' in nav
+
+
+def test_a_chart_notice_is_shown_and_its_numbers_come_from_the_finding_document(repo):
+    chart = {"type": "bars", "dataset": "d", "title": "Shares", "notice": "Share was 40%.",
+             "category": "iso3", "value": "share"}
+    html = make(view(charts=[chart])).html
+    assert "What to notice:</strong> Share was 40%." in html
+    chart["notice"] = "Share was 99%."
+    with pytest.raises(build.ViewError, match="notice above"):
+        make(view(charts=[chart]))

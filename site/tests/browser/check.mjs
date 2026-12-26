@@ -52,6 +52,34 @@ for (const mode of modes) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 1) errors.push(`page is ${overflow}px wider than the screen`);
 
+    // text must not run into other text: a card's summary stays above its label line,
+    // and every "On this page" link leads to something on the page
+    const layout = await page.evaluate(() => {
+      const out = [];
+      for (const card of document.querySelectorAll(".card")) {
+        const f = card.querySelector(".card-finding"), m = card.querySelector(".card-meta");
+        if (f && m && f.getBoundingClientRect().bottom > m.getBoundingClientRect().top + 1)
+          out.push("card text runs into its label: " + card.querySelector("h3").textContent.slice(0, 50));
+      }
+      for (const a of document.querySelectorAll(".on-page a"))
+        if (!document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))))
+          out.push("on-this-page link leads nowhere: " + a.getAttribute("href"));
+      return out;
+    });
+    errors.push(...layout);
+
+    // every map zooms in, and "Whole map" brings it back
+    if (await page.$(".map-wrap svg.map")) {
+      const width = () => page.$eval(".map-wrap svg.map", (s) => Number(s.getAttribute("viewBox").split(/[ ,]+/)[2]));
+      const before = await width();
+      await page.click('.zoom-control button[aria-label="Zoom in"]');
+      const zoomed = await width();
+      await page.click('.zoom-control button[aria-label="Show the whole map"]');
+      const after = await width();
+      if (!(zoomed < before * 0.6)) errors.push(`map did not zoom in (${before} to ${zoomed})`);
+      if (Math.abs(after - before) > 0.5) errors.push(`map did not return to the whole map (${after})`);
+    }
+
     if (mode.name === "desktop-light") {
       // a sort button must reorder its column
       const sorted = await page.evaluate(() => {
@@ -106,6 +134,18 @@ for (const mode of modes) {
         if (state.period && (got.output !== state.period || got.valuetext !== state.period))
           errors.push(`map did not open on ${state.period} from the address (shows ${got.output}, reads ${got.valuetext})`);
         if (state.table && got.sort !== "descending") errors.push("table sort was not restored from the address");
+      }
+
+      // every finding page must show its evidence chain, with links pinned to a commit
+      if (rel.startsWith("views/")) {
+        const chain = await page.evaluate(() => {
+          const items = document.querySelectorAll("#evidence-h ~ .chain > li");
+          const links = Array.from(document.querySelectorAll("#evidence-h ~ .chain a"));
+          const unpinned = links.filter((a) => !/\/blob\/[0-9a-f]{40}\//.test(a.getAttribute("href")));
+          return { items: items.length, unpinned: unpinned.map((a) => a.getAttribute("href")) };
+        });
+        if (!chain.items) errors.push("no evidence chain on the page");
+        if (chain.unpinned.length) errors.push("evidence links not pinned to a commit: " + chain.unpinned.slice(0, 2).join(", "));
       }
 
       // the lookup must answer the page's question the right way round, from the

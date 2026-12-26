@@ -53,6 +53,7 @@
       "row_label": "Place",
       "legend": "Share of land with fewer than three passes",
       "title": "Share of each place's land with fewer than three free radar passes, by quarter",
+      "notice": "Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. Japan was 1% in 2022 to 2024.",
       "caption": "One row per place, one column per quarter from 2019 to 2026, darkest places first. A stronger blue means more of the place got fewer than three passes."
     }
   ],

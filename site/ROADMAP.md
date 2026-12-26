@@ -184,3 +184,47 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     a preview with the page's title and its short answer (for a finding page, the finding's
     short line, not the question). Each page also names its own address, so a copy of a
     page found elsewhere points back to the original. There is no preview picture yet.
+25. Done 26 December: every finding page ends with an evidence chain. For each data file the
+    page reads it names the code that wrote it, the record of where its inputs came from,
+    where the rebuild steps are written, and each known gap in that chain. The links open
+    each file as it was at its last commit. The list lives in `site/evidence.json`; a file
+    with no entry is shown as "not yet traced" and fails the strict build. Each stat tile
+    now names the file and column its number comes from, and a "Cite this page" box names
+    the exact commit. 46 gaps are listed across the 30 files; closing them is the data
+    owners' work (see the list in that file). The browser check now also opens every page
+    of the full edition, and fails a page with no evidence chain or an unpinned link.
+    The video geolocation page's title and question now say plainly that it is a
+    best-case test using map features near each known spot, not clues read from videos.
+26. Done 26 December: findings used words like "dark", "passes", "Sentinel-1B" and
+    "pre-registered" with no explanation on the page. Each such word's first use in a
+    finding now links to its plain definition on the How to read page (hover shows it too).
+    The definitions live once, in `site/site.json` under `terms`, and the two satellite
+    dates cite the research note they come from. "Pass" is matched only as "passes", since
+    "pass" alone also means passing a test.
+27. Done 26 December, from a reader-first review against Our World in Data, Global Fishing
+    Watch and Bellingcat (studied 17 December, see DESIGN.md):
+    - The front page opened with a question and a 70-word paragraph; the answer was three
+      screens down on a phone. It now shows the main finding, with its label and a link to
+      the evidence, right under the headline. Which page leads is `lead` in `site.json`.
+    - Long pages (the climate page has over 300 table rows) had no way to jump around. Each
+      finding page now lists its charts, tables and record sections under the finding.
+    - Stat tiles read "how many different column iso3"; they now say "how many different
+      values in column iso3", and the same for the other kinds of number.
+    - The browser check now fails a card whose summary runs into its label line, and an
+      "On this page" link that leads nowhere.
+    Still poor, not fixed here: charts have no headline that says what to see in them
+    (the Guardian pattern; titles name the measure, not the result); there is no picture
+    for shared links; maps are drawn only at build time, with no zoom.
+28. Done 26 December: every chart now has a "What to notice" line above it, as the
+    Guardian does, so a reader knows what the chart shows before reading it. Each line's
+    numbers must appear in the page's finding document, the same rule as the finding, and a
+    chart with no such line fails the strict build. Each line was also checked by hand
+    against the chart's own numbers. Two first drafts failed that check and were rewritten:
+    the war-deaths chart includes 2021 (0.1%), so "1 to 6% each year" now says 2022 to
+    2025; and the geolocation chart shows the current tool's results (28% to 71%), not the
+    earlier "a fifth to a half".
+29. Done 26 December: maps can be zoomed and moved. Buttons for zoom in, zoom out and the
+    whole map sit above each map, double-click zooms in at a point, and a zoomed map can be
+    dragged. On a phone the page still scrolls normally until the map is zoomed in, and
+    country borders stay thin at any zoom. The browser check clicks zoom in and whole map
+    on every map page.
