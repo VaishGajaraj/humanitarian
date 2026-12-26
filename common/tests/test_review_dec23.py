@@ -104,3 +104,16 @@ def test_a_refusal_is_not_retried(monkeypatch):
     with pytest.raises(urllib.error.HTTPError):
         http.fetch("https://example.org/x", sleep=lambda s: None)
     assert calls == [1]
+
+
+def test_load_countries_leaves_no_half_written_map_when_the_download_fails(tmp_path):
+    import pytest
+    from hcommon import regions
+
+    def broken(url):
+        raise OSError("connection dropped")
+
+    cache = tmp_path / "c.geojson"
+    with pytest.raises(OSError):
+        regions.load_countries(cache, fetch=broken)
+    assert not cache.exists() and not list(tmp_path.iterdir())

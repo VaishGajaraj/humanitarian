@@ -1146,3 +1146,13 @@ def test_default_transport_raises_the_network_error_itself_after_retries(monkeyp
     monkeypatch.setattr(catalogue.time, "sleep", lambda s: None)
     with pytest.raises(urllib.error.HTTPError):
         catalogue.default_transport("https://example.org", b"{}", retries=2)
+
+
+def test_boundaries_refuse_an_unknown_scale_before_downloading(tmp_path):
+    import pytest
+    from gapwatch import boundaries
+
+    calls = []
+    with pytest.raises(ValueError):
+        boundaries.load_countries(tmp_path / "c.json", fetch=calls.append, resolution="5m")
+    assert calls == []
