@@ -312,7 +312,7 @@ def rebuild_dossier(g: Graph, area: str, root: Path | None = None) -> dict:
         "analogue_cases": [{"id": c, "title": g.get("Case", c)["title"], "first_channel": g.get("Case", c)["first_channel"]} for c in analogues],
         "lessons": lessons(g, needs),
         "still_funded_fy2026": live_channels(root, area) if root else [],
-        "still_funded_note": "Programmatic channels (agency x US category x partner type) with at least one activity receiving money in FY2026 to about August; counts are activities, and an activity spanning categories counts in each, so do not add rows up. A missing row is not proof that nothing runs.",
+        "still_funded_note": "Programmatic channels (agency x US category x partner type) with at least one activity receiving money in FY2026, in entries that run to June 2026 at the latest; counts are activities, and an activity spanning categories counts in each, so do not add rows up. A missing row is not proof that nothing runs.",
         "claims": [_claim(g, c) for c in claim_ids],
         "open_questions": open_qs,
     }

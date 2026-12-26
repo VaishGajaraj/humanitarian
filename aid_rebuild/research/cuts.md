@@ -86,7 +86,7 @@ China's gains show up mainly as narrative and visibility, not documented large d
 | Niger | Aid paused 5 Aug 2023; coup designation 10 Oct 2023 (sec. 7008) | Not restored | Humanitarian, food and health aid continued | [a-ner-2023] likely |
 | Afghanistan | Aug 2021 (government-to-government aid ends); 2025 (near-total termination) | None | Only 3 education/survey programs remain | [a-afg-terminated] confirmed |
 
-**Pattern:** Every return started with a narrow, politically safe channel: humanitarian aid, migrants, health or counternarcotics. Each was tied to a diplomatic quid pro quo and run through NGOs or multilaterals before any government-to-government work.
+**Pattern:** The long absences here ended with a narrow, politically safe channel first: humanitarian aid, migrants, health or counternarcotics. Each was tied to a diplomatic quid pro quo and run through NGOs or multilaterals before any government-to-government work.
 
 ## 5. Data standards (candidate ontology axes)
 

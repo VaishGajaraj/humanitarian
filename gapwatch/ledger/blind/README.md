@@ -91,6 +91,18 @@ loss left the least to work with are elsewhere.
 ## Rerun
 
 ```bash
-gapwatch blind --watchlist <watchlist> --areas GUY,VEN --from-year 2022 --to-year 2024 \
-    --local gapwatch/local --out gapwatch/local/blind
+# the 19 countries in the list of the rest of the world
+gapwatch blind --watchlist gapwatch/data/world_watchlist.csv \
+    --areas AGO,AUS,BOL,BRA,BWA,DZA,EGY,GAB,GUY,KAZ,MNG,NAM,PRK,PRY,RUS,SUR,VEN,ZMB,ZWE \
+    --from-year 2022 --to-year 2024 --local gapwatch/local --out gapwatch/local/blind
+# the five on the crisis list
+gapwatch blind --watchlist gapwatch/data/watchlist.csv --areas COL,LBY,SDN,SSD,TCD \
+    --from-year 2022 --to-year 2024 --local gapwatch/local --out gapwatch/local/blind
 ```
+
+The exact command was not written down when the table was made on 16 December 2026; this
+page gave it with a blank for the list. The command above was worked out from the
+countries in the table. Run on 26 December 2026 for Guyana in 2023, it gave the same four
+rows, digit for digit. A count with separate code the same day gave 34% for Angola, 29%
+for Colombia, 45% for Venezuela and 63% for Guyana in their worst quarters. It uses only
+squares whose centre is inside the border, which is why small Guyana moves most.

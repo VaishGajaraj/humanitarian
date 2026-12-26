@@ -54,7 +54,8 @@ times in 10 if D had risen by 0.15, and about 6 times in 10 for a rise of 0.10
 lean on rain gauges, so the test also cannot see them getting worse together.
 
 Open rain-gauge days in central and northern Mali fell from about 165 a season to about 38,
-starting in the onset year, 2012. The fall along the Euphrates and Tigris came in 2006,
+starting in the onset year, 2012. Five of the area's six stations went silent. The rest of
+Mali's stations did not. The fall along the Euphrates and Tigris came in 2006,
 eight years before the Islamic State took hold, so it is not evidence about that group.
 
 See [results/tests.md](results/tests.md). Numbers for each area and season are in

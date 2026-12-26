@@ -96,10 +96,10 @@
  {
   "id": "case:myanmar-quake-2025",
   "area": "MMR",
-  "title": "Myanmar earthquake 2025: no US disaster team; China and others filled the visible gap",
+  "title": "Myanmar earthquake 2025: no full US disaster team; China, Russia and others sent rescuers",
   "removed": "2025-03",
   "outcome": "not_returned",
-  "first_channel": "None: $9M pledged, no team deployed",
+  "first_channel": "None: $9M pledged; three USAID staff went and got termination notices days later",
   "conditions": [
    "Disaster team staff had been cut",
    "China sent rescuers and pledged within days"
@@ -337,8 +337,8 @@
   "outcome": "not_returned",
   "first_channel": "None yet; the Red Crescent kept some disaster work going with the national disaster agency",
   "conditions": [
-   "Chinese lenders held two thirds of the Maldives' foreign government debt in 2024",
-   "The US had raised bilateral aid to $9.5M for FY2024"
+   "By the Maldives' own figures, Chinese lenders held about two thirds of $912M of government debt in 2024",
+   "Congress had directed $9.5M of bilateral aid for FY2024"
   ],
   "channels": [
    "mdv:usaid-programs"

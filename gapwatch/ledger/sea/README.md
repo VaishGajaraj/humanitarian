@@ -22,8 +22,9 @@ and quarter only.
 **Much of the South China Sea is outside free radar's regular view, and has been since
 before the 2022 satellite loss.** About half of its sea squares had fewer than three
 passes in a quarter in every period: 53% on average in 2019 to 2021, 52% in 2022 to 2024
-and 50% from 2025 Q3 to 2026 Q3. Around the Spratly Islands it was 79% in each of those
-periods, and around the Paracels 98% to 100%. [confirmed for this archive]
+and 50% from 2025 Q3 to 2026 Q3. Around the Spratly Islands it was 79%, 79% and 78% in those
+periods, and around the Paracels 98%, 100% and 99%. One quarter was lighter in both: the end of 2020
+(71% and 76%). [confirmed for this archive]
 
 **The North Sea, the control, was never dark in any quarter.** [confirmed for this archive]
 (A control is a comparison area expected to be well covered.)
@@ -63,7 +64,9 @@ and back to 6%. The water east of Taiwan was the darkest of the five: 61%, 70% a
 - **One archive.** NASA's copy (ASF, the Alaska Satellite Facility) cannot be reached from
   the machine this ran on. The two archives agreed in 1,115 of 1,116 crisis
   country-quarters on land (`../README.md`), but sea zones have not been compared. Labels
-  say "for this archive" for that reason.
+  say "for this archive" for that reason. One place in the Paracels has been checked in NASA's copy, in every
+  imaging mode: Antelope Reef got 5 passes in all from 2015 to 24 December 2026 (`../second_archive/places.csv`).
+  [confirmed for that one place]
 - **Coast squares count too.** A square is in a zone if it holds any sea, even when its
   centre is on land, and coasts are covered better. Counting only squares whose centre is at
   sea makes the zones a little darker: 54% to 57% of the South China Sea instead of 51% to

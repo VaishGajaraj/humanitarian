@@ -30,14 +30,18 @@ Marshall Islands got one pass, in early 2024, over about a third of the land. In
 quarter of 2026, after this ledger ends, the first few scenes near Tuvalu and the Cook
 Islands appeared, but each covered 2% of the land or less. (Checked 23 December 2026.)
 
-**US territories and Compact states went dark when Sentinel-1B failed.** [confirmed for this archive]
+**Guam, the Northern Mariana Islands, Micronesia and the Solomon Islands went dark when Sentinel-1B
+failed.** [confirmed for this archive] It was not every US territory or Compact state. American Samoa stayed at 27%.
+Palau went the other way: it got its first regular pictures in late 2022, while only one satellite was flying.
+And Guam was mostly dark before, with both satellites up: it had enough pictures in only 3 of the 12 quarters
+of 2019 to 2021. (Corrected 26 December 2026: this line said "US territories and Compact states went dark".)
 
 | Place | Group | 2019 to 2021 | 2022 to 2024 | 2025 Q3 to 2026 Q3 |
 |---|---|---|---|---|
 | Guam | US territory | 75% | 100% (no scene in 11 of 12 quarters) | 0% |
 | Micronesia | Compact state | 33% | 100% (no scene in any quarter) | 35% |
 | Northern Mariana Islands | US territory | 9% | 69% | 1% |
-| Palau | Compact state | 100% (no scene in 11 of 12 quarters) | 29% | 25% |
+| Palau | Compact state | 100% (no scene in 11 of 12 quarters) | 30% | 25% |
 | Solomon Islands | Pacific Islands Forum | 0% | 97% | 0% |
 | Kiribati | Pacific Islands Forum | 96% | 100% | 58% |
 
@@ -46,6 +50,11 @@ Islands appeared, but each covered 2% of the land or less. (Checked 23 December 
 the Philippines and New Zealand under 1%. Taiwan, Vietnam, Thailand and the rest of
 Southeast Asia stayed fully covered. All were back near 0% by 2025 Q3.
 [confirmed for this archive]
+
+**A small national share can hide a place that matters.** South Korea's 7% is an average. It was 31% at the
+end of 2023. And Japan's 1% hides Okinawa: Naha, its main city, got 5 passes in the three years 2022 to 2024, against 27
+in 2021 alone. Tokyo and Seoul kept regular coverage. [confirmed in two archives for Naha; Tokyo, Seoul and South Korea for
+this archive] (Added 26 December 2026.)
 
 ## The quarterly watch
 
@@ -69,9 +78,13 @@ was dark.
 
 ## What it does not show
 
-- **One archive.** NASA's copy (ASF, the Alaska Satellite Facility) cannot be reached from
-  the machine this ran on. On land the two agreed in 1,115 of 1,116 crisis
-  country-quarters, but these places were not compared.
+- **Mostly one archive.** NASA's copy (ASF, the Alaska Satellite Facility) cannot be reached from
+  the machine this ran on. GitHub's machines can reach it, and there single towns were checked in every imaging mode
+  (24 and 26 December 2026, `../second_archive/places.csv`). Majuro, Funafuti, Alofi and Avarua, the main towns of the Marshall
+  Islands, Tuvalu, Niue and the Cook Islands, got no pass at all from 2019 to 26 December 2026. Nauru was not checked. Palikir, in
+  Micronesia, went from 30, 30 and 33 passes a year to none in 2022, 2023 and 2024. Capitol Hill, in
+  the Northern Marianas, went from 29 in 2021 to 0, 0 and 1. Suva, in Fiji, is the control: 86 to 94 every year.
+  [confirmed in two archives for these towns] Guam has not been checked there.
 - **Not every radar.** NISAR (a NASA and Indian radar satellite, from mid-2026), Japan's
   and other national radars and commercial radar are not counted. Free camera pictures are
   not counted here (`../blind/` does that for the crisis list).

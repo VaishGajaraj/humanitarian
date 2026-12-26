@@ -15,10 +15,10 @@
   "notices": [
     {"kind": "corrected", "date": "2026-12-19", "from": "gapwatch/ledger/sea/README.md", "text": "This page said the waters around Guam and the Solomon Islands lost the most when Sentinel-1B failed. The Solomon Islands did (54% to 99%), but Guam's rise (73% to 90%) was smaller than the Korea Strait's, the Sea of Japan's and the East China Sea's."}
   ],
-  "checked": "2026-12-23",
+  "checked": "2026-12-26T22:45Z",
   "caveats": [
     "This counts where the satellite looked, not where ships were.",
-    "One archive only. NASA's copy could not be reached, and the two copies have not been compared at sea.",
+    "One archive only. The two copies have been compared at one reef only, where they agreed.",
     "Zones are rough boxes drawn for this study, not legal or claimed borders. Open ocean in the corners of a box pushes its share up.",
     "Not counted: Sentinel-1's open-ocean wave setting, NISAR, Japan's radar satellites and commercial radar.",
     "Results are by zone only. No locations are published."

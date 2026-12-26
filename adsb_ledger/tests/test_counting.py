@@ -167,3 +167,19 @@ def test_release_urls_does_not_read_a_network_fault_as_a_missing_part(monkeypatc
     faults["n"] = 99
     with pytest.raises(TimeoutError):
         day_cells.release_urls("2026.11.15")
+
+
+def test_day_record_fingerprints_each_day(tmp_path):
+    # Made-up counts, written for this test only.
+    import hashlib
+
+    from day_record import record
+    (tmp_path / "cells").mkdir()
+    text = "lat0,lon0,heard,unheard,aircraft,nic_n,nic_low\n1,2,5,3,2,10,1\n1,3,4,0,1,0,0\n"
+    (tmp_path / "cells/2024-01-15.csv").write_text(text)
+    (tmp_path / "cells/2024-01-15.json").write_text(json.dumps(
+        {"release": "r", "files": ["a", "b"], "trace_files": 7, "position_types": {"adsb_icao": 9}}))
+    row, = record(tmp_path)
+    assert (row["heard_slots"], row["unheard_slots"], row["squares"], row["archive_files"]) == (9, 3, 2, 2)
+    assert row["cells_sha256"] == hashlib.sha256(text.encode()).hexdigest()
+    assert row["gap_counts_sha256"] == "" and row["satellite_relayed_positions"] == 0

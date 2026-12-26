@@ -1,44 +1,41 @@
 {
-  "_about": "For each data file a page reads: the code that wrote it, the record of where its inputs came from, where the rebuild steps are written, and any gap in that chain. Pages show this as their evidence chain. Every path here must be a committed file. Mapped 26 Dec 2026 from the files' own READMEs and code.",
+  "_about": "For each data file a page reads: the code that wrote it, the record of where its inputs came from, where the rebuild steps are written, and any gap in that chain. Pages show this as their evidence chain. Every path here must be a committed file. Mapped 26 Dec 2026 from the files' own READMEs and code. The exact command, inputs, rerun and doubts for each file are in evidence/*.json, which every file here must also be in. In a rebuild step, \"starts\" is how the line it points to begins, so a check can tell when the line has moved.",
   "files": {
     "aid_rebuild/fa_ledger/obligations.csv": {
       "made_by": [
         "aid_rebuild/fa_ledger/measure.py"
       ],
-      "record": "aid_rebuild/fa_ledger/complete_provenance.json",
+      "record": "evidence/aid.json",
       "rebuild": {
         "doc": "aid_rebuild/ROADMAP.md",
-        "line": 100
+        "line": 100,
+        "starts": "(`python aid_rebuild/fa_ledger/build.py FILE --new"
       },
-      "gaps": [
-        "The record of the 3.7 GB activity file gives its checksum and row counts, but not the address it was downloaded from or the date."
-      ]
+      "gaps": []
     },
     "aid_rebuild/fa_ledger/large_items.csv": {
       "made_by": [
         "aid_rebuild/fa_ledger/extract_complete.py"
       ],
-      "record": "aid_rebuild/fa_ledger/complete_provenance.json",
+      "record": "evidence/aid.json",
       "rebuild": {
         "doc": "aid_rebuild/ROADMAP.md",
-        "line": 100
+        "line": 100,
+        "starts": "(`python aid_rebuild/fa_ledger/build.py FILE --new"
       },
-      "gaps": [
-        "The record of the 3.7 GB activity file gives its checksum and row counts, but not the address it was downloaded from or the date."
-      ]
+      "gaps": []
     },
     "aid_rebuild/fa_ledger/measured_channels.csv": {
       "made_by": [
         "aid_rebuild/fa_ledger/measure.py"
       ],
-      "record": "aid_rebuild/fa_ledger/complete_provenance.json",
+      "record": "evidence/aid.json",
       "rebuild": {
         "doc": "aid_rebuild/ROADMAP.md",
-        "line": 100
+        "line": 100,
+        "starts": "(`python aid_rebuild/fa_ledger/build.py FILE --new"
       },
-      "gaps": [
-        "The record of the 3.7 GB activity file gives its checksum and row counts, but not the address it was downloaded from or the date."
-      ]
+      "gaps": []
     },
     "climate_extremism/results/area_years.csv": {
       "made_by": [
@@ -47,11 +44,11 @@
       "record": "climate_extremism/results/provenance.json",
       "rebuild": {
         "doc": "climate_extremism/README.md",
-        "line": 133
+        "line": 134,
+        "starts": "pip install -e ../common -e \".[test]\""
       },
       "gaps": [
-        "The record counts the rainfall files and their bytes but has no checksum for each file.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
+        "The record counts the rainfall files and their bytes but has no checksum for each file."
       ]
     },
     "climate_extremism/results/tests.json": {
@@ -61,88 +58,83 @@
       "record": "climate_extremism/results/provenance.json",
       "rebuild": {
         "doc": "climate_extremism/README.md",
-        "line": 133
+        "line": 134,
+        "starts": "pip install -e ../common -e \".[test]\""
       },
       "gaps": [
-        "The record counts the rainfall files and their bytes but has no checksum for each file.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
+        "The record counts the rainfall files and their bytes but has no checksum for each file."
       ]
     },
     "gapwatch/ledger/conflict/finer_outlines/totals.csv": {
-      "made_by": [],
-      "record": "gapwatch/ledger/conflict/finer_outlines/meta.json",
+      "made_by": [
+        "gapwatch/scripts/finer_outlines.py"
+      ],
+      "record": "evidence/sudan-wars.json",
       "rebuild": {
         "doc": "gapwatch/ledger/conflict/README.md",
-        "line": 215
+        "line": 215,
+        "starts": "recounted with Natural Earth's most detailed outli"
       },
-      "gaps": [
-        "No code in the repository writes this table's columns, so the step that made it is not recorded.",
-        "Its record has no run date.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/conflict/sudan_by_quarter.csv": {
       "made_by": [
         "gapwatch/scripts/exposure_split.py"
       ],
-      "record": "gapwatch/ledger/conflict/meta.json",
+      "record": "evidence/sudan-wars.json",
       "rebuild": {
         "doc": "gapwatch/ledger/conflict/README.md",
-        "line": 141
+        "line": 141,
+        "starts": "The same kept verdicts, regrouped by each event's "
       },
-      "gaps": [
-        "The step that kept only Sudan's rows is not recorded.",
-        "The UCDP event file has a download date in the README but no checksum.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/latency/latency.csv": {
       "made_by": [
         "gapwatch/scripts/latency.py"
       ],
-      "record": "gapwatch/ledger/latency/tests.json",
+      "record": "evidence/sudan-wars.json",
       "rebuild": {
         "doc": "gapwatch/ledger/latency/README.md",
-        "line": 78
+        "line": 83,
+        "starts": "python gapwatch/scripts/latency.py --events local/"
       },
       "gaps": [
-        "The UCDP event file has no recorded download address, date or checksum."
+        "Not run again whole since it was made. The Sudan and Ukraine figures were counted again with separate code on 26 Dec 2026 and match (recount.csv)."
       ]
     },
     "gapwatch/ledger/latency/tests.json": {
       "made_by": [
         "gapwatch/scripts/latency.py"
       ],
-      "record": "gapwatch/ledger/latency/tests.json",
+      "record": "evidence/sudan-wars.json",
       "rebuild": {
         "doc": "gapwatch/ledger/latency/README.md",
-        "line": 78
+        "line": 83,
+        "starts": "python gapwatch/scripts/latency.py --events local/"
       },
       "gaps": [
-        "The UCDP event file has no recorded download address, date or checksum."
+        "Not run again whole since it was made. The Sudan and Ukraine figures were counted again with separate code on 26 Dec 2026 and match (recount.csv)."
       ]
     },
     "gapwatch/data/watchlist.csv": {
       "made_by": [],
       "by_hand": true,
-      "record": null,
+      "record": "evidence/shared.json",
       "rebuild": null,
-      "gaps": [
-        "Typed in from the INFORM Severity Index, June 2026 release. Its download address, date and checksum are not recorded, so it can't be checked against the source file."
-      ]
+      "gaps": []
     },
     "adsb_ledger/results/ledger.csv": {
       "made_by": [
         "adsb_ledger/scripts/aggregate.py"
       ],
-      "record": null,
+      "record": "adsb_ledger/results/days.csv",
       "rebuild": {
         "doc": "adsb_ledger/README.md",
-        "line": 212
+        "line": 224,
+        "starts": "python scripts/country_squares.py cache/squares.cs"
       },
-      "gaps": [
-        "Which adsb.lol daily release was read for each day is kept only in a local folder that is not committed."
-      ]
+      "gaps": []
     },
     "geolocate/results/rerun_17dec/all_clues.csv": {
       "made_by": [
@@ -151,22 +143,25 @@
       "record": "geolocate/results/rerun_17dec/RUN.md",
       "rebuild": {
         "doc": "geolocate/scripts/all_clues.py",
-        "line": 3
+        "line": 3,
+        "starts": "python scripts/all_clues.py --events /path/to/even"
       },
       "gaps": [
-        "The copy of the verified events list has no recorded commit, date or checksum."
+        "The copy of the events list read on 17 December was not kept. The list downloaded on 26 December gave the same rows for the three cities on this page."
       ]
     },
     "gapwatch/ledger/nisar/countries.csv": {
-      "made_by": [],
-      "record": null,
+      "made_by": [
+        "gapwatch/scripts/nisar_table.py"
+      ],
+      "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "gapwatch/ledger/nisar/README.md",
-        "line": 39
+        "line": 39,
+        "starts": "- `gapwatch ledger --archive asf-nisar --from-year"
       },
       "gaps": [
-        "The search is described, but the step that joined its results with the Sentinel-1 columns into this table is not recorded.",
-        "The searches themselves are not recorded in a file."
+        "One archive only, and it can't be reached from where this was checked. The table was rebuilt from GitHub's log of the first run, and is the same."
       ]
     },
     "gapwatch/ledger/indopacific/ledger.csv": {
@@ -176,11 +171,11 @@
       "record": "gapwatch/ledger/indopacific/provenance.json",
       "rebuild": {
         "doc": "gapwatch/ledger/indopacific/README.md",
-        "line": 87
+        "line": 100,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
       },
       "gaps": [
-        "It was run in three parts; how the parts were joined is not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
+        "It was run in three parts; how the parts were joined is not recorded. 13 places were counted again with separate code on 26 Dec 2026: 154 of 161 place-quarters were within 5 points."
       ]
     },
     "gapwatch/ledger/indopacific/spells.csv": {
@@ -190,72 +185,89 @@
       "record": "gapwatch/ledger/indopacific/provenance.json",
       "rebuild": {
         "doc": "gapwatch/ledger/indopacific/README.md",
-        "line": 87
+        "line": 100,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
       },
       "gaps": [
-        "It was run in three parts; how the parts were joined is not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
+        "It was run in three parts; how the parts were joined is not recorded. 13 places were counted again with separate code on 26 Dec 2026: 154 of 161 place-quarters were within 5 points."
       ]
     },
     "gapwatch/ledger/people/ghsl_global.csv": {
-      "made_by": [],
-      "record": null,
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
+      "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
-        "line": 86
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which turned the counts into this table, is not recorded in code.",
-        "The GHSL population files have no recorded download date or checksum."
+        "The last step, which laid out this table, was not saved as code.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_countries.csv": {
-      "made_by": [],
-      "record": null,
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
+      "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
-        "line": 86
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which turned the counts into this table, is not recorded in code.",
-        "The GHSL population files have no recorded download date or checksum."
+        "The last step, which laid out this table, was not saved as code.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_2025_quarters.csv": {
-      "made_by": [],
-      "record": null,
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
+      "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
-        "line": 86
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which turned the counts into this table, is not recorded in code, and the quarter-by-quarter input files are not described.",
-        "The GHSL population files have no recorded download date or checksum."
+        "The last step, which laid out this table, was not saved as code.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_2025_quarter_countries.csv": {
-      "made_by": [],
-      "record": null,
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
+      "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
-        "line": 86
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which turned the counts into this table, is not recorded in code, and the quarter-by-quarter input files are not described.",
-        "The GHSL population files have no recorded download date or checksum."
+        "The last step, which laid out this table, was not saved as code.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "planted_area/results/h2/result.json": {
       "made_by": [
         "planted_area/scripts/run_h2.py"
       ],
-      "record": null,
+      "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "planted_area/scripts/run_h2.py",
-        "line": 12
+        "line": 12,
+        "starts": "python planted_area/scripts/run_h2.py            #"
       },
       "gaps": [
-        "The result file has no run date, code version or list of the radar scenes it read; the run date is written only in the report."
+        "The list of radar scenes it read was not kept, and the radar step has not been run again. The comparison with the harvest figures was."
       ]
     },
     "planted_area/results/h2/RESULT.md": {
@@ -271,14 +283,14 @@
       "made_by": [
         "gapwatch/src/gapwatch/ledger.py"
       ],
-      "record": "gapwatch/ledger/blind/provenance.json",
+      "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "gapwatch/ledger/blind/README.md",
-        "line": 94
+        "line": 95,
+        "starts": "gapwatch blind --watchlist gapwatch/data/world_wat"
       },
       "gaps": [
-        "The written command covers two countries as an example; the exact command for all 24 is not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
+        "The exact command was written down later, from the countries in the table. Guyana's 2023 rows came out the same when it was run again; the worst quarters of three others were counted with separate code and are close."
       ]
     },
     "gapwatch/ledger/ledger.csv": {
@@ -288,12 +300,10 @@
       "record": "gapwatch/ledger/provenance.json",
       "rebuild": {
         "doc": "gapwatch/README.md",
-        "line": 73
+        "line": 73,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/watchlis"
       },
-      "gaps": [
-        "It was run in four parts; how the parts were joined is not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/spells.csv": {
       "made_by": [
@@ -302,12 +312,10 @@
       "record": "gapwatch/ledger/provenance.json",
       "rebuild": {
         "doc": "gapwatch/README.md",
-        "line": 73
+        "line": 73,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/watchlis"
       },
-      "gaps": [
-        "It was run in four parts; how the parts were joined is not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/world/global.csv": {
       "made_by": [
@@ -316,12 +324,10 @@
       "record": "gapwatch/ledger/world/provenance.json",
       "rebuild": {
         "doc": "gapwatch/scripts/global_share.py",
-        "line": 3
+        "line": 3,
+        "starts": "python scripts/global_share.py OUTLINES.geojson OU"
       },
-      "gaps": [
-        "The exact country-outline file and the order the ledgers were read in are not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/world/ledger.csv": {
       "made_by": [
@@ -330,12 +336,10 @@
       "record": "gapwatch/ledger/world/provenance.json",
       "rebuild": {
         "doc": ".github/workflows/gapwatch.yml",
-        "line": 164
+        "line": 164,
+        "starts": "gapwatch ledger --archive \"$archive\" --watchlist g"
       },
-      "gaps": [
-        "Russia, the United States and Fiji were run separately afterwards; how they were joined in is not recorded.",
-        "Country outlines are read from Natural Earth's latest version, which is not pinned to a release or checksum."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/sea/ledger.csv": {
       "made_by": [
@@ -345,7 +349,8 @@
       "record": "gapwatch/ledger/sea/provenance.json",
       "rebuild": {
         "doc": "gapwatch/ledger/sea/README.md",
-        "line": 92
+        "line": 95,
+        "starts": "python gapwatch/scripts/sea_ledger.py --zones gapw"
       },
       "gaps": []
     },
@@ -357,30 +362,32 @@
       "record": "gapwatch/ledger/sea/provenance.json",
       "rebuild": {
         "doc": "gapwatch/ledger/sea/README.md",
-        "line": 92
+        "line": 95,
+        "starts": "python gapwatch/scripts/sea_ledger.py --zones gapw"
       },
       "gaps": []
     },
     "sudan_radar/data/sources.csv": {
       "made_by": [],
       "by_hand": true,
-      "record": "sudan_radar/data/sources.csv",
+      "record": "evidence/field-tests.json",
       "rebuild": null,
       "gaps": [
-        "Typed in by hand. Each row gives its source's address and publication date, but not the date it was read or a checksum."
+        "Typed in by hand. The two reports the page uses were opened again on 26 Dec 2026, one of them only through the publisher's own list; the other two rows were not."
       ]
     },
     "sudan_radar/results/fire/totals.csv": {
       "made_by": [
         "sudan_radar/scripts/fire_check.py"
       ],
-      "record": null,
+      "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "sudan_radar/docs/fire_flags.md",
-        "line": 205
+        "line": 206,
+        "starts": "Rerun: `python3 sudan_radar/scripts/build_aois.py`"
       },
       "gaps": [
-        "Which NOAA fire files were read is not recorded; the only date is a comment in the code."
+        "No list of the single fire files was kept. The rule that picks them is in the code, and a second count with separate code gave the same 18 numbers. The village outlines are private, so a reader has to rebuild them from Yale's reports."
       ]
     }
   }

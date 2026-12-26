@@ -49,7 +49,7 @@
  {
   "id": "vnm:terminated-2025",
   "channel": "vnm:usaid-bilateral",
-  "kind": "terminated",
+  "kind": "reduced",
   "when": "2025-03",
   "actor": "United States",
   "amount_usd": 64000000,
@@ -198,13 +198,14 @@
  {
   "id": "mmr:terminated-2025",
   "channel": "mmr:usaid-bilateral",
-  "kind": "terminated",
+  "kind": "reduced",
   "when": "2025-03",
   "actor": "United States",
   "amount_usd": 52000000,
-  "note": "CGD estimate, about 34% of the program.",
+  "note": "CGD estimate in March 2025: about 34% of the program. In November 2026 Lowy said almost all US projects in Myanmar had ended.",
   "evidence": [
-   "a-cgd-mmr"
+   "a-cgd-mmr",
+   "d-020"
   ]
  },
  {
@@ -214,7 +215,7 @@
   "when": "2025-04",
   "actor": "United States",
   "amount_usd": 9000000,
-  "note": "US pledged $2M then $7M more; no disaster team was on the ground about ten days after the quake.",
+  "note": "US pledged $2M then $7M more. Three USAID staff went and got termination notices days later; no full disaster team (DART) was there about ten days after the quake.",
   "evidence": [
    "a-mmr-quake-us",
    "c-046"
@@ -247,7 +248,7 @@
  {
   "id": "bgd:terminated-2025",
   "channel": "bgd:usaid-bilateral",
-  "kind": "terminated",
+  "kind": "reduced",
   "when": "2025-03",
   "actor": "United States",
   "amount_usd": 229000000,

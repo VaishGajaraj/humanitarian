@@ -47,6 +47,19 @@ flip at telling planted from unplanted pixels).
 `python -m pytest planted_area` checks the code. Its invented seasons live in
 `tests/fixtures/` and never feed a result.
 
+What the files in `results/h2/` came from (written down on 26 December 2026; it was not
+recorded at the time):
+
+- `result.json`: the scored run of `python planted_area/scripts/run_h2.py`, 16 December 2026.
+- `control_exploratory.json`: the same command run again that day, after the comparison
+  land was added to the script. The script always writes `result.json`, so this copy was
+  renamed by hand. A new run would overwrite `result.json`: move it aside first.
+- the ranges in `RESULT.md`: `python planted_area/scripts/did_noise.py`, which needs the
+  private squares left in `local/` by the run before it.
+
+Anyone can repeat this: the radar, the land map and FAO's reports are all public, and the
+squares are drawn with a fixed random seed.
+
 What was rechecked against the sources, and how, is in [`VALIDATION.md`](VALIDATION.md).
 
 ## Safety
