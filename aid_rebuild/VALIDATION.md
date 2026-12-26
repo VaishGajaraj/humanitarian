@@ -167,6 +167,13 @@ joint statement on the $500M).
 - j-001 to j-003 added and reopened: all three matched. CRS's "at least 11 agencies" figure
   is CRS citing local media; j-001's note says so.
 
+## Round 16 (25 December 2026, scheduled run): Malaysia
+
+- k-001 to k-004 added and reopened: all four matched. The UNHCR figures come from tables; the
+  2025 table lists "USA for UNHCR" (a US charity) apart from the US government, and only the
+  government row is used. k-004 (Free Malaysia Today) has no byline or date on the page and is
+  marked likely.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

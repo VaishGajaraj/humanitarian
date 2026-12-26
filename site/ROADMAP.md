@@ -143,7 +143,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 - **What the checks missed.** Staleness was judged by day, so documents rewritten 17 minutes
   after a page was checked passed as read: five pages. Numbers in a finding's scope and a
   chart's legend were not checked. All fixed, each with a test.
-- **Still weak.** A number in the text only has to appear somewhere in a cited document.
+- **Still weak.** A number in the text only has to appear somewhere in a cited document. (Narrowed 24 December, item 20: a finding's own numbers must be in the document it is from.)
   (Fixed 24 December, item 18: editing a view no longer clears its stale mark.)
 17. Done 24 December: a Corrections page lists every dated correction and retirement on the
     site, newest first, with a link to each page, and the top menu links to it. It lists
@@ -156,8 +156,19 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 19. Done 24 December: `checked` can also be a UTC time (`2026-12-24T21:19Z`), so a page
     re-read twice in one day can say so. Item 18 had made that impossible: a day can't move
     forward twice in a day. A time in the future is refused, since it would hide changes.
+20. Done 24 December: a finding's numbers (its text, short line and scope) must now appear in
+    the one document the finding names as its source, not just in any document the page
+    cites. Only the climate page failed: it said disagreement "fell in 2" of 5 areas, which
+    is true from the table but not written in the results file. That clause was cut; the
+    page still says it rose in 3 of 5. Caveats and captions keep the wider rule.
 22. Done 25 December: the US aid page has a table of each kind of aid in each country, with
     its status (running, cut back or stopped), from `aid_rebuild/fa_ledger/measured_channels.csv`.
     The caption gives the rule from `measure.py`, which the page now cites. MCC's channels
     are left out of the table because they are measured on money paid out, not promised.
     Every row's status was checked against its own two figures; none disagreed.
+23. Done 26 December: a source change counts from when it reached the branch, not from when
+    it was first written. The US aid research's Malaysia change was written on 24 December
+    and merged on 26 December, after the US aid page was last read, but carried its older
+    date, so a timed check would have missed it. The site now dates each source change by
+    the commit that brought it in. The US aid page was re-read (only the research's claim
+    counts changed, which the page does not use).

@@ -1231,5 +1231,29 @@
   "evidence": [
    "j-003"
   ]
+ },
+ {
+  "id": "mys:acts-grant-ended-2025",
+  "channel": "mys:refugee-aid",
+  "kind": "terminated",
+  "when": "2025-01",
+  "actor": "US government",
+  "note": "A Call to Serve lost about RM2M a year; a refugee clinic cut its days from five to three.",
+  "evidence": [
+   "k-004"
+  ]
+ },
+ {
+  "id": "mys:unhcr-cut-2025",
+  "channel": "mys:refugee-aid",
+  "kind": "reduced",
+  "when": "2025",
+  "actor": "US government",
+  "note": "US money to UNHCR in Malaysia was $628,588 in 2025 against $1,760,762 in 2023; UNHCR says child protection and gender-based violence work were disrupted.",
+  "evidence": [
+   "k-001",
+   "k-002",
+   "k-003"
+  ]
  }
 ]

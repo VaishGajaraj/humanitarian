@@ -165,7 +165,9 @@ def stale_docs(view: dict, docs: list[str]) -> list[dict]:
         committed = ""
     out = []
     for rel in docs:
-        line = git("log", "-1", "--format=%ct|%cs|%H", "--", rel)
+        # When the change reached this branch: a commit made on another branch days earlier
+        # and merged in now counts from the merge, or a page read before the merge would pass.
+        line = git("log", "-1", "--first-parent", "--format=%ct|%cs|%H", "--", rel)
         if not line:
             continue
         ts, day, commit = line.split("|")
@@ -1028,10 +1030,21 @@ def numbers_in(text: str) -> set[str]:
     return {m.replace(",", "") for m in NUMBER.findall(text)}
 
 
-def check_prose(view: dict, docs_text: str) -> None:
-    """Every number written in a view's prose must appear in a document the view cites."""
+def check_prose(view: dict, docs_text: str, finding_text: str | None = None) -> None:
+    """Every number written in a view's prose must appear in a document the view cites. The
+    finding's own numbers (its text, short line and scope) must appear in the one document
+    it says it is from, so a headline figure can't lean on a number that only turns up in
+    a method note."""
 
     corpus = numbers_in(docs_text)
+    if finding_text is not None:
+        own = numbers_in(finding_text)
+        for key in ("text", "short", "scope"):
+            for number in numbers_in(view["finding"].get(key, "")):
+                short = number.rstrip("0").rstrip(".") if "." in number else number
+                if number not in own and short not in own:
+                    raise ViewError(f"view {view['id']}: the number {number} in the finding's {key} is not in"
+                                    f" {view['finding']['from']}, the document the finding is from")
     fields = [view["title"], view.get("question", ""), view["finding"]["text"], view["finding"].get("short", ""),
               view["finding"].get("scope", ""), view.get("waiting_for", ""), *view.get("caveats", [])]
     fields += [" ".join(str(c.get(k, "")) for k in ("title", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
@@ -1226,7 +1239,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         if not (ROOT / rel).exists():
             raise ViewError(f"view {vid}: cites {rel}, which does not exist")
         docs_text += (ROOT / rel).read_text(encoding="utf-8") + "\n"
-    check_prose(view, docs_text)
+    check_prose(view, docs_text, (ROOT / view["finding"]["from"]).read_text(encoding="utf-8"))
 
     datasets: dict[str, Dataset] = {}
     missing: list[str] = []

@@ -379,3 +379,9 @@ def test_maldives_brief_cites_the_crs_record(g):
     timeline = text.split("## Timeline")[1].split("\n## ")[0]
     assert timeline.index("2024 (month not known)") < timeline.index("2025-01-27")
     assert "- j-001: Maldives: Background and Issues Facing Congress" in text
+
+
+def test_a_cut_that_is_not_a_stop_reads_as_cut_back(g):
+    timeline = aidbrief.brief(g, "MYS", ROOT).split("## Timeline")[1].split("\n## ")[0]
+    line = next(l for l in timeline.splitlines() if "UNHCR in Malaysia was" in l)
+    assert ": cut back (US government)." in line and "removed" not in line
