@@ -907,7 +907,8 @@ class WorldMap:
                        f' step="1" aria-label="Quarter shown on the map"></label>'
                        f'<button type="button" class="play" aria-pressed="false">Play</button></div>')
         missing = sorted(set(self.paths) - set().union(*[set(v) for v in by_period.values()]))
-        note = (f'<p class="note">Hatched: no number here ({len(missing)} map outlines). '
+        note = (f'<p class="note">Use + and − to zoom, or double-click a place; drag to move a zoomed map. '
+                f'Hatched: no number here ({len(missing)} map outlines). '
                 'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
         out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
                f'{control}' + scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'</div>{note}'
