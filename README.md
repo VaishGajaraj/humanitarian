@@ -42,6 +42,7 @@ The parts that keep it honest:
 - [`ontology/`](ontology/): a database linking every finding to its sources, checks and corrections. A finding cannot go into a post without a current check.
 - [`common/`](common/): code shared by all the projects. [`tools/`](tools/): checks that run on every change, and a monthly rerun of the main tables from the live archives.
 - [`research/`](research/): reading notes, and searches for whether someone had already done the work.
+- [`funding/`](funding/): what grant programs ask for, and how well this project fits them.
 - [`studio/`](studio/) and [`posts/`](posts/drafts/): draft posts and videos. Nothing is published from here automatically. The plan for them is in [`EDITORIAL.md`](EDITORIAL.md).
 
 No exact location of a person, village, camp or building is published here.
