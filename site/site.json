@@ -5,6 +5,12 @@
   "headline": "Where could the free satellites see?",
   "intro": "Reporters and aid workers use free satellite pictures and public flight tracking to check what happens in wars and disasters. These pages show where those free tools were watching and where they were not, country by country, every three months. Some pages also test the tools against attacks that other groups have already confirmed. Every number comes from a file in this project, with its source and the date it last changed.",
   "lead": "radar-world",
+  "uses": [
+    "See which countries free satellites could and could not see, three months at a time.",
+    "Download every table, and the files behind it.",
+    "Follow each number back to its file and, where it is recorded, the code that made it and the original source.",
+    "Read every correction, with the date it was made."
+  ],
   "footer": "Free data and open code. Every finding says how sure we are: confirmed, likely or unverified. Failed tests are shown too.",
   "groups": [
     "Satellite coverage",

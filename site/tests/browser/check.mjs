@@ -86,6 +86,14 @@ for (const mode of modes) {
       const after = await width();
       if (!(zoomed < before * 0.6)) errors.push(`map did not zoom in (${before} to ${zoomed})`);
       if (Math.abs(after - before) > 0.5) errors.push(`map did not return to the whole map (${after})`);
+      const pick = await page.$('.zoom-control select');
+      if (!pick) errors.push("map has no region list");
+      else {
+        await page.selectOption('.zoom-control select', { index: 1 });
+        const region = await width();
+        if (!(region < before * 0.8)) errors.push(`region list did not zoom the map (${region})`);
+        await page.click('.zoom-control button[aria-label="Show the whole map"]');
+      }
     }
 
     if (mode.name === "desktop-light") {

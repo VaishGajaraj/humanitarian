@@ -827,6 +827,7 @@ class WorldMap:
     def __init__(self, cache: Path, enabled: bool = True) -> None:
         self.paths: dict[str, str] = {}
         self.names: dict[str, str] = {}
+        self.boxes: dict[str, tuple] = {}  # code -> (x0, y0, x1, y1, Natural Earth's UN subregion)
         self.error = ""
         self.top, self.bottom = 400.0, 0.0  # vertical extent of the land drawn, to crop the frame
         if not enabled:
@@ -870,6 +871,35 @@ class WorldMap:
                         d.append("M" + "L".join(f"{x:g},{y:g}" for x, y in pts) + "Z")
             self.paths[code] = "".join(d)
             self.names[code] = props.get("NAME", code)
+            xs = [float(v) for part in d for v in re.findall(r"[ML](-?[\d.]+),", part)]
+            ys = [float(v) for part in d for v in re.findall(r",(-?[\d.]+)", part)]
+            if xs:
+                self.boxes[code] = (min(xs), min(ys), max(xs), max(ys), props.get("SUBREGION", ""))
+
+    # Natural Earth's UN subregions, grouped; the US and its allies' Asia-Pacific first
+    REGIONS = {"East and Southeast Asia": ("Eastern Asia", "South-Eastern Asia"),
+               "Australia and the Pacific islands": ("Melanesia", "Australia and New Zealand"),
+               "South and Central Asia": ("Southern Asia", "Central Asia"),
+               "North and West Africa": ("Northern Africa", "Western Africa"),
+               "Central and East Africa": ("Middle Africa", "Eastern Africa"),
+               "South America": ("South America",),
+               "Central America and the Caribbean": ("Central America", "Caribbean")}
+
+    def regions(self, width: float) -> dict[str, list[float]]:
+        """A box around each region, for the map's region buttons. A country wider than two
+        fifths of the map (Russia, or one that crosses the date line) would stretch its
+        region's box across the world, so it is left out of the box, not off the map."""
+
+        out = {}
+        for label, members in self.REGIONS.items():
+            boxes = [b for b in self.boxes.values() if b[4] in members and b[2] - b[0] < width * 0.4]
+            if not boxes:
+                continue
+            x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+            x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+            pad = 0.04 * max(x1 - x0, y1 - y0)
+            out[label] = [round(x0 - pad, 1), round(y0 - pad, 1), round(x1 - x0 + 2 * pad, 1), round(y1 - y0 + 2 * pad, 1)]
+        return out
 
     def render(self, chart: dict, data: Dataset, names: Names) -> tuple[str, list[str], list[list]]:
         iso_col, period_col, val_col = chart["iso3"], chart["period"], chart["value"]
@@ -899,7 +929,8 @@ class WorldMap:
             parts.append(f'<path class="country {cls}" data-iso="{esc(code)}" data-name="{esc(name)}" d="{d}"'
                          f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></path>')
         parts.append("</svg>")
-        payload = {"periods": periods, "format": kind, "values": by_period, "default": default}
+        payload = {"periods": periods, "format": kind, "values": by_period, "default": default,
+                   "regions": self.regions(866)}
         control = ""
         if len(periods) > 1:
             control = (f'<div class="period-control"><label>Quarter <output>{esc(default)}</output>'
@@ -1585,11 +1616,17 @@ def index_page(built: list[BuiltView], config: dict) -> str:
 <p class="lead-meta">{badge(lv["finding"]["label"])} <span>Data as of {esc(human_date(lead.as_of))}</span>
 <a href="views/{esc(lv["id"])}.html">See the evidence</a></p>
 </div>"""
+    newest = max((b.as_of for b in built if b.as_of != "uncommitted"), default="")
+    uses = "".join(f"<li>{esc(u)}</li>" for u in config.get("uses", []))
+    uses_html = (f'<div class="uses"><p class="kicker">What you can do here</p><ul>{uses}</ul>'
+                 + (f'<p class="note">Newest data on this site: {esc(human_date(newest))}.</p>' if newest else "")
+                 + "</div>") if uses else ""
     body = f"""
 <section class="intro">
 <h1>{esc(config["headline"])}</h1>
 {lead_html}
 <p class="lede">{esc(config["intro"])}</p>
+{uses_html}
 <p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
 <a href="how-to-read.html">What the labels mean</a></p>
 </section>

@@ -284,3 +284,8 @@ a.term:hover, a.term:focus-visible { color: var(--link, inherit); text-decoratio
 .zoom-control button:disabled { opacity: 0.45; cursor: default; }
 svg.map .country { vector-effect: non-scaling-stroke; }
 svg.map.zoomed { cursor: grab; touch-action: none; }
+.zoom-control { flex-wrap: wrap; }
+.zoom-control select { min-height: 2.75rem; font: inherit; padding: 0 0.5rem; border: 1px solid var(--axis); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.uses { margin: 0 0 1rem; }
+.uses ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+.uses li { margin: 0.15rem 0; }

@@ -171,6 +171,27 @@
     zin.addEventListener("click", function () { zoom(0.5); });
     zout.addEventListener("click", function () { zoom(2); });
     reset.addEventListener("click", function () { vb = base.slice(); apply(); });
+    // a list of regions, from boxes the builder worked out from the country outlines
+    var regions = {};
+    try { regions = JSON.parse(svg.closest(".map-wrap").getAttribute("data-map")).regions || {}; } catch (err) {}
+    if (Object.keys(regions).length) {
+      var pick = document.createElement("select");
+      pick.setAttribute("aria-label", "Zoom to a region");
+      pick.innerHTML = '<option value="">Zoom to a region</option>';
+      Object.keys(regions).forEach(function (name) {
+        var o = document.createElement("option"); o.value = name; o.textContent = name; pick.appendChild(o);
+      });
+      bar.appendChild(pick);
+      pick.addEventListener("change", function () {
+        var r = regions[pick.value];
+        if (!r) { vb = base.slice(); apply(); return; }
+        var aspect = base[2] / base[3];
+        var w = Math.max(r[2], r[3] * aspect);
+        vb = [r[0] + r[2] / 2 - w / 2, r[1] + r[3] / 2 - w / aspect / 2, w, w / aspect];
+        apply();
+      });
+      reset.addEventListener("click", function () { pick.value = ""; });
+    }
     svg.addEventListener("dblclick", function (e) { var p = toMap(e); zoom(0.5, p[0], p[1]); e.preventDefault(); });
     var drag = null;
     svg.addEventListener("pointerdown", function (e) {
