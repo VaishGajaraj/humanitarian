@@ -570,7 +570,7 @@ def test_evidence_entries_must_point_to_real_files(repo, monkeypatch):
 def test_a_stat_tile_says_where_its_number_is(repo):
     v = view(stats=[{"label": "Share", "dataset": "d", "col": "share", "agg": "max", "format": "pct"}])
     tile = make(v).html.split('class="stat-source"', 1)[1].split("</p>", 1)[0]
-    assert "<code>a.csv</code>" in tile and "the largest column <code>share</code>" in tile
+    assert "<code>a.csv</code>" in tile and "the largest value in column <code>share</code>" in tile
 
 
 def test_the_real_evidence_registry_points_to_committed_files():
@@ -680,3 +680,10 @@ def test_every_site_term_with_a_source_points_to_a_committed_file():
         assert t["means"].strip()
         if t.get("from"):
             assert (build.ROOT / t["from"]).exists(), t["from"]
+
+
+def test_a_long_page_lists_its_charts_and_record_sections(repo):
+    html = make(view()).html
+    nav = html.split('class="on-page"', 1)[1].split("</nav>", 1)[0]
+    assert 'href="#v-table-1-fig">Rows<' in nav
+    assert 'href="#evidence-h"' in nav and 'href="#cite-h"' in nav

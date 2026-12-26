@@ -52,6 +52,22 @@ for (const mode of modes) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 1) errors.push(`page is ${overflow}px wider than the screen`);
 
+    // text must not run into other text: a card's summary stays above its label line,
+    // and every "On this page" link leads to something on the page
+    const layout = await page.evaluate(() => {
+      const out = [];
+      for (const card of document.querySelectorAll(".card")) {
+        const f = card.querySelector(".card-finding"), m = card.querySelector(".card-meta");
+        if (f && m && f.getBoundingClientRect().bottom > m.getBoundingClientRect().top + 1)
+          out.push("card text runs into its label: " + card.querySelector("h3").textContent.slice(0, 50));
+      }
+      for (const a of document.querySelectorAll(".on-page a"))
+        if (!document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))))
+          out.push("on-this-page link leads nowhere: " + a.getAttribute("href"));
+      return out;
+    });
+    errors.push(...layout);
+
     if (mode.name === "desktop-light") {
       // a sort button must reorder its column
       const sorted = await page.evaluate(() => {
