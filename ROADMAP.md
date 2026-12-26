@@ -61,8 +61,9 @@ Where it and the older lists below differ, this ranking wins.
    `hcommon.regions`; gapwatch now uses the shared one. A map download that breaks off
    halfway no longer leaves a broken file behind. Next: the radar downloaders in
    `sudan_radar`, which would make `hcommon` a required install there (a choice for
-   Vaish), and the flight study's map script, whose country areas should be checked
-   before it changes.
+   Vaish). The flight study's map script (`adsb_ledger/scripts/country_squares.py`) now
+   uses the same loader; its output was checked against the old copy on the same map
+   file and is identical, line for line (27,630 rows).
 10. to 14. **Park or retire**: climate's question of cause (keep a rain-gauge ledger;
     Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
