@@ -739,3 +739,15 @@ def test_a_page_links_each_of_its_claims_to_its_evidence_record():
     html = build.render_claims("radar-crisis", "https://github.com/o/r", "c" * 40)
     assert html.count("/evidence/README.md#") == len(claims)
     assert "one method only" in html or "checked a second way" in html
+
+
+def test_a_finding_waiting_for_a_recheck_says_so_beside_its_label(repo):
+    waiting = dict(CONFIG, recheck={"v": "its wording changed after it was last checked"})
+    html = build.build_view(view(), build.Names(), build.WorldMap(Path("/nonexistent"), enabled=False), waiting).html
+    assert "Recheck pending:</strong> its wording changed after it was last checked." in html
+    assert "Recheck pending" not in make(view()).html
+
+
+def test_every_unready_finding_gets_a_plain_reason():
+    for fid, why in build.recheck_pending({}).items():
+        assert why and "_" not in why, fid
