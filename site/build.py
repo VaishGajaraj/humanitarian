@@ -1308,6 +1308,34 @@ def evidence_for(rel: str) -> dict:
     return entry
 
 
+EVIDENCE_STATES = {"holds": "Holds", "corrected": "Corrected", "weak": "Weak: read the doubts",
+                   "failed-test": "A test that failed, reported as failed", "withdrawn": "Withdrawn"}
+
+
+def evidence_claims(vid: str) -> list[dict]:
+    """The records in evidence/*.json that name this page: each claim, how it stands, and
+    whether a second method checked it. The page links each one to evidence/README.md."""
+
+    out = []
+    for path in sorted((ROOT / "evidence").glob("*.json")):
+        for c in json.loads(path.read_text(encoding="utf-8")).get("claims", []):
+            if vid in (c.get("pages") or []) and c.get("verdict") != "withdrawn":
+                out.append(c)
+    return out
+
+
+def render_claims(vid: str, repo: str, commit: str) -> str:
+    items = []
+    for c in evidence_claims(vid):
+        slug = re.sub(r"[^\w\- ]", "", c["claim"].lower()).replace(" ", "-")  # as tools/evidence.py writes it
+        second = "checked a second way" if c["second_check"]["independent"] else "one method only"
+        items.append(f'<li><a href="{repo}/blob/{commit}/evidence/README.md#{esc(slug)}">{esc(c["claim"])}</a> '
+                     f'<span class="claim-state">{esc(EVIDENCE_STATES.get(c["verdict"], c["verdict"]))}; {second}.</span></li>')
+    if not items:
+        return '<p class="note">No claim on this page has a record in the evidence folder yet.</p>'
+    return f'<ul class="claims">{"".join(items)}</ul>'
+
+
 def pinned(repo: str, rel: str, line: int | None = None) -> str:
     """A link to a file as it stands at the commit that last changed it."""
     st = stamp(rel)
@@ -1542,6 +1570,10 @@ Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{rep
 </section>
 <section class="evidence" aria-labelledby="evidence-h">
 <h2 id="evidence-h">Evidence chain</h2>
+<h3>The claims on this page, and their records</h3>
+<p class="note">Each record runs from the sentence to the original source, with its web address and the day it was read.</p>
+{render_claims(vid, repo, config["commit"])}
+<h3>The files this page reads</h3>
 <p class="note">For each file this page reads: the code that wrote it, the record of where its inputs came from,
 and where the steps to rebuild it are written. Links open each file as it was at the commit shown. {gap_note}</p>
 <ul class="chain">{evidence}</ul>
