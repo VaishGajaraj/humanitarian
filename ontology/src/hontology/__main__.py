@@ -21,6 +21,9 @@ The public toolkit (only findings that pass the gate; country and quarter level)
   findings                        checked findings with their sources and checks
   coverage COUNTRY [PERIOD]       was free radar watching there? e.g. `coverage SDN 2024Q1`
   countries                       the crisis countries the coverage ledger covers
+  spells [COUNTRY]                runs of quarters free radar was dark, longest first
+  dark PERIOD                     every country free radar was dark over that quarter
+  changes [SINCE]                 each quarter a country went dark or came back
   export OUT [--outlines FILE]    write findings.json, coverage.csv/json, coverage/<ISO3>.json
                                   (and coverage.geojson from Natural Earth outlines if given)
 """
@@ -83,12 +86,18 @@ def run(cmd, rest, store, root, role) -> int:
         show(store.diff(rest[0]))
     elif cmd == "merge":
         print(f"merged {store.merge(rest[0], role or 'reviewer')} action(s)")
-    elif cmd in ("findings", "coverage", "countries", "export"):
+    elif cmd in ("findings", "coverage", "countries", "export", "spells", "dark", "changes"):
         kit = Toolkit(root)
         if cmd == "findings":
             show(kit.findings())
         elif cmd == "countries":
             show(kit.countries())
+        elif cmd == "spells":
+            show(kit.spells(" ".join(rest) or None))
+        elif cmd == "dark":
+            show(kit.dark(" ".join(rest)))
+        elif cmd == "changes":
+            show(kit.changes(" ".join(rest) or None))
         elif cmd == "coverage":
             show(kit.coverage(rest[0], " ".join(rest[1:]) or None))
         else:

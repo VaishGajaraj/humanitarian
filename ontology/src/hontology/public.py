@@ -25,6 +25,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from hcommon.runs import consecutive_runs, quarter_index
+
 from .queries import claim_context, readiness
 from .store import Store
 
@@ -164,6 +166,65 @@ class Toolkit:
                            f"{rows[0]['period']} to {rows[-1]['period']}")
         return {"answer": self.sentence(hit), **hit, **self.provenance()}
 
+    # ------------------------------------------------------------ gaps over time
+    def _rows_for(self, country: str | None) -> list[dict]:
+        rows = self.coverage_rows()
+        if country is None:
+            return rows
+        want = country.strip().upper()
+        hit = [r for r in rows if r["iso3"] == want or r["name"].upper() == want]
+        if not hit:
+            raise KeyError(f"{country!r} is not in the crisis ledger (or is on the leave-out list)")
+        return hit
+
+    def spells(self, country: str | None = None) -> list[dict]:
+        """Runs of quarters in which free Sentinel-1 radar was dark over a country (the
+        ledger's rule), longest first. ``ongoing`` is true when the run reaches the
+        ledger's last quarter, so it may not have ended."""
+        rows = self._rows_for(country)
+        last: dict[str, int] = {}
+        for r in rows:  # each country's own last quarter: the ledgers need not end together
+            last[r["iso3"]] = max(last.get(r["iso3"], 0), quarter_index(r["period"]))
+        runs = consecutive_runs(rows, group=lambda r: r["iso3"], index=lambda r: quarter_index(r["period"]),
+                                holds=lambda r: r["sentinel1_dark"])
+        out = [{"iso3": run[0]["iso3"], "name": run[0]["name"], "from": run[0]["period"], "to": run[-1]["period"],
+                "quarters": len(run), "worst_share": max(r["sentinel1_share_under_3_passes"] for r in run),
+                "ongoing": quarter_index(run[-1]["period"]) == last[run[0]["iso3"]]} for run in runs]
+        return sorted(out, key=lambda s: (-s["quarters"], -s["worst_share"], s["iso3"]))
+
+    def dark(self, period: str) -> list[dict]:
+        """Every country free radar was dark over in one quarter, darkest first."""
+        p = parse_period(period)
+        rows = [r for r in self.coverage_rows() if r["period"] == p]
+        if not rows:
+            raise KeyError(f"no ledger rows for {p}")
+        return sorted(({k: r[k] for k in ("iso3", "name", "period", "sentinel1_share_under_3_passes")}
+                       for r in rows if r["sentinel1_dark"]),
+                      key=lambda r: (-r["sentinel1_share_under_3_passes"], r["iso3"]))
+
+    def changes(self, since: str | None = None) -> list[dict]:
+        """Each quarter a country went dark or came back, compared with the quarter before.
+        This is what an alert would say; ``since`` keeps only changes from that quarter on."""
+        floor = quarter_index(parse_period(since)) if since else None
+        by: dict[str, list[dict]] = {}
+        for r in self.coverage_rows():
+            by.setdefault(r["iso3"], []).append(r)
+        out = []
+        for rows in by.values():
+            rows.sort(key=lambda r: quarter_index(r["period"]))
+            for before, now in zip(rows, rows[1:]):
+                if quarter_index(now["period"]) != quarter_index(before["period"]) + 1:
+                    continue  # a missing quarter is not a change
+                if before["sentinel1_dark"] == now["sentinel1_dark"]:
+                    continue
+                if floor is not None and quarter_index(now["period"]) < floor:
+                    continue
+                out.append({"iso3": now["iso3"], "name": now["name"], "period": now["period"],
+                            "change": "went dark" if now["sentinel1_dark"] else "came back",
+                            "share_before": before["sentinel1_share_under_3_passes"],
+                            "share_now": now["sentinel1_share_under_3_passes"]})
+        return sorted(out, key=lambda c: (quarter_index(c["period"]), c["iso3"]))
+
     @staticmethod
     def sentence(r: dict) -> str:
         """Answers "Was free radar watching?", in the same words as the site's lookup
@@ -208,6 +269,8 @@ class Toolkit:
         dump("findings.json", {"findings": self.findings(), **meta})
         dump("coverage.json", {"rows": rows, **meta})
         dump("countries.json", self.countries())
+        dump("spells.json", {"spells": self.spells(), **meta})
+        dump("changes.json", {"changes": self.changes(), **meta})
         with open(out / "coverage.csv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]))
             w.writeheader()

@@ -83,3 +83,34 @@ def test_answer_says_yes_when_radar_was_watching_and_keeps_small_shares():
     assert dark.endswith("NISAR left 0% of the land under 3.")
     js = (ROOT / "site/static/lookup.js").read_text(encoding="utf-8")
     assert '"Yes. Free Sentinel-1 radar could see "' in js and '"Not well. Free Sentinel-1 radar was dark over "' in js
+
+
+def test_spells_match_the_ledger_s_own_spell_table(kit):
+    """The toolkit and gapwatch share one run rule (hcommon.runs); check the toolkit's
+    spells against the spell table gapwatch committed beside the crisis ledger."""
+    with open(ROOT / "gapwatch/ledger/spells.csv", encoding="utf-8") as fh:
+        want = {(r["iso3"], r["from"], r["to"], int(r["quarters"]), float(r["worst_share"]))
+                for r in csv.DictReader(fh) if kit.allowed(r)}
+    got = {(s["iso3"], s["from"], s["to"], s["quarters"], s["worst_share"])
+           for s in kit.spells() if s["iso3"] not in kit.added}
+    assert got == want
+
+
+def test_changes_mark_the_edges_of_every_spell(kit):
+    changes = {(c["iso3"], c["period"], c["change"]) for c in kit.changes()}
+    for s in kit.spells():
+        first = kit.coverage(s["iso3"])["quarters"][0]["period"]
+        if s["from"] != first:
+            assert (s["iso3"], s["from"], "went dark") in changes
+        if not s["ongoing"]:
+            year, q = s["to"].split(" Q")
+            after = f"{int(year) + int(q) // 4} Q{int(q) % 4 + 1}"
+            assert (s["iso3"], after, "came back") in changes
+    assert len(changes) == len(kit.changes())
+
+
+def test_dark_lists_only_dark_countries_in_that_quarter(kit):
+    got = kit.dark("2024 Q1")
+    assert got and all(r["sentinel1_share_under_3_passes"] >= 0.25 for r in got)
+    assert {r["iso3"] for r in got} == {r["iso3"] for r in kit.coverage_rows()
+                                        if r["period"] == "2024 Q1" and r["sentinel1_dark"]}

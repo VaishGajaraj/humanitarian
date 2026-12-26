@@ -35,6 +35,9 @@ left out and why.
 python -m hontology findings                     # findings with a passing rerun and a cited source
 python -m hontology coverage SDN 2024Q1          # "Not well. Free Sentinel-1 radar was dark over Sudan ..."
 python -m hontology countries                    # the countries the coverage ledger covers
+python -m hontology spells SDN                   # stretches of quarters when free radar was dark there
+python -m hontology dark 2024Q1                  # every country free radar was dark over that quarter
+python -m hontology changes 2025Q1               # each quarter a country went dark or came back
 python -m hontology export out/ [--outlines ne_110m_admin_0_countries.geojson]
 ```
 
