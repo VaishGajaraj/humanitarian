@@ -11,7 +11,7 @@
     "scope": "for this archive and these thresholds",
     "from": "gapwatch/ledger/blind/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-26T22:45Z",
   "caveats": [
     "Blind means that in the same quarter and the same 0.25 degree map square, Sentinel-1 radar passed fewer than three times and Sentinel-2 had fewer than three days with a photo of at most 30% cloud. It does not mean no look at all: in a recount of the same worst quarters, land with no radar pass and no clear photo was about 47% of Guyana, 4% of Venezuela, 4% of Angola and 8% of Colombia.",
     "Cloud cover is an average over the whole photo, so a photo counted as clear can still be cloudy over one square.",
