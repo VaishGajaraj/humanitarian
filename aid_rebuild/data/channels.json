@@ -985,5 +985,26 @@
    "j-003"
   ],
   "note": "The Red Crescent kept some disaster-preparedness work going with the national disaster agency, at a smaller scale."
+ },
+ {
+  "id": "mys:refugee-aid",
+  "area": "MYS",
+  "name": "Help for refugees in Malaysia through UNHCR and aid groups (protection, health)",
+  "sector": "humanitarian",
+  "mechanism": "US grants to UNHCR and to refugee health groups",
+  "partner_kind": "mixed",
+  "status": "reduced",
+  "since": "2025",
+  "needs": [
+   "partners",
+   "supply"
+  ],
+  "evidence": [
+   "k-001",
+   "k-002",
+   "k-003",
+   "k-004"
+  ],
+  "note": "US money to UNHCR in Malaysia fell from $1.76M in 2023 to $0.63M in 2025; one refugee health group lost its US grant in January 2025."
  }
 ]

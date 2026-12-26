@@ -70,7 +70,7 @@ CHANGE_WORDS = {"removed": "removed", "paused": "paused", "terminated": "stopped
                 "restarted": "restarted", "reopened": "reopened", "agreement": "agreement",
                 "gap_pledged": "another donor promised money", "gap_delivered": "another donor paid",
                 "reallocated": "another donor moved money", "not_deployed": "not sent", "law": "new law",
-                "completed": "finished as planned",
+                "completed": "finished as planned", "reduced": "cut back",
                 "certified": "government certified aid could resume"}
 PARTNER_WORDS = {"NGO": "charities (NGOs)", "Multilateral": "the UN and similar international bodies",
                  "Church and Faith Based": "religious groups",
@@ -280,7 +280,7 @@ def brief(g: Graph, area: str, root: Path) -> str:
 # which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
 # plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md),
 # plus Fiji (Peace Corps back in 2022) and Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR", "THA", "LAO", "TLS", "VUT", "MNG", "MDV")
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR", "THA", "LAO", "TLS", "VUT", "MNG", "MDV", "MYS")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:
