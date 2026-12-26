@@ -180,3 +180,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     own branch. Asking git whether the check's commit contains the change gets both right.
     A check not yet committed is still compared by day or time. The US aid page was
     re-read (only the research's claim counts changed, which the page does not use).
+24. Done 26 December: a link to any page, pasted into a chat app or a social post, now shows
+    a preview with the page's title and its short answer (for a finding page, the finding's
+    short line, not the question). Each page also names its own address, so a copy of a
+    page found elsewhere points back to the original. There is no preview picture yet.

@@ -1143,8 +1143,24 @@ def latest_notice(view: dict) -> dict | None:
 
 # ---------------------------------------------------------------- pages
 
-def page(title: str, body: str, config: dict, depth: int = 0, description: str = "") -> str:
+def page(title: str, body: str, config: dict, depth: int = 0, description: str = "", path: str = "",
+         preview: str = "") -> str:
+    """One HTML page. ``path`` is where it is served from the site's root; with it the page
+    carries a canonical address and the tags that chat apps and social sites read to show a
+    link preview (title and ``preview``, which defaults to ``description``)."""
+
     up = "../" * depth
+    meta = ""
+    if path:
+        url = f"{pages_url(config['repo'])}/{'' if path == 'index.html' else path}"
+        said = preview or description or config["tagline"]
+        meta = (f'\n<link rel="canonical" href="{esc(url)}">'
+                f'\n<meta property="og:type" content="website">'
+                f'\n<meta property="og:site_name" content="{esc(config["title"])}">'
+                f'\n<meta property="og:title" content="{esc(title)}">'
+                f'\n<meta property="og:description" content="{esc(said)}">'
+                f'\n<meta property="og:url" content="{esc(url)}">'
+                f'\n<meta name="twitter:card" content="summary">')
     data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
     nav = (f'<a href="{up}index.html">All findings</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
            f'<a href="{up}corrections.html">Corrections</a><a href="{esc(config['repo_url'])}">Code and data</a>')
@@ -1154,7 +1170,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | {esc(config["title"])}</title>
-<meta name="description" content="{esc(description or config["tagline"])}">
+<meta name="description" content="{esc(description or config["tagline"])}">{meta}
 <link rel="stylesheet" href="{up}static/site.css">
 </head>
 <body>
@@ -1355,7 +1371,8 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 </section>
 </article>
 """
-    page_html = page(view["title"], body, config, depth=1, description=view["question"]).replace("{repo}", repo)
+    page_html = page(view["title"], body, config, depth=1, description=view["question"],
+                     path=f"views/{view['id']}.html", preview=view["finding"].get("short") or view["finding"]["text"]).replace("{repo}", repo)
     files = []
     for d in datasets.values():
         buffer = io.StringIO()
@@ -1411,7 +1428,7 @@ def index_page(built: list[BuiltView], config: dict) -> str:
 <nav class="jump" aria-label="Topics"><ul>{"".join(jumps)}</ul></nav>
 {"".join(sections)}
 """
-    return page("All findings", body, config)
+    return page("All findings", body, config, path="index.html")
 
 
 def corrections_page(built: list[BuiltView], config: dict) -> str:
@@ -1440,7 +1457,7 @@ page, newest first.</p>
 {listing}
 </article>
 """
-    return page("Corrections", body, config)
+    return page("Corrections", body, config, path="corrections.html")
 
 
 def how_to_read_page(config: dict) -> str:
@@ -1475,7 +1492,7 @@ date it last changed. The site will not build if a page's text has a number that
 document the page points to, or if a table holds a location.</p>
 </article>
 """
-    return page("How to read this site", body, config)
+    return page("How to read this site", body, config, path="how-to-read.html")
 
 
 # ---------------------------------------------------------------- main
@@ -1633,7 +1650,8 @@ python -m hontology export out/</code></pre>
 </section>
 </div>
 """
-    return page("Lookup and data", body, config, description="Was free satellite radar watching a crisis country in a given quarter?")
+    return page("Lookup and data", body, config, description="Was free satellite radar watching a crisis country in a given quarter?",
+                path="data.html")
 
 
 def main(argv: list[str] | None = None) -> int:
