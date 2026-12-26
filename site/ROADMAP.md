@@ -123,8 +123,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     line (they drew a sliver to the right before), with a `points` format for changes in
     a share. Seven pages were re-read after the plain-English rewrite of their sources;
     no number or label changed.
-15. Next: the access ledger page once its Gaza rows can be left out by rule; the aid
-    channel statuses once they are a committed table.
+15. Next: the access ledger page once its Gaza rows can be left out by rule. (The aid
+    channel statuses are done: item 22.)
 16. Done 22 December: the site is called Nightjar. The repository is now
     `VaishGajaraj/nightjar`, so links, the sample download command and the site address
     (`vaishgajaraj.github.io/nightjar`) follow the new name. In GitHub Actions the build
@@ -161,3 +161,16 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     cites. Only the climate page failed: it said disagreement "fell in 2" of 5 areas, which
     is true from the table but not written in the results file. That clause was cut; the
     page still says it rose in 3 of 5. Caveats and captions keep the wider rule.
+22. Done 25 December: the US aid page has a table of each kind of aid in each country, with
+    its status (running, cut back or stopped), from `aid_rebuild/fa_ledger/measured_channels.csv`.
+    The caption gives the rule from `measure.py`, which the page now cites. MCC's channels
+    are left out of the table because they are measured on money paid out, not promised.
+    Every row's status was checked against its own two figures; none disagreed.
+23. Done 26 December: a page is out of date when the commit that recorded its check did not
+    yet hold a source's latest change. Dates alone failed both ways: the US aid research's
+    Malaysia change was written on 24 December and merged on 26 December, after the US aid
+    page was last read, yet carried the older date, so it would have passed; and dating
+    changes by their merge flagged 15 documents that the 23 December review had read on its
+    own branch. Asking git whether the check's commit contains the change gets both right.
+    A check not yet committed is still compared by day or time. The US aid page was
+    re-read (only the research's claim counts changed, which the page does not use).
