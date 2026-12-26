@@ -184,3 +184,14 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     a preview with the page's title and its short answer (for a finding page, the finding's
     short line, not the question). Each page also names its own address, so a copy of a
     page found elsewhere points back to the original. There is no preview picture yet.
+25. Done 26 December: every finding page ends with an evidence chain. For each data file the
+    page reads it names the code that wrote it, the record of where its inputs came from,
+    where the rebuild steps are written, and each known gap in that chain. The links open
+    each file as it was at its last commit. The list lives in `site/evidence.json`; a file
+    with no entry is shown as "not yet traced" and fails the strict build. Each stat tile
+    now names the file and column its number comes from, and a "Cite this page" box names
+    the exact commit. 46 gaps are listed across the 30 files; closing them is the data
+    owners' work (see the list in that file). The browser check now also opens every page
+    of the full edition, and fails a page with no evidence chain or an unpinned link.
+    The video geolocation page's title and question now say plainly that it is a
+    best-case test using map features near each known spot, not clues read from videos.

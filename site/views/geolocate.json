@@ -2,8 +2,8 @@
   "id": "geolocate",
   "tool": "geolocate",
   "group": "Verification tools",
-  "title": "How far landmarks narrow down where a video was filmed",
-  "question": "If someone lists every landmark seen in a verified video, how many places in the city match all of them on free maps?",
+  "title": "Best case: how far map landmarks narrow down where a video was filmed",
+  "question": "If an analyst named every mapped landmark within 100 m of where a verified video was filmed, how many places in the city would match all of them on free maps? This is a test of the method, not of reading real videos: the clues come from the map around each known spot.",
   "finding": {
     "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading, of the verified events with any mapped clue it left one site for 3 to 9% and ten or fewer for a fifth to a half (8% to 22% and 28% to 71% with the current version of the tool). It turns a city into a short list to check on imagery, not into coordinates.",
     "short": "A clue search turns a city into a short list to check; it rarely places footage on its own.",
