@@ -64,7 +64,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -164,9 +164,10 @@
   ],
   "evidence": [
    "a-cgd-mmr",
-   "a-lowy-sea"
+   "a-lowy-sea",
+   "d-020"
   ],
-  "note": "About 34% cut by CGD's estimate."
+  "note": "About 34% cut by CGD's estimate of March 2025; Lowy said in November 2026 that almost all US projects had ended."
  },
  {
   "id": "mmr:mission-2012",
@@ -236,7 +237,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",

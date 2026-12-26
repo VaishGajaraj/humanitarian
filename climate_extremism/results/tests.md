@@ -69,9 +69,11 @@ A test that finds nothing only means something if it could have found something.
 happening after 2014. The yearly counts show it happened in 2006.*
 
 - **confirmed** in the open archive: GHCN-Daily rain-gauge days in central and northern
-  Mali fell from about 165 a season before 2012 to about 38 after. The fall is sudden: 188
-  in 2011, 50 in 2012. It comes from six stations. Five of them stopped sending both rain and
-  temperature readings in 2012 (two sent some temperature readings again from 2024). The sixth kept going, and its rain reports
+  Mali fell from about 165 a season before 2012 to about 38 after. The fall is sudden: 188 in 2011, 50 in 2012. It comes from six stations. It is
+  not a fall across Mali: of 18 stations in the whole country, 13 kept sending rain reports
+  after 2012, and all five that stopped are in the centre and north (counted 26 December
+  2026). Five of them stopped sending both rain and
+  temperature readings in 2012 (two sent some temperature readings in 2014 and 2015, and two from 2024). The sixth kept going, and its rain reports
   ended after 2023. The Sahel comparison area had no such fall.
 - **confirmed**: in the Euphrates and Tigris area the average was about 69 before 2014 and
   about 5 after, but the fall came in 2006, eight years before the Islamic State took hold:

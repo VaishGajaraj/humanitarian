@@ -10,6 +10,36 @@ radio, with a trust score (NIC) that drops when GPS is jammed. "H5", "finding O"
 similar names refer to the tests and findings in `results/FINDINGS.md`. A p-value is the
 chance of a result this strong if there were no real effect.
 
+## 26 December 2026: the whole chain, from the archive to the results
+
+The earlier log said tests O, P and Q were "not rerun", and only one day had been counted by a
+second program. Both gaps are closed.
+
+| What | What was done | Result |
+|---|---|---|
+| The day counts | All 35 days downloaded again (2.24 million aircraft traces, 2.65 billion positions) and counted by a separate program written in C++ | The heard, unheard and aircraft counts match the first run's public day files in all 426,005 square-days. No position came by satellite relay |
+| The repository's own counters | `day_cells.py` and `day_gaps.py` run on three of those days | The cell counts are the same, byte for byte. For 15 March 2026 the gap counts are too. The cruise seconds differ by 1 in 12 squares, from rounding |
+| Every result file | Rebuilt from the new counts with the repository's scripts | `ledger.csv`, `tests.md`, `jamming_check.md`, `overlap_radar.csv`, `overlap_radar.md`, `self_blinding.md`, `self_blinding_ring.md` and `jamming_gaps.md` all the same, byte for byte |
+| Tests O, P and Q | Worked out again with `recount_tests.py`, which shares no code with the first scripts | Same squares, medians and verdicts. All three still fail (`tests_recount.csv`) |
+| The gap rule's background (finding Q) | First 4,000 traces of 15 November 2026 read again | 5.9 million points, none without a position; 98% of intervals at cruise were 20 seconds or less, 0.5% over 60 seconds. Holds |
+
+What this does not settle: everything rests on one network's archive. No other network has its
+full history open, so there is no separate source to compare with.
+
+What changed in the words:
+
+- **The 2% now comes with its spread.** It runs from 0% to 15% from quarter to quarter.
+- **"The jamming maps" are not built from this archive.** gpsjam.org uses airplanes.live and ADS-B
+  Exchange, and Flightradar24 uses its own receivers. The README said this ledger was "the
+  denominator under the jamming maps". Withdrawn.
+- **Finding K left out one reason for a blank:** too few planes. Added.
+- **Finding N's heading said four countries.** Colombia makes five.
+- **Finding O said traffic fell "about 15%" on the worst squares' jammed days.** That is the middle
+  square. Added together, it fell 32%.
+- **The country ranking in `jamming_check.md`** now opens with what it does not show.
+- **Per-square counts from the first run are still public**, on the `adsb-ledger` branch and in the
+  history. The README said only the history.
+
 ## 23 December 2026: fresh re-review
 
 Every script read line by line and every headline figure recomputed with new code that

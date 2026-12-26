@@ -2,16 +2,21 @@
 
 This folder measures, country by country, where free flight-tracking data is good enough
 to tell whether GPS was being jammed. It matters because public jamming maps are built
-from this data, and where nobody is listening the map is blank, which looks exactly like
-"no jamming".
+from this kind of data, and where nobody is listening the map is blank, which can look
+like "no jamming".
 
 How the maps work. Planes broadcast their own GPS position, along with a number called NIC
 (Navigation Integrity Category) that says how much to trust that position. This broadcast
 is called ADS-B (Automatic Dependent Surveillance-Broadcast). Volunteer receivers on the
 ground pick it up. Where the NIC drops, a jamming map turns red. Where no receiver hears
 the planes, the map shows nothing. This ledger counts, per country per quarter, how much
-of the land that aircraft actually fly over is heard well enough to be judged at all. It
-is the denominator (the bottom of the fraction) under the jamming maps.
+of the land that aircraft actually fly over is heard well enough to be judged at all.
+
+One limit to keep in mind. This ledger measures one network, adsb.lol. The best-known maps
+use other networks: [gpsjam.org](https://gpsjam.org/faq/) uses airplanes.live and ADS-B
+Exchange, and Flightradar24 uses its own receivers. Their gaps can be smaller than the ones
+here, and we could not count them because their full history is not open. (Both pages read
+26 December 2026. gpsjam.org itself says a missing area means no aircraft or no receivers.)
 
 Status: the rules were pre-registered (written down and committed before looking at the
 results) on 16 December 2026 (commit ea1f4b0), before any sample day was counted. All 35
@@ -19,6 +24,11 @@ days were counted the same evening. That commit is kept on the `adsb-ledger` bra
 this repository, which is not to be deleted. The squash merge into main (pull request 89)
 carries the same rules but not the separate commit. Findings K to N are in
 [`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
+
+Counted again from the start on 26 December 2026. All 35 days were downloaded again and
+counted by a separate program in another language. Every result file came out the same, byte
+for byte. [`results/days.csv`](results/days.csv) lists the archive files read each day, with
+a fingerprint of the counts, so anyone can check a day of their own.
 
 Revised 17 December 2026 after a review (see "Changes after review" below): the NIC
 counts were tightened and the 35 days recounted. The heard and unheard counts, and so
@@ -201,8 +211,10 @@ in ordinary flight.
 No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
 country-quarter rows are published. The per-square day counts stay in the git-ignored
 `cache/cells/`, because heard counts in a sparse square can hint at where a receiver
-sits. (The first run's per-square files were committed in pull request 89 and removed
-from the tree on 17 December 2026; they remain in that commit's history.) It does not
+sits. But the first run's per-square files are still public. They were committed in pull
+request 89 and removed from the main branch on 17 December 2026. They remain in that
+commit's history and on the `adsb-ledger` branch. (They hold the first version of the
+NIC counts. Heard and unheard counts are the same as now.) It does not
 locate jammers or any other emitter. Low-NIC shares are reported only for squares that
 are measurable. A low NIC can also come from old equipment or a faulty unit, so it is a
 hint, not a finding.
@@ -218,6 +230,9 @@ hint, not a finding.
     python scripts/self_blinding_ring.py   # the same, each day judged from the neighbours
     scripts/run_gaps.sh            # cruise time and gaps per square-day (test H5)
     python scripts/jamming_gaps.py    # pre-registered: dropouts at cruise on jammed days
+    python scripts/day_record.py      # results/days.csv: files read and a fingerprint per day
+    python scripts/recount_tests.py --squares cache/squares.csv --cells cache/cells --gaps cache/gaps --name NAME
+                                      # the three tests again, with code that shares nothing with the first
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).

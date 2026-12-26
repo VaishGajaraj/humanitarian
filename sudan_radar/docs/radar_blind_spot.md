@@ -19,7 +19,7 @@ almost no images of central Sudan. Khartoum, Wad Madani, El Obeid and El Fasher 
 **zero** standard images in 2023 and in 2024 in Microsoft's Planetary Computer copy of
 the archive, and NASA's independent copy (ASF) agrees: zero for Khartoum and Wad
 Madani in 2023 to 2024 across every product type, and a single standard image of El
-Fasher during its siege. Over the same two years ASF holds 243 standard images of
+Fasher in the first year of its siege. Over the same two years ASF holds 243 standard images of
 Kyiv and 182 of Gaza. The war began on 15 April 2023, inside the gap. Sentinel-1
 returned to Khartoum on 6 April 2025 in Planetary Computer (18 April in NASA's copy,
 searched 16 December 2026), with the new Sentinel-1C, just before the war's second
@@ -64,7 +64,10 @@ year.
 | 2026 | 1A, 1C, 1D | 3,617 | 45 | 0% | 0% |
 
 The box includes some of Chad, South Sudan, Egypt and the Red Sea at its edges, so
-the Sudan figures are approximate; the Darfur box is almost all Sudan.
+the Sudan figures are approximate; the Darfur box is almost all Sudan. Counted again on
+26 December 2026 inside Sudan's own outline, more of the country had no image: 61% in
+2022, 84% in 2023, 77% in 2024, and 77% in both years together. Darfur's five states: 74%,
+73%, 66% and 66% (`../results/recount/land_without_image.csv`).
 
 ### Cross-check against NASA's copy of the archive (ASF), standard GRD images
 
@@ -129,10 +132,12 @@ Agency, which runs Sentinel-1) about Sudan (unverified either way).
   potential Sentinel-1A passes are already part of the standard plan") and adjusted
   elsewhere for tectonic zones, volcanoes and the polar regions. Sudan and the Sahel
   are not mentioned in the material I read.
-- **Confirmed (16 Dec retro):** every 2021 image of Khartoum, Wad Madani, El Obeid
-  and El Fasher in Planetary Computer came from Sentinel-1B. Central Sudan was a
-  1B-only area, so it was never on 1A's plan; nothing was "dropped". ESA's slides say
-  1A was "close to its max. capacity" and list only additions.
+- **Confirmed:** every 2021 image of Khartoum, Wad Madani, El Obeid and El Fasher in
+  Planetary Computer came from Sentinel-1B. ESA's slides say 1A was "close to its max.
+  capacity" and list only additions. **Corrected 26 December 2026:** this note said
+  central Sudan "was never on 1A's plan". It was, for a time. 1A imaged all four cities
+  in 2016, before 1B took over, and Khartoum and Wad Madani three times in 2020
+  (`../results/recount/city_images.csv`).
 - **Likely:** central Sudan was simply not added to 1A's plan. The archive shows passes
   continuing at the western and eastern edges (El Geneina, Nyala, Port Sudan), which
   fits tracks being kept or dropped as whole strips rather than any decision about
@@ -159,8 +164,9 @@ Agency, which runs Sentinel-1) about Sudan (unverified either way).
 
 What this note adds, as far as I found (likely): the counts from two independent
 archives, the comparison with Kyiv and Gaza, the share of the country and of Darfur
-with no image at all, the exact date coverage came back, and the fact that El Fasher's
-siege was imaged once.
+with no image at all, the exact date coverage came back, and the fact that El Fasher
+was imaged once in 2024. (Corrected 26 December 2026: this said its siege was imaged once.
+The siege lasted into October 2025, and free radar was back over the city from 2 July.)
 
 ## What it meant for people who rely on these images
 
@@ -219,7 +225,10 @@ newsrooms used for Ukraine and Gaza did not exist there.
   over the place or degraded. That would make the gap worse, not better.
 - The Planetary Computer archive could in principle be missing scenes that ESA holds;
   the ASF cross-check for single places makes that unlikely for the four central
-  cities (likely). I could not reach ESA's own catalogue from this machine.
+  cities (likely). The checks in NASA's copy on 16 December were read by hand and
+  not saved, and that archive can't be reached from here, so they can't be shown again.
+  What is saved from NASA's copy is the country share: 82% of Sudan had no image in every
+  quarter of 2023 (`../../gapwatch/ledger/second_archive/crisis.csv`). I could not reach ESA's own catalogue from this machine.
 - Other radar satellites (commercial, and national missions such as RADARSAT,
   ALOS-2 and COSMO-SkyMed) may have imaged Sudan; this note is about free, open data.
   Capella's Khartoum work shows commercial radar existed for some places; how much of

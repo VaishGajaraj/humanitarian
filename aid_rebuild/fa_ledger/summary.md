@@ -141,12 +141,12 @@ by managing agency (each activity counted once):
 | TREAS | 21 | 17 | 19 | 15 | 16 |
 | AGR | 15 | 16 | 17 | 27 | 2 |
 | HHS | 12 | 12 | 11 | 16 | 0 |
-| DOT | 0 | 0 | 6 | 6 | 1 |
 | DOL | 5 | 4 | 6 | 5 | 0 |
+| DOT | 0 | 0 | 6 | 6 | 1 |
 
 ## Programs still receiving money in FY2026 (live channels, no Program Support)
 
-Rows of `live_channels.csv`, added up, FY2026 to about August, with the FY2024 count for the same channels. An
+Rows of `live_channels.csv`, added up, FY2026 to June at the latest, with the FY2024 count for the same channels. An
 activity that spans several kinds of aid counts once in each: a Peace Corps program listed under education,
 environment and democracy is three here. So this shows where money still flows, not how many programs there are.
 

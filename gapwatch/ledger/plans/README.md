@@ -37,6 +37,7 @@ in the archive, passes in each).
 
 **The plans published so far leave about 1.2% of the world's land outside Antarctica
 without a pass in these 18 days.** [likely: a forecast, read from ESA's plans]
+Tested below, and already wrong for North Korea and China.
 
 North Korea stands out at 19% of its land with no planned pass. China (6%), Colombia (6%)
 and Panama (6%) are next. Sudan, Chad, South Sudan, Ukraine and the other crisis countries
@@ -50,6 +51,28 @@ compared (North Korea, China, Colombia, Panama, Argentina). But
 Sentinel-1D's next file, published on 17 December, added passes. With it, North Korea drops
 from 19% to 9% of its land without a planned pass and China from 6% to 2%; Colombia stays at
 6%. So read a forecast as "as planned on that day". [confirmed]
+
+## The forecast tested after nine days: wrong for North Korea and China (26 December 2026)
+
+Nine of the 18 days are over (17 to 25 December), so the forecast can be checked against the pictures that
+were taken. The same two plan files gave the same forecast in all 176 countries. Then every scene of those nine days
+in the live archive was laid over it (`scripts/forecast_test.py`, `forecast_test_2026-12-25.csv`).
+
+**For North Korea and China the forecast failed.** It said 51 of North Korea's 271 squares would get no
+pass by 3 January. After nine days, 27 of the 51 already had one. In China it was 624 of 1,009.
+[confirmed for this archive]
+
+- **Elsewhere it has mostly held so far.** In Colombia 4 of the 103 squares have been seen, in Panama 1 of 9. Worldwide,
+  31% of the squares it called empty already have a pass, and 6 in 10 of those are in China.
+- **Why it failed.** ESA published a new plan for Sentinel-1D on 17 December, the day the window opened, with more
+  passes over both countries. A forecast from a plan is only good until the next plan.
+- **Plans also promise pictures that never come.** On 18 December, 29 of Sentinel-1D's 86 planned stretches have no
+  picture in the archive. By 25 December, 13% of India's squares and 17% of Burkina Faso's had missed a pass they were due and
+  had no other. We don't know why. They may still be seen before 3 January. [confirmed for this archive; the reason is
+  unverified]
+
+So this method can say what ESA meant to do. It has not shown that it can warn of a gap in a country whose plan is still
+changing. The last nine days are not tested yet.
 
 ## What a plan cannot tell you
 
@@ -66,10 +89,13 @@ and where, still cannot be read from it.
 
 ```
 gapwatch plan --plans local/plans --from 2026-12-17 --to 2027-01-03 --local local --out local/plans/fc
+python gapwatch/scripts/forecast_test.py --plans local/plans_17dec --from 2026-12-17 --to 2027-01-03 \
+    --until 2026-12-25 --outlines local/ne_110m_admin_0_countries.geojson --out forecast_test.csv
 gapwatch plan --plans local/plans --from 2026-11-01 --to 2026-11-30 --check --areas SDN,TCD,PRK --local local --out local/plans/check
 ```
 
-The plan files come from ESA's Sentinel-1 acquisition plans page on
+The forecast came from two plan files: Sentinel-1C's of 16 December and Sentinel-1D's of 15 December. The
+plan files come from ESA's Sentinel-1 acquisition plans page on
 sentinels.copernicus.eu. Save them as `.kml` in `local/plans`. Where a satellite's newest
 plan ends before the window does, or no file covers part of the window, `meta.json` says so
 (`window_not_covered_by_plans`).

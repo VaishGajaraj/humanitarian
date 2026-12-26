@@ -174,6 +174,40 @@ joint statement on the $500M).
   government row is used. k-004 (Free Malaysia Today) has no byline or date on the page and is
   marked likely.
 
+## 26 December 2026: chain-of-evidence audit
+
+A new reader treated everything above as unproven.
+
+| What was redone | Result |
+|---|---|
+| Both ForeignAssistance.gov files downloaded again | Same SHA-256 as recorded. The live files have not changed since 2 September 2026 |
+| Every table in `fa_ledger/` rebuilt with the committed scripts | All identical, except that two pairs of tied rows in `summary.md` could swap places; fixed |
+| 39%, 54%, $2,011M, $3,299M, $71M, the falls by kind, 928 / 828 / 84, by separate code | All match |
+| "FY2026 to about August" | **Wrong.** The newest entry for any country is June 2026. Corrected here; still to fix in the briefs' opening lines, which come from `ontology/` |
+| Size of the fall, against USAspending.gov | Same direction, a little smaller for USAID worldwide (50% against 56%). See `research/ledger.md` |
+| The 20 claims added on 24 December | All reopened. 14 matched, **6 had a detail wrong**, though each had passed this folder's own recheck on 24 or 25 December: g-001, h-004, i-002, i-003, j-001, j-002 |
+| 40 older claims, drawn at random (seed 20261226), weighted to harm, China and money | All reopened. 39 matched, 1 corrected (c-036) |
+| 57 more behind the README and the Myanmar, Philippines and Nepal briefs | 56 matched, 1 corrected (a-mmr-quake-us) |
+| Claims with no saved words from the page | 104 of 298, 59 of them marked confirmed. Words added for 44; 60 are left |
+| Claims with a day they were first read | None. Only the recheck log holds a day, for 265 of 298 |
+
+Statements in the README, cases and lessons that said more than their claims do, now rewritten:
+
+- "Every return started with one narrow channel." True of Burma, Vietnam and Ecuador, not of Thailand or Fiji.
+- "Restarts after coups came by certification soon after an election." True of Thailand (twice) and Fiji.
+  Cambodia, Indonesia and Pakistan ended in other ways, and aid to Myanmar's government never came back.
+- "USAID's programs were cancelled almost entirely, except where ally interests bought waivers." CGD's own
+  table shows 34% in Myanmar, 56% in Bangladesh, 65% in Vietnam and 72% in Laos. The briefs' timelines called
+  the first three "stopped"; they now say "cut back".
+- "Every quantitative source says China did not fill the gap" named AidData, whose figures stop in 2023. And
+  "delivered far less than it announced" is not known for 2025.
+- "No US disaster team deployed" after the Myanmar earthquake. CSIS says no full team was there about ten
+  days later; three USAID staff did go.
+- "Local partners closed first." The source is an online survey of 97 people about running out of money.
+
+Pages were read through a tool that summarises them, sometimes from a stored copy, so the saved words are what
+the tool returned. This machine can't open most of these sites directly.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and

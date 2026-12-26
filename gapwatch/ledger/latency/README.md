@@ -41,6 +41,11 @@ The median is the middle value: half the events waited less, half waited more.
 - By year, Sudan's median radar wait was 6 days in 2019 to 2021, the 121-day cap in 2022,
   2023 and 2024, and 9 days in 2025.
 
+Counted again on 26 December 2026 with new code (`tools/recount.py wait`, table
+`recount.csv`): 53% of 1,422 Sudan events with no radar image, 88% in 2024, a median of 2 days
+for a cloud-free photo in Sudan and 2 days for radar in Ukraine. It is the same archive, so it
+checks our counting, not Microsoft's copy.
+
 **Myanmar (exploratory, not tested) never had the gap.** Its median radar wait was 2 to 5
 days in every year from 2019 to 2025, and its cloud-free camera wait 4 to 6 days, with up
 to 9% of 2025's events getting no clear image within 120 days.

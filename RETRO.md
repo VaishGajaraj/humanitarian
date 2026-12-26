@@ -23,7 +23,7 @@ Computer and NASA's Alaska Satellite Facility (ASF). AUC is a score from 0 to 1 
   plan. When 1B failed, its coverage went with it. ESA's plan for one satellite added
   earthquake and volcano areas in Africa but not central Sudan (confirmed from ESA's
   own slides). "Dropped out of the plan" was the wrong phrase: it was never in 1A's
-  plan.
+  plan. (Wrong too, see 26 December 2026 below: 1A imaged these cities in 2016.)
 - Two claims in the draft post were wrong and had to change before publishing. The
   UNOSAT (UN satellite centre) product I cited is a **cultural heritage** damage
   assessment, not "the UN's comprehensive damage assessment of Sudan". And "coverage
@@ -92,7 +92,7 @@ What I checked and what it showed:
   April 2023. I have not asked ESA.
 - **What I got wrong:** the draft and the blind-spot doc said central Sudan "dropped out
   of the plan". It was never in 1A's plan. That is a better story, not a worse one:
-  nobody removed Sudan; nobody added it.
+  nobody removed Sudan; nobody added it. (Wrong too, see 26 December 2026 below.)
 
 ## 3. The Sahel comparison
 
@@ -705,3 +705,27 @@ over burned villages, the planted-fields test, the footage search and the rainfa
 find slips in copying. The errors above were in the question being asked: what a share is a
 share of, what else changed that year, when the drop began. A check should start from the
 sentence and ask what else could make it true.
+
+## 26 December 2026: the chain of evidence behind the Sudan and war claims
+
+Each claim was followed back to its source, and counted again with new code
+(`tools/recount.py`). The counts held. Some of the words around them did not.
+
+| What we said | What is true |
+|---|---|
+| Central Sudan was never on Sentinel-1A's plan | 1A imaged Khartoum, Wad Madani, El Obeid and El Fasher in 2016, before 1B took over, and Khartoum and Wad Madani three times in 2020. It could reach them. After 1B failed it was not turned back to them |
+| Nobody chose to stop watching Sudan | I found no sign that anyone chose it. But ESA did choose where the one satellite left would look |
+| Free radar saw El Fasher's siege once | Once in 2024. The siege ran until October 2025, and radar images of the city start again on 2 July 2025 |
+| Two thirds of Sudan and three quarters of Darfur had no image in 2023 to 2024 | 77% of Sudan and 66% of Darfur. The old figures were for 2023 alone, over a box that took in neighbours |
+| Eastern Congo kept 25 to 30 passes a year | About 50. The other places named kept 23 to 29 |
+| Four crisis countries lost a third or more of their radar | Three lost about half or more. South Sudan lost 30% |
+| 2024 was the year of Sudan's worst killing outside West Darfur | 2025 was far worse in the same list, most of it in El Fasher, when radar was looking |
+
+**The biggest risk is the 90%.** It is right for 2024 only. It was 17% in 2023 and 8% in 2025.
+Over the war's first two years, 47% of the recorded deaths that could be placed were dark.
+
+**Links that were missing.** NASA's copy of the country table was never saved; it is now. The
+checks of single cities in NASA's copy (16 December) were read by hand and still have no file.
+No script was kept for two small steps in the war-death count: cutting UCDP's file to 2021 to
+2025, and joining in the events the coarse map left out. The new count needs neither and gives
+the same shares.

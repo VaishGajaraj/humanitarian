@@ -117,7 +117,7 @@ def main() -> int:
             "Distinct activities with any positive disbursement in the year (obligations in brackets). FY2025 still",
             "includes close-out payments on terminated awards; FY2026 is partial and lags.", "",
             "| Country | " + " | ".join(f"FY{y}" for y in years) + " |", "|---|" + "---:|" * len(years)]
-    for code in sorted({c for c, _, _ in total}, key=lambda c: -total.get((c, 2024, "disbursements"), 0)):
+    for code in sorted({c for c, _, _ in total}, key=lambda c: (-total.get((c, 2024, "disbursements"), 0), c)):
         cells = [f"{total.get((code, y, 'disbursements'), 0)} ({total.get((code, y, 'obligations'), 0)})" for y in years]
         out.append(f"| {names.get(code, code)} | " + " | ".join(cells) + " |")
     out += ["", "In the six largest cuts (" + ", ".join(names.get(c, c) for c in six) + "), activities with a disbursement,",
@@ -132,7 +132,7 @@ def main() -> int:
         p = per[r["country_code"]]
         p[0] += int(r["activities_fy2026"]); p[1] += int(r["activities_fy2024"]); p[2][r["managing_agency"]] += int(r["activities_fy2026"])
     out += ["", "## Programs still receiving money in FY2026 (live channels, no Program Support)", "",
-            "Rows of `live_channels.csv`, added up, FY2026 to about August, with the FY2024 count for the same channels. An",
+            "Rows of `live_channels.csv`, added up, FY2026 to June at the latest, with the FY2024 count for the same channels. An",
             "activity that spans several kinds of aid counts once in each: a Peace Corps program listed under education,",
             "environment and democracy is three here. So this shows where money still flows, not how many programs there are.", "",
             "| Country | FY2026 | Same channels FY2024 | By agency, FY2026 |", "|---|---:|---:|---|"]

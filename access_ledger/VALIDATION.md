@@ -5,6 +5,27 @@ show, and when) was checked against its sources. Two earlier passes, on 17 Decem
 are in [`../adsb_ledger/VALIDATION.md`](../adsb_ledger/VALIDATION.md) and
 [`../RETRO.md`](../RETRO.md).
 
+## 26 December 2026: chain of evidence
+
+The sources of all 39 remaining rows were opened again, through the same web fetch tool and with
+the same limits as below. Row 18a's page is still gone; its quote was found in a stored copy.
+
+| Row | What was found | What changed |
+|---|---|---|
+| 14 | It rested on a leaked document. The project's rule is public data only, nothing leaked. No public official statement says the same | Withdrawn. The reason is in the README |
+| 15a | A copied news item. It gives no document, and CJR (11 May 2026) says the power was never formally used | Withdrawn |
+| 10 | The row gave the US accusation but not the company's denial | Denial added, with its source |
+| 15 | The government's request is known only from Planet's email | Reuters' line added: the Pentagon would not comment |
+| 15b | The House committee's plan was quoted second-hand | Replaced by the committee's own statement of 20 July 2026 |
+| 17 | 3 August 2022 is the day the end of the mission was announced | Says so |
+| 22 | The guidelines keep some exceptions to "no prior approval" | Says so |
+
+The README called Planet's 2026 hold "the largest restriction on record" and one US law "the
+only" one of its kind. Both now say what we can support: the widest in this table, and the one
+we found.
+
+All 42 image counts were asked of Planetary Computer again with separate code. All 42 match.
+
 ## 23 December 2026: fresh re-review
 
 Sources were opened through the web fetch tool, which gives answers about a page and often

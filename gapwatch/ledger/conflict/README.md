@@ -248,6 +248,22 @@ events (37 in 2026) are outside even the most detailed outlines, at sea. Files:
   ground can fall either way, so a single country-year with few events can move. The
   totals above rest on thousands of events.
 
+**Counted again on 26 December 2026** with new code that shares nothing with `gapwatch`
+(`tools/recount.py deaths`), on every placed event of 2021 to 2025: `recount.csv`. The
+world's shares are the same to the decimal (1.2%, 2.3%, 5.7% and 3.9% for 2022 to 2025). Three
+things a reader of the 90% should know:
+
+- It is 89% if every event UCDP lists under Sudan is counted. The coarse outline gives three
+  2024 events near the border, with 57 deaths, to a neighbour.
+- Nearly all of the dark deaths of 2024 were in places with no pass at all, not one or two.
+- **It is 2024 only.** From 15 April 2023 to 31 March 2025, the war's first two years, 82% of
+  Sudan's placed events but 47% of the deaths were dark, because West Darfur kept its radar.
+
+**Sudan is not the only country with a large dark share.** Argentina (85%, one gang in one
+city), the Central African Republic (26%) and Chad (21%) also had one from 2022 to 2024. Sudan is
+the only large war with one: of the 28 countries with at least 1,000 placed deaths in those
+years, 26 had under 10% dark.
+
 Files: `exposure.csv` (country, year), `totals.csv` (per year), `meta.json` (settings and
 left-out counts), `unplaced.csv` (events and deaths with and without a usable place, per
 year; made with `scripts/unplaced_deaths.py`).

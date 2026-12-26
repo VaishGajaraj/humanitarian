@@ -30,8 +30,8 @@ works?" Asia-Pacific allies and partners first. Public data only.
   - Rechecked all 43 case claims: 38 passed, 5 corrected (for example, CRS's Burma FY2012
     humanitarian line sits inside the $38.1M, not on top of it), none failed.
   - Counted the activities still receiving money each year (`fa_ledger/activities.csv`):
-    USAID activities with any disbursement in the six largest cuts fell from 1,015
-    (FY2024) to 85 (FY2026 to about August), while State's, MCC's and the Peace Corps'
+    USAID activities with any disbursement in the six largest cuts fell from 928
+    (FY2024) to 84 (FY2026 to June; first published as 1,015 and 85), while State's, MCC's and the Peace Corps'
     held up (`research/ledger.md`).
   - Live channels per country (`fa_ledger/live_channels.csv`, `still_funded_fy2026` in
     the dossier): the programs still receiving money in FY2026, operating costs set apart.

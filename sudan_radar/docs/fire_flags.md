@@ -195,8 +195,9 @@ cross-checks).
   distance allowed: 43 to 44% of these burnings had no NOAA flag within 1 km, and 29%
   had no detection in Yale's own check of NASA's data (within 2 km for North Darfur; the
   Kutum report gives no distance). Both are floors,
-  since these sets were partly found with fire flags (see the section above). The
-  missed villages were seen clear hundreds of times.
+  since these sets were partly found with fire flags (see the section above). The missed
+  villages were typically seen clear about 280 times in North Darfur and 40 times in Kutum.
+  (Corrected 26 December: this said hundreds of times for all of them.)
 - *Corrected 17 December (retrospective).* An earlier version of the editorial plan
   said "the most-used open check misses close to half". The most-used check is NASA's
   product at a 2 km reach, which missed 29% of these villages, not close to half; the
@@ -205,4 +206,26 @@ cross-checks).
 Rerun: `python3 sudan_radar/scripts/build_aois.py` rebuilds the private footprints in
 `sudan_radar/local/` from Yale's public report. Then `fire_check.py fires` and
 `fire_check.py totals --write sudan_radar/results/fire` recount the flags in under an
-hour. `scan` and `summary` also count clear and cloudy looks, and take many hours.
+hour. `scan` and `summary` also count clear and cloudy looks, and take many hours for North
+Darfur.
+
+## What you can check, and what you cannot (26 December 2026)
+
+- **The 41 North Darfur villages: all of it.** Yale's report is public. Its Appendix F prints
+  the villages, and `build_aois.py` turns the report's text into the private outlines. Done
+  again on 26 December from a fresh download, the outlines came out identical. The flag
+  counts were then made a third time with separate code that reads every file in the hours
+  the satellites pass, not only the ones the script picks: the same 23, 18 and 4.
+- **The 14 Kutum villages: only after typing in 14 positions by hand** from Table 1 of
+  Yale's October 2024 report into a file in `local/` (`event_id,lat,lon,thermal`). The order
+  does not matter, because all 14 share one window. Yale's list of reports shows this one,
+  but the site that holds the file could not be reached on 26 December, so the 14 positions
+  were not compared with the report again. With them, the counts came out the same: 8, 7
+  and 1.
+- **The clear looks: Kutum only.** Counted again on 26 December, the same as in the table
+  above. The North Darfur look counts come from the 17 December run, whose files were not
+  kept, and were not made again. A second sensor, MODIS, saw every one of the 41 villages
+  clear on at least 24 satellite-days. Both are in `../results/fire/clear_looks.csv`.
+- **One product, one distance.** The headline is NOAA's product within 1 km. In the same
+  villages, Yale's own check of NASA's data found a fire at 30 of the 41 (within 2 km) and 9
+  of the 14. That is 39 of 55, or 71%, not about half.

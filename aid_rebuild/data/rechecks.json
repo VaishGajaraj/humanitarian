@@ -1,9 +1,9 @@
 [
  {
   "claim": "a-af-health-mou",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "KFF (as of 10 Dec 2026): 36 signed agreements, US $15.9B, co-investment $10.3B, 2026-2030; Philippines $685M 'Strategic Objective Agreement'; Vietnam $98.75M US; PNG listed, no amount."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. KFF (as of 10 Dec 2026): 36 signed agreements, US $15.9B, co-investment $10.3B, 2026-2030; Philippines $685M 'Strategic Objective Agreement'; Vietnam $98.75M US; PNG listed, no amount.)"
  },
  {
   "claim": "a-afg-terminated",
@@ -13,15 +13,15 @@
  },
  {
   "claim": "a-aus-119m",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "SBS (26 Mar 2025): Australia 'will shift $119 million'; extra $5M for HIV in PNG, Fiji, Philippines; shift 'will come from three multilateral institutions'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. SBS (26 Mar 2025): Australia 'will shift $119 million'; extra $5M for HIV in PNG, Fiji, Philippines; shift 'will come from three multilateral institutions'.)"
  },
  {
   "claim": "a-bgd-73m",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "$73M via WFP, State Dept (Tammy Bruce), 27 Mar 2025, 'more than one million people' all stated. Page mentions two UN agencies warning of ration cuts, not a WFP warning of halving.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. $73M via WFP, State Dept (Tammy Bruce), 27 Mar 2025, 'more than one million people' all stated. Page mentions two UN agencies warning of ration cuts, not a WFP warning of halving.)",
   "original": "After WFP warned of halving Rohingya rations, the State Department announced $73M to WFP on 27 Mar 2025 for food for more than one million Rohingya refugees."
  },
  {
@@ -38,51 +38,51 @@
  },
  {
   "claim": "a-cfr-cutters",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CFR: Germany 'slashed billions'; Saudi Arabia 'pulled hundreds of millions'; Japan cut $500M from its high; UK cut $1B in 2021, never restored; no donor named as increasing."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CFR: Germany 'slashed billions'; Saudi Arabia 'pulled hundreds of millions'; Japan cut $500M from its high; UK cut $1B in 2021, never restored; no donor named as increasing.)"
  },
  {
   "claim": "a-cgd-accounts",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD table (SF-133, Q4 FY25, % change from 2024): DA -82.26, IDA -67.5, MRA -48.9, GHP -34.42; outlay declines smaller in each of these accounts (shown in table, not stated in text)."
+  "note": "Against 2024, obligations fell 82.26%, 67.5%, 48.9% and 34.42%, and outlays in the same four accounts fell less. (Opened before on 2026-12-19: pass. CGD table (SF-133, Q4 FY25, % change from 2024): DA -82.26, IDA -67.5, MRA -48.9, GHP -34.42; outlay declines smaller in each of these accounts (shown in table, not stated in text).)"
  },
  {
   "claim": "a-cgd-bgd",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Bangladesh | 56 | 0.05 | 229' (absolute cut $m, FY24-25 obligations of cancelled awards)."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Bangladesh | 56 | 0.05 | 229' (absolute cut $m, FY24-25 obligations of cancelled awards).)"
  },
  {
   "claim": "a-cgd-idn",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Indonesia | 98 | 0.01 | 108'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Indonesia | 98 | 0.01 | 108'.)"
  },
  {
   "claim": "a-cgd-khm",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Cambodia | 98 | 0.14 | 59'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Cambodia | 98 | 0.14 | 59'.)"
  },
  {
   "claim": "a-cgd-lka",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Sri Lanka | 100 | 0.07 | 53'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Sri Lanka | 100 | 0.07 | 53'.)"
  },
  {
   "claim": "a-cgd-mmr",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Myanmar | 34 | 0.08 | 52'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Myanmar | 34 | 0.08 | 52'.)"
  },
  {
   "claim": "a-cgd-npl",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Nepal | 100 | 0.31 | 128'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Nepal | 100 | 0.31 | 128'.)"
  },
  {
   "claim": "a-cgd-pacific",
@@ -92,21 +92,21 @@
  },
  {
   "claim": "a-cgd-phl",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Philippines | 95 | 0.02 | 104'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Philippines | 95 | 0.02 | 104'.)"
  },
  {
   "claim": "a-cgd-png",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Papua New Guinea | 100 | 0.08 | 23'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Papua New Guinea | 100 | 0.08 | 23'.)"
  },
  {
   "claim": "a-cgd-vnm",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CGD Table 2: 'Vietnam | 65 | 0.02 | 64'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Vietnam | 65 | 0.02 | 64'.)"
  },
  {
   "claim": "a-chn-khm",
@@ -116,15 +116,15 @@
  },
  {
   "claim": "a-chn-mmr",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "RFA (11 Apr 2025): China pledged 1 billion yuan (US$137M) on 'Thursday' (10 Apr, derived); first batch $13.9M; US increased to $9M; UN appealed for $275M."
+  "note": "The article (11 April) says the pledge came on Thursday, which was 10 April 2025. (Opened before on 2026-12-19: pass. RFA (11 Apr 2025): China pledged 1 billion yuan (US$137M) on 'Thursday' (10 Apr, derived); first batch $13.9M; US increased to $9M; UN appealed for $275M.)"
  },
  {
   "claim": "a-csis-chn",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CSIS: China sent over 135 rescuers and pledged $13.8M; Russia 120 rescuers; European Commission $2.7M; Quad 'combined contribution of over $20 million'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CSIS: China sent over 135 rescuers and pledged $13.8M; Russia 120 rescuers; European Commission $2.7M; Quad 'combined contribution of over $20 million'.)"
  },
  {
   "claim": "a-ecu-2020",
@@ -146,21 +146,21 @@
  },
  {
   "claim": "a-fy26-approps",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CRS R48624: P.L. 119-75 signed 3 Feb 2026; $50.07B NSRP; Foreign Operations total $35,002.3M, -3.6%."
+  "note": "Table A-1 gives $35,002.30M for foreign operations, -3.6% on FY2025. The whole act ($50.07B) is down 3.5%. (Opened before on 2026-12-19: pass. CRS R48624: P.L. 119-75 signed 3 Feb 2026; $50.07B NSRP; Foreign Operations total $35,002.3M, -3.6%.)"
  },
  {
   "claim": "a-gao-6780",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "GAO-26-108607 page: about 6,780 of 7,510 awards; $52.1B active in March 2026."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. GAO-26-108607 page: about 6,780 of 7,510 awards; $52.1B active in March 2026.)"
  },
  {
   "claim": "a-gao-staff",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "GAO-26-108607 page: 13,600 staff in January 2025 to 241 in April 2026."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. GAO-26-108607 page: 13,600 staff in January 2025 to 241 in April 2026.)"
  },
  {
   "claim": "a-khm-freeze",
@@ -170,9 +170,9 @@
  },
  {
   "claim": "a-khm-waiver",
-  "date": "2026-12-19",
-  "result": "partial",
-  "note": "PBS: $6.36M waiver to November 2025; new funding for November to April 2026; over $220M since 1993. The $675,000 figure was in the claim's summary, not re-read in this fetch."
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: partial. PBS: $6.36M waiver to November 2025; new funding for November to April 2026; over $220M since 1993. The $675,000 figure was in the claim's summary, not re-read in this fetch.)"
  },
  {
   "claim": "a-lowy-26of34",
@@ -182,9 +182,9 @@
  },
  {
   "claim": "a-lowy-nofill",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "China 'so far' not rushing to fill gap is stated. Page says China, NZ and Japan 'each contribute roughly $250 million' but gives no trend; it does not report on increases either way.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. China 'so far' not rushing to fill gap is stated. Page says China, NZ and Japan 'each contribute roughly $250 million' but gives no trend; it does not report on increases either way.)",
   "original": "Lowy reports China had 'so far' not rushed to fill the Pacific gap, while Japan and New Zealand (~$250M each) showed no reported increases."
  },
  {
@@ -195,21 +195,22 @@
  },
  {
   "claim": "a-lowy-sea",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Lowy: 'a 76% decline in US assistance in 2025'; 'almost US$978 million in projects' terminated; Myanmar and Philippines gaps of US$232M and US$176M."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Lowy: 'a 76% decline in US assistance in 2025'; 'almost US$978 million in projects' terminated; Myanmar and Philippines gaps of US$232M and US$176M.)"
  },
  {
   "claim": "a-mmr-2012",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Senate testimony: mission absent since 1988; Bangkok-managed health from 2003; ~$600K start-up; 5-7 direct hires, 8-10 local staff; ~$38M a year."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Senate testimony: mission absent since 1988; Bangkok-managed health from 2003; ~$600K start-up; 5-7 direct hires, 8-10 local staff; ~$38M a year.)"
  },
  {
   "claim": "a-mmr-quake-us",
-  "date": "2026-12-19",
-  "result": "pass",
-  "note": "CSIS: quake 28 Mar; $2M then $7M more ($9M); three-person USAID team got termination emails Friday 4 Apr; no DARTs on the ground."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "CSIS wrote on 7 April 2025 that no DART was there about ten days after the quake. It does not say none ever went, and three USAID staff did go. (Opened before on 2026-12-19: pass. CSIS: quake 28 Mar; $2M then $7M more ($9M); three-person USAID team got termination emails Friday 4 Apr; no DARTs on the ground.)",
+  "original": "After the 28 Mar 2025 Myanmar earthquake the US pledged $2M then $7M more ($9M); a three-person USAID assessment team got termination notices on 4 Apr and no DART deployed."
  },
  {
   "claim": "a-ner-2023",
@@ -226,9 +227,9 @@
  },
  {
   "claim": "a-ocha-2b",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "PBS (29 Dec 2025, 'on Monday'): $2B pledge; umbrella fund with OCHA controlling distribution; 17 countries initially incl. Bangladesh; Afghanistan not included; UN must consolidate."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. PBS (29 Dec 2025, 'on Monday'): $2B pledge; umbrella fund with OCHA controlling distribution; 17 countries initially incl. Bangladesh; Afghanistan not included; UN must consolidate.)"
  },
  {
   "claim": "a-oecd-23",
@@ -238,9 +239,9 @@
  },
  {
   "claim": "a-pew-disb",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Pew: $47.3B in FY2025; chart data ~$73.5B FY2024; inflation-adjusted 2025 dollars; 'just shy of $7 billion' FY2026 as of July 1; ForeignAssistance.gov."
+  "note": "Pew used the file of 1 July 2026. The September file gives $47.75B for FY2025, 0.9% more. (Opened before on 2026-12-19: pass. Pew: $47.3B in FY2025; chart data ~$73.5B FY2024; inflation-adjusted 2025 dollars; 'just shy of $7 billion' FY2026 as of July 1; ForeignAssistance.gov.)"
  },
  {
   "claim": "a-rus-2012",
@@ -311,9 +312,9 @@
  },
  {
   "claim": "b-009",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "SIGIR lessons 1-3: integrated civilian-military office; 'Begin rebuilding only after establishing sufficient security'; full host-country engagement incl. cost-sharing and sustainment."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. SIGIR lessons 1-3: integrated civilian-military office; 'Begin rebuilding only after establishing sufficient security'; full host-country engagement incl. cost-sharing and sustainment.)"
  },
  {
   "claim": "b-011",
@@ -323,9 +324,9 @@
  },
  {
   "claim": "b-012",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Hard Lessons: 'beware of pursuing large-scale reconstruction programs while significant conflict continues'; 'neither the established structure nor the necessary resources' in mid-2003."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Hard Lessons: 'beware of pursuing large-scale reconstruction programs while significant conflict continues'; 'neither the established structure nor the necessary resources' in mid-2003.)"
  },
  {
   "claim": "b-014",
@@ -335,15 +336,15 @@
  },
  {
   "claim": "b-016",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "SIGAR 21-41: M&E 'more like a compliance exercise'; 'possible to do the wrong thing perfectly'; pressure discouraged candid assessment; spending outpaced oversight personnel."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. SIGAR 21-41: M&E 'more like a compliance exercise'; 'possible to do the wrong thing perfectly'; pressure discouraged candid assessment; spending outpaced oversight personnel.)"
  },
  {
   "claim": "b-017",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "GAO: 'about 13,600 staff worldwide in January 2025 to 241 staff in April 2026'; 'State was unable to produce data on its staffing levels'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. GAO: 'about 13,600 staff worldwide in January 2025 to 241 staff in April 2026'; 'State was unable to produce data on its staffing levels'.)"
  },
  {
   "claim": "b-019",
@@ -353,9 +354,9 @@
  },
  {
   "claim": "b-020",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "OIG lessons: 'Monitoring gaps in unstable and restrictive environments reduced the effectiveness'; third-party monitor planning; Ebola 'more than $440 million' lacked effective monitoring."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. OIG lessons: 'Monitoring gaps in unstable and restrictive environments reduced the effectiveness'; third-party monitor planning; Ebola 'more than $440 million' lacked effective monitoring.)"
  },
  {
   "claim": "b-021",
@@ -415,9 +416,9 @@
  },
  {
   "claim": "b-032",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "GAO-24-106238: 81 positions FY2019 to 125 FY2023; Jan 2024 review: 'not adequately staffed to expand'; funding 'unpredictable'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. GAO-24-106238: 81 positions FY2019 to 125 FY2023; Jan 2024 review: 'not adequately staffed to expand'; funding 'unpredictable'.)"
  },
  {
   "claim": "b-033",
@@ -434,9 +435,9 @@
  },
  {
   "claim": "b-035",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "CSIS (c. 2017): merger 'crippled U.S. public diplomacy'; skills 'marginalized'; 'last 15 years trying to rebuild'; says State-USAID merger 'would be a huge mistake'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CSIS (c. 2017): merger 'crippled U.S. public diplomacy'; skills 'marginalized'; 'last 15 years trying to rebuild'; says State-USAID merger 'would be a huge mistake'.)"
  },
  {
   "claim": "b-038",
@@ -464,9 +465,9 @@
  },
  {
   "claim": "b-045",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "GMF 1 Apr 2025: most donors nest aid in foreign ministries; Marshall Plan; Baker aid within a week of Berlin Wall's fall; 'idling makes it fall into disrepair'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. GMF 1 Apr 2025: most donors nest aid in foreign ministries; Marshall Plan; Baker aid within a week of Berlin Wall's fall; 'idling makes it fall into disrepair'.)"
  },
  {
   "claim": "b-046",
@@ -489,9 +490,9 @@
  },
  {
   "claim": "b-050",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Online survey Jul 6-28 2025, 97 respondents; 17% out of funds (of 77 answering); 44% run out by Dec 2025; 55% of local peacebuilding orgs out or will be."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Online survey Jul 6-28 2025, 97 respondents; 17% out of funds (of 77 answering); 44% run out by Dec 2025; 55% of local peacebuilding orgs out or will be.)"
  },
  {
   "claim": "b-051",
@@ -519,9 +520,9 @@
  },
  {
   "claim": "c-006",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "SAR: 'rush to initiate high-cost, sectoral programming before there is a foundation'."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. SAR: 'rush to initiate high-cost, sectoral programming before there is a foundation'.)"
  },
  {
   "claim": "c-007",
@@ -549,15 +550,15 @@
  },
  {
   "claim": "c-014",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "FY2026 O&M Overview OHDACA ($M): FY2024 Actual 225.8; FY2025 Enacted 115.3; FY2026 request 100.8."
+  "note": "$225.8M, $115.3M and $100.8M, as stated. (Opened before on 2026-12-19: pass. FY2026 O&M Overview OHDACA ($M): FY2024 Actual 225.8; FY2025 Enacted 115.3; FY2026 request 100.8.)"
  },
  {
   "claim": "c-015",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "FY2027 O-1 OHDACA ($K): FY2025 Actuals 115,335; FY2026 Enacted 100,793; FY2027 Request 78,187."
+  "note": "$115,335K, $100,793K and $78,187K, as stated. (Opened before on 2026-12-19: pass. FY2027 O-1 OHDACA ($K): FY2025 Actuals 115,335; FY2026 Enacted 100,793; FY2027 Request 78,187.)"
  },
  {
   "claim": "c-016",
@@ -722,15 +723,15 @@
  },
  {
   "claim": "d-003",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "PDF: US 8%, China 6%; COFA states >80% of US Pacific ODF; excluding Compact flows US ninth-largest partner since 2008."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. PDF: US 8%, China 6%; COFA states >80% of US Pacific ODF; excluding Compact flows US ninth-largest partner since 2008.)"
  },
  {
   "claim": "d-004",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Newsroom: Australia disbursed US$1.5B in 2024, 37% of development finance; total ODF US$4.1B 2024, estimated US$3.8B 2025."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Newsroom: Australia disbursed US$1.5B in 2024, 37% of development finance; total ODF US$4.1B 2024, estimated US$3.8B 2025.)"
  },
  {
   "claim": "d-005",
@@ -771,15 +772,15 @@
  },
  {
   "claim": "d-011",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: $3.67B 2024, down 22.7% from $4.74B; 74% ($2.7B) non-concessional; China not filling the gap. Stored copy 2026-12-16."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: $3.67B 2024, down 22.7% from $4.74B; 74% ($2.7B) non-concessional; China not filling the gap. Stored copy 2026-12-16.)"
  },
  {
   "claim": "d-012",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: total ODF fell 9.8% to $26.1B 2024; at least another $1.76B fall projected 2025; Japan $1.5B largest, China $1.1B second. Stored copy 2026-12-17."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: total ODF fell 9.8% to $26.1B 2024; at least another $1.76B fall projected 2025; Japan $1.5B largest, China $1.1B second. Stored copy 2026-12-17.)"
  },
  {
   "claim": "d-013",
@@ -789,9 +790,9 @@
  },
  {
   "claim": "d-014",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: US expected to cut 83% in 2025; SEA ODF could fall 8% to $26.5B by 2026. Stored copy 2026-12-18."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: US expected to cut 83% in 2025; SEA ODF could fall 8% to $26.5B by 2026. Stored copy 2026-12-18.)"
  },
  {
   "claim": "d-015",
@@ -808,9 +809,9 @@
  },
  {
   "claim": "d-017",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "PDF: 58% of Laos ODF since 2015; 2023 $223M, 16% of 2015-19 average of $1.4B. Stored copy 2026-12-17."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. PDF: 58% of Laos ODF since 2015; 2023 $223M, 16% of 2015-19 average of $1.4B. Stored copy 2026-12-17.)"
  },
  {
   "claim": "d-018",
@@ -820,9 +821,9 @@
  },
  {
   "claim": "d-019",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "PDF: China averages $340M/yr mostly non-concessional loans, 13% implementation; US 100% grants after coup, 85% implementation, 2023 highest spend since before 2015."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. PDF: China averages $340M/yr mostly non-concessional loans, 13% implementation; US 100% grants after coup, 85% implementation, 2023 highest spend since before 2015.)"
  },
  {
   "claim": "d-020",
@@ -832,28 +833,28 @@
  },
  {
   "claim": "d-021",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: China 1% of Philippines ODF 2015-22; more than $28B signed under Duterte; $29B committed, less than $1B implemented."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: China 1% of Philippines ODF 2015-22; more than $28B signed under Duterte; $29B committed, less than $1B implemented.)"
  },
  {
   "claim": "d-022",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: Indonesia fell $820.9M to $567.5M, a new low; $448M additional lending for Jakarta-Bandung HSR cost overrun. Stored copy 2026-12-16."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: Indonesia fell $820.9M to $567.5M, a new low; $448M additional lending for Jakarta-Bandung HSR cost overrun. Stored copy 2026-12-16.)"
  },
  {
   "claim": "d-023",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "Thailand drop of $90.3M to $175,000 after pipeline completion confirmed; China's one-third share and US/South Korea/Germany ~11% not on this page. Stored copy 2026-12-16.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. Thailand drop of $90.3M to $175,000 after pipeline completion confirmed; China's one-third share and US/South Korea/Germany ~11% not on this page. Stored copy 2026-12-16.)",
   "original": "Chinese ODF to Thailand fell by US$90.3M to US$175,000 in 2024 after the Northeast Thailand Oil Pipeline was completed; China provided more than one-third of Thailand's ODF 2015-2023; the US, South Korea and Germany together about 11%."
  },
  {
   "claim": "d-024",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: fifth-largest partner, 11% of total ODF; below 2% of annual ODF since 2020; 84% of Chinese spending in energy."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: fifth-largest partner, 11% of total ODF; below 2% of annual ODF since 2020; 84% of Chinese spending in energy.)"
  },
  {
   "claim": "d-025",
@@ -864,28 +865,28 @@
  },
  {
   "claim": "d-026",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Page: 20,985 projects, 165 LMICs, $1.34 trillion, commitment years 2000-2021, implementation timing 2000-2023. Stored copy 2026-12-18."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Page: 20,985 projects, 165 LMICs, $1.34 trillion, commitment years 2000-2021, implementation timing 2000-2023. Stored copy 2026-12-18.)"
  },
  {
   "claim": "d-027",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Exec summary: 2023 ODA commitments $1.9B, lowest in two decades; typical ODA budget ~$5.7B; ODA share 22% (2000) to 1% (2023); $21 lent per grant dollar."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Exec summary: 2023 ODA commitments $1.9B, lowest in two decades; typical ODA budget ~$5.7B; ODA share 22% (2000) to 1% (2023); $21 lent per grant dollar.)"
  },
  {
   "claim": "d-028",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "Page gives China $5-8B grant-equivalent vs US roughly $63B but attaches no 'a year' or period; 'largely cosmetic' confirmed.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. Page gives China $5-8B grant-equivalent vs US roughly $63B but attaches no 'a year' or period; 'largely cosmetic' confirmed.)",
   "original": "A CGD analysis estimates China's aid at US$5-8B a year on a grant-equivalent basis versus roughly US$63B for the US, and calls China's efforts to replace US aid 'largely cosmetic'."
  },
  {
   "claim": "d-029",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Devex: none of 10 experts could identify an Asian project where China directly replaced USAID; academic Shahar Hameiri cited China's 2024 aid budget at $3.5B. Stored copy 2026-12-16."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Devex: none of 10 experts could identify an Asian project where China directly replaced USAID; academic Shahar Hameiri cited China's 2024 aid budget at $3.5B. Stored copy 2026-12-16.)"
  },
  {
   "claim": "d-030",
@@ -901,21 +902,21 @@
  },
  {
   "claim": "d-032",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "RFA: pledged 1 billion yuan (US$137M); first batch $13.9M; US initially $2M then $9M; UN called for $275M."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. RFA: pledged 1 billion yuan (US$137M); first batch $13.9M; US initially $2M then $9M; UN called for $275M.)"
  },
  {
   "claim": "d-033",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "People's Daily: 13th batch, 1,576 prefabricated houses, handed over in Yangon Saturday 10 May 2025; no cumulative value."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. People's Daily: 13th batch, 1,576 prefabricated houses, handed over in Yangon Saturday 10 May 2025; no cumulative value.)"
  },
  {
   "claim": "d-034",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "UN Myanmar: Chinese contribution lets WFP procure 4,900 MT rice for 320,000 people; no dollar value."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. UN Myanmar: Chinese contribution lets WFP procure 4,900 MT rice for 320,000 people; no dollar value.)"
  },
  {
   "claim": "d-035",
@@ -958,15 +959,15 @@
  },
  {
   "claim": "d-041",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Diplomat: BRI framework signed Dec 2024, 10 projects to fast-track; little progress; China wants loans, Nepal grants; China not filling gap unconditionally. Stored copy, retrieval date unknown."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Diplomat: BRI framework signed Dec 2024, 10 projects to fast-track; little progress; China wants loans, Nepal grants; China not filling gap unconditionally. Stored copy, retrieval date unknown.)"
  },
  {
   "claim": "d-042",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "AOL (28 July 2025): Nepal said MCC Compact ($500M; transmission line, road) to resume after US review; seven other stalled projects not mentioned."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. AOL (28 July 2025): Nepal said MCC Compact ($500M; transmission line, road) to resume after US review; seven other stalled projects not mentioned.)"
  },
  {
   "claim": "e-001",
@@ -994,9 +995,9 @@
  },
  {
   "claim": "e-005",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "All listed exceptions present; otherwise aid only to Cambodian/foreign NGOs and local governments."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. All listed exceptions present; otherwise aid only to Cambodian/foreign NGOs and local governments.)"
  },
  {
   "claim": "e-006",
@@ -1006,9 +1007,9 @@
  },
  {
   "claim": "e-007",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "February 2007 lift of ten-year prohibition, after prisoner release/opposition liberties; US only major donor not to resume govt-to-govt aid."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. February 2007 lift of ten-year prohibition, after prisoner release/opposition liberties; US only major donor not to resume govt-to-govt aid.)"
  },
  {
   "claim": "e-008",
@@ -1024,33 +1025,33 @@
  },
  {
   "claim": "e-010",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Feb 27, 2018 statement; Feb 25 Senate elections; suspend/curtail Treasury, USAID, military programs; health, agriculture, mine clearance, civil society continue."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Feb 27, 2018 statement; Feb 25 Senate elections; suspend/curtail Treasury, USAID, military programs; health, agriculture, mine clearance, civil society continue.)"
  },
  {
   "claim": "e-011",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "'On February 2, the State Department announced ... coup d'etat under §7008 ... Division K of P.L. 116-260 ... triggering certain restrictions.' Stored copy 2026-10-25."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. 'On February 2, the State Department announced ... coup d'etat under §7008 ... Division K of P.L. 116-260 ... triggering certain restrictions.' Stored copy 2026-10-25.)"
  },
  {
   "claim": "e-012",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Feb 11, 2021 fact sheet: $42.4m redirected to civil society and private sector; freeze; healthcare, civil society, Rohingya support maintained."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Feb 11, 2021 fact sheet: $42.4m redirected to civil society and private sector; freeze; healthcare, civil society, Rohingya support maintained.)"
  },
  {
   "claim": "e-013",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Cornell entry: 117-263, div. E, title LV, subtitle E (Secs. 5567-5579), 2022-12-23."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Cornell entry: 117-263, div. E, title LV, subtitle E (Secs. 5567-5579), 2022-12-23.)"
  },
  {
   "claim": "e-014",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "FY2023-2027, FAA ch. 4 funds, notwithstanding any other law, after consultation; technical support and non-lethal aid to EAOs, PDFs, pro-democracy groups; documentation; reconciliation."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. FY2023-2027, FAA ch. 4 funds, notwithstanding any other law, after consultation; technical support and non-lethal aid to EAOs, PDFs, pro-democracy groups; documentation; reconciliation.)"
  },
  {
   "claim": "e-015",
@@ -1073,15 +1074,15 @@
  },
  {
   "claim": "e-018",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Sept 28, 2006; Sept 19 coup; nearly $24m suspended; $4.1m FMF from FY2006 appropriation, $16.3m Sec. 1206, $3.29m GPOI, IMET. Stored copy, date unknown."
+  "note": "The page prints the IMET amount as '$.13'. (Opened before on 2026-12-19: pass. Sept 28, 2006; Sept 19 coup; nearly $24m suspended; $4.1m FMF from FY2006 appropriation, $16.3m Sec. 1206, $3.29m GPOI, IMET. Stored copy, date unknown.)"
  },
  {
   "claim": "e-019",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "'The suspended programs totaled over $29 million' under Section 508 (P.L. 109-102). Stored copy 2026-12-16."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. 'The suspended programs totaled over $29 million' under Section 508 (P.L. 109-102). Stored copy 2026-12-16.)"
  },
  {
   "claim": "e-020",
@@ -1091,9 +1092,9 @@
  },
  {
   "claim": "e-021",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Dec 23 election; Feb 6, 2008 Deputy Secretary John Negroponte certified; Section 508 restrictions removed; IMET, FMF, GPOI reinstated. Stored copy 2026-12-16."
+  "note": "Opened again; the dates and wording match the page. (Opened before on 2026-12-19: pass. Dec 23 election; Feb 6, 2008 Deputy Secretary John Negroponte certified; Section 508 restrictions removed; IMET, FMF, GPOI reinstated. Stored copy 2026-12-16.)"
  },
  {
   "claim": "e-022",
@@ -1103,23 +1104,23 @@
  },
  {
   "claim": "e-023",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "Amounts, legal suspension, non-military aid and Cobra Gold continuing all supported; page gives only '2014 coup', never the May 22 date.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. Amounts, legal suspension, non-military aid and Cobra Gold continuing all supported; page gives only '2014 coup', never the May 22 date.)",
   "original": "After the May 22, 2014 coup the US suspended military aid as required by law, including $3.5 million in FMF and $85,000 in IMET; non-military aid and Cobra Gold continued."
  },
  {
   "claim": "e-024",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "$4.7m and CARAT/Hanuman Guardian supported, but Marciel's title is Principal Deputy Assistant Secretary and the testimony is dated June 23, 2014 (hearing folder 20140624).",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. $4.7m and CARAT/Hanuman Guardian supported, but Marciel's title is Principal Deputy Assistant Secretary and the testimony is dated June 23, 2014 (hearing folder 20140624).)",
   "original": "Deputy Assistant Secretary Scot Marciel testified on June 24, 2014 that the US had suspended more than $4.7 million of security-related assistance to Thailand and cancelled exercises including CARAT and Hanuman Guardian."
  },
  {
   "claim": "e-025",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "July 19, 2019 notification of certification; FMS and IMET suspended after 2014 coup can resume."
+  "note": "Opened again; the dates and wording match the page. (Opened before on 2026-12-19: pass. July 19, 2019 notification of certification; FMS and IMET suspended after 2014 coup can resume.)"
  },
  {
   "claim": "e-026",
@@ -1135,9 +1136,9 @@
  },
  {
   "claim": "e-028",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "79 FR 70265, Nov 25, 2014; Burns determination Oct 24, 2014 under sec. 7008, Div. K P.L. 113-76; notice signed Oct 29 by J. Paul Reid."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. 79 FR 70265, Nov 25, 2014; Burns determination Oct 24, 2014 under sec. 7008, Div. K P.L. 113-76; notice signed Oct 29 by J. Paul Reid.)"
  },
  {
   "claim": "e-029",
@@ -1159,9 +1160,9 @@
  },
  {
   "claim": "e-032",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Sec. 589 P.L. 106-113 sanctions; Feb 2005 Rice certified FBI cooperation on Papua murders (Aug 2002 Timika attack) and full IMET; Nov 2005 FMF waiver under 599F(b) of P.L. 109-102."
+  "note": "The 'Timika investigation' is called 'the Papua murders' on the page. (Opened before on 2026-12-19: pass. Sec. 589 P.L. 106-113 sanctions; Feb 2005 Rice certified FBI cooperation on Papua murders (Aug 2002 Timika attack) and full IMET; Nov 2005 FMF waiver under 599F(b) of P.L. 109-102.)"
  },
  {
   "claim": "e-033",
@@ -1171,41 +1172,41 @@
  },
  {
   "claim": "e-034",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Sept 14, 2017 release: $500m compact; Electricity Transmission and Road Maintenance Projects; Nepal additional $130m."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Sept 14, 2017 release: $500m compact; Electricity Transmission and Road Maintenance Projects; Nepal additional $130m.)"
  },
  {
   "claim": "e-035",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Entry into force August 30, 2023; $197m Government of Nepal contribution. Stored copy 2026-12-18."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Entry into force August 30, 2023; $197m Government of Nepal contribution. Stored copy 2026-12-18.)"
  },
  {
   "claim": "e-036",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Feb 2022 House endorsement with 12-point declaration; Feb 18 payment halt under 90-day freeze; embassy email 'on Friday' (July 25; published July 26). Stored copy 2026-11-30."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Feb 2022 House endorsement with 12-point declaration; Feb 18 payment halt under 90-day freeze; embassy email 'on Friday' (July 25; published July 26). Stored copy 2026-11-30.)"
  },
  {
   "claim": "e-037",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "Article published March 23, 2025 reports select activities (critical procurements, operational activities) permitted to resume; it does not date the US decision to March 23.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. Article published March 23, 2025 reports select activities (critical procurements, operational activities) permitted to resume; it does not date the US decision to March 23.)",
   "original": "Kathmandu Post: on March 23, 2025 the US permitted select MCC Nepal activities (critical procurements and operations) to resume while the review continued."
  },
  {
   "claim": "e-038",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "corrected",
-  "note": "Article published July 2, 2025 reports the US decision allowing continued implementation under a previously granted freeze exception; gives no date for the decision itself.",
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. Article published July 2, 2025 reports the US decision allowing continued implementation under a previously granted freeze exception; gives no date for the decision itself.)",
   "original": "Kathmandu Post: on July 2, 2025 the US allowed continued implementation of the Nepal compact under a previously granted exception to the assistance freeze."
  },
  {
   "claim": "e-039",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Dec 8, 2026: extension to August 2029; $747m total, US $550m incl. $50m (Nov 2025), Nepal $197m; delay due to transmission contract termination/re-procurement, not suspension. Stored copy 2026-12-18."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Dec 8, 2026: extension to August 2029; $747m total, US $550m incl. $50m (Nov 2025), Nepal $197m; delay due to transmission contract termination/re-procurement, not suspension. Stored copy 2026-12-18.)"
  },
  {
   "claim": "e-040",
@@ -1309,9 +1310,9 @@
  },
  {
   "claim": "f-015",
-  "date": "2026-12-20",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Tonga approval and the plan to end certain programs confirmed. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-20: pass. Tonga approval and the plan to end certain programs confirmed. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "f-016",
@@ -1399,122 +1400,231 @@
  },
  {
   "claim": "g-001",
-  "date": "2026-12-24",
-  "result": "pass",
-  "note": "Reuters byline, 29 Jan 2025; quote, nine camps of some 100,000 people and the waiver sentence match. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The claim left out that it was not clear how many of the centres in the nine camps were affected. (Opened before on 2026-12-24: pass. Reuters byline, 29 Jan 2025; quote, nine camps of some 100,000 people and the waiver sentence match. Reopened through a page-summarising fetch tool.)",
+  "original": "Reuters reported on 29 January 2025 that US-funded health centres in the refugee camps on the Thai-Myanmar border were ordered shut after the US aid freeze; the nine camps house some 100,000 people. The State Department had issued a waiver for life-saving aid that week, with unclear effect."
  },
  {
   "claim": "g-002",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Suspension from 24 Jan; 19 Feb email, some health care in seven camps; referrals, family planning and mental health care stopped. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. Suspension from 24 Jan; 19 Feb email, some health care in seven camps; referrals, family planning and mental health care stopped. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "g-003",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Quote, 31 July 2025 end of TBC food and IRC care, over 107,000 refugees match; HRW blames US cuts plus other donor shortfalls. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. Quote, 31 July 2025 end of TBC food and IRC care, over 107,000 refugees match; HRW blames US cuts plus other donor shortfalls. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "g-004",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "'resumed funding' sentence and HALO's two-month halt after the end-January order match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. 'resumed funding' sentence and HALO's two-month halt after the end-January order match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "g-005",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "71% (79% the year before) and US$51.7M / US$48.9M match; text now says 71% is the State Department's own estimate, as the report does. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. 71% (79% the year before) and US$51.7M / US$48.9M match; text now says 71% is the State Department's own estimate, as the report does. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "h-001",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Quote, first 11 volunteers, 23 July 2024 date and the no-volunteers-during-the-pandemic sentence match. Reopened through a page-summarising fetch tool."
+  "note": "The page says 'yesterday' and gives no date in the copy read; the embassy had opened shortly before. (Opened before on 2026-12-24: pass. Quote, first 11 volunteers, 23 July 2024 date and the no-volunteers-during-the-pandemic sentence match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "h-002",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Embassy sentence, Peace Corps arrival on Monday 22 July and about 860 volunteers since January 1990 match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. Embassy sentence, Peace Corps arrival on Monday 22 July and about 860 volunteers since January 1990 match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "h-003",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Board-vote sentence, signed 19 Jul 2022, terminated 19 Dec 2025, $308,205,050 and $40,190,538 with $0 committed (as of 30 June 2025) match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. Board-vote sentence, signed 19 Jul 2022, terminated 19 Dec 2025, $308,205,050 and $40,190,538 with $0 committed (as of 30 June 2025) match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "h-004",
-  "date": "2026-12-24",
-  "result": "pass",
-  "note": "Ted Alcorn, NYT 1 Oct 2025: MCC to contribute $420M (Timor-Leste $64M); board recommended ending it in August; Ramos-Horta quote matches. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The president's words were in quote marks but not exact: the page has \"is beyond comprehension and is unprecedented between friends\". (Opened before on 2026-12-24: pass. Ted Alcorn, NYT 1 Oct 2025: MCC to contribute $420M (Timor-Leste $64M); board recommended ending it in August; Ramos-Horta quote matches. Reopened through a page-summarising fetch tool.)",
+  "original": "The New York Times reported that MCC had agreed to spend $420 million in Timor-Leste, partly on a sewage treatment plant for Dili, before its board recommended ending the deal in August 2025. President José Ramos-Horta called the decision 'beyond comprehension and unprecedented between friends'."
  },
  {
   "claim": "h-005",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Opening quote, 13 compact and threshold programs, US$10,999,910 plus US$286,188.06 returned 23 Mar 2026, closure 20 Apr 2026 match. Reopened through a page-summarising fetch tool."
+  "note": "The exact sum returned was $10,999,910, plus $286,188 interest. (Opened before on 2026-12-24: pass. Opening quote, 13 compact and threshold programs, US$10,999,910 plus US$286,188.06 returned 23 Mar 2026, closure 20 Apr 2026 match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "i-001",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Quote, the 19 April meeting, the July 2025 end 'well short of' March 2026, and 'seek out other partners' match; no byline or date shown, and the main thediplomat.com address refused the fetch. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. Quote, the 19 April meeting, the July 2025 end 'well short of' March 2026, and 'seek out other partners' match; no byline or date shown, and the main thediplomat.com address refused the fetch. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "i-002",
-  "date": "2026-12-24",
-  "result": "pass",
-  "note": "'successful completion' of the $350M compact, $112M from Mongolia, 50 million cubic metres a year and the 16 March plant opening match. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The page says the plant was commissioned on 16 March, not opened, and that the other plant is expected to purify up to 50 million cubic metres. (Opened before on 2026-12-24: pass. 'successful completion' of the $350M compact, $112M from Mongolia, 50 million cubic metres a year and the 16 March plant opening match. Reopened through a page-summarising fetch tool.)",
+  "original": "MCC announced on 31 March 2026 that its $350M water compact with Mongolia (plus $112M from Mongolia) was completed. It built Mongolia's first wastewater recycling plant, opened on 16 March 2026, and a water purification plant for up to 50 million cubic metres a year."
  },
  {
   "claim": "i-003",
-  "date": "2026-12-24",
-  "result": "pass",
-  "note": "End date 31 March 2026 and 'The compact is now closed.' match. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The page gives the end date but never calls it planned. The Diplomat (i-001) says March 2026 was the intended end date. (Opened before on 2026-12-24: pass. End date 31 March 2026 and 'The compact is now closed.' match. Reopened through a page-summarising fetch tool.)",
+  "original": "MCC's program page says the Mongolia water compact ended on its planned end date, 31 March 2026, and is now closed."
  },
  {
   "claim": "j-001",
-  "date": "2026-12-24",
-  "result": "pass",
-  "note": "Embassy sentence, FY2024 $9.5M sentence and 'at least 11 agencies' (citing local media) match. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The claim left out that CRS is citing local media for the 11 agencies. (Opened before on 2026-12-24: pass. Embassy sentence, FY2024 $9.5M sentence and 'at least 11 agencies' (citing local media) match. Reopened through a page-summarising fetch tool.)",
+  "original": "CRS says the US opened an embassy in Malé in 2023, Congress directed $9.5M of bilateral aid to the Maldives for FY2024, and the 2025 suspension of USAID programs hit at least 11 Maldivian agencies, including the police, the defence force and the bar association."
  },
  {
   "claim": "j-002",
-  "date": "2026-12-24",
-  "result": "pass",
-  "note": "66% of about $912M (as of Q3 2024) and India Ex-Im 20% match. Reopened through a page-summarising fetch tool."
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The claim said \"owed abroad\"; the page says only \"outstanding sovereign debt\", by the Maldives' official figures. (Opened before on 2026-12-24: pass. 66% of about $912M (as of Q3 2024) and India Ex-Im 20% match. Reopened through a page-summarising fetch tool.)",
+  "original": "CRS says Chinese lenders held 66% of the Maldives' roughly $912M of government debt owed abroad in the third quarter of 2024, and India's Export-Import Bank 20%."
  },
  {
   "claim": "j-003",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "Shafaa Hameed, 2 Feb 2026: US$19M IRI program, 12 staff by end May 2025, Red Crescent halt 27 Jan 2025, work kept with NDMA, 23 to 10 staff match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-24: pass. Shafaa Hameed, 2 Feb 2026: US$19M IRI program, 12 staff by end May 2025, Red Crescent halt 27 Jan 2025, work kept with NDMA, 23 to 10 staff match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "k-001",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "US row 1,760,762, $22.5M needed, $13,903,802 received, 62% match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-25: pass. US row 1,760,762, $22.5M needed, $13,903,802 received, 62% match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "k-002",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "US row 628,588, USA for UNHCR row 586,237 (separate), $21.8M needed, $9,823,646 received, 45% match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-25: pass. US row 628,588, USA for UNHCR row 586,237 (separate), $21.8M needed, $9,823,646 received, 45% match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "k-003",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "About 214,000 registered, 90% from Myanmar, and both sentences on US aid match. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-25: pass. About 214,000 registered, 90% from Myanmar, and both sentences on US aid match. Reopened through a page-summarising fetch tool.)"
  },
  {
   "claim": "k-004",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "result": "pass",
-  "note": "RM2M sentence and Arrupe Clinic five-to-three days match; the page shows no date or byline. Reopened through a page-summarising fetch tool."
+  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-25: pass. RM2M sentence and Arrupe Clinic five-to-three days match; the page shows no date or byline. Reopened through a page-summarising fetch tool.)"
+ },
+ {
+  "claim": "c-036",
+  "date": "2026-12-26",
+  "result": "corrected",
+  "note": "The page says \"Critics have argued\", not economists.",
+  "original": "Some economists argue European economies were already recovering before the Marshall Plan; CRS warns its model is not entirely applicable to today's more complex developing-country settings."
+ },
+ {
+  "claim": "a-eo14169",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-jul1",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "b-043",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-std-framework",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "The five objectives are on the page. So are the three extra lines (Table 1)."
+ },
+ {
+  "claim": "c-005",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "c-040",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-cgd-lao",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "f-018",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-sigar-5341",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-crs-rif",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-io-exit",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "b-022",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "a-oig-1504",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "b-036",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "c-001",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
+ },
+ {
+  "claim": "c-010",
+  "date": "2026-12-26",
+  "result": "pass",
+  "note": "Opened again; the figures and dates match the page."
  }
 ]
