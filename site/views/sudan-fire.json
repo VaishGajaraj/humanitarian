@@ -33,6 +33,7 @@
   ],
   "checked": "2026-12-23",
   "caveats": [
+    "The share depends on the fire data used. This is NOAA's product within 1 km. Yale's own check used NASA's data, out to 2 km in North Darfur, and found a fire at 39 of the 55 villages (71%).",
     "The confirmed villages are not independent of the fire satellite. Yale's analysts used its heat detections, along with photos, to find possible destruction and narrow down dates. So the true share of burnings that get a flag is likely lower.",
     "A flagged village was usually flagged only once. The misses are probably fires too small or too short to happen while the satellite passed overhead.",
     "This page reports totals only. Nothing is published per village, and no locations.",

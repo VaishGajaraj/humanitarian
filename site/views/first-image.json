@@ -14,8 +14,9 @@
   },
   "checked": "2026-12-23",
   "caveats": [
+    "One test written down in advance failed. Even before the 2022 gap, Sudan waited 6 days for a radar picture and Ukraine 1.",
     "Only reported events are counted. Places nobody reported from have no events, so the real gap is probably bigger.",
-    "Pictures come from one archive. NASA's copy could not be reached from here. On land, the two copies agreed in 1,115 of 1,116 crisis country-quarters.",
+    "Pictures come from one archive. These events were not checked in NASA's copy. On land, the two copies agreed in 1,115 of 1,116 crisis country-quarters.",
     "A picture that covers an event's location is not always a useful picture of the event. Cloud is judged across the whole picture, and radar may not show the damage at all.",
     "An event with no picture within 120 days counts as 121 days. So a median (middle value) of 121 means more than half the events waited longer than 120 days.",
     "The Sudan and Ukraine comparison was chosen before looking at the results. Myanmar and the Philippines were added later and are only a first look. Results are by country only. No event locations are published."
@@ -148,7 +149,9 @@
       "link_text": "catalogue"
     },
     {
-      "name": "UCDP Georeferenced Event Dataset 26.1, Uppsala Conflict Data Program"
+      "name": "UCDP Georeferenced Event Dataset 26.1, Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "link_text": "downloads"
     }
   ]
 }
