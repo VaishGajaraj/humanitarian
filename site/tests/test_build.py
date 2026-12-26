@@ -697,3 +697,20 @@ def test_a_chart_notice_is_shown_and_its_numbers_come_from_the_finding_document(
     chart["notice"] = "Share was 99%."
     with pytest.raises(build.ViewError, match="notice above"):
         make(view(charts=[chart]))
+
+
+def test_a_shared_link_shows_a_picture_only_when_the_pictures_are_made(repo):
+    with_pictures = dict(CONFIG, og=True)
+    html = build.build_view(view(), build.Names(), build.WorldMap(Path("/nonexistent"), enabled=False), with_pictures).html
+    assert '/og/v.png">' in html and 'summary_large_image' in html
+    assert "og:image" not in make(view()).html  # no picture made, so no tag pointing at one
+
+
+def test_the_preview_picture_holds_the_title_and_answer(tmp_path):
+    pytest.importorskip("PIL")
+    from PIL import Image
+    maker = build.og_maker()
+    out = tmp_path / "og" / "v.png"
+    maker(out, site="Nightjar", title="A title " * 12, text="An answer " * 40, label="likely", as_of="1 Jan 2026")
+    with Image.open(out) as img:
+        assert img.size == (1200, 630)
