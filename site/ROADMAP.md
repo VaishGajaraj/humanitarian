@@ -247,3 +247,13 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     Not taken: Our World in Data's chart-picture download (our charts use the page's
     colours and would draw wrong on their own) and its chart, map and table tabs (every
     page already has the table under each chart).
+32. Done 26 December, after the evidence audit (PR 234):
+    - Each finding page's evidence chain now opens with the claims on that page, each
+      linked to its record in `evidence/README.md` at the page's commit, with how it stands
+      (holds, corrected, weak, a failed test) and whether a second method checked it.
+    - Wording that said more than the data: "a quarter" meant both a fraction and three
+      months, so the time is now "every three months" in the short answers; titles and
+      card lines no longer say a country "went dark" or radar "stopped seeing" it, since
+      the measure is fewer than three pictures in three months, not none; the front page
+      says most pages are about one kind of satellite, free radar, and no longer says
+      every file has its source recorded.

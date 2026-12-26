@@ -731,3 +731,11 @@ def test_the_front_page_says_what_a_reader_can_do_and_how_new_the_data_is():
     html = build.index_page(built, dict(build.json.loads((build.SITE / "site.json").read_text()),
                                          repo="o/r", repo_url="https://github.com/o/r", commit="c" * 40, built="2026-12-26"))
     assert "What you can do here" in html and "Newest data on this site:" in html
+
+
+def test_a_page_links_each_of_its_claims_to_its_evidence_record():
+    claims = build.evidence_claims("radar-crisis")
+    assert claims, "radar-crisis has records in evidence/"
+    html = build.render_claims("radar-crisis", "https://github.com/o/r", "c" * 40)
+    assert html.count("/evidence/README.md#") == len(claims)
+    assert "one method only" in html or "checked a second way" in html
