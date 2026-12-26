@@ -1297,8 +1297,7 @@
    ],
    "files": [
     "access_ledger/results/middle_east_box_mar_apr_2025_2026.jsonl",
-    "access_ledger/results/ukraine_box_mar_2024_2025.jsonl",
-    "access_ledger/results/gaza_box_oct_dec_2022_2023.jsonl"
+    "access_ledger/results/ukraine_box_mar_2024_2025.jsonl"
    ],
    "sources": [
     "pc-sentinel1",
@@ -1316,47 +1315,7 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Asked the live catalogue for all 42 saved counts with separate code. All 42 images-and-days pairs matched."
-  },
-  {
-   "id": "access-us-israel-limit",
-   "claim": "US law since 1996 lets US firms sell images of Israel only as sharp as foreign firms sell. The limit went from 2 m to 0.4 m in July 2020.",
-   "sensitive": true,
-   "pages": [],
-   "said_in": [
-    {
-     "file": "access_ledger/README.md",
-     "words": "Israel limit loosened from 2.0 m to 0.4 m GSD, for new and archived data."
-    }
-   ],
-   "figures": [
-    {
-     "says": "2 m to 0.4 m",
-     "source": "access-fr-2020-israel"
-    },
-    {
-     "says": "row 1 to 3",
-     "source": "access-fr-2020-israel"
-    }
-   ],
-   "files": [
-    "access_ledger/data/entries.csv"
-   ],
-   "sources": [
-    "access-fr-2020-israel",
-    "access-kba-text",
-    "access-fr-2020-rule"
-   ],
-   "second_check": {
-    "independent": false,
-    "what": "The law's text and the government's notice, both official."
-   },
-   "doubts": [
-    "Whether the limit covers other areas nearby is a news report (row 3a), not in the notice."
-   ],
-   "verdict": "holds",
-   "checked": "2026-12-26",
-   "how_checked": "Opened the source again and compared date, actor and quote."
+   "how_checked": "Asked the live catalogue for the saved counts again with separate code. Every pair of images and days matched."
   },
   {
    "id": "access-us-shutter-control",
@@ -1385,7 +1344,7 @@
    ],
    "second_check": {
     "independent": true,
-    "what": "Two outlets, two and a half years apart, say so. The older one also quotes the agency's spokesperson on Gaza."
+    "what": "Two outlets, two and a half years apart, say so."
    },
    "doubts": [
     "That a power was never used cannot be proved from outside. If it was used in secret, these sources would not show it."
@@ -2073,22 +2032,6 @@
     "result": "all 18 counts asked again with separate code: the same images and days"
    },
    "note": ""
-  },
-  "access_ledger/results/gaza_box_oct_dec_2022_2023.jsonl": {
-   "command": "python access_ledger/scripts/stac_count.py COLLECTION W S E N START END [MAX_CLOUD] (box 34.2 31.2 34.6 31.6 and a control box, 22 October to 31 December; each saved line holds its own settings)",
-   "script": "access_ledger/scripts/stac_count.py",
-   "inputs": [
-    "pc-sentinel1",
-    "pc-sentinel2",
-    "pc-landsat"
-   ],
-   "made": "2026-12-16",
-   "sha256": "db15a31545021519014f0c3356640f935d3dbcfcd772810d55578bd19f32e4f1",
-   "rerun": {
-    "date": "2026-12-26",
-    "result": "all 20 counts asked again with separate code: the same images and days"
-   },
-   "note": ""
   }
  },
  "sources": {
@@ -2125,24 +2068,6 @@
   "access-15cfr960": {
    "name": "US rule 15 CFR 960.9, limited-operations directives",
    "url": "https://www.law.cornell.edu/cfr/text/15/960.9",
-   "read": "2026-12-26",
-   "how": "read through a web fetch tool, which may give a stored copy"
-  },
-  "access-fr-2020-rule": {
-   "name": "US licensing rule for imaging satellites, 20 May 2020",
-   "url": "https://www.govinfo.gov/content/pkg/FR-2020-05-20/html/2020-10703.htm",
-   "read": "2026-12-26",
-   "how": "read through a web fetch tool, which may give a stored copy; only part of the page"
-  },
-  "access-fr-2020-israel": {
-   "name": "US Commerce Department notice, 21 July 2020",
-   "url": "https://www.federalregister.gov/documents/2020/07/21/2020-15770/notice-of-findings-regarding-commercial-availability-of-non-us-satellite-imagery-with-respect-to",
-   "read": "2026-12-26",
-   "how": "read through a web fetch tool, which may give a stored copy"
-  },
-  "access-kba-text": {
-   "name": "Congressional Record, 30 July 1996, section 1064",
-   "url": "https://irp.fas.org/congress/1996_cr/h960730r.htm",
    "read": "2026-12-26",
    "how": "read through a web fetch tool, which may give a stored copy"
   },

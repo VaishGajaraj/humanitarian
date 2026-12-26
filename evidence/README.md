@@ -13,7 +13,7 @@ Every public claim in this repository has a record here, so that someone who has
 
 This page is written by a script from the `.json` files in this folder. Change those, not this page.
 
-**82 claims.** 52 of them rest on one method only; each says so.
+There are 81 claims here. 51 of them rest on one method only, and each says so.
 
 | Claim | State | Second check |
 |---|---|---|
@@ -41,7 +41,6 @@ This page is written by a script from the `.json` files in this folder. Change t
 | [Among the 15 countries where planes most often reported a poor GPS position, 12 in 2024, 10 in 2025 and 8 in 2026 lie in regions Europe's air safety agency names for GPS interference.](#among-the-15-countries-where-planes-most-often-reported-a-poor-gps-position-12-in-2024-10-in-2025-and-8-in-2026-lie-in-regions-europes-air-safety-agency-names-for-gps-interference) | Weak: read the doubts | yes |
 | [Sudan, Chad, Libya and South Sudan were dark to both free radar and open flight tracking in all 5 quarters from January 2024 to March 2025, and Colombia in the first 2. All 22 radar-dark country-quarters were dark to flight tracking too, but flight tracking was dark in 370 of all 396, so the overlap is expected.](#sudan-chad-libya-and-south-sudan-were-dark-to-both-free-radar-and-open-flight-tracking-in-all-5-quarters-from-january-2024-to-march-2025-and-colombia-in-the-first-2-all-22-radar-dark-country-quarters-were-dark-to-flight-tracking-too-but-flight-tracking-was-dark-in-370-of-all-396-so-the-overlap-is-expected) | Corrected | no |
 | [A list of 39 dated decisions that limited, delayed or changed what satellites could show the public, each with its source.](#a-list-of-39-dated-decisions-that-limited-delayed-or-changed-what-satellites-could-show-the-public-each-with-its-source) | Corrected | no |
-| [US law since 1996 lets US firms sell images of Israel only as sharp as foreign firms sell. The limit went from 2 m to 0.4 m in July 2020.](#us-law-since-1996-lets-us-firms-sell-images-of-israel-only-as-sharp-as-foreign-firms-sell-the-limit-went-from-2-m-to-04-m-in-july-2020) | Holds | no |
 | [US rules let the government order imaging companies to stop collecting or sharing for a time. As of November 2023 and May 2026 it was reported never to have formally used that power.](#us-rules-let-the-government-order-imaging-companies-to-stop-collecting-or-sharing-for-a-time-as-of-november-2023-and-may-2026-it-was-reported-never-to-have-formally-used-that-power) | Holds | yes |
 | [In April 2026 Planet told customers that the US government had asked all satellite image providers to hold back images of Iran and the wider conflict area with no end date.](#in-april-2026-planet-told-customers-that-the-us-government-had-asked-all-satellite-image-providers-to-hold-back-images-of-iran-and-the-wider-conflict-area-with-no-end-date) | Holds | yes |
 | [Sources disagree on whether the hold was still running in late 2026.](#sources-disagree-on-whether-the-hold-was-still-running-in-late-2026) | Weak: read the doubts | no |
@@ -567,20 +566,6 @@ This page is written by a script from the `.json` files in this folder. Change t
 - **Still uncertain:** The list is what we found, not everything there is.
 - **Still uncertain:** One row (18a) cites a page that has since gone; the quote was found in a stored copy.
 
-### US law since 1996 lets US firms sell images of Israel only as sharp as foreign firms sell. The limit went from 2 m to 0.4 m in July 2020.
-
-**Holds.** Checked 2026-12-26: Opened the source again and compared date, actor and quote.
-
-- **Where we say it:** [access_ledger/README.md](../access_ledger/README.md)
-- **2 m to 0.4 m:** from [US Commerce Department notice, 21 July 2020](https://www.federalregister.gov/documents/2020/07/21/2020-15770/notice-of-findings-regarding-commercial-availability-of-non-us-satellite-imagery-with-respect-to)
-- **row 1 to 3:** from [US Commerce Department notice, 21 July 2020](https://www.federalregister.gov/documents/2020/07/21/2020-15770/notice-of-findings-regarding-commercial-availability-of-non-us-satellite-imagery-with-respect-to)
-- **File** [`access_ledger/data/entries.csv`](../access_ledger/data/entries.csv): made 2026-12-26 with `written by hand from the sources in each row; then python access_ledger/scripts/ledger_tool.py check and render`; rerun 2026-12-26: check and render --check pass on 39 rows
-- **Source:** [US Commerce Department notice, 21 July 2020](https://www.federalregister.gov/documents/2020/07/21/2020-15770/notice-of-findings-regarding-commercial-availability-of-non-us-satellite-imagery-with-respect-to), read 2026-12-26 (read through a web fetch tool, which may give a stored copy)
-- **Source:** [Congressional Record, 30 July 1996, section 1064](https://irp.fas.org/congress/1996_cr/h960730r.htm), read 2026-12-26 (read through a web fetch tool, which may give a stored copy)
-- **Source:** [US licensing rule for imaging satellites, 20 May 2020](https://www.govinfo.gov/content/pkg/FR-2020-05-20/html/2020-10703.htm), read 2026-12-26 (read through a web fetch tool, which may give a stored copy; only part of the page)
-- **Second, separate check:** none; one method only. The law's text and the government's notice, both official.
-- **Still uncertain:** Whether the limit covers other areas nearby is a news report (row 3a), not in the notice.
-
 ### US rules let the government order imaging companies to stop collecting or sharing for a time. As of November 2023 and May 2026 it was reported never to have formally used that power.
 
 **Holds.** Checked 2026-12-26: Opened the source again and compared date, actor and quote.
@@ -591,7 +576,7 @@ This page is written by a script from the `.json` files in this folder. Change t
 - **Source:** [US rule 15 CFR 960.9, limited-operations directives](https://www.law.cornell.edu/cfr/text/15/960.9), read 2026-12-26 (read through a web fetch tool, which may give a stored copy)
 - **Source:** [Defense One, 8 November 2023](https://defenseone.com/technology/2023/11/us-says-it-wont-tell-space-imagery-companies-stop-showing-gaza-photos/391851), read 2026-12-26 (read through a web fetch tool, which may give a stored copy)
 - **Source:** [Columbia Journalism Review, "Blind Spots", 11 May 2026](https://cjr.org/feature/blind-spots-satellite-osint-open-source-middle-east-iran-blackout-planet-labs-vantor-maxar.php), read 2026-12-26 (read through a web fetch tool, which may give a stored copy)
-- **Second, separate check:** yes. Two outlets, two and a half years apart, say so. The older one also quotes the agency's spokesperson on Gaza.
+- **Second, separate check:** yes. Two outlets, two and a half years apart, say so.
 - **Still uncertain:** That a power was never used cannot be proved from outside. If it was used in secret, these sources would not show it.
 
 ### In April 2026 Planet told customers that the US government had asked all satellite image providers to hold back images of Iran and the wider conflict area with no end date.
@@ -1475,11 +1460,10 @@ This page is written by a script from the `.json` files in this folder. Change t
 
 ### While Planet held back images of Iran and the Gulf in March and April 2026, Europe's free archives over the same box did not drop: 1,439 radar images and 10,117 camera images, against 1,176 and 10,014 a year before, on all 61 days both years.
 
-**Holds.** Checked 2026-12-26: Asked the live catalogue for all 42 saved counts with separate code. All 42 images-and-days pairs matched.
+**Holds.** Checked 2026-12-26: Asked the live catalogue for the saved counts again with separate code. Every pair of images and days matched.
 
 - **Where we say it:** [MANIFESTO.md](../MANIFESTO.md), [access_ledger/README.md](../access_ledger/README.md)
 - **1,439, 10,117, 1,176, 10,014, 61:** not worked out again: asked of the live catalogue again on 26 Dec 2026 with separate code: the same. The saved file is a list of answers the checker cannot read as a table
-- **File** [`access_ledger/results/gaza_box_oct_dec_2022_2023.jsonl`](../access_ledger/results/gaza_box_oct_dec_2022_2023.jsonl): made 2026-12-16 with `python access_ledger/scripts/stac_count.py COLLECTION W S E N START END [MAX_CLOUD] (box 34.2 31.2 34.6 31.6 and a control box, 22 October to 31 December; each saved line holds its own settings)`; rerun 2026-12-26: all 20 counts asked again with separate code: the same images and days
 - **File** [`access_ledger/results/middle_east_box_mar_apr_2025_2026.jsonl`](../access_ledger/results/middle_east_box_mar_apr_2025_2026.jsonl): made 2026-12-16 with `python access_ledger/scripts/stac_count.py COLLECTION W S E N START END [MAX_CLOUD] (box 44 25 63.5 39.8, March and April; each saved line holds its own settings)`; rerun 2026-12-26: all 4 counts asked again with separate code: the same images and days
 - **File** [`access_ledger/results/ukraine_box_mar_2024_2025.jsonl`](../access_ledger/results/ukraine_box_mar_2024_2025.jsonl): made 2026-12-16 with `python access_ledger/scripts/stac_count.py COLLECTION W S E N START END [MAX_CLOUD] (box 22.1 44.4 40.2 52.4 and a control box, March 2024 and 2025; each saved line holds its own settings)`; rerun 2026-12-26: all 18 counts asked again with separate code: the same images and days
 - **Source:** [Sentinel-1 GRD catalogue, Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd), read 2026-12-19 (every search from 2019 on, by script, through the catalogue's public search address)

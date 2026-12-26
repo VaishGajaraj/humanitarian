@@ -321,7 +321,7 @@ def render(root: Path = ROOT) -> str:
     n = len(chains)
     alone = sum(not c["second_check"]["independent"] for c in chains if c["verdict"] != "withdrawn")
     head = (root / FOLDER / "ABOUT.md").read_text(encoding="utf-8").rstrip()
-    out = [head, "", f"**{n} claims.** {alone} of them rest on one method only; each says so.", "",
+    out = [head, "", f"There are {n} claims here. {alone} of them rest on one method only, and each says so.", "",
            "| Claim | State | Second check |", "|---|---|---|"]
     for c in chains:
         slug = re.sub(r"[^\w\- ]", "", c["claim"].lower()).replace(" ", "-")
