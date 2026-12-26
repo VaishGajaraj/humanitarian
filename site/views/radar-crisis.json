@@ -89,6 +89,7 @@
       "default_period": "2023 Q3",
       "legend": "Share of land with fewer than three passes",
       "title": "Share of each country's land with fewer than three radar passes",
+      "notice": "Sudan, Chad, Libya and South Sudan stay dark from 2022 Q1 to 2025 Q1.",
       "caption": "Move the slider to pick a quarter. Only the 36 watchlist countries are coloured. The rest of the world has its own page."
     },
     {
@@ -101,6 +102,7 @@
       "row_label": "Country",
       "legend": "Share of land with fewer than three passes",
       "title": "Countries that reached 25% dark in any quarter",
+      "notice": "Every long spell starts in 2022 Q1, the first quarter after Sentinel-1B failed.",
       "caption": "One row per country, one column per quarter. A stronger blue means more of the country got fewer than three passes."
     }
   ],

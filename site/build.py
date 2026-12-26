@@ -1108,9 +1108,16 @@ def check_prose(view: dict, docs_text: str, finding_text: str | None = None) -> 
                 if number not in own and short not in own:
                     raise ViewError(f"view {view['id']}: the number {number} in the finding's {key} is not in"
                                     f" {view['finding']['from']}, the document the finding is from")
+        # a chart's "what to notice" line is a claim too: held to the finding's own document
+        for chart in view.get("charts", []):
+            for number in numbers_in(chart.get("notice", "")):
+                short = number.rstrip("0").rstrip(".") if "." in number else number
+                if number not in own and short not in own:
+                    raise ViewError(f"view {view['id']}: the number {number} in the notice above "
+                                    f"{chart['title'][:40]!r} is not in {view['finding']['from']}")
     fields = [view["title"], view.get("question", ""), view["finding"]["text"], view["finding"].get("short", ""),
               view["finding"].get("scope", ""), view.get("waiting_for", ""), *view.get("caveats", [])]
-    fields += [" ".join(str(c.get(k, "")) for k in ("title", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
+    fields += [" ".join(str(c.get(k, "")) for k in ("title", "notice", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
     fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
     fields += [s["label"] for s in view.get("stats", []) + view.get("checks", [])]
     fields += [n["text"] for n in view.get("notices", [])]
@@ -1131,7 +1138,7 @@ KEYS = {
              "datasets", "stats", "checks", "charts", "tables", "method", "sources", "waiting_for"},
     "datasets": {"id", "path", "table", "records", "rows", "filter", "derive", "aggregate", "melt", "then_derive", "columns",
                  "source", "note"},
-    "charts": {"type", "dataset", "title", "caption", "legend", "format", "label_width", "row", "col", "row_label",
+    "charts": {"type", "dataset", "title", "notice", "caption", "legend", "format", "label_width", "row", "col", "row_label",
                "rows_min_peak", "sort", "x", "y", "x_label", "y_label", "y_max", "facet", "facet_label", "series",
                "series_label", "markers", "marker_x", "marker_match", "marker_label", "category", "category_label",
                "value", "value_label", "group", "group_label", "x_max", "iso3", "period", "default_period"},
@@ -1420,7 +1427,10 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             body, headers, table = world.render(chart, data, names)
         else:
             raise ViewError(f"view {vid}: unknown chart type {chart['type']!r}")
-        caption = f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        caption = (f'<p class="chart-notice"><strong>What to notice:</strong> '
+                   f'{link_terms(esc(chart["notice"]), config.get("terms", []), "../how-to-read.html")}</p>'
+                   if chart.get("notice") else "")
+        caption += f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
         toc.append((f"{vid}-chart-{n + 1}", chart["title"]))
         blocks.append(f'<figure class="chart-figure" id="{esc(vid)}-chart-{n + 1}"><h2 class="figure-title">{esc(chart["title"])}</h2>'
                       f'{caption}{body}{data_table_details(headers, table)}{source_line(data)}</figure>')
@@ -1837,6 +1847,12 @@ def main(argv: list[str] | None = None) -> int:
                 # shows on the pull request as a warning beside the view file
                 print(f"::warning file=site/views/{b.view['id']}.json::{d['path']} changed {d['date']},"
                       f" after this page was last checked. Re-read it, then update the view or set checked.")
+    unread = [f"{b.view['id']}: {c['title']}" for b in built for c in b.view.get("charts", []) if not c.get("notice")]
+    for u in unread:
+        print(f"  no what-to-notice line: {u}")
+    if unread and args.strict:
+        print(f"error: {len(unread)} chart(s) with no what-to-notice line", file=sys.stderr)
+        return 1
     untraced = sorted({p for b in built for p in b.untraced})
     for p in untraced:
         print(f"  untraced: {p} is not in site/evidence.json; record the code that wrote it and its source record")

@@ -205,6 +205,7 @@
       "group_label": "Year",
       "value_label": "New obligations",
       "title": "Money promised, by kind of aid, before and after the cuts",
+      "notice": "Health fell least (-13%). The small environment budget (-88%), democracy and governance (-81%) and education (-77%) fell most.",
       "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Among named kinds, health fell least. Peace and security was high before the cuts partly because of one $554M record for the Philippines."
     },
     {
@@ -219,6 +220,7 @@
       "group_label": "Year",
       "value_label": "New obligations",
       "title": "Money promised, by region, before and after the cuts",
+      "notice": "Without the three Compact states, whose payments rose, promises fell 54% rather than 39%.",
       "caption": "The Pacific Islands total includes the three treaty countries, whose payments rose."
     }
   ],

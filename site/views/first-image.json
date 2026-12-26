@@ -105,6 +105,7 @@
       "y_label": "Events with no image within 120 days",
       "series_label": "Sensor",
       "title": "Share of recorded events with no free picture of their place within 120 days",
+      "notice": "Sudan's radar line is the outlier: in 2024, 88% of its events had no free radar picture within 120 days.",
       "caption": "One panel per country, one line per kind of satellite. Sudan's radar line rises from 2022 to 2024 and falls in 2025, when Sentinel-1C's data became public. Its optical line stays at zero."
     },
     {
@@ -119,6 +120,7 @@
       "y_label": "Median days to the first image",
       "series_label": "Sensor",
       "title": "Typical (median) days from a recorded event to the first free picture of its place",
+      "notice": "From 2022 to 2025, Ukraine's median wait for radar was 2 days, and Sudan's wait for a cloud-free optical picture was also 2 days.",
       "caption": "121 means more than half of that year's events got no picture within 120 days."
     }
   ],
