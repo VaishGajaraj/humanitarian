@@ -1197,7 +1197,7 @@ def latest_notice(view: dict) -> dict | None:
 # ---------------------------------------------------------------- pages
 
 def page(title: str, body: str, config: dict, depth: int = 0, description: str = "", path: str = "",
-         preview: str = "") -> str:
+         preview: str = "", image: str = "") -> str:
     """One HTML page. ``path`` is where it is served from the site's root; with it the page
     carries a canonical address and the tags that chat apps and social sites read to show a
     link preview (title and ``preview``, which defaults to ``description``)."""
@@ -1213,7 +1213,11 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
                 f'\n<meta property="og:title" content="{esc(title)}">'
                 f'\n<meta property="og:description" content="{esc(said)}">'
                 f'\n<meta property="og:url" content="{esc(url)}">'
-                f'\n<meta name="twitter:card" content="summary">')
+                + (f'\n<meta property="og:image" content="{esc(pages_url(config["repo"]))}/{esc(image)}">'
+                   f'\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+                   f'\n<meta property="og:image:alt" content="{esc(title)}: {esc(said)}">'
+                   f'\n<meta name="twitter:card" content="summary_large_image">'
+                   if image and config.get("og") else '\n<meta name="twitter:card" content="summary">'))
     data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
     nav = (f'<a href="{up}index.html">All findings</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
            f'<a href="{up}corrections.html">Corrections</a><a href="{esc(config['repo_url'])}">Code and data</a>')
@@ -1514,7 +1518,7 @@ and where the steps to rebuild it are written. Links open each file as it was at
 </article>
 """
     page_html = page(view["title"], body, config, depth=1, description=view["question"],
-                     path=f"views/{view['id']}.html", preview=view["finding"].get("short") or view["finding"]["text"]).replace("{repo}", repo)
+                     path=f"views/{view['id']}.html", preview=view["finding"].get("short") or view["finding"]["text"], image=f"og/{view['id']}.png").replace("{repo}", repo)
     files = []
     for d in datasets.values():
         buffer = io.StringIO()
@@ -1592,7 +1596,7 @@ def index_page(built: list[BuiltView], config: dict) -> str:
 <nav class="jump" aria-label="Topics"><ul>{"".join(jumps)}</ul></nav>
 {"".join(sections)}
 """
-    return page("All findings", body, config, path="index.html")
+    return page("All findings", body, config, path="index.html", image="og/index.png" if lead is not None else "")
 
 
 def corrections_page(built: list[BuiltView], config: dict) -> str:
@@ -1712,6 +1716,7 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
     config["repo_url"] = f"https://github.com/{config['repo']}"
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
+    config["og"] = out is not None and og_maker() is not None
     names = Names()
     world = WorldMap(cache or SITE / ".cache", enabled=use_map and out is not None)
     if public and not only:
@@ -1749,8 +1754,33 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
         files = kit.write(out / "api", outlines if world.paths else None)
         page_config = dict(config, extra_script='\n<script src="static/lookup.js" defer></script>')
         (out / "data.html").write_text(data_page(kit, files, page_config), encoding="utf-8")
+    if config["og"]:
+        make = og_maker()
+        for b in built:
+            f = b.view["finding"]
+            make(out / "og" / f"{b.view['id']}.png", site=config["title"], title=b.view["title"],
+                 text=f.get("short") or f["text"], label=f["label"], as_of=human_date(b.as_of))
+        lead = next((b for b in built if b.view["id"] == config.get("lead")), None)
+        if lead is not None:
+            f = lead.view["finding"]
+            make(out / "og" / "index.png", site=config["title"], title=config["headline"],
+                 text=f.get("short") or f["text"], label=f["label"], as_of=human_date(lead.as_of))
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return built
+
+
+def og_maker():
+    """The preview-picture maker in site/og_image.py, or None where Pillow is not installed;
+    the pages then carry no picture tag, so no link points at a missing file."""
+
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("og_image", SITE / "og_image.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.card
+    except ImportError:
+        return None
 
 
 def data_page(kit, files: list[str], config: dict) -> str:

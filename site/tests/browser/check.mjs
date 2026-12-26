@@ -15,7 +15,7 @@ import AxeBuilder from "@axe-core/playwright";
 const [root, out] = process.argv.slice(2);
 if (!root || !out) { console.error("usage: node check.mjs <site> <out>"); process.exit(2); }
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".json": "application/json", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([.][.][/\\])+/, "");
   try {
@@ -67,6 +67,14 @@ for (const mode of modes) {
       return out;
     });
     errors.push(...layout);
+
+    // a page that names a preview picture for shared links must have that picture
+    const og = await page.$eval('meta[property="og:image"]', (m) => m.content).catch(() => null);
+    if (og) {
+      const file = og.replace(/^.*?\/og\//, "og/");
+      const res = await page.request.get(base + file);
+      if (!res.ok() || !(res.headers()["content-type"] || "").includes("png")) errors.push("preview picture missing: " + file);
+    }
 
     // every map zooms in, and "Whole map" brings it back
     if (await page.$(".map-wrap svg.map")) {
