@@ -12,7 +12,7 @@
     "scope": "in ForeignAssistance.gov's data",
     "from": "aid_rebuild/fa_ledger/summary.md"
   },
-  "checked": "2026-12-24T21:19Z",
+  "checked": "2026-12-26T02:13Z",
   "caveats": [
     "An obligation is money the US promised in a year, minus old promises it took back. It is not money paid out, which fell less: about 25% by the same measure. FY is the US government's budget year, which starts in October.",
     "One record makes the fall look bigger. In September 2024 the US booked $554M of military financing for the Philippines, from a special law. Without it the fall is 33%, or 48% without the Compact states, and the Philippines' own fall is 44% instead of 74%.",
@@ -166,7 +166,8 @@
     },
     {"id": "category_change", "path": "aid_rebuild/fa_ledger/obligations.csv", "derive": [{"op": "rename", "out": "category", "column": "us_category", "values": {"health": "Health", "democracy_governance": "Democracy and governance", "education_social": "Education and social", "environment": "Environment"}}], "aggregate": {"by": ["category"], "sum": ["obl_base", "obl_2025"]}, "then_derive": [{"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["category", "change"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
     {"id": "without_compact", "path": "aid_rebuild/fa_ledger/obligations.csv", "filter": [{"column": "country_code", "not_in": ["FSM", "MHL", "PLW"]}], "aggregate": {"by": [], "sum": ["obl_base", "obl_2025"]}, "then_derive": [{"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["change"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
-    {"id": "one_record", "path": "aid_rebuild/fa_ledger/large_items.csv", "filter": [{"column": "country_code", "equals": "PHL"}, {"column": "fiscal_year", "equals": "2024"}], "columns": ["funding_account", "obligations"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"}
+    {"id": "one_record", "path": "aid_rebuild/fa_ledger/large_items.csv", "filter": [{"column": "country_code", "equals": "PHL"}, {"column": "fiscal_year", "equals": "2024"}], "columns": ["funding_account", "obligations"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
+    {"id": "channels", "path": "aid_rebuild/fa_ledger/measured_channels.csv", "filter": [{"column": "agency", "equals": "all but MCC"}], "derive": [{"op": "rename", "out": "category", "column": "us_category", "values": {"economic_development": "Economic development", "multi_sector": "Multi-sector", "peace_security": "Peace and security", "health": "Health", "humanitarian": "Humanitarian", "program_support": "Program support", "democracy_governance": "Democracy and governance", "education_social": "Education and social", "environment": "Environment"}}, {"op": "rename", "out": "state", "column": "status", "values": {"operating": "Running", "reduced": "Cut back", "terminated": "Stopped"}}, {"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["country_name", "category", "obl_base", "obl_2025", "change", "state"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"}
   ],
   "stats": [
     {
@@ -256,6 +257,20 @@
           "format": "usd_m"
         }
       ]
+    },
+    {
+      "dataset": "channels",
+      "title": "Each kind of aid in each country",
+      "caption": "Running means FY2025 promises were at least 75% of the FY2023-24 average, cut back means 10% to 75%, and stopped means under 10%, or more taken back than promised. Kinds of aid that averaged under $1M a year are left out, so don't add this table up. The Millennium Challenge Corporation (MCC) is not in it: it promises a whole project in one year, so its aid is measured on money paid out.",
+      "sort": "country_name",
+      "columns": [
+        {"col": "country_name", "label": "Country"},
+        {"col": "category", "label": "Kind of aid"},
+        {"col": "obl_base", "label": "FY2023-24 average", "format": "usd_m"},
+        {"col": "obl_2025", "label": "FY2025", "format": "usd_m"},
+        {"col": "change", "label": "Change", "format": "change"},
+        {"col": "state", "label": "Status"}
+      ]
     }
   ],
   "method": [
@@ -266,6 +281,10 @@
     {
       "path": "aid_rebuild/fa_ledger/summary.md",
       "text": "Every total on this page, year by year, and how the choice of year changes the fall"
+    },
+    {
+      "path": "aid_rebuild/fa_ledger/measure.py",
+      "text": "How each kind of aid in each country gets its status"
     },
     {
       "path": "aid_rebuild/fa_ledger/provenance.json",

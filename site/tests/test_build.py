@@ -493,6 +493,39 @@ def test_a_checked_time_records_a_second_read_on_the_same_day(git_repo):
         make(view(checked="2999-01-01T00:00Z"))
 
 
+def test_finding_numbers_must_be_in_the_document_it_is_from(repo):
+    """A headline figure can't lean on a number that only a method note gives."""
+    (repo / "method.md").write_text("We used 77 places.\n", encoding="utf-8")
+    method = [{"path": "method.md", "text": "Method"}]
+    with pytest.raises(build.ViewError, match="the document the finding is from"):
+        make(view(finding={"text": "Share was 40% in 77 places.", "label": "confirmed", "from": "doc.md"},
+                  method=method))
+    # a caveat may still cite the method note
+    make(view(caveats=["The method used 77 places."], method=method))
+
+
+def test_a_doc_change_merged_after_the_check_is_stale_though_written_before(git_repo):
+    """A branch commit keeps its own older date; it reached the page's branch at the merge."""
+    import os
+    import subprocess
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.com")
+    run = lambda *a, when: subprocess.run(["git", *a], cwd=git_repo, check=True, capture_output=True,
+                                          env=dict(env, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when))
+    main = subprocess.run(["git", "branch", "--show-current"], cwd=git_repo, capture_output=True, text=True).stdout.strip()
+    run("checkout", "-q", "-b", "side", when="2026-01-05T08:00:00Z")
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    run("add", "doc.md", when="2026-01-05T08:00:00Z")
+    run("commit", "-qm", "doc", when="2026-01-05T08:00:00Z")
+    run("checkout", "-q", main, when="2026-01-05T08:00:00Z")
+    v = view(checked="2026-01-05T09:00Z")
+    (git_repo / "site" / "views" / "v.json").write_text(json.dumps(v), encoding="utf-8")
+    run("add", ".", when="2026-01-05T09:00:00Z")
+    run("commit", "-qm", "view", when="2026-01-05T09:00:00Z")
+    run("merge", "-q", "--no-ff", "--no-edit", "side", when="2026-01-05T10:00:00Z")
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):

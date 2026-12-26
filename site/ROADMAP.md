@@ -123,8 +123,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     line (they drew a sliver to the right before), with a `points` format for changes in
     a share. Seven pages were re-read after the plain-English rewrite of their sources;
     no number or label changed.
-15. Next: the access ledger page once its Gaza rows can be left out by rule; the aid
-    channel statuses once they are a committed table.
+15. Next: the access ledger page once its Gaza rows can be left out by rule. (The aid
+    channel statuses are done: item 22.)
 16. Done 22 December: the site is called Nightjar. The repository is now
     `VaishGajaraj/nightjar`, so links, the sample download command and the site address
     (`vaishgajaraj.github.io/nightjar`) follow the new name. In GitHub Actions the build
@@ -143,7 +143,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 - **What the checks missed.** Staleness was judged by day, so documents rewritten 17 minutes
   after a page was checked passed as read: five pages. Numbers in a finding's scope and a
   chart's legend were not checked. All fixed, each with a test.
-- **Still weak.** A number in the text only has to appear somewhere in a cited document.
+- **Still weak.** A number in the text only has to appear somewhere in a cited document. (Narrowed 24 December, item 20: a finding's own numbers must be in the document it is from.)
   (Fixed 24 December, item 18: editing a view no longer clears its stale mark.)
 17. Done 24 December: a Corrections page lists every dated correction and retirement on the
     site, newest first, with a link to each page, and the top menu links to it. It lists
@@ -156,9 +156,27 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 19. Done 24 December: `checked` can also be a UTC time (`2026-12-24T21:19Z`), so a page
     re-read twice in one day can say so. Item 18 had made that impossible: a day can't move
     forward twice in a day. A time in the future is refused, since it would hide changes.
+20. Done 24 December: a finding's numbers (its text, short line and scope) must now appear in
+    the one document the finding names as its source, not just in any document the page
+    cites. Only the climate page failed: it said disagreement "fell in 2" of 5 areas, which
+    is true from the table but not written in the results file. That clause was cut; the
+    page still says it rose in 3 of 5. Caveats and captions keep the wider rule.
 21. Done 25 December: China's rows are in the lookup (item 8). The page's answer reads right
     for it, but the same answer from the command line and the Python toolkit
     (`python -m hontology coverage CHN 2024Q1`) still began "No. Free Sentinel-1 radar
     could see China": it answered "was it dark?" while the page asks "was free radar
     watching?". It now uses the page's words, and shows a share under 1% with one decimal
     as the page does. A test holds the two to the same words.
+22. Done 25 December: the US aid page has a table of each kind of aid in each country, with
+    its status (running, cut back or stopped), from `aid_rebuild/fa_ledger/measured_channels.csv`.
+    The caption gives the rule from `measure.py`, which the page now cites. MCC's channels
+    are left out of the table because they are measured on money paid out, not promised.
+    Every row's status was checked against its own two figures; none disagreed.
+23. Done 26 December: a page is out of date when the commit that recorded its check did not
+    yet hold a source's latest change. Dates alone failed both ways: the US aid research's
+    Malaysia change was written on 24 December and merged on 26 December, after the US aid
+    page was last read, yet carried the older date, so it would have passed; and dating
+    changes by their merge flagged 15 documents that the 23 December review had read on its
+    own branch. Asking git whether the check's commit contains the change gets both right.
+    A check not yet committed is still compared by day or time. The US aid page was
+    re-read (only the research's claim counts changed, which the page does not use).
