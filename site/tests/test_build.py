@@ -714,3 +714,20 @@ def test_the_preview_picture_holds_the_title_and_answer(tmp_path):
     maker(out, site="Nightjar", title="A title " * 12, text="An answer " * 40, label="likely", as_of="1 Jan 2026")
     with Image.open(out) as img:
         assert img.size == (1200, 630)
+
+
+def test_map_regions_are_boxes_inside_the_map():
+    world = build.WorldMap(build.SITE / ".cache", enabled=(build.SITE / ".cache" / "ne_110m_admin_0_countries.geojson").exists())
+    if not world.paths:
+        pytest.skip("no Natural Earth outlines here")
+    regions = world.regions(866)
+    assert "East and Southeast Asia" in regions
+    for name, (x, y, w, h) in regions.items():
+        assert 0 < w < 866 * 0.7 and h > 0, name  # a region is smaller than the world
+
+
+def test_the_front_page_says_what_a_reader_can_do_and_how_new_the_data_is():
+    built = build.build(None)
+    html = build.index_page(built, dict(build.json.loads((build.SITE / "site.json").read_text()),
+                                         repo="o/r", repo_url="https://github.com/o/r", commit="c" * 40, built="2026-12-26"))
+    assert "What you can do here" in html and "Newest data on this site:" in html

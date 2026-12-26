@@ -234,3 +234,16 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     finding, so the picture adds no claim. Pillow draws it; a build without Pillow makes
     no picture and leaves out the picture tag, so no link points at a missing file. The
     browser check fails a page whose picture tag points at a missing file.
+31. Done 26 December, from a live look at Our World in Data and Global Fishing Watch
+    (Bellingcat's page did not load for us this time):
+    - Our World in Data lets a reader focus a world map on a region. Each map now has a
+      "Zoom to a region" list, East and Southeast Asia first. The regions are Natural
+      Earth's UN subregions, grouped; a country wider than two fifths of the map (Russia)
+      is left out of its region's box so the zoom stays useful.
+    - Global Fishing Watch says on its front page who the map is for, what a reader can do
+      with it and how new the data is. The front page now lists what a reader can do here
+      and gives the newest data date. The list says plainly that the code and source are
+      recorded only for some files, since the evidence chain still has gaps.
+    Not taken: Our World in Data's chart-picture download (our charts use the page's
+    colours and would draw wrong on their own) and its chart, map and table tabs (every
+    page already has the table under each chart).
