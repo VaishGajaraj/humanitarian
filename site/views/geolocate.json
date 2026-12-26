@@ -32,6 +32,7 @@
     {"type": "bars", "dataset": "events", "category": "city", "group": "clues", "value": "share_le10", "x_max": 1,
      "category_label": "City", "group_label": "Clues", "value_label": "Events narrowed to 10 or fewer sites",
      "title": "Share of verified events with a mapped clue narrowed to ten or fewer candidate sites",
+     "notice": "Even with every clue named, signs included, 28% to 71% of events came down to ten or fewer candidate sites. The rest were left with more.",
      "caption": "Kharkiv, Kyiv and Mykolaiv, with every clue a perfect analyst could name."}
   ],
   "tables": [

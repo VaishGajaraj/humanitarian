@@ -278,3 +278,4 @@ a.term:hover, a.term:focus-visible { color: var(--link, inherit); text-decoratio
 .lead .kicker { margin: 0 0 0.3rem; }
 .lead-text { font-size: 1.25rem; line-height: 1.35; margin: 0 0 0.6rem; color: var(--ink); }
 .lead-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; font-size: 0.9rem; }
+.chart-notice { margin: 0.2rem 0 0.4rem; font-size: 1.02rem; color: var(--ink); max-width: 46rem; }

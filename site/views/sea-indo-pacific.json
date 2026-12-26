@@ -111,6 +111,7 @@
       "row_label": "Sea zone",
       "legend": "Share of sea squares with fewer than three passes",
       "title": "Share of each sea zone with fewer than three free radar passes, by quarter",
+      "notice": "Around the Paracels 98% to 100% of the sea was dark. The North Sea, the control, never was.",
       "caption": "One row per zone, one column per quarter, darkest zones first. A stronger blue means more of the zone got fewer than three passes."
     }
   ],

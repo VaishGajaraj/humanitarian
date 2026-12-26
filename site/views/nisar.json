@@ -82,6 +82,7 @@
       "default_period": "2026 Q3",
       "legend": "Share of land below three NISAR looks",
       "title": "Share of each crisis country with fewer than three NISAR passes",
+      "notice": "By July to September 2026, no country had more than 0.2% of its land below three looks.",
       "caption": "Move the slider to see how coverage grew through 2026."
     }
   ],

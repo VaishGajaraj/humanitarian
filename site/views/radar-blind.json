@@ -52,6 +52,7 @@
       "row_label": "Country",
       "legend": "Share of land with fewer than three looks of either kind",
       "title": "Share of each country's land that neither radar nor clear photos covered three times",
+      "notice": "At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia had neither.",
       "caption": "One row per country, one column per quarter from 2022 to 2024. Worst quarter first."
     },
     {
@@ -63,6 +64,7 @@
       "row_label": "Country",
       "legend": "Share of land with fewer than three radar passes",
       "title": "For comparison: share of land with fewer than three radar passes",
+      "notice": "Here Sudan, Chad and Libya are dark over about half or more of their land. On the chart above they are light, because clear photos still covered them.",
       "caption": "The same countries and quarters, radar alone."
     }
   ],

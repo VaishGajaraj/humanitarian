@@ -98,6 +98,7 @@
       "group_label": "Area",
       "value_label": "Share with a fire flag",
       "title": "Share of places where VIIRS, a US satellite fire sensor, spotted a fire in their time window",
+      "notice": "In North Darfur, 56% of burned villages had a fire flag, against 11% of nearby places and 10% of the same places a year later.",
       "caption": "Burned villages next to two kinds of comparison place, in North Darfur and Kutum. Totals only. No village is shown."
     }
   ],

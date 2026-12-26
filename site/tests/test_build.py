@@ -687,3 +687,13 @@ def test_a_long_page_lists_its_charts_and_record_sections(repo):
     nav = html.split('class="on-page"', 1)[1].split("</nav>", 1)[0]
     assert 'href="#v-table-1-fig">Rows<' in nav
     assert 'href="#evidence-h"' in nav and 'href="#cite-h"' in nav
+
+
+def test_a_chart_notice_is_shown_and_its_numbers_come_from_the_finding_document(repo):
+    chart = {"type": "bars", "dataset": "d", "title": "Shares", "notice": "Share was 40%.",
+             "category": "iso3", "value": "share"}
+    html = make(view(charts=[chart])).html
+    assert "What to notice:</strong> Share was 40%." in html
+    chart["notice"] = "Share was 99%."
+    with pytest.raises(build.ViewError, match="notice above"):
+        make(view(charts=[chart]))

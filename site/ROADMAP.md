@@ -215,3 +215,11 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     Still poor, not fixed here: charts have no headline that says what to see in them
     (the Guardian pattern; titles name the measure, not the result); there is no picture
     for shared links; maps are drawn only at build time, with no zoom.
+28. Done 26 December: every chart now has a "What to notice" line above it, as the
+    Guardian does, so a reader knows what the chart shows before reading it. Each line's
+    numbers must appear in the page's finding document, the same rule as the finding, and a
+    chart with no such line fails the strict build. Each line was also checked by hand
+    against the chart's own numbers. Two first drafts failed that check and were rewritten:
+    the war-deaths chart includes 2021 (0.1%), so "1 to 6% each year" now says 2022 to
+    2025; and the geolocation chart shows the current tool's results (28% to 71%), not the
+    earlier "a fifth to a half".
