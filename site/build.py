@@ -1013,13 +1013,32 @@ def stat_value(item: dict, datasets: dict[str, Dataset]):
     return pick[agg](values)
 
 
+def stat_where(item: dict, data: Dataset) -> str:
+    """Where in which file a tile's number is, so a reader can find it: the file at its
+    commit, the column, and the rows it was taken from."""
+
+    files = " and ".join(f'<a href="{{repo}}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a>'
+                         for st in data.stamps)
+    col = item.get("col", "")
+    where = ", ".join(f"{k} = {v}" for k, v in item.get("where", {}).items())
+    how = {"sum": "the total of", "mean": "the average of", "median": "the middle value of", "max": "the largest",
+           "min": "the smallest", "count": "the count of", "count_distinct": "how many different"}.get(item.get("agg", ""), "")
+    part = f", {how} column <code>{esc(col)}</code>" if how else (f", column <code>{esc(col)}</code>" if col else "")
+    if "ratio" in item:
+        r = item["ratio"]
+        part = (f", {how or esc(item.get('agg', ''))} over <code>{esc(r['by'])}</code> of the total of "
+                f"<code>{esc(r['num'])}</code> divided by the total of <code>{esc(r['den'])}</code>")
+    rows = f" where {esc(where)}" if where else ""
+    return f"{files}{part}{rows}"
+
+
 def render_stats(items: list[dict], datasets: dict[str, Dataset]) -> str:
     tiles = []
     for item in items:
         value = stat_value(item, datasets)
         tiles.append(f'<div class="stat"><p class="stat-value">{esc(fmt(value, item.get("format", "auto")))}</p>'
                      f'<p class="stat-label">{esc(item["label"])}</p>'
-                     f'<p class="stat-source">From <code>{esc(datasets[item["dataset"]].path)}</code></p></div>')
+                     f'<p class="stat-source">From {stat_where(item, datasets[item["dataset"]])}</p></div>')
     return f'<div class="stats">{"".join(tiles)}</div>'
 
 
@@ -1195,6 +1214,70 @@ No position of a person, village or site is published here.</p>
 """
 
 
+EVIDENCE: dict | None = None
+
+
+def evidence_registry() -> dict:
+    """site/evidence.json: for each data file, the code that wrote it, the record of where its
+    inputs came from, where the rebuild steps are written and any gap in that chain."""
+
+    global EVIDENCE
+    if EVIDENCE is None:
+        path = SITE / "evidence.json"
+        EVIDENCE = json.loads(path.read_text(encoding="utf-8"))["files"] if path.exists() else {}
+    return EVIDENCE
+
+
+def evidence_for(rel: str) -> dict:
+    entry = evidence_registry().get(rel)
+    if entry is None:
+        return {"made_by": [], "record": None, "rebuild": None, "missing": True,
+                "gaps": ["Not yet traced: which code wrote this file and where its inputs came from."]}
+    for ref in entry.get("made_by", []) + [r for r in (entry.get("record"), (entry.get("rebuild") or {}).get("doc")) if r]:
+        if not (ROOT / ref).exists():
+            raise ViewError(f"site/evidence.json: {rel} points to {ref}, which does not exist")
+    return entry
+
+
+def pinned(repo: str, rel: str, line: int | None = None) -> str:
+    """A link to a file as it stands at the commit that last changed it."""
+    st = stamp(rel)
+    anchor = f"#L{line}" if line else ""
+    return f'<a href="{repo}/blob/{st.commit}/{esc(rel)}{anchor}"><code>{esc(rel)}</code></a>'
+
+
+def render_evidence(datasets: list, repo: str) -> tuple[str, int]:
+    """One entry per data file on the page: file, code, source record, rebuild steps, gaps.
+    Returns the HTML and how many gaps it shows."""
+
+    seen: set[str] = set()
+    items, gaps = [], 0
+    for d in datasets:
+        for st in d.stamps:
+            if st.path in seen:
+                continue
+            seen.add(st.path)
+            e = evidence_for(st.path)
+            if e.get("by_hand"):
+                code = "Made by hand, not by code."
+            elif e["made_by"]:
+                code = "Written by " + " and ".join(pinned(repo, m) for m in e["made_by"]) + "."
+            else:
+                code = 'Code that wrote it: <span class="gap-word">not recorded.</span>'
+            record = (f"Source record: {pinned(repo, e['record'])}." if e.get("record")
+                      else 'Source record: <span class="gap-word">none committed.</span>')
+            rb = e.get("rebuild")
+            rebuild = f" Rebuild steps: {pinned(repo, rb['doc'], rb.get('line'))}." if rb else ""
+            gap_list = "".join(f'<li><strong>Gap:</strong> {esc(g)}</li>' for g in e.get("gaps", []))
+            gaps += len(e.get("gaps", []))
+            gap_html = f'<ul class="gaps" aria-label="Gaps in the record">{gap_list}</ul>' if gap_list else ""
+            items.append(f'<li><p><a href="{repo}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a> '
+                         f'<span class="hash" title="SHA-256 of the file">sha256 {esc(st.sha256[:12])}</span>, '
+                         f'last changed {esc(human_date(st.date))}.</p>'
+                         f'<p>{code} {record}{rebuild}</p>{gap_html}</li>')
+    return "".join(items), gaps
+
+
 def render_downloads(vid: str, datasets: list, repo: str) -> str:
     """One line per table on the page; a committed file read by two tables is linked once."""
 
@@ -1230,6 +1313,7 @@ class BuiltView:
     as_of: str
     files: list[dict] = field(default_factory=list)
     stale: list[dict] = field(default_factory=list)
+    untraced: list[str] = field(default_factory=list)  # data files with no entry in site/evidence.json
 
 
 def whole_datasets(view: dict, names: Names, datasets: dict[str, Dataset]) -> dict[str, Dataset]:
@@ -1328,6 +1412,9 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
                                                    if s.get("url") else "") + "</li>"
                       for s in view.get("sources", []))
     downloads = render_downloads(vid, list(datasets.values()), repo)
+    evidence, gap_count = render_evidence(list(datasets.values()), repo)
+    gap_note = (f"Gaps found in this record: {gap_count}. Each is listed under its file." if gap_count
+                else "No gap is known in this record.")
     changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
                         f'<a href="{repo}/commit/{esc(c["commit"])}">{esc(c["subject"])}</a></li>' for c in changes)
     status = "waiting" if missing else "live"
@@ -1369,6 +1456,19 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <div><h3>Changes</h3>{stale_html}<ul class="changelog">{changelog}</ul></div>
 </div>
 </section>
+<section class="cite" aria-labelledby="cite-h">
+<h2 id="cite-h">Cite this page</h2>
+<p class="note">The page and its data can change. This names the exact version you read.</p>
+<blockquote class="citation">Nightjar, &ldquo;{esc(view["title"])}&rdquo;, data as of {esc(human_date(as_of))}, built from commit
+<code>{esc(config["commit"][:7])}</code>. {esc(pages_url(config["repo"]))}/views/{esc(vid)}.html.
+Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{repo}/tree/{esc(config["commit"][:7])}</a>.</blockquote>
+</section>
+<section class="evidence" aria-labelledby="evidence-h">
+<h2 id="evidence-h">Evidence chain</h2>
+<p class="note">For each file this page reads: the code that wrote it, the record of where its inputs came from,
+and where the steps to rebuild it are written. Links open each file as it was at the commit shown. {gap_note}</p>
+<ul class="chain">{evidence}</ul>
+</section>
 </article>
 """
     page_html = page(view["title"], body, config, depth=1, description=view["question"],
@@ -1380,7 +1480,8 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
         writer.writeheader()
         writer.writerows(d.rows)
         files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
-    return BuiltView(view, page_html, status, as_of, files, stale)
+    untraced = sorted({st.path for d in datasets.values() for st in d.stamps if st.path not in evidence_registry()})
+    return BuiltView(view, page_html, status, as_of, files, stale, untraced)
 
 
 def pages_url(repo: str) -> str:
@@ -1490,6 +1591,10 @@ def how_to_read_page(config: dict) -> str:
 <p>Every chart is drawn from a file saved in the project. The file is named under the chart, with the
 date it last changed. The site will not build if a page's text has a number that is not in the
 document the page points to, or if a table holds a location.</p>
+<p>At the end of each finding page, the evidence chain lists every file the page reads: the code that
+wrote it, the record of where its inputs came from, and where the steps to rebuild it are written.
+Anything missing from that chain is listed there as a gap, not hidden. The "Cite this page" box names
+the exact version you read.</p>
 </article>
 """
     return page("How to read this site", body, config, path="how-to-read.html")
@@ -1685,6 +1790,12 @@ def main(argv: list[str] | None = None) -> int:
                 # shows on the pull request as a warning beside the view file
                 print(f"::warning file=site/views/{b.view['id']}.json::{d['path']} changed {d['date']},"
                       f" after this page was last checked. Re-read it, then update the view or set checked.")
+    untraced = sorted({p for b in built for p in b.untraced})
+    for p in untraced:
+        print(f"  untraced: {p} is not in site/evidence.json; record the code that wrote it and its source record")
+    if untraced and args.strict:
+        print(f"error: {len(untraced)} data file(s) with no evidence entry", file=sys.stderr)
+        return 1
     if stale and args.strict:
         print(f"error: {stale} cited document(s) changed after their pages were checked", file=sys.stderr)
         return 1

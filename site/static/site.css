@@ -253,3 +253,18 @@ figcaption { margin-bottom: 0.5rem; }
 /* The corrections page: the same notes the pages carry, as one list. */
 .corrections { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1rem; }
 .corrections > li { margin: 0; }
+
+/* Evidence chain: every file a page reads, the code that wrote it and its source record */
+.evidence { margin-top: 2rem; }
+.evidence h2 { font-size: 1.3rem; }
+.chain { font-size: 0.92rem; }
+.chain { list-style: none; padding-left: 0 !important; }
+.chain > li { border-left: 3px solid var(--axis); padding: 0.2rem 0 0.2rem 0.8rem; }
+.chain > li + li { margin-top: 0.8rem; }
+.chain p { margin: 0.15rem 0; overflow-wrap: anywhere; }
+.chain .gaps { margin: 0.3rem 0 0; padding-left: 1.1rem; color: var(--ink-2); }
+.gap-word { font-weight: 600; }
+.stat-source { overflow-wrap: anywhere; }
+.cite { margin-top: 2rem; }
+.cite h2 { font-size: 1.3rem; }
+.citation { margin: 0.5rem 0 0; padding: 0.6rem 0.9rem; border-left: 3px solid var(--axis); background: var(--surface); font-size: 0.92rem; overflow-wrap: anywhere; }

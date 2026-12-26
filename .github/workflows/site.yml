@@ -67,6 +67,13 @@ jobs:
         run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Check every page in a browser
         run: node site/tests/browser/check.mjs built browser-check
+      # The full edition has every page, including the ones not yet public; check those too.
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-full
+          path: built-full
+      - name: Check every page of the full edition in a browser
+        run: node site/tests/browser/check.mjs built-full browser-check/full
       - if: always()
         uses: actions/upload-artifact@v4
         with:

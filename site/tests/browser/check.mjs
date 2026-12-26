@@ -108,6 +108,18 @@ for (const mode of modes) {
         if (state.table && got.sort !== "descending") errors.push("table sort was not restored from the address");
       }
 
+      // every finding page must show its evidence chain, with links pinned to a commit
+      if (rel.startsWith("views/")) {
+        const chain = await page.evaluate(() => {
+          const items = document.querySelectorAll("#evidence-h ~ .chain > li");
+          const links = Array.from(document.querySelectorAll("#evidence-h ~ .chain a"));
+          const unpinned = links.filter((a) => !/\/blob\/[0-9a-f]{40}\//.test(a.getAttribute("href")));
+          return { items: items.length, unpinned: unpinned.map((a) => a.getAttribute("href")) };
+        });
+        if (!chain.items) errors.push("no evidence chain on the page");
+        if (chain.unpinned.length) errors.push("evidence links not pinned to a commit: " + chain.unpinned.slice(0, 2).join(", "));
+      }
+
       // the lookup must answer the page's question the right way round, from the
       // address, and keep a new choice in the address (Sudan's quarters from the ledger)
       if (rel === "data.html" && (await page.$('#lk-country option[value="SDN"]'))) {
