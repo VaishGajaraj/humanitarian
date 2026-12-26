@@ -729,3 +729,28 @@ checks of single cities in NASA's copy (16 December) were read by hand and still
 No script was kept for two small steps in the war-death count: cutting UCDP's file to 2021 to
 2025, and joining in the events the coarse map left out. The new count needs neither and gives
 the same shares.
+
+## 26 December 2026: the chain of evidence behind everything else
+
+The same check was made for every other public claim. Each one now has a record in
+[`evidence/`](evidence/) that runs from the sentence to the source, and a script refuses a new
+finding without one. What was wrong:
+
+| What we said | What is true |
+|---|---|
+| The radar forecast could warn of gaps in North Korea and China | It failed there. After nine days, 27 of the 51 squares it said North Korea would lose had already been seen, and 624 of 1,009 in China |
+| One broken satellite explains the gap | Mostly. 92% of the land dark in mid-2023 had needed it. North Korea is different: most of its dark land at the worst was land the working satellite had stopped covering |
+| US Pacific territories and treaty states went dark | Guam, the Northern Mariana Islands and Micronesia did. American Samoa did not change and Palau improved |
+| Rio de Janeiro went without radar for a year | Two and a half years |
+| Two rows of the access ledger | Withdrawn. One rested only on a leaked document. The other repeated a claim that a signed report contradicts |
+| Our count is "the denominator under the jamming maps" | We counted one open network. The best-known maps use others |
+| US aid figures for the 2026 budget year ran to about August | To June at the latest |
+| Every return of US aid started with one narrow channel | Not in Thailand or Fiji |
+| 298 aid claims, all checked | 117 were opened again today. 8 were wrong, 6 of them written and passed in the last two days |
+| Most of Mali's rain gauges went silent in 2012 | Five of six in the centre and north. Across the whole country it was 5 of 18 |
+| The radar test's score | Right, but it had never been saved to a file. It is now |
+
+**What still can't be followed to the end.** The EU's population map can't be downloaded: its
+server has been down since at least 23 December. The private village outlines are left out on
+purpose. Most counts still come from one copy of an archive or one list of events, and each
+record says so.

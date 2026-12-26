@@ -193,7 +193,10 @@
       ]
     },
     "gapwatch/ledger/people/ghsl_global.csv": {
-      "made_by": [],
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
       "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
@@ -201,11 +204,15 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
+        "The last step, which laid out this table, was not saved as code.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_countries.csv": {
-      "made_by": [],
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
       "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
@@ -213,11 +220,15 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
+        "The last step, which laid out this table, was not saved as code.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_2025_quarters.csv": {
-      "made_by": [],
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
       "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
@@ -225,11 +236,15 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
+        "The last step, which laid out this table, was not saved as code.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_2025_quarter_countries.csv": {
-      "made_by": [],
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py"
+      ],
       "record": "evidence/asia-world.json",
       "rebuild": {
         "doc": "gapwatch/ledger/people/README.md",
@@ -237,6 +252,7 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
+        "The last step, which laid out this table, was not saved as code.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },

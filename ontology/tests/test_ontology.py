@@ -73,20 +73,22 @@ def test_post_guardrail_needs_a_current_passing_check(store):
     # sudan-fire has only an area-level log, never a check by name
     with pytest.raises(A.PreconditionError):
         A.run("attach_claim_to_post", {"post": POST, "finding": "sudan-fire"}, g, ROOT)
-    # radar-crisis was recomputed and its cited sources reread on 2026-12-18, so it passes in full...
-    assert A.publishable(g, "radar-crisis") == []
-    assert A.tier(g, "radar-crisis") == "full"
+    # first-image was recomputed and its cited sources reread, so it passes in full...
+    assert A.publishable(g, "first-image") == []
+    assert A.tier(g, "first-image") == "full"
     # ...until its wording changes after the check
     changed = g.copy()
-    f = changed.objects[("Finding", "radar-crisis")]
+    f = changed.objects[("Finding", "first-image")]
     f["digest"] = "0000000000000000"
-    assert "its text changed after the last passing check" in A.publishable(changed, "radar-crisis")
+    assert "its text changed after the last passing check" in A.publishable(changed, "first-image")
 
 
 def test_checked_means_rerun_plus_cited_source(store):
     g = store.main()
-    # radar-world's text now states the figures its checks recompute, and its sources were reread
-    assert A.tier(g, "radar-world") == "full"
+    # first-image was rerun and its sources reread since its text last changed. radar-crisis was too,
+    # but its text was corrected on 26 Dec, so its old checks no longer count
+    assert A.tier(g, "first-image") == "full"
+    assert A.tier(g, "radar-crisis") is None
     # people-dark failed its reread on 18 Dec (old city populations). Rewritten on 19 Dec from the
     # GHSL grid, its new text was rerun and reread: the failure was on the old text, so it no
     # longer counts, and the new checks decide
@@ -137,7 +139,7 @@ def test_queries_on_real_data(store):
     ctx = claim_context(g, "sudan-fire")
     assert ctx["corrections"] and ctx["validations"][0]["scope"] == "area"
     assert "yale-hrl-2026-03-razing" in [s["id"] for s in ctx["sources"]]
-    assert {r["finding"] for r in readiness(g) if not r["why_not"]} >= {"radar-crisis"}
+    assert {r["finding"] for r in readiness(g) if not r["why_not"]} >= {"first-image"}
     assert "radar-crisis" in source_impact(g, "mpc-sentinel-1-grd")["findings"]
     sdn = area_events(g, "SDN")
     assert sdn["events"] == {"burned": 55, "control": 110} and sdn["reported_without_a_control"] == []
