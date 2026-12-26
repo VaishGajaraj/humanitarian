@@ -1021,8 +1021,8 @@ def stat_where(item: dict, data: Dataset) -> str:
                          for st in data.stamps)
     col = item.get("col", "")
     where = ", ".join(f"{k} = {v}" for k, v in item.get("where", {}).items())
-    how = {"sum": "the total of", "mean": "the average of", "median": "the middle value of", "max": "the largest",
-           "min": "the smallest", "count": "the count of", "count_distinct": "how many different"}.get(item.get("agg", ""), "")
+    how = {"sum": "the total of", "mean": "the average of", "median": "the middle value of", "max": "the largest value in",
+           "min": "the smallest value in", "count": "the number of rows with a value in", "count_distinct": "how many different values in"}.get(item.get("agg", ""), "")
     part = f", {how} column <code>{esc(col)}</code>" if how else (f", column <code>{esc(col)}</code>" if col else "")
     if "ratio" in item:
         r = item["ratio"]
@@ -1405,6 +1405,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             blocks.append(render_stats(view["stats"], whole))
         for item in view.get("checks", []):
             stat_value(item, whole)  # a check that no longer computes fails the build
+    toc: list[tuple[str, str]] = []
     for n, chart in enumerate(view.get("charts", [])):
         data = datasets.get(chart["dataset"])
         if data is None:
@@ -1420,12 +1421,15 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         else:
             raise ViewError(f"view {vid}: unknown chart type {chart['type']!r}")
         caption = f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        toc.append((f"{vid}-chart-{n + 1}", chart["title"]))
         blocks.append(f'<figure class="chart-figure" id="{esc(vid)}-chart-{n + 1}"><h2 class="figure-title">{esc(chart["title"])}</h2>'
                       f'{caption}{body}{data_table_details(headers, table)}{source_line(data)}</figure>')
     for n, spec in enumerate(view.get("tables", [])):
         data = datasets.get(spec["dataset"])
         if data is not None:
-            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}"))
+            toc.append((f"{vid}-table-{n + 1}-fig", spec["title"]))
+            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}").replace(
+                '<figure class="table-figure">', f'<figure class="table-figure" id="{esc(vid)}-table-{n + 1}-fig">', 1))
 
     stamps = [st for d in datasets.values() for st in d.stamps] + [stamp(rel) for rel in docs]
     as_of = max((s.date for s in stamps if s.date != "uncommitted"), default="uncommitted")
@@ -1472,6 +1476,7 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <ul>{caveats}</ul>
 </aside>
 </div>
+{on_this_page(toc)}
 {"".join(blocks)}
 <section class="provenance" aria-labelledby="prov-h">
 <h2 id="prov-h">How we got this</h2>
@@ -1516,6 +1521,16 @@ def pages_url(repo: str) -> str:
     return f"https://{owner.lower()}.github.io/{name}"
 
 
+def on_this_page(toc: list[tuple[str, str]]) -> str:
+    """A short list of links to each chart and table, then the record sections, so a long
+    page can be read in pieces, above all on a phone."""
+
+    links = [(i, t) for i, t in toc] + [("prov-h", "How we got this"), ("evidence-h", "Evidence chain"),
+                                        ("cite-h", "Cite this page")]
+    items = "".join(f'<li><a href="#{esc(i)}">{esc(t)}</a></li>' for i, t in links)
+    return f'<nav class="on-page" aria-label="On this page"><p class="kicker">On this page</p><ol>{items}</ol></nav>'
+
+
 def group_anchor(group: str) -> str:
     """A stable id for a topic on the front page: "US aid" -> "g-us-aid"."""
     return "g-" + re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
@@ -1545,9 +1560,20 @@ def index_page(built: list[BuiltView], config: dict) -> str:
             jumps.append(f'<li><a href="#{anchor}">{esc(group)}</a> <span class="count">{len(cards)} page{"s" if len(cards) > 1 else ""}</span></li>')
             sections.append(f'<section class="group" id="{anchor}" aria-labelledby="{anchor}-h">'
                             f'<h2 id="{anchor}-h">{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
+    lead = next((b for b in built if b.view["id"] == config.get("lead")), None)
+    lead_html = ""
+    if lead is not None:
+        lv = lead.view
+        lead_html = f"""<div class="lead">
+<p class="kicker">The main finding</p>
+<p class="lead-text">{esc(lv["finding"].get("short", lv["finding"]["text"]))}</p>
+<p class="lead-meta">{badge(lv["finding"]["label"])} <span>Data as of {esc(human_date(lead.as_of))}</span>
+<a href="views/{esc(lv["id"])}.html">See the evidence</a></p>
+</div>"""
     body = f"""
 <section class="intro">
 <h1>{esc(config["headline"])}</h1>
+{lead_html}
 <p class="lede">{esc(config["intro"])}</p>
 <p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
 <a href="how-to-read.html">What the labels mean</a></p>

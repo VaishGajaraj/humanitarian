@@ -201,3 +201,17 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     The definitions live once, in `site/site.json` under `terms`, and the two satellite
     dates cite the research note they come from. "Pass" is matched only as "passes", since
     "pass" alone also means passing a test.
+27. Done 26 December, from a reader-first review against Our World in Data, Global Fishing
+    Watch and Bellingcat (studied 17 December, see DESIGN.md):
+    - The front page opened with a question and a 70-word paragraph; the answer was three
+      screens down on a phone. It now shows the main finding, with its label and a link to
+      the evidence, right under the headline. Which page leads is `lead` in `site.json`.
+    - Long pages (the climate page has over 300 table rows) had no way to jump around. Each
+      finding page now lists its charts, tables and record sections under the finding.
+    - Stat tiles read "how many different column iso3"; they now say "how many different
+      values in column iso3", and the same for the other kinds of number.
+    - The browser check now fails a card whose summary runs into its label line, and an
+      "On this page" link that leads nowhere.
+    Still poor, not fixed here: charts have no headline that says what to see in them
+    (the Guardian pattern; titles name the measure, not the result); there is no picture
+    for shared links; maps are drawn only at build time, with no zoom.

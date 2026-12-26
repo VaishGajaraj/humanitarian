@@ -270,3 +270,11 @@ figcaption { margin-bottom: 0.5rem; }
 .citation { margin: 0.5rem 0 0; padding: 0.6rem 0.9rem; border-left: 3px solid var(--axis); background: var(--surface); font-size: 0.92rem; overflow-wrap: anywhere; }
 a.term { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
 a.term:hover, a.term:focus-visible { color: var(--link, inherit); text-decoration-style: solid; }
+.on-page { margin: 1.25rem 0 0.5rem; padding: 0.7rem 1rem; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--surface); }
+.on-page .kicker { margin-bottom: 0.3rem; }
+.on-page ol { margin: 0; padding-left: 1.3rem; font-size: 0.95rem; columns: 2 16rem; column-gap: 2rem; }
+.on-page li { break-inside: avoid; margin: 0.15rem 0; }
+.lead { margin: 0.75rem 0 1.25rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--hair); border-left: 4px solid var(--ink); border-radius: var(--radius); }
+.lead .kicker { margin: 0 0 0.3rem; }
+.lead-text { font-size: 1.25rem; line-height: 1.35; margin: 0 0 0.6rem; color: var(--ink); }
+.lead-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; font-size: 0.9rem; }
