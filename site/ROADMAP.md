@@ -228,3 +228,9 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     dragged. On a phone the page still scrolls normally until the map is zoomed in, and
     country borders stay thin at any zoom. The browser check clicks zoom in and whole map
     on every map page.
+30. Done 26 December: a link to any page, shared in a chat or a social post, now shows a
+    picture: the page's title, its short answer, its label and the data date, on a plain
+    1200 by 630 card (`site/og_image.py`). The words are the page's own checked title and
+    finding, so the picture adds no claim. Pillow draws it; a build without Pillow makes
+    no picture and leaves out the picture tag, so no link points at a missing file. The
+    browser check fails a page whose picture tag points at a missing file.
