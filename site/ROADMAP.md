@@ -223,3 +223,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     the war-deaths chart includes 2021 (0.1%), so "1 to 6% each year" now says 2022 to
     2025; and the geolocation chart shows the current tool's results (28% to 71%), not the
     earlier "a fifth to a half".
+29. Done 26 December: maps can be zoomed and moved. Buttons for zoom in, zoom out and the
+    whole map sit above each map, double-click zooms in at a point, and a zoomed map can be
+    dragged. On a phone the page still scrolls normally until the map is zoomed in, and
+    country borders stay thin at any zoom. The browser check clicks zoom in and whole map
+    on every map page.

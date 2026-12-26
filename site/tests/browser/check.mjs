@@ -68,6 +68,18 @@ for (const mode of modes) {
     });
     errors.push(...layout);
 
+    // every map zooms in, and "Whole map" brings it back
+    if (await page.$(".map-wrap svg.map")) {
+      const width = () => page.$eval(".map-wrap svg.map", (s) => Number(s.getAttribute("viewBox").split(/[ ,]+/)[2]));
+      const before = await width();
+      await page.click('.zoom-control button[aria-label="Zoom in"]');
+      const zoomed = await width();
+      await page.click('.zoom-control button[aria-label="Show the whole map"]');
+      const after = await width();
+      if (!(zoomed < before * 0.6)) errors.push(`map did not zoom in (${before} to ${zoomed})`);
+      if (Math.abs(after - before) > 0.5) errors.push(`map did not return to the whole map (${after})`);
+    }
+
     if (mode.name === "desktop-light") {
       // a sort button must reorder its column
       const sorted = await page.evaluate(() => {
