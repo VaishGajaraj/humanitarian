@@ -526,6 +526,20 @@ def test_a_doc_change_merged_after_the_check_is_stale_though_written_before(git_
     assert [d["path"] for d in make(v).stale] == ["doc.md"]
 
 
+def test_a_shared_link_shows_the_finding(repo):
+    """Chat apps show og:title and og:description; the preview gives the answer, not the question."""
+    v = view(finding={"text": "Share was 40% in the long text.", "short": "Share was 40%.", "label": "confirmed",
+                      "from": "doc.md"})
+    html = make(v).html
+    url = build.pages_url(CONFIG["repo"]) + "/views/v.html"
+    assert f'<link rel="canonical" href="{url}">' in html
+    assert '<meta property="og:title" content="A test view">' in html
+    assert '<meta property="og:description" content="Share was 40%.">' in html
+    assert '<meta name="description" content="How much?">' in html
+    home = build.page("All findings", "", dict(CONFIG, built="2026-01-01", commit="abc1234"), path="index.html")
+    assert f'<meta property="og:url" content="{build.pages_url(CONFIG["repo"])}/">' in home
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):
