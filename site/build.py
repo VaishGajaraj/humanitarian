@@ -1051,6 +1051,32 @@ def source_line(data: Dataset) -> str:
             f' (<code>{esc(data.stamp.commit[:7])}</code>).</p>')
 
 
+def link_terms(text_html: str, terms: list[dict], href: str) -> str:
+    """Link the first use of each site term in already-escaped text to its plain definition
+    on the how-to-read page. Matches whole words only and never inside a tag or a link."""
+
+    used: set[str] = set()
+    pats = sorted(((w, t) for t in terms for w in t.get("match", [])), key=lambda wt: -len(wt[0]))
+    if not pats:
+        return text_html
+    rx = re.compile(r"<a\b.*?</a>|<[^>]+>|(?<![\w-])(" + "|".join(re.escape(w) for w, _ in pats) + r")(?![\w-])",
+                    re.IGNORECASE | re.DOTALL)
+    by_word = {w.lower(): t for w, t in pats}
+
+    def sub(m: re.Match) -> str:
+        word = m.group(1)
+        if word is None:
+            return m.group(0)
+        t = by_word[word.lower()]
+        if t["id"] in used:
+            return word
+        used.add(t["id"])
+        return (f'<a class="term" href="{href}#t-{esc(t["id"])}" '
+                f'title="{esc(t["means"])}">{word}</a>')
+
+    return rx.sub(sub, text_html)
+
+
 def data_table_details(headers: list[str], rows: list[list], label: str = "Show the numbers as a table") -> str:
     if not rows:
         return ""
@@ -1437,7 +1463,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 <section class="finding" aria-labelledby="finding-h">
 <h2 id="finding-h" class="kicker">What we found</h2>
 <p>{badge(finding["label"], finding.get("scope", ""))}</p>
-<p class="finding-text">{esc(finding["text"])}</p>
+<p class="finding-text">{link_terms(esc(finding["text"]), config.get("terms", []), "../how-to-read.html")}</p>
 <p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
 Data as of {esc(human_date(as_of))}.{checked_html}</p>
 </section>
@@ -1564,20 +1590,15 @@ page, newest first.</p>
 def how_to_read_page(config: dict) -> str:
     rules = "".join(f"<li>{esc(r)}</li>" for r in config["rules"])
     labels = "".join(f"<dt>{badge(k)}</dt><dd>{esc(v)}</dd>" for k, v in config["labels"].items())
+    glossary = "".join(f'<dt id="t-{esc(t["id"])}">{esc(t["term"])}</dt><dd>{esc(t["means"])}'
+                       + (f' Source: <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/{esc(t["from"])}">'
+                          f'<code>{esc(t["from"])}</code></a>.' if t.get("from") else "") + "</dd>"
+                       for t in config.get("terms", []))
     body = f"""
 <article class="view prose">
 <h1>How to read this site</h1>
 <h2>Words used on every page</h2>
-<dl class="labels">
-<dt>Pass</dt><dd>One satellite flying over a place and taking a picture of it.</dd>
-<dt>Quarter</dt><dd>Three months. 2024 Q1 is January to March 2024.</dd>
-<dt>Dark</dt><dd>A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark.</dd>
-<dt>Country-quarter</dt><dd>One country in one three-month period. Ten countries over a year make 40 country-quarters.</dd>
-<dt>Archive</dt><dd>A public store of satellite pictures. The same pictures are kept in two copies, by Microsoft and by NASA. "In two archives" means both copies gave the same answer.</dd>
-<dt>Pre-registered</dt><dd>We wrote down the test, and what would count as a pass, before looking at the data. That way we cannot pick a test because it gives a good answer.</dd>
-<dt>Radar</dt><dd>Satellite pictures made with radio waves. They see through cloud and at night. Sentinel-1 is Europe's free radar satellite.</dd>
-<dt>Optical</dt><dd>Ordinary photos from space. Cloud blocks them. Sentinel-2 is Europe's free optical satellite.</dd>
-</dl>
+<dl class="labels">{glossary}</dl>
 <h2>How sure we are</h2>
 <p>Every finding carries one of three labels, the same ones used in
 <a href="{esc(config['repo_url'])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>

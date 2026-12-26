@@ -665,3 +665,18 @@ def test_public_figures_cover_every_row_the_text_covers(repo, monkeypatch):
     assert build.LEAVE_OUT is not None
     with pytest.raises(build.ViewError, match="leaves out"):
         make(view(stats=[{**count, "where": {"iso3": "BBB"}}]))
+
+
+def test_site_terms_link_once_to_their_definition_and_never_inside_a_link():
+    terms = [{"id": "dark", "match": ["dark"], "means": "Few passes."},
+             {"id": "s1b", "match": ["Sentinel-1B"], "means": "A satellite."}]
+    out = build.link_terms('Dark, then dark again after Sentinel-1B. <a href="x">dark</a> darkness', terms, "h.html")
+    assert out.count('href="h.html#t-dark"') == 1 and out.startswith('<a class="term" href="h.html#t-dark"')
+    assert 'href="h.html#t-s1b"' in out and '<a href="x">dark</a>' in out and out.endswith(" darkness")
+
+
+def test_every_site_term_with_a_source_points_to_a_committed_file():
+    for t in json.loads((build.SITE / "site.json").read_text(encoding="utf-8"))["terms"]:
+        assert t["means"].strip()
+        if t.get("from"):
+            assert (build.ROOT / t["from"]).exists(), t["from"]

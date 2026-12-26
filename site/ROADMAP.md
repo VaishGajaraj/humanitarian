@@ -195,3 +195,9 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     of the full edition, and fails a page with no evidence chain or an unpinned link.
     The video geolocation page's title and question now say plainly that it is a
     best-case test using map features near each known spot, not clues read from videos.
+26. Done 26 December: findings used words like "dark", "passes", "Sentinel-1B" and
+    "pre-registered" with no explanation on the page. Each such word's first use in a
+    finding now links to its plain definition on the How to read page (hover shows it too).
+    The definitions live once, in `site/site.json` under `terms`, and the two satellite
+    dates cite the research note they come from. "Pass" is matched only as "passes", since
+    "pass" alone also means passing a test.
