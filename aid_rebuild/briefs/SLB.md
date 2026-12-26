@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 

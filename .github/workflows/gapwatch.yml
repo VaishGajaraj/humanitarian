@@ -262,7 +262,7 @@ jobs:
         run: |
           mkdir -p gapwatch/local/cities
           curl -sSfL -o gapwatch/local/cities/ne_places.geojson \
-            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson
           python gapwatch/scripts/city_quarters.py gapwatch/local/cities/ne_places.geojson \
             gapwatch/local/cities/part.csv 2021,2022,2023 "$PART" 6
       - name: Exposure (ASF)
@@ -426,7 +426,7 @@ jobs:
         run: |
           mkdir -p gapwatch/local/cities
           curl -sSfL -o gapwatch/local/cities/ne_places.geojson \
-            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson
       - name: Count
         env:
           CITIES: ${{ github.event.inputs.cities }}

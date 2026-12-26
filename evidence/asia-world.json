@@ -10,7 +10,7 @@
    "said_in": [
     {
      "file": "README.md",
-     "words": "about a quarter of the world's land outside Antarctica was dark"
+     "words": "about a quarter of the world's land lost its regular free radar"
     },
     {
      "file": "EDITORIAL.md",
@@ -568,6 +568,70 @@
     {
      "says": "27% by a separate count, highest quarter",
      "path": "gapwatch/ledger/world/recount.csv",
+     "derive": [
+      {
+       "op": "period",
+       "out": "period",
+       "year": "year",
+       "quarter": "quarter"
+      }
+     ],
+     "where": {
+      "period": [
+       "2022 Q1",
+       "2022 Q2",
+       "2022 Q3",
+       "2022 Q4",
+       "2023 Q1",
+       "2023 Q2",
+       "2023 Q3",
+       "2023 Q4",
+       "2024 Q1",
+       "2024 Q2",
+       "2024 Q3",
+       "2024 Q4",
+       "2025 Q1"
+      ]
+     },
+     "col": "share_dark",
+     "agg": "max",
+     "format": "pct"
+    },
+    {
+     "says": "25%, in NASA's copy",
+     "path": "gapwatch/ledger/second_archive/global.csv",
+     "derive": [
+      {
+       "op": "period",
+       "out": "period",
+       "year": "year",
+       "quarter": "quarter"
+      }
+     ],
+     "where": {
+      "period": [
+       "2022 Q1",
+       "2022 Q2",
+       "2022 Q3",
+       "2022 Q4",
+       "2023 Q1",
+       "2023 Q2",
+       "2023 Q3",
+       "2023 Q4",
+       "2024 Q1",
+       "2024 Q2",
+       "2024 Q3",
+       "2024 Q4",
+       "2025 Q1"
+      ]
+     },
+     "col": "share_dark",
+     "agg": "min",
+     "format": "pct"
+    },
+    {
+     "says": "28%, in NASA's copy",
+     "path": "gapwatch/ledger/second_archive/global.csv",
      "derive": [
       {
        "op": "period",
@@ -2827,7 +2891,7 @@
    "sha256": "ef3ab2ca03939dbb20236dd223807ee120804ba512c70662c74ac6b02b02c824",
    "rerun": {
     "date": "2026-12-26",
-    "result": "Not run again with the same command. All 31 quarters counted again from the live archive with separate code: see recount.csv."
+    "result": "compared with the full run of 19 December (GitHub run 50437461357): every share for all 4,340 country-quarters is the same. All 31 quarters were also counted again with separate code: recount.csv"
    },
    "note": "First built 16 Dec 2026. All countries rerun on the live archive on 19 Dec 2026, when the shares by land were added. provenance.json next to it lists every search."
   },
@@ -3125,6 +3189,35 @@
    "sha256": "a929d90c32f194e76cf9a21da9e94e01af475ef1ef2cfdad7e30f5f27cf15a50",
    "rerun": null,
    "note": "Separate code with its own grid gave the same picture the same day: 24 of 48 squares in North Korea and 619 of 1,000 in China were already seen."
+  },
+  "gapwatch/ledger/indopacific/spells.csv": {
+   "command": "gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year 2019 --outlines 10m --local gapwatch/local --out gapwatch/local/ip (in three shards)",
+   "script": [
+    "gapwatch/src/gapwatch/cli.py",
+    "gapwatch/src/gapwatch/ledger.py"
+   ],
+   "inputs": [
+    "pc-sentinel1",
+    "natural-earth",
+    "gapwatch/data/indo_pacific_watchlist.csv"
+   ],
+   "made": "2026-12-19",
+   "sha256": "ade930ab8a5ab04e3fc227860ef89e469c43239cae3aa2171a1481517f38989a",
+   "rerun": null,
+   "note": "Written by the same command as ledger.csv, from its rows."
+  },
+  "gapwatch/ledger/sea/spells.csv": {
+   "command": "python gapwatch/scripts/sea_ledger.py --zones gapwatch/data/sea_zones.csv --from-year 2019 --local gapwatch/local --out gapwatch/local/sea",
+   "script": "gapwatch/scripts/sea_ledger.py",
+   "inputs": [
+    "pc-sentinel1",
+    "natural-earth",
+    "gapwatch/data/sea_zones.csv"
+   ],
+   "made": "2026-12-19",
+   "sha256": "50c0ba41116920713e3960946e68780378d84c03ceaf3e8fe050ad36468c1072",
+   "rerun": null,
+   "note": "Written by the same command as ledger.csv, from its rows."
   }
  },
  "sources": {

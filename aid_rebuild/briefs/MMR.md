@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
@@ -67,7 +67,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 - 2003 (month not known): USAID mission re-established in Burma: restarted (USAID). Limited health programs through NGOs, managed from the regional mission in Bangkok. [a-mmr-2012]
 - 2012-04-04: USAID mission re-established in Burma: reopened (United States). Start-up cost; 5-7 US direct hires and 8-10 local staff planned; about $38M a year through US and international organizations only. [a-mmr-2012]
 - 2021-02-02: US assistance benefiting Burma's government after the 2021 coup: removed (United States). Coup determination under section 7008. [e-011]
-- 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: another donor moved money (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]
+- 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: money moved (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]
 - 2022-12-23: US assistance benefiting Burma's government after the 2021 coup: new law (US Congress). BURMA Act enacted; authorises non-lethal aid to non-state groups for FY2023-2027. [e-013, e-014]
 - 2025-03: USAID program for Burma/Myanmar: cut back (United States). CGD estimate in March 2025: about 34% of the program. In November 2026 Lowy said almost all US projects in Myanmar had ended. [a-cgd-mmr, d-020]
 - 2025-04: US disaster response to the March 2025 earthquake: not sent (United States). US pledged $2M then $7M more. Three USAID staff went and got termination notices days later; no full disaster team (DART) was there about ten days after the quake. [a-mmr-quake-us, c-046]

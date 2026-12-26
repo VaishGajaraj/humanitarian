@@ -1252,7 +1252,7 @@
     "date": "2026-12-26",
     "result": "Seven countries with a dark spell (Sudan, Chad, Libya, South Sudan, Colombia, Central African Republic, Eritrea), 2019 to 2025, 196 country-quarters: every share, median and square count the same. The other 29 countries were not run again"
    },
-   "note": "First made on 16 December 2026; made again on the live archive on 19 December 2026 to add the shares by land area. The passes and platforms columns count neighbours too and must not be quoted."
+   "note": "First made on 16 December 2026; made again on the live archive on 19 December 2026 to add the shares by land area. The passes and platforms columns count neighbours too and must not be quoted. The whole table was also run in one go on 19 December (GitHub run 50437463372): every share for all 1,116 country-quarters is the same."
   },
   "gapwatch/ledger/spells.csv": {
    "command": "written by the same gapwatch ledger command",
@@ -1309,8 +1309,8 @@
    }
   },
   "gapwatch/ledger/conflict/finer_outlines/totals.csv": {
-   "command": "gapwatch exposure --outlines 10m on the events outside every coarse outline; the join with totals.csv was done by hand",
-   "script": "gapwatch/src/gapwatch/exposure.py",
+   "command": "python gapwatch/scripts/finer_outlines.py pick, then gapwatch exposure --at point --outlines 10m, then python gapwatch/scripts/finer_outlines.py join (full commands at the top of the script)",
+   "script": "gapwatch/scripts/finer_outlines.py",
    "inputs": [
     "ucdp-ged-26-1",
     "pc-sentinel1",
@@ -1319,9 +1319,12 @@
    ],
    "made": "2026-12-17",
    "sha256": "492bff260e26277c31ad091ae57375639ebaab11f5aaf03929ac3b04b4c08c5c",
-   "rerun": null,
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "All 8,029 left-out events of 2021 to 2025 searched again in the live archive: the same file, byte for byte. The 2026 row was not run again."
+   },
    "private_inputs": "The event list, with places, stays on the machine that ran it. It is UCDP's public file.",
-   "note": "No script was saved for picking the left-out events or for the join. A separate count of every placed event (recount.csv) gives the same shares."
+   "note": "The first script was not saved. This one was written on 26 December 2026."
   },
   "gapwatch/ledger/conflict/unplaced.csv": {
    "command": "python gapwatch/scripts/unplaced_deaths.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --from-year 2021 --to-year 2025 --out gapwatch/ledger/conflict/unplaced.csv",

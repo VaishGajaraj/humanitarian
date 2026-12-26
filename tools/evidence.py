@@ -23,6 +23,8 @@ The check fails when
 - a saved file changed since it was last fingerprinted, or its script is gone;
 - a source has no web address or no day it was read;
 - the doubts or the second check are blank;
+- a page's rebuild step in `site/evidence.json` points at a line that has moved, or a file a page
+  reads is described in no area;
 - a claim marked withdrawn is still being made.
 
 It cannot tell whether the original source is right, and it does not read numbers written as
@@ -67,6 +69,7 @@ def site():
         module = importlib.util.module_from_spec(spec)
         sys.modules["nightjar_site_build"] = module
         spec.loader.exec_module(module)
+        module.GIT_ANSWERS = {}  # ask git once per file: hundreds of figures read the same few files
     return sys.modules["nightjar_site_build"]
 
 
@@ -241,6 +244,16 @@ def check(root: Path = ROOT) -> list[str]:
         if set(s) - SOURCE_KEYS or not s.get("name") or not str(s.get("url", "")).startswith("http") or bad_day(s.get("read")) or not s.get("how"):
             problems.append(f"source {sid}: needs a name, a web address, the day it was read and how")
 
+    pages = root / "site/evidence.json"
+    for rel, f in (json.loads(pages.read_text(encoding="utf-8"))["files"] if pages.exists() else {}).items():
+        if rel not in files:
+            problems.append(f"site/evidence.json {rel}: a page reads it, but no area in {FOLDER}/ describes it")
+        step = f.get("rebuild") or {}
+        if step.get("line"):
+            lines = (root / step["doc"]).read_text(encoding="utf-8").split("\n")
+            if not step.get("starts") or step["line"] > len(lines) or not lines[step["line"] - 1].strip().startswith(step["starts"]):
+                problems.append(f"site/evidence.json {rel}: line {step['line']} of {step['doc']} is no longer its rebuild step")
+
     live = [c for c in chains if c.get("verdict") != "withdrawn"]
     for place, text in public_claims(root):
         if place.startswith("page:"):
@@ -257,6 +270,19 @@ def check(root: Path = ROOT) -> list[str]:
     return problems
 
 
+RULES = {"gt": "over", "gte": "at least", "lt": "under", "lte": "at most", "equals": "is", "not_equals": "is not"}
+
+
+def in_words(want) -> str:
+    """A filter as a reader would say it: `2022 Q1 to 2025 Q1`, `at least 0.25`."""
+
+    if isinstance(want, dict):
+        return " and ".join(f"{RULES.get(k, k)} {in_words(v)}" for k, v in want.items())
+    if isinstance(want, list):
+        return f"{want[0]} to {want[-1]} ({len(want)} in all)" if len(want) > 4 else " or ".join(map(str, want))
+    return str(want)
+
+
 def link_of(fig: dict, sources: dict) -> str:
     if "source" in fig:
         text = f"from [{sources[fig['source']]['name']}]({sources[fig['source']]['url']})"
@@ -264,7 +290,7 @@ def link_of(fig: dict, sources: dict) -> str:
         text = f"not worked out again: {fig['not_recomputed']}"
     else:
         paths = [fig["path"]] if isinstance(fig["path"], str) else fig["path"]
-        rows = ", ".join(f"{k} {json.dumps(v) if isinstance(v, (dict, list)) else v}" for k, v in fig.get("where", {}).items())
+        rows = ", ".join(f"{k} {in_words(v)}" for k, v in fig.get("where", {}).items())
         column = fig.get("col") or f"{fig['ratio']['num']} / {fig['ratio']['den']}"
         agg = {"first": "", "count": "number of rows with "}.get(fig.get("agg", "first"), fig.get("agg", "") + " of ")
         text = f"{' + '.join(f'[`{p}`](../{p})' for p in paths)}, {agg}`{column}`" + (f" where {rows}" if rows else "")

@@ -192,6 +192,14 @@
       0.08,
       0.13
      ]
+    },
+    {
+     "says": "1 km",
+     "not_recomputed": "a setting: how near a fire had to be, fixed in sudan_radar/docs/preregistration_fire.md"
+    },
+    {
+     "says": "2 km",
+     "source": "yale-razing"
     }
    ],
    "files": [
@@ -1344,8 +1352,9 @@
    "sha256": "91a7490192f2a2ce7d76f044c4ebcc5c6aa7f68eb2737573c6d1e4896ceb0c73"
   },
   "gapwatch/ledger/nisar/countries.csv": {
-   "command": "GitHub workflow gapwatch.yml, job nisar: gapwatch ledger --archive asf-nisar --watchlist gapwatch/data/watchlist.csv --from-year 2026 --to-year 2026, in six parts; the rows it printed were joined with the Sentinel-1 columns of gapwatch/ledger/ledger.csv",
+   "command": "GitHub workflow gapwatch.yml, job nisar, then: python gapwatch/scripts/nisar_table.py *.log --out gapwatch/ledger/nisar/countries.csv",
    "script": [
+    "gapwatch/scripts/nisar_table.py",
     ".github/workflows/gapwatch.yml"
    ],
    "inputs": [
@@ -1354,8 +1363,11 @@
     "gapwatch/ledger/ledger.csv"
    ],
    "made": "2026-12-16",
-   "rerun": null,
-   "note": "GitHub run 49867451588. On 26 December 2026 all 108 rows were compared with the log GitHub kept of that run: all the same. The small step that joined the rows was not saved as a script. NASA's catalogue is not reachable from this machine.",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "rebuilt from GitHub's log of that run: the same, byte for byte. NASA's catalogue itself was not asked again"
+   },
+   "note": "GitHub run 49867451588. The script was written on 26 December 2026; the first join was not saved.",
    "sha256": "86c546e3e34acbb01f083181b6e38d7fbe51b84b884de00af2fc3fd085a5a76f"
   },
   "climate_extremism/results/area_years.csv": {
@@ -1388,6 +1400,28 @@
    },
    "note": "",
    "sha256": "5829b8a5b34f6cf62d88e337e35125d0528b49aa0814266e6f8ef566a6bb8a84"
+  },
+  "planted_area/results/h2/RESULT.md": {
+   "command": "written by hand from result.json",
+   "script": "planted_area/scripts/run_h2.py",
+   "inputs": [
+    "planted_area/results/h2/result.json"
+   ],
+   "made": "2026-12-23",
+   "sha256": "0c7eea3846aa8cdda61f8fd1183d10ec78442a1cf97c1b57a52e3b233bdbd6a0",
+   "rerun": null
+  },
+  "sudan_radar/data/sources.csv": {
+   "command": "typed by hand from the reports it lists",
+   "script": "sudan_radar/scripts/build_aois.py",
+   "inputs": [
+    "yale-razing",
+    "yale-kutum"
+   ],
+   "made": "2026-12-15",
+   "sha256": "2b3c99ed36fd8a9694465c1b1ef1f119b4644c32a8010622b975f457c2c203cb",
+   "rerun": null,
+   "note": "A list of outside reports. The script reads it; it does not make it."
   }
  },
  "sources": {

@@ -735,6 +735,20 @@
    "made": "2026-12-26",
    "sha256": "7a0551607b772c8bd6e155d4534c4e7e6209a3b0abc4b34a4dd6cef4f70cc45c",
    "rerun": null
+  },
+  "aid_rebuild/fa_ledger/measured_channels.csv": {
+   "command": "python aid_rebuild/fa_ledger/measure.py",
+   "script": "aid_rebuild/fa_ledger/measure.py",
+   "inputs": [
+    "aid_rebuild/fa_ledger/partners.csv",
+    "aid_rebuild/fa_ledger/countries.json"
+   ],
+   "made": "2026-12-23",
+   "sha256": "9f93a3b6affaa01ff710cf8f2f544fa12b85931b7d0b0310900c380913b63c24",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "identical to the saved file"
+   }
   }
  },
  "sources": {

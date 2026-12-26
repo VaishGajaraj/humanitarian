@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
@@ -57,7 +57,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 
 ## Timeline
 
-- 2025-03: USAID program, Papua New Guinea (a Global Fragility Act partner): another donor moved money (Australia). A$5M for HIV programs in PNG, Fiji and the Philippines within a A$119M shift. [a-aus-119m]
+- 2025-03: USAID program, Papua New Guinea (a Global Fragility Act partner): money moved (Australia). A$5M for HIV programs in PNG, Fiji and the Philippines within a A$119M shift. [a-aus-119m]
 - 2025-03: USAID program, Papua New Guinea (a Global Fragility Act partner): stopped (United States). [a-cgd-png, f-012]
 - 2025 (month not known): USAID program, Papua New Guinea (a Global Fragility Act partner): another donor paid (Australia). Australia took over a US-funded governance project in Bougainville. [f-012]
 

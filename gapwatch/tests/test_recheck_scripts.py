@@ -47,3 +47,28 @@ def test_log_rows_are_split_by_quarter_and_must_match_the_printed_total():
     assert [row[k] for k in ("q1", "q2", "q3", "q4", "passes", "read")] == [1, 0, 0, 1, 2, "2026-01-02"]
     with pytest.raises(SystemExit):
         rows_of(LOG.format(total=3), "1")
+
+
+def test_left_out_events_are_added_to_the_coarse_totals():
+    finer = script("finer_outlines")
+    coarse = [{"year": "2023", "countries": "2", "events": "90", "events_dark": "9", "weight": "100", "weight_dark": "10"}]
+    added = [{"year": "2023", "countries": "1", "events": "10", "events_dark": "1", "weight": "300", "weight_dark": "2"}]
+    row = finer.join(coarse, added)[0]
+    assert (row["share_events_dark_110m"], row["share_events_dark_10m"]) == ("0.100", "0.100")
+    assert (row["share_deaths_dark_110m"], row["share_deaths_dark_10m"]) == ("0.100", "0.030")
+
+
+def test_left_out_events_keep_their_positions_out_of_git(tmp_path):
+    with pytest.raises(SystemExit, match="folder named local"):
+        script("finer_outlines").pick(tmp_path / "e.csv", tmp_path / "o.geojson", range(2021, 2022), tmp_path / "out.csv")
+
+
+def test_nisar_rows_are_read_from_a_job_log_and_joined():
+    nisar = script("nisar_table")
+    stamp = "2026-12-16T18:00:00.0000000Z "
+    log = "\n".join(stamp + line for line in ["=== nisar rows ===", "iso3,year,quarter,cells,share_below_minimum,passes",
+                                              "SDN,2026,3,10,0.0,9", "=== end ===", "SDN,2026,4,10,1.0,0"])
+    rows = nisar.printed_rows(log)
+    assert len(rows) == 1
+    ledger = [{"iso3": "SDN", "name": "Sudan", "year": "2026", "quarter": "3", "share_below_minimum": "0.1", "passes": "7"}]
+    assert nisar.join(rows, ledger)[0]["sentinel1_share_dark"] == "0.1"

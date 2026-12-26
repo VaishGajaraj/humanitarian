@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
@@ -67,7 +67,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 
 ## Timeline
 
-- 2025-03: USAID country program, Philippines: another donor moved money (Australia). Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money. [a-aus-119m]
+- 2025-03: USAID country program, Philippines: money moved (Australia). Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money. [a-aus-119m]
 - 2025-03: USAID country program, Philippines: stopped (United States). CGD estimate of cancelled FY24-25 obligations, about 95% of the program. [a-cgd-phl]
 - 2026 (month not known): America First bilateral health agreement, Philippines: agreement (United States). Strategic Objective Agreement under the America First health strategy, per KFF's tracker. [a-af-health-mou]
 

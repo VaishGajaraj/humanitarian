@@ -55,7 +55,7 @@ CHECKED = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}Z)?$")  # a day, or a UTC 
 # The same words tools/check_real_data.py looks for (a test holds the two together).
 MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)")
-NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/"
+NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/"
            "geojson/ne_110m_admin_0_countries.geojson")
 # Bins for shares (0 to 1). The 25% edge is the ledgers' own "dark spell" rule.
 SHARE_EDGES = (0.05, 0.10, 0.25, 0.50, 0.75)

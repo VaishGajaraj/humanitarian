@@ -69,7 +69,7 @@ STATUS_WORDS = {"operating": "kept going", "reduced": "cut back", "terminated": 
 CHANGE_WORDS = {"removed": "removed", "paused": "paused", "terminated": "stopped", "waived": "allowed to continue",
                 "restarted": "restarted", "reopened": "reopened", "agreement": "agreement",
                 "gap_pledged": "another donor promised money", "gap_delivered": "another donor paid",
-                "reallocated": "another donor moved money", "not_deployed": "not sent", "law": "new law",
+                "reallocated": "money moved", "not_deployed": "not sent", "law": "new law",
                 "completed": "finished as planned", "reduced": "cut back",
                 "certified": "government certified aid could resume"}
 PARTNER_WORDS = {"NGO": "charities (NGOs)", "Multilateral": "the UN and similar international bodies",
@@ -105,8 +105,8 @@ def brief(g: Graph, area: str, root: Path) -> str:
            "(`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.",
            "",
            "Years are US government budget years (2026 means October 2025 to September 2026). The 2026",
-           "numbers only go to about August. Dollar amounts from the US spending database are adjusted",
-           "to 2025 dollars. Amounts inside quoted sources are as the source gave them.", ""]
+           "numbers go to June at the latest, and less for some agencies. Dollar amounts from the US",
+           "spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.", ""]
 
     out += ["## How much US aid there was", ""]
     tot = d["us_obligations"]
