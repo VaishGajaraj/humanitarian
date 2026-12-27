@@ -35,8 +35,16 @@ left out and why.
 python -m hontology findings                     # findings with a passing rerun and a cited source
 python -m hontology coverage SDN 2024Q1          # "Not well. Free Sentinel-1 radar was dark over Sudan ..."
 python -m hontology countries                    # the countries the coverage ledger covers
+python -m hontology stretches SDN                # quarters in a row with too few free radar pictures
+python -m hontology too-few 2024Q1               # every country with too few pictures that quarter
+python -m hontology changes 2025Q1               # quarters a country started getting too few pictures, or enough again
 python -m hontology export out/ [--outlines ne_110m_admin_0_countries.geojson]
 ```
+
+"Too few pictures" means fewer than 3 free Sentinel-1 radar pictures in a quarter over at
+least 25% of a country's land, not that radar saw nothing. Every answer repeats this rule,
+gives the share of land, and lists quarters with no data, so a missing count is never read
+as good coverage.
 
 The same in Python: `from hontology.public import Toolkit; Toolkit(Path(".")).coverage("SDN", "2024 Q1")`.
 The public site publishes these exports under `api/`.

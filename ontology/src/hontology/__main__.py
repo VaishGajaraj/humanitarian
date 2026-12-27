@@ -21,6 +21,10 @@ The public toolkit (only findings that pass the gate; country and quarter level)
   findings                        checked findings with their sources and checks
   coverage COUNTRY [PERIOD]       was free radar watching there? e.g. `coverage SDN 2024Q1`
   countries                       the crisis countries the coverage ledger covers
+  stretches [COUNTRY]             runs of quarters with too few free radar pictures, longest first
+  too-few PERIOD                  every country with too few free radar pictures that quarter
+  changes [SINCE]                 each quarter a country started getting too few pictures, or enough again
+                                  ("too few": under 3 pictures in the quarter over 25% or more of its land)
   export OUT [--outlines FILE]    write findings.json, coverage.csv/json, coverage/<ISO3>.json
                                   (and coverage.geojson from Natural Earth outlines if given)
 """
@@ -83,12 +87,18 @@ def run(cmd, rest, store, root, role) -> int:
         show(store.diff(rest[0]))
     elif cmd == "merge":
         print(f"merged {store.merge(rest[0], role or 'reviewer')} action(s)")
-    elif cmd in ("findings", "coverage", "countries", "export"):
+    elif cmd in ("findings", "coverage", "countries", "export", "stretches", "too-few", "changes"):
         kit = Toolkit(root)
         if cmd == "findings":
             show(kit.findings())
         elif cmd == "countries":
             show(kit.countries())
+        elif cmd == "stretches":
+            show(kit.stretches(" ".join(rest) or None))
+        elif cmd == "too-few":
+            show(kit.too_few(" ".join(rest)))
+        elif cmd == "changes":
+            show(kit.changes(" ".join(rest) or None))
         elif cmd == "coverage":
             show(kit.coverage(rest[0], " ".join(rest[1:]) or None))
         else:
