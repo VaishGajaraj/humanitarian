@@ -166,7 +166,13 @@ class Toolkit:
                            f"{rows[0]['period']} to {rows[-1]['period']}")
         return {"answer": self.sentence(hit), **hit, **self.provenance()}
 
-    # ------------------------------------------------------------ gaps over time
+    # ------------------------------------------------------------ too few pictures over time
+    # The rule is not "radar saw nothing": a place counts when it got fewer than 3 free
+    # Sentinel-1 radar pictures in a quarter, and a country counts when that was true of
+    # at least 25% of its land. Every answer below carries the rule and the share of land.
+    RULE = (f"A country is counted when at least {round(100 * DARK_SHARE)}% of its land got fewer than "
+            f"{MIN_PASSES} free Sentinel-1 radar pictures in the quarter. It does not mean no pictures.")
+
     def _rows_for(self, country: str | None) -> list[dict]:
         rows = self.coverage_rows()
         if country is None:
@@ -177,10 +183,24 @@ class Toolkit:
             raise KeyError(f"{country!r} is not in the crisis ledger (or is on the leave-out list)")
         return hit
 
-    def spells(self, country: str | None = None) -> list[dict]:
-        """Runs of quarters in which free Sentinel-1 radar was dark over a country (the
-        ledger's rule), longest first. ``ongoing`` is true when the run reaches the
-        ledger's last quarter, so it may not have ended."""
+    @staticmethod
+    def _missing(rows: list[dict]) -> dict[str, list[str]]:
+        """Quarters with no ledger row, per country, between its first and last quarter.
+        A missing quarter is unknown coverage, not good coverage."""
+        seen: dict[str, set[int]] = {}
+        for r in rows:
+            seen.setdefault(r["iso3"], set()).add(quarter_index(r["period"]))
+        out = {}
+        for iso3, idx in seen.items():
+            gaps = [i for i in range(min(idx), max(idx) + 1) if i not in idx]
+            if gaps:
+                out[iso3] = [f"{(i - 1) // 4} Q{(i - 1) % 4 + 1}" for i in gaps]
+        return out
+
+    def stretches(self, country: str | None = None) -> dict:
+        """Runs of quarters in which a country got too few free radar pictures (the rule
+        above), longest first. ``ongoing`` is true when the run reaches the country's last
+        quarter on record, so it may not have ended."""
         rows = self._rows_for(country)
         last: dict[str, int] = {}
         for r in rows:  # each country's own last quarter: the ledgers need not end together
@@ -188,42 +208,53 @@ class Toolkit:
         runs = consecutive_runs(rows, group=lambda r: r["iso3"], index=lambda r: quarter_index(r["period"]),
                                 holds=lambda r: r["sentinel1_dark"])
         out = [{"iso3": run[0]["iso3"], "name": run[0]["name"], "from": run[0]["period"], "to": run[-1]["period"],
-                "quarters": len(run), "worst_share": max(r["sentinel1_share_under_3_passes"] for r in run),
+                "quarters": len(run),
+                "highest_share_of_land_under_3_pictures": max(r["sentinel1_share_under_3_passes"] for r in run),
                 "ongoing": quarter_index(run[-1]["period"]) == last[run[0]["iso3"]]} for run in runs]
-        return sorted(out, key=lambda s: (-s["quarters"], -s["worst_share"], s["iso3"]))
+        out.sort(key=lambda s: (-s["quarters"], -s["highest_share_of_land_under_3_pictures"], s["iso3"]))
+        return {"rule": self.RULE, "stretches": out, "quarters_with_no_data": self._missing(rows)}
 
-    def dark(self, period: str) -> list[dict]:
-        """Every country free radar was dark over in one quarter, darkest first."""
+    def too_few(self, period: str) -> dict:
+        """Every country with too few free radar pictures in one quarter, highest share first."""
         p = parse_period(period)
         rows = [r for r in self.coverage_rows() if r["period"] == p]
         if not rows:
             raise KeyError(f"no ledger rows for {p}")
-        return sorted(({k: r[k] for k in ("iso3", "name", "period", "sentinel1_share_under_3_passes")}
-                       for r in rows if r["sentinel1_dark"]),
-                      key=lambda r: (-r["sentinel1_share_under_3_passes"], r["iso3"]))
+        have = {r["iso3"] for r in rows}
+        no_data = sorted(c["name"] for c in self.countries() if c["iso3"] not in have)
+        hit = sorted(({"iso3": r["iso3"], "name": r["name"], "period": r["period"],
+                       "share_of_land_under_3_pictures": r["sentinel1_share_under_3_passes"]}
+                      for r in rows if r["sentinel1_dark"]),
+                     key=lambda r: (-r["share_of_land_under_3_pictures"], r["iso3"]))
+        return {"rule": self.RULE, "period": p, "countries": hit, "countries_with_no_data": no_data}
 
-    def changes(self, since: str | None = None) -> list[dict]:
-        """Each quarter a country went dark or came back, compared with the quarter before.
-        This is what an alert would say; ``since`` keeps only changes from that quarter on."""
+    def changes(self, since: str | None = None) -> dict:
+        """Each quarter a country crossed the rule, compared with the quarter before: it
+        started getting too few pictures, or got enough again. This is what an alert would
+        say; ``since`` keeps only changes from that quarter on. A missing quarter is never
+        read as a change, and is listed instead."""
         floor = quarter_index(parse_period(since)) if since else None
+        rows_all = self.coverage_rows()
         by: dict[str, list[dict]] = {}
-        for r in self.coverage_rows():
+        for r in rows_all:
             by.setdefault(r["iso3"], []).append(r)
         out = []
         for rows in by.values():
             rows.sort(key=lambda r: quarter_index(r["period"]))
             for before, now in zip(rows, rows[1:]):
                 if quarter_index(now["period"]) != quarter_index(before["period"]) + 1:
-                    continue  # a missing quarter is not a change
+                    continue
                 if before["sentinel1_dark"] == now["sentinel1_dark"]:
                     continue
                 if floor is not None and quarter_index(now["period"]) < floor:
                     continue
                 out.append({"iso3": now["iso3"], "name": now["name"], "period": now["period"],
-                            "change": "went dark" if now["sentinel1_dark"] else "came back",
-                            "share_before": before["sentinel1_share_under_3_passes"],
-                            "share_now": now["sentinel1_share_under_3_passes"]})
-        return sorted(out, key=lambda c: (quarter_index(c["period"]), c["iso3"]))
+                            "change": "started getting too few pictures" if now["sentinel1_dark"]
+                            else "got enough pictures again",
+                            "share_of_land_under_3_pictures_before": before["sentinel1_share_under_3_passes"],
+                            "share_of_land_under_3_pictures_now": now["sentinel1_share_under_3_passes"]})
+        out.sort(key=lambda c: (quarter_index(c["period"]), c["iso3"]))
+        return {"rule": self.RULE, "changes": out, "quarters_with_no_data": self._missing(rows_all)}
 
     @staticmethod
     def sentence(r: dict) -> str:
@@ -269,8 +300,8 @@ class Toolkit:
         dump("findings.json", {"findings": self.findings(), **meta})
         dump("coverage.json", {"rows": rows, **meta})
         dump("countries.json", self.countries())
-        dump("spells.json", {"spells": self.spells(), **meta})
-        dump("changes.json", {"changes": self.changes(), **meta})
+        dump("stretches.json", {**self.stretches(), **meta})
+        dump("changes.json", {**self.changes(), **meta})
         with open(out / "coverage.csv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]))
             w.writeheader()
